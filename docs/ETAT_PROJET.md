@@ -26,10 +26,11 @@ Les quatre visuels des étages 5, 10, 15 et 20 sont intégrés par la
 [PR 101](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/101).
 Le socle et la respiration utilisent le rendu partagé des [héros adverses](HEROS_ADVERSES.md).
 
-### Proposé — visuels des seize étages ordinaires
+### Visuels des seize étages ordinaires intégrés
 
-Cinq visuels retrouvés dans l’archive originale couvrent les épreuves Aube,
-Sylve, Ombre, Forge et Éther. Le [contrat des héros adverses](HEROS_ADVERSES.md)
+La [PR 104](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/104)
+intègre cinq visuels de l’archive originale pour les épreuves Aube, Sylve,
+Ombre, Forge et Éther. Le [contrat des héros adverses](HEROS_ADVERSES.md)
 donne les étages associés et renvoie au reçu des images.
 
 ## Pilote Difficile intégré
@@ -100,12 +101,13 @@ Sauvegardes protégées et transactions du profil/résultats sont intégrées.
 
 ## Publication
 
-Les bilans des [Gardiens du Sceau](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/101)
+Les bilans des [visuels de la Tour](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/104),
+des [Gardiens du Sceau](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/101)
 et du [pilote Difficile](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/102)
-consignent les preuves de publication.
+consignent le suivi de publication.
 
 [Jeu public](https://couronnes-arcanes-jeu.flo-ia-assistant.chatgpt.site) ·
-[Export hors ligne avec le pilote Difficile](https://raw.githubusercontent.com/floiaassistant-design/couronne-et-arcanes/417f08cec5a54788a3c28e5568cd4edc72d919b4/JOUER.html) ·
+[Export hors ligne avec les visuels de la Tour](https://raw.githubusercontent.com/floiaassistant-design/couronne-et-arcanes/a0e863d75c90ce7673121ef4c9dcddff4d81bb0c/JOUER.html) ·
 [Procédure](PUBLICATION_WEB_2026_10_23.md).
 
 ## Prochain travail utile
