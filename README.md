@@ -19,8 +19,7 @@ Légendaire et une Sentinelle prismatique Divine. La progression et les gains
 sont communs aux deux variantes, et le choix est conservé à la reprise.
 [Pilote de difficulté](docs/CAMPAGNE_DIFFICILE_PILOTE.md).
 
-Les cartes dessinées affichent un contour intérieur de rareté de 4 pixels,
-avec la même palette dans la main, sur le plateau et dans la Collection.
+Les cartes dessinées utilisent le même contour de rareté dans toutes les vues.
 
 - Le Feu follet tire jusqu’à trois cases à ses six raretés. Il vise le premier
   ennemi à portée sur sa ligne et une unité alliée interposée bloque le tir.
