@@ -1,4 +1,4 @@
-# État du projet — reprise du 9 novembre 2026
+# État du projet — reprise du 30 novembre 2026
 
 GitHub est la source officielle. À chaque reprise, lire [main](https://github.com/floiaassistant-design/couronne-et-arcanes/tree/main),
 [les PR ouvertes](https://github.com/floiaassistant-design/couronne-et-arcanes/pulls) et
@@ -12,7 +12,7 @@ La PR 99 a intégré le visuel du joueur sur son socle dans l’arène peinte. L
 
 ## Héros adverses de campagne intégrés
 
-Les douze missions affichent chacune un adversaire dédié avec une respiration légère. Les [visuels v01 et leur reçu](HEROS_ADVERSES.md) sont rattachés aux identifiants des missions. Le lot est intégré par la [PR 100](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/100). Les illustrations de la Tour et des donjons restent à préparer.
+Les douze missions affichent chacune un adversaire dédié avec une respiration légère. Les [visuels v01 et leur reçu](HEROS_ADVERSES.md) sont rattachés aux identifiants des missions. Le lot est intégré par la [PR 100](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/100). Les illustrations des donjons restent à préparer.
 
 ## Retour au deck après un combat
 
@@ -20,11 +20,18 @@ La [PR 98](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/98)
 ouvre « Mon deck » depuis le résultat de campagne ou de Tour. Elle est intégrée
 au commit `f9b9b1c7febb9d3bbe239e8229d2df8512e5758b`.
 
-## Proposé — Gardiens du Sceau de la Tour
+## Gardiens du Sceau de la Tour intégrés
 
-Les quatre visuels des étages 5, 10, 15 et 20 sont associés à leurs rencontres
-dans la proposition d’intégration au jeu. Le socle et la respiration utilisent
-le rendu partagé des [héros adverses](HEROS_ADVERSES.md).
+Les quatre visuels des étages 5, 10, 15 et 20 sont intégrés par la
+[PR 101](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/101).
+Le socle et la respiration utilisent le rendu partagé des [héros adverses](HEROS_ADVERSES.md).
+
+## Pilote Difficile intégré
+
+La [PR 102](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/102)
+ajoute un combat Difficile facultatif aux missions 6 et 12. Les deux variantes
+partagent la progression et les récompenses habituelles.
+[Règles, renforts et résultats des simulations](CAMPAGNE_DIFFICILE_PILOTE.md).
 
 ## Paquets de faction intégrés
 
@@ -85,22 +92,23 @@ Le laboratoire utilise le même moteur, sans gain ni écriture dans l’aventure
 Sauvegardes protégées et transactions du profil/résultats sont intégrées.
 [Migration et limites par faction](REPRISE_MIGRATION_CARTES.md).
 
-## Publié, observation distincte
+## Publication
 
-**Sites v38** a publié les héros adverses de campagne le 9 novembre 2026,
-depuis main `d8ab41bbfb7ac36bd4b043b5bd4c0d19ed2a2888`.
-Le [bilan de la PR 100](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/100)
-consigne les preuves de publication.
+Les bilans des [Gardiens du Sceau](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/101)
+et du [pilote Difficile](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/102)
+consignent les preuves de publication.
 
 [Jeu public](https://couronnes-arcanes-jeu.flo-ia-assistant.chatgpt.site) ·
-[Export hors ligne intégré](https://raw.githubusercontent.com/floiaassistant-design/couronne-et-arcanes/f9b9b1c7febb9d3bbe239e8229d2df8512e5758b/JOUER.html) ·
+[Export hors ligne avec le pilote Difficile](https://raw.githubusercontent.com/floiaassistant-design/couronne-et-arcanes/417f08cec5a54788a3c28e5568cd4edc72d919b4/JOUER.html) ·
 [Procédure](PUBLICATION_WEB_2026_10_23.md).
 
 ## Prochain travail utile
 
-Le [pilote Difficile](CAMPAGNE_DIFFICILE_PILOTE.md) propose deux combats de boss avec un renfort évolué. Tester ces variantes en jeu avant d’étendre les difficultés au reste de la campagne.
+Comparer les deux boss en partie réelle avant d’étendre la difficulté.
+Le [relevé des cartes adverses](REPRISE_MIGRATION_CARTES.md#cartes-jouées-par-lia)
+indique les rangs déjà employés en campagne, dans la Tour et dans les donjons.
 
-La PR d’[audit de la campagne](AUDIT_CAMPAGNE_CONTINUE_2026_11_06.md) propose
+L’[audit de la campagne](AUDIT_CAMPAGNE_CONTINUE_2026_11_06.md) fournit
 un parcours reproductible des douze missions depuis un profil neuf. Vérifier
 la lisibilité et les interactions sur un téléphone physique, puis compléter
 les essais de jouabilité avec d’autres routes.
