@@ -1,6 +1,6 @@
 # Journal des changements
 
-## Proposition — visuels des épreuves de la Tour
+## Visuels des épreuves de la Tour — 30 novembre 2026
 
 - Les seize étages ordinaires affichent sur le socle adverse le visuel de leur faction, avec la respiration déjà utilisée par les Gardiens du Sceau.
 
