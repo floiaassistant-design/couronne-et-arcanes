@@ -125,6 +125,28 @@ async def run(browser,label,viewport):
     await page.close()
     print(f'Arène {label}: 2/3/4×10, clavier, contrôle, défilement, reprise et 3×5 historique PASS')
 
+async def check_tower_portrait_recovery(page):
+    await page.evaluate("""() => {
+        const key = 'couronnes_arcanes_v1';
+        const profile = JSON.parse(localStorage.getItem(key));
+        localStorage.setItem(key, JSON.stringify({...profile, towerUnlocked: 8}));
+        localStorage.removeItem('couronnes_arcanes_bataille_v1');
+    }""")
+    await page.reload()
+    await page.locator('#nav [data-action="nav"][data-page="tower"]').click()
+    await page.locator('[data-action="start-tower"][data-id="8"]').click()
+    for load in ('première pose', 'reprise'):
+        portrait = page.locator('.arena-hero-slot[data-side="e"] [data-enemy-hero="tour-sylve"]')
+        assert await portrait.evaluate("""async el => {
+            const image = new Image();
+            image.src = getComputedStyle(el).backgroundImage.slice(5, -2);
+            await image.decode();
+            return image.naturalWidth === 152 && image.naturalHeight === 183;
+        }"""), load
+        if load == 'première pose':
+            await page.reload()
+
+
 async def production(browser,label,viewport):
     context=await browser.new_context(viewport=viewport,is_mobile=label!='desktop',has_touch=label!='desktop')
     page=await context.new_page()
@@ -149,6 +171,7 @@ async def production(browser,label,viewport):
     saved=await page.evaluate("JSON.parse(localStorage.getItem('couronnes_arcanes_bataille_v1'))")
     assert len(saved['board'])==2 and len(saved['board'][0])==12
     assert not saved.get('vfx')
+    await check_tower_portrait_recovery(page)
     assert not any(url.startswith(('http:','https:')) for url in requests),requests
     assert not errors,errors
     await context.close()
@@ -180,6 +203,7 @@ async def main():
             await page.wait_for_function("() => JSON.parse(localStorage.getItem('couronnes_arcanes_bataille_v1'))?.round>=2")
             await page.reload()
             assert await page.locator('.turn-n').inner_text()=='2'
+            await check_tower_portrait_recovery(page)
             assert not errors,errors
             await page.close()
             print('Sources modulaires HTTP : imports, déploiement, tour et reprise PASS')

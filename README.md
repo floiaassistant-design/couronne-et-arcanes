@@ -16,7 +16,7 @@ quatre classes, campagne, Tour et trois donjons. GitHub est la source officielle
 
 ## Jouer
 
-Dans l’arène peinte, votre classe apparaît sur le socle de gauche. Les douze adversaires de campagne et les quatre Gardiens du Sceau de la Tour ont chacun un visuel sur le socle de droite, accessible en faisant défiler le plateau sur mobile. Désactivez les animations depuis le combat pour garder une pose fixe. [Héros du joueur](docs/HEROS_COURONNE_2026_11_07.md) · [Héros adverses](docs/HEROS_ADVERSES.md).
+Dans l’arène peinte, votre classe apparaît sur le socle de gauche. Les douze adversaires de campagne et les quatre Gardiens du Sceau de la Tour ont chacun un visuel sur le socle de droite. Les seize autres étages de la Tour partagent cinq visuels, un par faction. Sur mobile, faites défiler le plateau pour voir le socle adverse. Désactivez les animations depuis le combat pour garder une pose fixe. [Héros du joueur](docs/HEROS_COURONNE_2026_11_07.md) · [Héros adverses](docs/HEROS_ADVERSES.md).
 
 Dans la campagne, les missions 6 et 12 proposent un combat Difficile à côté
 du combat habituel. Le boss aligne une carte de rang supérieur et le combat
