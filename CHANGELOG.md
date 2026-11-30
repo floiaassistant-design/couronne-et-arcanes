@@ -1,18 +1,18 @@
 # Journal des changements
 
-## En préparation — pilote de campagne Difficile
+## Campagne Difficile — pilote intégré le 30 novembre 2026
 
 - Variante facultative des missions 6 et 12. Le boss remplace une carte native par un Golem runique Légendaire ou une Sentinelle prismatique Divine, selon la mission. Les variantes partagent la progression et les récompenses habituelles.
 
-## Proposition pour les Gardiens du Sceau
+## Gardiens du Sceau intégrés
 
 - Les boss des étages 5, 10, 15 et 20 de la Tour apparaissent sur leur socle avec la respiration des héros adverses.
 
-## En préparation — modifier le deck après un combat
+## Retour au deck après un combat
 
 - Le bouton « Modifier mon deck » du résultat de campagne ou de Tour ouvre « Mon deck ». Les parcours navigateur vérifient la destination après victoire et défaite.
 
-## En préparation — héros adverses
+## Héros adverses de campagne
 
 - Les douze adversaires de campagne ont chacun leur propre illustration tournée vers le joueur sur le socle de droite, avec une respiration légère et une pose fixe en mouvement réduit. Les mêmes visuels sont intégrés au web et à JOUER.html.
 

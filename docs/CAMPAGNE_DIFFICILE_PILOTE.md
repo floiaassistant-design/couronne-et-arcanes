@@ -1,6 +1,6 @@
 # Pilote de campagne Difficile
 
-En préparation au 14 novembre 2026. Le bouton « Jouer en Difficile » est
+Intégré le 30 novembre 2026. Le bouton « Jouer en Difficile » est
 disponible sur les missions 6 et 12 dès leur déblocage habituel. La
 composition adverse remplace un exemplaire natif par sa version évoluée.
 

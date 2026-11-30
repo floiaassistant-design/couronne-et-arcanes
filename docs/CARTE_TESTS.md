@@ -11,6 +11,13 @@ Sources : [workflow de tests](../.github/workflows/test.yml),
 [plan navigateur](../scripts/ci_browser_groups.json),
 [tests du pipeline](../tests/ci_pipeline.test.mjs).
 
+## Cartes adverses des rencontres
+
+`current_card_rules.test.mjs` vérifie les decks adverses de la campagne,
+de la Tour, des donjons et des embuscades. Il fait invoquer les unités
+par l’IA et vérifie la reprise des rangs et statistiques.
+[Rangs et rencontres couverts](REPRISE_MIGRATION_CARTES.md#cartes-jouées-par-lia).
+
 ## Portée du Feu follet
 
 `ether_tactical.test.mjs` contrôle la portée 3 du Commun, la cible proche, les écrans alliés et la Garde sur les deux géométries. La [comparaison de la référence](ETHER_PORTEE_FEU_FOLLET.md) sépare les différences intentionnelles des autres scénarios.

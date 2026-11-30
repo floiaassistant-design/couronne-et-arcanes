@@ -1,4 +1,30 @@
-# Reprise des migrations de cartes — état du 4 novembre 2026
+# Reprise des migrations de cartes
+
+## Cartes jouées par l’IA
+
+Relevé du 30 novembre 2026, après intégration du
+[pilote Difficile](CAMPAGNE_DIFFICILE_PILOTE.md). Le rang natif est celui
+d’origine de la carte, qui peut déjà être Légendaire. Une évolution
+remplace ce rang par une autre version de la même carte.
+
+| Rencontres | Nombre | Évolutions utilisées par l’IA | Unités Légendaires de rang natif |
+| --- | ---: | --- | --- |
+| Campagne habituelle | 12 | Aucune | Colosse de braise, Archiliche de Minuit, Dragon des Sept Cieux |
+| Campagne Difficile | 2 | Golem runique Légendaire (06), Sentinelle prismatique Divine (12) | Colosse de braise, Dragon des Sept Cieux |
+| Tour | 20 | Aucune | Aucune |
+| Salles de donjon | 9 | Aucune | Colosse de braise, Archiliche de Minuit |
+| Embuscades de donjon | 6 | Aucune | Colosse de braise, Archiliche de Minuit |
+
+Le [contrôle automatisé](../tests/current_card_rules.test.mjs) vérifie que
+les 49 rencontres reçoivent bien les cartes de leur deck. Pour chaque
+version d’unité présente dans chaque rencontre, il isole l’invocation par
+l’IA et vérifie le rang, l’attaque, les PV maximum et la validité de la
+sauvegarde après la pose. Le relevé couvre 351 invocations isolées. Les
+[tests du pilote](../tests/campaign_difficulty.test.mjs) vérifient en plus
+les pouvoirs des deux renforts après reprise. Ces contrôles laissent
+l’évaluation des tactiques et de la difficulté aux parties complètes.
+
+## Historique de la migration du 4 novembre 2026
 
 Source de conception : [tableau maître unique](https://app.notion.com/p/4036633072a881fdbab8d6e122a43e3f),
 édition relue `2026-11-04T09:02:46.815Z`. Les compteurs ci-dessous décrivent

@@ -1,13 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {CARDS,CAMPAIGN,GUARD_IDS,RIPOSTE_IDS,towerMission} from '../src/data.js';
+import {CARDS,CAMPAIGN,GUARD_IDS,RIPOSTE_IDS,TOWER_MAX,towerMission} from '../src/data.js';
+import {campaignMission} from '../src/campaign-difficulty.js';
+import {DUNGEONS,dungeonStageMission,dungeonBonusMission} from '../src/dungeons.js';
 import {freshProfile,createBattle,playPlayerCard,playEnemyCard,endPlayerTurn,finishEnemyTurn,usePower,beginDungeon,nextDungeonBattle,completeBattle,formationBonus} from '../src/engine.js';
 import {CARD_RULESET,resolveUnitDefinition,resolveRulesDefinition} from '../src/cards/definitions.js';
+import {cardId,cardKey} from '../src/cards/references.js';
 import {findCrownGuardian} from '../src/engine/guard-candidates.js';
+import {unitStats} from '../src/engine/unit-stats.js';
 import {resolveRetaliation} from '../src/engine/battle-defense.js';
 import {freshLab,createLabBattle} from '../src/engine/developer-lab.js';
 import {cardPresentation,boardInspectionData} from '../src/ui/card-presentation.js';
-import {SAVE_KEY,BATTLE_KEY,PREVIOUS_GAME_KEY,saveProfile,storeBattle,restoreBattle,storedBattleNeedsRestart,hasPreviousAdventure,restorePreviousAdventure} from '../src/ui/storage.js';
+import {SAVE_KEY,BATTLE_KEY,PREVIOUS_GAME_KEY,saveProfile,storeBattle,restoreBattle,storedBattleNeedsRestart,hasPreviousAdventure,restorePreviousAdventure,validStoredBattle} from '../src/ui/storage.js';
 const storage=()=>{const data={};globalThis.localStorage={getItem:k=>data[k]??null,setItem:(k,v)=>{data[k]=String(v);},removeItem:k=>{delete data[k];}};return data;};
 function battle(){const b=createBattle(freshProfile(),{...CAMPAIGN[0],deck:[]},17,{turnFlow:'alternating'});for(const h of Object.values(b.heroes))Object.assign(h,{hp:100,maxhp:100,deck:[],discard:[],hand:[]});b.vfx=[];return b;}
 function summon(b,id,side='p'){
@@ -28,6 +32,52 @@ test('Aventure, Tour, donjon, épreuve et laboratoire partagent la seule révisi
   assert.deepEqual(resolveUnitDefinition(c.id).stats,{attack:c.attack,hp:c.hp,delay:c.delay});
  }
 });
+
+const enemyEncounters = {
+ campagne: CAMPAIGN,
+ 'campagne Difficile': CAMPAIGN.map(mission => campaignMission(mission.id, 'hard')).filter(Boolean),
+ Tour: Array.from({length: TOWER_MAX}, (_, index) => towerMission(index + 1)),
+ donjons: DUNGEONS.flatMap(dungeon => dungeon.stages.map((_, stage) => dungeonStageMission(dungeon.id, stage))),
+ embuscades: DUNGEONS.flatMap(dungeon => dungeon.stages.slice(1).map((_, index) => dungeonBonusMission(dungeon.id, index + 1)))
+};
+
+for (const [mode, missions] of Object.entries(enemyEncounters)) {
+ test(`Cartes adverses (${mode}) : rang et statistiques conservés de la pose à la reprise`, () => {
+  assert(missions.length > 0);
+  for (const mission of missions) {
+   const initial = createBattle(freshProfile(), mission, 31, {turnFlow: 'alternating'});
+   assert(validStoredBattle(initial), mission.id);
+   const enemy = initial.heroes.e;
+   assert.deepEqual([...enemy.deck, ...enemy.hand].map(cardKey).sort(), mission.deck.map(cardKey).sort(), mission.id);
+   const testedVersions = new Set();
+   for (const reference of mission.deck) {
+    const id = cardId(reference);
+    if (CARDS[id].type !== 'unité') continue;
+    const key = cardKey(reference);
+    if (testedVersions.has(key)) continue;
+    testedVersions.add(key);
+    const definition = resolveUnitDefinition(reference);
+    const label = `${mission.id} · ${key}`;
+    const entry = typeof reference === 'string' ? {id} : reference;
+
+    const battle = structuredClone(initial);
+    battle.phase = 'enemy';
+    // Isoler la pioche pour reproduire le tour où cette carte est prête.
+    battle.heroes.e.deck = [];
+    battle.heroes.e.hand = [{...entry, wait: 0}];
+    const stats = unitStats(battle, entry, 'e');
+    assert.equal(playEnemyCard(battle).id, id, label);
+    const restored = JSON.parse(JSON.stringify(battle));
+    assert(validStoredBattle(restored), label);
+    const unit = restored.board.flat().find(card => card?.id === id && card.side === 'e');
+    assert(unit, label);
+    assert.equal(unit.rarity, definition.rarity, label);
+    assert.equal(unit.atk, stats.atk, label);
+    assert.equal(unit.maxhp, stats.maxhp, label);
+   }
+  }
+ });
+}
 
 test('Cinq gardiens réellement invoqués, deux camps : position, même ligne et priorité uniques dès le rang natif',()=>{
  for(const id of GUARD_IDS)for(const side of ['p','e']){
