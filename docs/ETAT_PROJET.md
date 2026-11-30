@@ -26,6 +26,12 @@ Les quatre visuels des étages 5, 10, 15 et 20 sont intégrés par la
 [PR 101](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/101).
 Le socle et la respiration utilisent le rendu partagé des [héros adverses](HEROS_ADVERSES.md).
 
+### Proposé — visuels des seize étages ordinaires
+
+Cinq visuels retrouvés dans l’archive originale couvrent les épreuves Aube,
+Sylve, Ombre, Forge et Éther. Le [contrat des héros adverses](HEROS_ADVERSES.md)
+donne les étages associés et renvoie au reçu des images.
+
 ## Pilote Difficile intégré
 
 La [PR 102](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/102)

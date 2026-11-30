@@ -52,7 +52,7 @@ test('arène peinte : une planche par classe sur le socle du joueur, dans les de
  assert.doesNotMatch(offline,/<link[^>]+arena-heroes-art\.css/);
  assert.ok(offline.includes(css.trim()));
 });
-test('arène peinte : chaque mission de la campagne a son propre adversaire dans les deux distributions',()=>{
+test('arène peinte : chaque rencontre de campagne ou de Tour a un adversaire dans les deux distributions',()=>{
  for(const {id} of CAMPAIGN){
   const html=paintedArena(3,()=>'','rodeur',id);
   assert.match(html,new RegExp(`data-side="e" data-facing="left"[^>]*data-foot-x="1522" data-foot-y="510"[^>]*><div class="arena-hero-actor" data-enemy-hero="${id}"`));
@@ -61,13 +61,14 @@ test('arène peinte : chaque mission de la campagne a son propre adversaire dans
   assert.doesNotMatch(paintedArena(3,()=>'','rodeur',id),/data-enemy-hero=/);
  }
  for(let floor=1;floor<=TOWER_MAX;floor++){
-  const {id,boss}=towerMission(floor);
+  const {id,boss,enemy}=towerMission(floor);
   const html=paintedArena(3,()=>'','rodeur',id,'tower');
-  if(boss)assert.match(html,new RegExp(`data-enemy-hero="${id}"`));
-  else assert.doesNotMatch(html,/data-enemy-hero=/);
+  const faction=enemy.replace('Épreuve ','').toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'');
+  assert.match(html,new RegExp(`data-enemy-hero="${boss?id:'tour-'+faction}"`));
   assert.doesNotMatch(paintedArena(3,()=>'','rodeur',id,'dungeon'),/data-enemy-hero=/);
  }
  assert.doesNotMatch(paintedArena(3,()=>'','rodeur','05','tower'),/data-enemy-hero=/);
+ assert.doesNotMatch(paintedArena(3,()=>'','rodeur','T21','tower'),/data-enemy-hero=/);
  const css=readFileSync(new URL('../assets/arena-enemies-art.css',import.meta.url),'utf8');
  const web=readFileSync(new URL('../index.html',import.meta.url),'utf8');
  const offline=readFileSync(new URL('../JOUER.html',import.meta.url),'utf8');

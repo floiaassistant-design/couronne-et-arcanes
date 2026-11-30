@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Proposition — visuels des épreuves de la Tour
+
+- Les seize étages ordinaires affichent sur le socle adverse le visuel de leur faction, avec la respiration déjà utilisée par les Gardiens du Sceau.
+
 ## Campagne Difficile — pilote intégré le 30 novembre 2026
 
 - Variante facultative des missions 6 et 12. Le boss remplace une carte native par un Golem runique Légendaire ou une Sentinelle prismatique Divine, selon la mission. Les variantes partagent la progression et les récompenses habituelles.

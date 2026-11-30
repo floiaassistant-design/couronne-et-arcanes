@@ -13,6 +13,22 @@ export const CAMPAIGN_HERO_ART_IDS=Object.freeze([
  '01','02','03','04','05','06','07','08','09','10','11','12'
 ]);
 export const TOWER_HERO_ART_IDS=Object.freeze(['T05','T10','T15','T20']);
+export const TOWER_TRIAL_HERO_ART=Object.freeze({
+ T01:'tour-aube',T02:'tour-aube',T03:'tour-aube',T04:'tour-aube',
+ T06:'tour-sylve',T07:'tour-sylve',T08:'tour-sylve',
+ T09:'tour-ombre',T11:'tour-ombre',T12:'tour-ombre',
+ T13:'tour-forge',T14:'tour-forge',T16:'tour-forge',
+ T17:'tour-ether',T18:'tour-ether',T19:'tour-ether'
+});
+
+function enemyHeroArt(mode,missionId){
+ if(mode==='campaign'&&CAMPAIGN_HERO_ART_IDS.includes(missionId))return missionId;
+ if(mode==='tower'){
+  if(TOWER_HERO_ART_IDS.includes(missionId))return missionId;
+  if(Object.hasOwn(TOWER_TRIAL_HERO_ART,missionId))return TOWER_TRIAL_HERO_ART[missionId];
+ }
+ return null;
+}
 
 export function paintedTile(visual,col){
  if(!Number.isInteger(visual)||visual<0||visual>3||!Number.isInteger(col)||col<1||col>10)throw new RangeError('Case visuelle hors du plateau 4×10');
@@ -36,13 +52,11 @@ export function paintedArena(lanes,renderCell,heroClass,enemyMissionId,enemyMode
   const tiles=Array.from({length:10},(_,i)=>active?renderCell(lane,i+1,visual):`<div class="arena-dormant-cell" style="${paintedTile(visual,i+1).style}"></div>`).join('');
   return `<div class="${active?'lane-row arena-active-row':'arena-dormant-row'}" data-visual-lane="${visual}" ${active?'data-crown-col="11"':'aria-hidden="true"'}><div class="lane-label" style="left:${left-60}px;top:${mid-13}px">${['I','II','III','IV'][visual]}</div><div class="${active?'lane-gate':'arena-dormant-gate'}" style="left:${left-35}px;top:${mid-17}px" ${active?'aria-label="Votre couronne"':''}>♜</div>${tiles}<div class="${active?'lane-gate':'arena-dormant-gate'} enemy" style="left:${right+8}px;top:${mid-17}px" ${active?'aria-label="Couronne adverse"':''}>♛</div></div>`;
  }).join('');
+ const enemyArt=enemyHeroArt(enemyMode,enemyMissionId);
  const heroes=Object.entries(a.heroes).map(([side,h])=>{
   const playerOutfit=side==='p'&&typeof heroClass==='string'&&Object.hasOwn(CLASSES,heroClass);
-  const enemyOutfit=side==='e'&&(
-   (enemyMode==='campaign'&&CAMPAIGN_HERO_ART_IDS.includes(enemyMissionId))||
-   (enemyMode==='tower'&&TOWER_HERO_ART_IDS.includes(enemyMissionId))
-  );
-  const outfit=playerOutfit?` data-hero-class="${heroClass}"`:enemyOutfit?` data-enemy-hero="${enemyMissionId}"`:'';
+  const enemyOutfit=side==='e'&&enemyArt;
+  const outfit=playerOutfit?` data-hero-class="${heroClass}"`:enemyOutfit?` data-enemy-hero="${enemyOutfit}"`:'';
   return `<div class="arena-hero-slot" data-side="${side}" data-facing="${h.facing}" data-animation-state="idle" data-foot-x="${h.x}" data-foot-y="${h.y}" style="left:${h.x}px;top:${h.y}px" aria-hidden="true"><div class="arena-hero-actor"${outfit}></div></div>`;
  }).join('');
  return `<div class="arena-painted-canvas"><div class="arena-painted-frame" data-art-version="${a.version}" data-render-mode="static"><div class="arena-calibrated-art" aria-hidden="true"></div>${rows}${heroes}</div></div>`;

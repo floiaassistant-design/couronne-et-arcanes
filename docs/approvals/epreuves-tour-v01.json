@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "importApproval": {
+    "date": "2026-11-30",
+    "request": "donc intégre les",
+    "scope": "Cinq essais identifiés par faction, pour les étages ordinaires uniquement."
+  },
+  "provenance": "Génération originale ImageGen dans ChatGPT, le 8 novembre 2026, sans référence tierce.",
+  "rights": "Visuel généré pour Couronnes & Arcanes. Aucun actif tiers fourni. Aucune exclusivité juridique revendiquée.",
+  "prompts": "Prompts exacts absents du registre des essais récupérés.",
+  "sourceArchive": {
+    "libraryFile": "https://chatgpt.com/library?file_id=libfile_f72c90383e5c81918c0691e5cff0b159&account_id=personal",
+    "sha256": "3b0cff19f6ec1dc8095e77c57b51c9724cea34c397414c16e06abcb6e51695aa"
+  },
+  "exportMethod": "Recadrage au seuil alpha 24, LANCZOS dans 144 × 174 px, centrage horizontal sur 152 × 183 px, pied à y=180. WebP qualité 88, alpha 100, méthode 6.",
+  "assets": [
+    {
+      "id": "tour-aube",
+      "name": "Épreuve Aube",
+      "version": "01",
+      "encounters": [
+        "T01",
+        "T02",
+        "T03",
+        "T04"
+      ],
+      "inventoryNumber": 4,
+      "source": {
+        "path": "variantes-et-essais/exec-a2ffa910-ebc2-4589-bd1f-e1eb9792f9e2.png",
+        "width": 1144,
+        "height": 1375,
+        "bytes": 1092641,
+        "sha256": "845408ca257fef248ee24253d426d1d96154098a8a1bd9280b1f243f22982d80"
+      },
+      "export": {
+        "width": 152,
+        "height": 183,
+        "bytes": 9944,
+        "sha256": "fcb1219042503ad2b11b7668fe27985169f33d021412a01842db22c661701e37"
+      }
+    },
+    {
+      "id": "tour-sylve",
+      "name": "Épreuve Sylve",
+      "version": "01",
+      "encounters": [
+        "T06",
+        "T07",
+        "T08"
+      ],
+      "inventoryNumber": 11,
+      "source": {
+        "path": "variantes-et-essais/exec-09477f4b-ee07-4598-a4ab-d06cdbb54d1f.png",
+        "width": 1144,
+        "height": 1375,
+        "bytes": 1024419,
+        "sha256": "20c7d3ed62ad6b7697a5485ac095b6fb4629bf6178de958df4c7fc25ebffa814"
+      },
+      "export": {
+        "width": 152,
+        "height": 183,
+        "bytes": 12966,
+        "sha256": "396843fbddd8c1499a791ce6f6a982401c8068a65277033d0a7fabf201f7bf49"
+      }
+    },
+    {
+      "id": "tour-ombre",
+      "name": "Épreuve Ombre",
+      "version": "01",
+      "encounters": [
+        "T09",
+        "T11",
+        "T12"
+      ],
+      "inventoryNumber": 6,
+      "source": {
+        "path": "variantes-et-essais/exec-2e4925db-a9cf-4e36-bf36-b3ce70750f7f.png",
+        "width": 1142,
+        "height": 1377,
+        "bytes": 945979,
+        "sha256": "4789442174f141cf21a68afc258e89749cb3022c80aef1001810cfd9bfa6c493"
+      },
+      "export": {
+        "width": 152,
+        "height": 183,
+        "bytes": 8712,
+        "sha256": "6c1901b607f9598537d4e95252fb0777a50b652bddd5e71909f13e1356bdc25a"
+      }
+    },
+    {
+      "id": "tour-forge",
+      "name": "Épreuve Forge",
+      "version": "01",
+      "encounters": [
+        "T13",
+        "T14",
+        "T16"
+      ],
+      "inventoryNumber": 9,
+      "source": {
+        "path": "variantes-et-essais/exec-965881e9-3118-4dd4-8ba7-c40b79ec6e1f.png",
+        "width": 1145,
+        "height": 1374,
+        "bytes": 1562358,
+        "sha256": "2a4542a991ac327489dac565604bb145f18ae7d2b71d7d144529dac20b91b9b4"
+      },
+      "export": {
+        "width": 152,
+        "height": 183,
+        "bytes": 11994,
+        "sha256": "ef017dc59439fcb9b285903363cbddd3a9dd43edf16b835bfbb6bbdcce91c670"
+      }
+    },
+    {
+      "id": "tour-ether",
+      "name": "Épreuve Éther",
+      "version": "01",
+      "encounters": [
+        "T17",
+        "T18",
+        "T19"
+      ],
+      "inventoryNumber": 13,
+      "source": {
+        "path": "variantes-et-essais/exec-5210e20f-3546-4f7e-8ad5-0fe40f3c0f6c.png",
+        "width": 1145,
+        "height": 1374,
+        "bytes": 1193736,
+        "sha256": "37d87b63ce43ee8ab4ec29f5f904e74d5878374c620ea23e8653e1aae839e1b0"
+      },
+      "export": {
+        "width": 152,
+        "height": 183,
+        "bytes": 11646,
+        "sha256": "8a1ceb0dba917fc05abe73079295628c4ff70ee6490cafafca5512daca5ad5c1"
+      }
+    }
+  ]
+}
