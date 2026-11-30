@@ -50,7 +50,7 @@ test('CSS : les dépendances cachées et fins de style HTML sont refusées',()=>
 test('Le filet intérieur et les six couleurs de rareté restent communs à toutes les vues',()=>{
  const root=fileURLToPath(new URL('../',import.meta.url));
  const drawn=fs.readFileSync(path.join(root,'assets/generated-card.css'),'utf8');
- assert.ok(drawn.includes('.generated-face{outline:4px solid var(--rarity-border,#c9ae7c);outline-offset:-4px}'));
+ assert.match(drawn,/\.generated-face::after\{[^}]*border:5px solid var\(--rarity-border,#c9ae7c\)/);
  const collection=fs.readFileSync(path.join(root,'assets/collection.css'),'utf8');
  const rarity=fs.readFileSync(path.join(root,'styles/cards/rarity.css'),'utf8');
  for(const [rank,color] of Object.entries({

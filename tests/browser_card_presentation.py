@@ -8,6 +8,13 @@ async def contained(page,panel):
     box=await panel.bounding_box();vp=page.viewport_size
     assert box['x']>=11 and box['y']>=11 and box['x']+box['width']<=vp['width']-11 and box['y']+box['height']<=vp['height']-11,box
 
+async def check_rarity_contour(container):
+    styles=await container.locator('.generated-face').evaluate_all("""faces=>faces.map(face=>{
+        const style=getComputedStyle(face,'::after');
+        return [style.borderTopWidth,style.borderTopStyle,style.pointerEvents];
+    })""")
+    assert styles and all(style==['5px','solid','none'] for style in styles),styles
+
 async def run(browser,label,viewport):
     touch=label!='desktop'
     ctx=await browser.new_context(viewport=viewport,has_touch=touch,offline=True,reduced_motion='reduce')
@@ -22,12 +29,14 @@ async def run(browser,label,viewport):
         else:await target.hover()
     # Les mêmes éléments de lecture couvrent Collection, deck et Atelier/Alchimie.
     await page.locator('#nav [data-page="collection"]').click()
+    await check_rarity_contour(page.locator('[data-collection-character="militia"]'))
     before=await page.evaluate('JSON.stringify(profile)')
     future=page.locator('[data-collection-character="militia"] [data-collection-rarity="éveillée"] [data-collection-preview]')
     await inspect(future)
     assert 'ATQ 2 / PV 8' in await popup.inner_text()
     assert 'Dernier Rempart' in await popup.inner_text()
     assert 'Ascension requise' in await popup.inner_text()
+    await check_rarity_contour(popup)
     await contained(page,popup)
     await popup.locator('.inspection-description p').last.scroll_into_view_if_needed()
     assert await popup.locator('.inspection-description p').last.is_visible()
@@ -36,16 +45,23 @@ async def run(browser,label,viewport):
     for target in [page.locator('.deck-item [data-card-preview]').first]:
         await inspect(target);assert 'DECK' in await popup.inner_text();await contained(page,popup)
         await page.keyboard.press('Escape')
+    await page.locator('#nav [data-page="deck"]').click()
+    await check_rarity_contour(page.locator('[data-deck-zone="library"]'))
+    await inspect(page.locator('[data-deck-zone="current"] [data-card-preview]').first)
+    await check_rarity_contour(popup)
+    await page.keyboard.press('Escape')
     assert await page.evaluate('JSON.stringify(profile)')==before
     for screen,title in [('forge','ATELIER'),('alchemy','ALCHIMIE')]:
         await page.locator(f'#nav [data-page="{screen}"]').click()
         card=page.locator('.unit-card[data-card-preview]').first
+        await check_rarity_contour(card)
         await inspect(card);assert title in await popup.inner_text();await contained(page,popup)
         await page.keyboard.press('Escape')
         assert await page.evaluate('JSON.stringify(profile)')==before
     # Le paquet ouvre une vraie modale ; sa consultation ne dépense rien de plus.
     await page.evaluate("()=>{profile.gold=1000;screen='forge';render();}")
     await page.locator('[data-action="buy-pack"]').click()
+    await check_rarity_contour(page.locator('.modal .three-grid'))
     after_pack=await page.evaluate('JSON.stringify(profile)')
     await inspect(page.locator('.modal .unit-card[data-card-preview]').first)
     assert 'PAQUET' in await popup.inner_text();await contained(page,popup)
@@ -65,6 +81,7 @@ async def run(browser,label,viewport):
     await page.locator('[data-lab-field="cardId"]').select_option('shield')
     await page.locator('[data-lab-field="rarity"]').select_option('éveillée')
     await page.locator('[data-lab-field="level"]').select_option('0')
+    await check_rarity_contour(page.locator('.lab-card-preview'))
     await inspect(page.locator('.lab-card-preview'))
     assert 'ATQ 2 / PV 13' in await popup.inner_text()
     assert 'toutes les lignes' in await popup.inner_text()
@@ -76,6 +93,7 @@ async def run(browser,label,viewport):
     await page.locator('[data-action="lab-start"]').click()
     await page.evaluate("()=>{battle.heroes.p.hand=[{id:'shield',wait:0}];selectedCard=-1;render();}")
     hand=page.locator('.hand-card').first;panel=page.locator('#hand-card-inspection')
+    await check_rarity_contour(hand)
     state=await page.evaluate('JSON.stringify({battle,profile,selectedCard})')
     await inspect(hand)
     assert 'ATQ 2 / PV 13' in await panel.inner_text()
@@ -85,6 +103,7 @@ async def run(browser,label,viewport):
     if touch:await hand.tap()
     else:await hand.click()
     assert await page.evaluate('selectedCard')==0
+    await check_rarity_contour(hand)
     assert await panel.is_hidden()
     await page.locator('[data-action="deploy"][data-lane="0"][data-col="3"]').click()
     await page.wait_for_function("!document.querySelector('.combat-playing')")
@@ -94,6 +113,7 @@ async def run(browser,label,viewport):
     }""")
     ally=page.locator('.board-card[data-side="p"]');enemy=page.locator('.board-card[data-side="e"]')
     for card,rarity,expected in [(ally,'éveillée','toutes les lignes'),(enemy,'divine','+3 ATQ')]:
+        await check_rarity_contour(card)
         await inspect(card);assert await card.get_attribute('data-rarity')==rarity
         assert await card.locator('xpath=..').get_attribute('data-rarity')==rarity
         assert expected in await panel.inner_text();await contained(page,panel)
@@ -115,6 +135,7 @@ async def run(browser,label,viewport):
     }""")
     receipt=await page.evaluate('JSON.stringify(profile)')
     await inspect(page.locator('.modal [data-preview-context="reward"]').first)
+    await check_rarity_contour(popup)
     assert 'RÉCOMPENSE' in await popup.inner_text();await contained(page,popup)
     assert await page.evaluate('JSON.stringify(profile)')==receipt
     assert not errors,errors

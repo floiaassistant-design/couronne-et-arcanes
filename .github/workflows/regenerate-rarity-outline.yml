@@ -1,0 +1,31 @@
+# Génération ponctuelle sur la branche du contour de rareté.
+name: Générer JOUER pour les contours de rareté
+on:
+  pull_request:
+    types: [opened]
+permissions:
+  contents: read
+jobs:
+  regenerer:
+    if: ${{ github.event.pull_request.base.ref == 'main' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'fix/contours-rarete-plus-visibles' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Générer et vérifier l’export
+        run: |
+          npm run build
+          printf '%s  JOUER.html\n' '3667ef59dbe152ae5fdfbe2965b1c049cb315796a6a36a1fb904078e207ea3c6' | sha256sum --check
+          git diff --exit-code -- . ':!JOUER.html'
+      - name: Pousser l’export sur la branche
+        run: |
+          git add -- JOUER.html
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Générer JOUER avec le contour de rareté de 5 pixels'
+          git push origin HEAD:refs/heads/fix/contours-rarete-plus-visibles

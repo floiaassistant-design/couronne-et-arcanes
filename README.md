@@ -22,7 +22,7 @@ Dans la campagne, les missions 6 et 12 proposent un combat Difficile à côté
 du combat habituel. Le boss aligne une carte de rang supérieur et le combat
 peut reprendre après rechargement. [Pilote de difficulté](docs/CAMPAGNE_DIFFICILE_PILOTE.md).
 
-Les cartes dessinées reprennent le filet intérieur de rareté de 4 pixels (renforcement par PR 97 après PR 87) : main, plateau, Collection, fiches et autres vues, avec les mêmes dimensions et couleurs.
+Les cartes dessinées utilisent le même contour de rareté dans toutes les vues.
 
 - [Portée du Feu follet](docs/ETHER_PORTEE_FEU_FOLLET.md) : cette proposition applique trois cases à ses six raretés, avec un tir arrêté par la première unité rencontrée sur sa ligne.
 
