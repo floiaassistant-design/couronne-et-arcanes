@@ -1,4 +1,4 @@
-# État du projet — reprise du 30 novembre 2026
+# État du projet — reprise du 1er décembre 2026
 
 GitHub est la source officielle. À chaque reprise, lire [main](https://github.com/floiaassistant-design/couronne-et-arcanes/tree/main),
 [les PR ouvertes](https://github.com/floiaassistant-design/couronne-et-arcanes/pulls) et
@@ -18,8 +18,8 @@ Les douze missions affichent chacune un adversaire dédié avec une respiration 
 
 Le [lot v01](HEROS_ADVERSES.md#donjons) couvre les neuf salles et les six
 embuscades des trois donjons. Le reçu conserve les sources et les empreintes des
-douze visuels. L’accord artistique et la publication se vérifient dans la PR
-d’intégration et le suivi Sites, respectivement.
+douze visuels. La [PR 108](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/108)
+porte le bilan d’intégration et de publication.
 
 ## Retour au deck après un combat
 
@@ -53,13 +53,13 @@ La PR 96 a intégré les cinq paquets d’évolution à 125 or au commit
 `a8f3d6b0d5f6b775703d4188ea685e206e71d0c9`. Les trois cartes et les
 taux 60/35/5 restent inchangés. Le Mystique coûte 95 or.
 
-## Contours de rareté renforcés — PR 97
+## Contours de rareté
 
-La PR 97 porte le filet intérieur de 2 à 4 px et aligne la palette de la
-Collection sur les six couleurs partagées. Aucune règle, illustration,
-dimension ou sauvegarde ne change. JOUER.html est régénéré depuis les sources.
-Fusion et publication sont distinctes : vérifier les statuts actuels de la
-PR 97 et des Actions GitHub, sans déduire l'un de l'autre.
+La [PR 97](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/97)
+a renforcé le filet intérieur et harmonisé la palette des six raretés.
+La [PR 107](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/107)
+a porté le [filet commun](../styles/README.md#filet-de-rareté-des-cartes-dessinées)
+de 4 à 5 px dans toutes les vues.
 
 ## Intégré sur main
 

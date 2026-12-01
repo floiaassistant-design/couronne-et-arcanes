@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "version": "01",
-  "artisticReview": "proposed",
-  "importScope": "Préparation sur branche dédiée à la demande du propriétaire le 30 novembre 2026. Validation des visuels en attente avant fusion.",
+  "artisticReview": "authorized-for-integration",
+  "importScope": "Lot v01 préparé le 30 novembre 2026 à la demande du propriétaire. Intégration autorisée le 1er décembre 2026 pour la PR 108, sous réserve de ses contrôles.",
   "provenance": "Trois planches originales générées avec OpenAI ImageGen pour Couronnes & Arcanes. Un personnage entier orienté vers la gauche dans chaque quadrant.",
   "rights": "Illustrations originales générées pour ce projet, sans réemploi d’actifs externes. Le lot est destiné à la distribution du jeu après validation.",
   "sourceArchive": {

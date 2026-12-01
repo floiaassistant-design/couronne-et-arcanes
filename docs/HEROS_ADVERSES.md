@@ -64,5 +64,6 @@ L’identifiant de combat est déjà enregistré et suffit à retrouver le visue
 
 Le [reçu v01](approvals/heros-donjons-v01.json) conserve les planches originales,
 leur direction visuelle, le recadrage par quadrant et les empreintes des exports.
-Le lot conserve le statut de proposition artistique jusqu’à la validation du
-propriétaire.
+Le propriétaire a autorisé l’intégration de ce lot via la
+[PR 108](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/108)
+sous réserve des contrôles du jeu.
