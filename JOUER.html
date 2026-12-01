@@ -5435,7 +5435,7 @@ const ETHER_EVOLUTIONS=freezeCardData({
  aetherknight:{'légendaire':{stats:{hp:11}},'divine':{abilities:{chargeAdvance:{cells:1,period:3}}},'éveillée':{abilities:{chargeAdvance:{strike:{amount:2,expiresAfter:2}}}}},
  seraph:{'divine':{abilities:{flightHeal:{amount:2,period:3}}},'éveillée':{abilities:{flightHeal:{amount:3,selfHeal:1}}}},
  portal_walker:{'épique':{stats:{hp:7}},'légendaire':{stats:{attack:4}},'divine':{abilities:{portalEcho:{range:1,expiresAfter:1}}},'éveillée':{abilities:{portalEcho:{range:2}}}},
- spark:{commun:{geometry:{range:3},abilities:{ranged:{clearLine:true}}},rare:{stats:{hp:4}},'épique':{stats:{attack:3}},'légendaire':{abilities:{spectralRetreat:{cells:1,period:3}}},'divine':{abilities:{retreatStrike:{amount:2,expiresAfter:2}}},'éveillée':{abilities:{spectralRetreat:{cells:2}}}}
+ spark:{commun:{geometry:{range:3},abilities:{ranged:{clearLine:true,overAllies:true}}},rare:{stats:{hp:4}},'épique':{stats:{attack:3}},'légendaire':{abilities:{spectralRetreat:{cells:1,period:3}}},'divine':{abilities:{retreatStrike:{amount:2,expiresAfter:2}}},'éveillée':{abilities:{spectralRetreat:{cells:2}}}}
 });
 
 Object.assign(__exports,{ETHER_DESIGN_SOURCE,ETHER_EVOLUTIONS});
@@ -5705,7 +5705,9 @@ function unitCardText(d){
 
 function unitAbilityDetails(d){
  const a=d.abilities,lines=[],scope=p=>p.scope==='all-lines'?'toutes les lignes':'sa ligne';
- if(a.ranged?.clearLine)lines.push('Tir sur sa ligne : la première unité vivante rencontrée arrête le tir. Une unité alliée fait écran.');
+ if(a.ranged?.clearLine)lines.push(a.ranged.overAllies
+  ?'Tire par-dessus ses alliés. Le premier ennemi à portée sur sa ligne reçoit le tir.'
+  :'Tire sur sa ligne. La première unité vivante rencontrée arrête le tir.');
  if(a.flightWake)lines.push(`${a.flightWake.strike?'Vents du Zénith':'Sillage ascendant'} : après avoir franchi un allié grâce à Vol, cet allié peut avancer de ${a.flightWake.cells} case libre supplémentaire lors de son prochain déplacement normal, jusqu’à la fin de son prochain tour. Sans cumul ; au plus une activation tous les ${a.flightWake.period} tours.${a.flightWake.strike?' S’il utilise ce pas et attaque dans la même action, cette frappe gagne +'+a.flightWake.strike+' ATQ.':''}`);
  if(a.flightHeal)lines.push(`${a.flightHeal.selfHeal?'Ascension secourable':'Soin de passage'} : en franchissant un allié blessé grâce à Vol, lui rend jusqu’à ${a.flightHeal.amount} PV. Au plus une fois tous les ${a.flightHeal.period} tours. Son soin habituel après les attaques est conservé.${a.flightHeal.selfHeal?' Si l’allié récupère réellement des PV, le Séraphin se soigne de '+a.flightHeal.selfHeal+' PV au plus.':''}`);
  if(a.spectralRetreat)lines.push(`${a.spectralRetreat.cells>1?'Fuite lumineuse':'Repli spectral'} : après une attaque normale touchant une unité ennemie qui survit, recule jusqu’à ${a.spectralRetreat.cells} case${a.spectralRetreat.cells>1?'s libres':' libre'} vers sa propre couronne sur sa ligne, au plus une fois tous les ${a.spectralRetreat.period} tours. Une frappe entièrement absorbée compte ; aucun repli sur une couronne, un sort ou une Riposte, ni après la mort du Feu follet. Aucune attaque supplémentaire.`);
@@ -7156,13 +7158,14 @@ Object.assign(__exports,{CONTROL_IDS,silenced,activeAbility,silenceValue,canSile
 // Sélection pure partagée par les soins et protections des unités.
 const {lastCell}=__load("src/engine/board.js");
 const {versionUnitAbilities}=__load("src/cards/definitions.js");
-// Les tirs qui l’exigent s’arrêtent à la première unité vivante interposée.
+// Certaines unités exigent une ligne de tir dégagée et peuvent survoler leurs alliés.
 function hasClearAttackLine(b,lane,from,to,unit,ignored){
- if(!versionUnitAbilities(unit)?.ranged?.clearLine)return true;
+ const ranged=versionUnitAbilities(unit)?.ranged;
+ if(!ranged?.clearLine)return true;
  const row=b.board[lane];
  for(let col=Math.min(from,to)+1;col<Math.max(from,to);col++){
   const blocker=row[col];
-  if(blocker?.hp>0&&blocker!==ignored)return false;
+  if(blocker?.hp>0&&blocker!==ignored&&(!ranged.overAllies||blocker.side!==unit.side))return false;
  }
  return true;
 }
