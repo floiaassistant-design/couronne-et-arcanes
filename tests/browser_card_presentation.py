@@ -15,7 +15,7 @@ async def check_rarity_contour(container):
         const frame=face.getBoundingClientRect(),art=image.getBoundingClientRect();
         const parent=face.closest('.unit-card.generated-template');
         return {
-            thinBorder:['Top','Right','Bottom','Left'].every(side=>style['border'+side+'Width']==='2px'),
+            thinBorder:['Top','Right','Bottom','Left'].every(side=>style['border'+side+'Width']==='3px'),
             solid:style.borderTopStyle==='solid',
             imageInside:art.top>frame.top&&art.right<frame.right&&art.bottom<frame.bottom&&art.left>frame.left,
             imageFits:getComputedStyle(image).objectFit==='contain',

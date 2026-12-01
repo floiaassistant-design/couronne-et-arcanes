@@ -54,7 +54,7 @@ La [PR 107](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/10
 a porté le [filet commun](../styles/README.md#filet-de-rareté-des-cartes-dessinées)
 de 4 à 5 px dans toutes les vues.
 
-Le filet de 2 px autour de la zone peinte suit le retour sur la version 43.
+Le filet de 3 px autour de la zone peinte suit le retour sur la version 43.
 Le bilan de la PR indique la révision vérifiée et le statut de publication.
 
 ## Intégré sur main

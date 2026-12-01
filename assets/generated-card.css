@@ -1,6 +1,6 @@
 /* Le filet entoure la zone peinte, dont le ratio et les champs restent communs. */
 .generated-face{
- --rarity-frame-width:2px;
+ --rarity-frame-width:3px;
  --rarity-frame-span:calc(2 * var(--rarity-frame-width));
  position:relative;box-sizing:content-box;width:calc(100% - var(--rarity-frame-span));aspect-ratio:2/3;
  container-type:inline-size;flex:none;overflow:hidden;isolation:isolate;
@@ -41,7 +41,7 @@ body.card-combat-mode [data-card-layout=true] .unit-card.generated-template.hand
 .unit-card.generated-template.hand-card .generated-face{max-height:calc(100% - var(--rarity-frame-span))}
 .card-combat-mode .board-card.generated-board .generated-face,
 .card-combat-mode [data-card-layout=true] .unit-card.generated-template.hand-card .generated-face{
- width:auto;height:calc(100% - var(--rarity-frame-span));max-width:calc(100% - var(--rarity-frame-span));margin:0 auto;
+ width:auto;max-height:calc(100% - var(--rarity-frame-span));margin:0 auto;
 }
 .illustrated-inspection .inspection-feature.inspection-generated-feature{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;padding:0 12px 10px}
 .inspection-generated-feature .inspection-identity{display:flex;gap:5px;padding:0}

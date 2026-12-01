@@ -60,12 +60,12 @@ nécessaires pour les images, la sélection, les anciens combats et le hors lign
 
 ## Filet de rareté des cartes dessinées
 
-`assets/generated-card.css` applique un filet de 2 px autour de la zone peinte
+`assets/generated-card.css` applique un filet de 3 px autour de la zone peinte
 de `.generated-face`. L’illustration entière et les champs sont placés à
 l’intérieur de la bordure. Le logement en main et sur le plateau réserve
-l’épaisseur du filet dans l’espace disponible. Ce composant est commun aux cartes de la main, des deux
-camps du plateau, de la Collection, des fiches, du deck, des paquets/récompenses,
-de l’Atelier/Alchimie et du laboratoire. Il hérite de `--rarity-border` ; la palette
-reste dans les feuilles de rareté et de Collection existantes. La sélection,
+l’épaisseur du filet dans l’espace disponible. Ce composant est commun aux cartes
+de la main, des deux camps du plateau, de la Collection, des fiches, du deck,
+des paquets et récompenses, de l’Atelier, de l’Alchimie et du laboratoire.
+Sa couleur `--rarity-border` vient des feuilles de rareté et de Collection. La sélection,
 le focus et les cibles de sorts gardent leurs propres contours. Le web et
 JOUER.html utilisent cette même feuille.

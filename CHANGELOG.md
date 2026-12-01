@@ -3,7 +3,7 @@
 ## Contours de rareté plus visibles — 1er décembre 2026
 
 - Le filet intérieur des cartes dessinées passe de 4 à 5 pixels dans la main, le deck, les tirages de paquets, le plateau et les autres vues.
-- Le filet extérieur de 2 px entoure ensuite la zone peinte. Les bords de l’illustration restent visibles.
+- Le filet extérieur de 3 px entoure ensuite la zone peinte. Les bords de l’illustration restent visibles.
 
 ## Visuels des épreuves de la Tour — 30 novembre 2026
 
