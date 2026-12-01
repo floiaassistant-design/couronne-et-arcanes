@@ -1,0 +1,30 @@
+name: Générer JOUER avec le tir du Feu follet et le contour du plateau
+on:
+  pull_request:
+    types: [synchronize]
+permissions:
+  contents: read
+jobs:
+  regenerer:
+    if: ${{ github.event.pull_request.number == 111 && github.event.pull_request.base.ref == 'main' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'feat/feu-follet-tir-par-dessus-allies' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Générer et vérifier l’export
+        run: |
+          npm run build
+          printf '%s  JOUER.html\n' 'b2525996362c867b2572e5c4ac11adc0b4d640f8fa29a98f3d4fd358471604a8' | sha256sum --check
+          git diff --exit-code -- . ':!JOUER.html'
+      - name: Pousser l’export sur la branche
+        run: |
+          git add -- JOUER.html
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Générer JOUER avec le tir du Feu follet et le contour du plateau'
+          git push origin HEAD:refs/heads/feat/feu-follet-tir-par-dessus-allies
