@@ -34,7 +34,7 @@ body.collection-mode #view{max-width:none;padding:0 0 36px;min-width:0}
 .collection-screen [data-rarity=divine],.collection-hover-inspection [data-rarity=divine]{--collection-rarity:#f06a5f;--rarity-border:#f06a5f}
 .collection-screen [data-rarity=éveillée],.collection-hover-inspection [data-rarity=éveillée]{--collection-rarity:#fff09a;--rarity-border:#fff09a}
 .collection-version .unit-card .portrait{position:relative;inset:auto;z-index:auto;flex:none;height:116px!important;min-height:116px;width:100%;border:1px solid #9e855044;border-radius:3px;background:#1b211f;margin:0;overflow:hidden}
-.collection-version .unit-card .creature-image{object-fit:cover;object-position:center 35%;filter:none;transition:none}
+.collection-version .unit-card .portrait .creature-image{object-fit:cover;object-position:center 35%;filter:none;transition:none}
 .collection-version .unit-card:hover .creature-image{transform:none}
 .collection-version .unit-card .portrait:after{inset:0;height:auto;background:linear-gradient(transparent,#171a1844);opacity:1}
 .collection-version .unit-card .portrait-emblem{display:grid;right:5px;bottom:5px}

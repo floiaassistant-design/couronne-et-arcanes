@@ -9,11 +9,21 @@ async def contained(page,panel):
     assert box['x']>=11 and box['y']>=11 and box['x']+box['width']<=vp['width']-11 and box['y']+box['height']<=vp['height']-11,box
 
 async def check_rarity_contour(container):
-    styles=await container.locator('.generated-face').evaluate_all("""faces=>faces.map(face=>{
-        const style=getComputedStyle(face,'::after');
-        return [style.borderTopWidth,style.borderTopStyle,style.pointerEvents];
+    checks=await container.locator('.generated-face').evaluate_all("""faces=>faces.map(face=>{
+        const style=getComputedStyle(face);
+        const image=face.querySelector('.generated-card-image');
+        const frame=face.getBoundingClientRect(),art=image.getBoundingClientRect();
+        const parent=face.closest('.unit-card.generated-template');
+        return {
+            thinBorder:['Top','Right','Bottom','Left'].every(side=>style['border'+side+'Width']==='2px'),
+            solid:style.borderTopStyle==='solid',
+            imageInside:art.top>frame.top&&art.right<frame.right&&art.bottom<frame.bottom&&art.left>frame.left,
+            imageFits:getComputedStyle(image).objectFit==='contain',
+            noOverlay:getComputedStyle(face,'::after').content==='none',
+            noSecondBorder:!parent||getComputedStyle(parent).borderTopWidth==='0px'
+        };
     })""")
-    assert styles and all(style==['5px','solid','none'] for style in styles),styles
+    assert checks and all(all(check.values()) for check in checks),checks
 
 async def run(browser,label,viewport):
     touch=label!='desktop'
