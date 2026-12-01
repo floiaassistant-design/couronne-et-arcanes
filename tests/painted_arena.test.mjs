@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {CAMPAIGN,CLASSES,TOWER_MAX,towerMission} from '../src/data.js';
+import {DUNGEONS,dungeonStageMission,dungeonBonusMission} from '../src/dungeons.js';
 import {PAINTED_ARENA,paintedTile,paintedArena,paintedFootPoint} from '../src/ui/painted-arena.js';
 
 test('arène peinte : ressource approuvée originale et encodage autonome identifiés',()=>{
@@ -83,4 +84,21 @@ test('arène peinte : ancrage des futures animations suit échelle et défilemen
  const point=paintedFootPoint(el);
  assert.equal(point.x,-180+tile.footX*scale);assert.equal(point.y,35+tile.footY*scale);
  assert.equal(paintedFootPoint({closest:()=>null}),null);
+});
+test('arène peinte : visuels dédiés des salles et chasseur propre à chaque donjon',()=>{
+ for(const {id,stages} of DUNGEONS){
+  for(const [stage] of stages.entries()){
+   const mission=dungeonStageMission(id,stage);
+   assert.match(paintedArena(3,()=>'','rodeur',mission.id,mission.mode),new RegExp(`data-enemy-hero="${mission.id}"`));
+   if(stage===0)continue;
+   const bonus=dungeonBonusMission(id,stage);
+   assert.match(paintedArena(3,()=>'','rodeur',bonus.id,bonus.mode),new RegExp(`data-enemy-hero="B_${id}"`));
+  }
+ }
+ for(const mode of ['campaign','tower','evolution-trial','developer']){
+  assert.doesNotMatch(paintedArena(3,()=>'','rodeur','D_ysara_3',mode),/data-enemy-hero=/);
+ }
+ for(const id of ['B_ysara_1','D_minuit_4','__proto__']){
+  assert.doesNotMatch(paintedArena(3,()=>'','rodeur',id,'dungeon'),/data-enemy-hero=/);
+ }
 });

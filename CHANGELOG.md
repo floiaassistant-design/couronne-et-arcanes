@@ -9,6 +9,10 @@
 
 - Les seize étages ordinaires affichent sur le socle adverse le visuel de leur faction, avec la respiration déjà utilisée par les Gardiens du Sceau.
 
+## Visuels des trois donjons — 1er décembre 2026
+
+- Les neuf salles et les six embuscades affichent des adversaires sur le socle de droite. Chaque donjon a trois visuels de salle et son Chasseur de reliques. Les images utilisent la respiration de l’arène peinte dans le web et dans JOUER.html.
+
 ## Campagne Difficile — pilote intégré le 30 novembre 2026
 
 - Variante facultative des missions 6 et 12. Le boss remplace une carte native par un Golem runique Légendaire ou une Sentinelle prismatique Divine, selon la mission. Les variantes partagent la progression et les récompenses habituelles.

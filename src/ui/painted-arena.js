@@ -20,6 +20,14 @@ export const TOWER_TRIAL_HERO_ART=Object.freeze({
  T13:'tour-forge',T14:'tour-forge',T16:'tour-forge',
  T17:'tour-ether',T18:'tour-ether',T19:'tour-ether'
 });
+export const DUNGEON_HERO_ART=Object.freeze({
+ D_ysara_1:'D_ysara_1',D_ysara_2:'D_ysara_2',D_ysara_3:'D_ysara_3',
+ B_ysara_2:'B_ysara',B_ysara_3:'B_ysara',
+ D_braise_1:'D_braise_1',D_braise_2:'D_braise_2',D_braise_3:'D_braise_3',
+ B_braise_2:'B_braise',B_braise_3:'B_braise',
+ D_minuit_1:'D_minuit_1',D_minuit_2:'D_minuit_2',D_minuit_3:'D_minuit_3',
+ B_minuit_2:'B_minuit',B_minuit_3:'B_minuit'
+});
 
 function enemyHeroArt(mode,missionId){
  if(mode==='campaign'&&CAMPAIGN_HERO_ART_IDS.includes(missionId))return missionId;
@@ -27,6 +35,7 @@ function enemyHeroArt(mode,missionId){
   if(TOWER_HERO_ART_IDS.includes(missionId))return missionId;
   if(Object.hasOwn(TOWER_TRIAL_HERO_ART,missionId))return TOWER_TRIAL_HERO_ART[missionId];
  }
+ if(mode==='dungeon'&&Object.hasOwn(DUNGEON_HERO_ART,missionId))return DUNGEON_HERO_ART[missionId];
  return null;
 }
 

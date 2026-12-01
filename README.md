@@ -13,6 +13,8 @@ comprend 53 unités et 23 sorts illustrés.
 
 Dans l’arène peinte, votre classe apparaît sur le socle de gauche. Les douze adversaires de campagne et les quatre Gardiens du Sceau de la Tour ont chacun un visuel sur le socle de droite. Les seize autres étages de la Tour partagent cinq visuels, un par faction. Sur mobile, faites défiler le plateau pour voir le socle adverse. Désactivez les animations depuis le combat pour garder une pose fixe. [Héros du joueur](docs/HEROS_COURONNE_2026_11_07.md) · [Héros adverses](docs/HEROS_ADVERSES.md).
 
+Dans les donjons, les neuf adversaires des salles ont chacun leur visuel. Les deux embuscades d’un même donjon partagent un Chasseur de reliques propre au lieu.
+
 Dans la campagne, les missions 6 et 12 proposent un combat Difficile à côté
 du combat habituel. Les boss alignent respectivement un Golem runique
 Légendaire et une Sentinelle prismatique Divine. La progression et les gains

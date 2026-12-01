@@ -1,4 +1,4 @@
-# État du projet — reprise du 30 novembre 2026
+# État du projet — reprise du 1er décembre 2026
 
 GitHub est la source officielle. À chaque reprise, lire [main](https://github.com/floiaassistant-design/couronne-et-arcanes/tree/main),
 [les PR ouvertes](https://github.com/floiaassistant-design/couronne-et-arcanes/pulls) et
@@ -12,7 +12,14 @@ La PR 99 a intégré le visuel du joueur sur son socle dans l’arène peinte. L
 
 ## Héros adverses de campagne intégrés
 
-Les douze missions affichent chacune un adversaire dédié avec une respiration légère. Les [visuels v01 et leur reçu](HEROS_ADVERSES.md) sont rattachés aux identifiants des missions. Le lot est intégré par la [PR 100](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/100). Les illustrations des donjons restent à préparer.
+Les douze missions affichent chacune un adversaire dédié avec une respiration légère. Les [visuels v01 et leur reçu](HEROS_ADVERSES.md) sont rattachés aux identifiants des missions. Le lot est intégré par la [PR 100](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/100).
+
+## Héros adverses des donjons
+
+Le [lot v01](HEROS_ADVERSES.md#donjons) couvre les neuf salles et les six
+embuscades des trois donjons. Le reçu conserve les sources et les empreintes des
+douze visuels. La [PR 108](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/108)
+porte le bilan d’intégration et de publication.
 
 ## Retour au deck après un combat
 
