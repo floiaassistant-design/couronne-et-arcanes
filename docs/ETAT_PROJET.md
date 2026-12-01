@@ -12,7 +12,14 @@ La PR 99 a intégré le visuel du joueur sur son socle dans l’arène peinte. L
 
 ## Héros adverses de campagne intégrés
 
-Les douze missions affichent chacune un adversaire dédié avec une respiration légère. Les [visuels v01 et leur reçu](HEROS_ADVERSES.md) sont rattachés aux identifiants des missions. Le lot est intégré par la [PR 100](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/100). Les illustrations des donjons restent à préparer.
+Les douze missions affichent chacune un adversaire dédié avec une respiration légère. Les [visuels v01 et leur reçu](HEROS_ADVERSES.md) sont rattachés aux identifiants des missions. Le lot est intégré par la [PR 100](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/100).
+
+## Héros adverses des donjons
+
+Le [lot v01](HEROS_ADVERSES.md#donjons) couvre les neuf salles et les six
+embuscades des trois donjons. Le reçu conserve les sources et les empreintes des
+douze visuels. L’accord artistique et la publication se vérifient dans la PR
+d’intégration et le suivi Sites, respectivement.
 
 ## Retour au deck après un combat
 

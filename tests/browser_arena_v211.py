@@ -147,6 +147,30 @@ async def check_tower_portrait_recovery(page):
             await page.reload()
 
 
+async def check_dungeon_portrait_recovery(page):
+    await page.evaluate("""() => {
+        const key = 'couronnes_arcanes_v1';
+        const profile = JSON.parse(localStorage.getItem(key));
+        profile.dungeonRun = {id:'ysara', stage:1, hp:21, maxhp:26, phase:'choice'};
+        localStorage.setItem(key, JSON.stringify(profile));
+        localStorage.removeItem('couronnes_arcanes_bataille_v1');
+    }""")
+    await page.reload()
+    await page.locator('#nav [data-action="nav"][data-page="dungeons"]').click()
+    await page.locator('[data-action="dungeon-event"][data-id="challenge"]').click()
+    await page.locator('[data-action="dungeon-next"][data-id="ysara"]').click()
+    for load in ('première pose', 'reprise'):
+        portrait = page.locator('.arena-hero-slot[data-side="e"] [data-enemy-hero="B_ysara"]')
+        assert await portrait.evaluate("""async el => {
+            const image = new Image();
+            image.src = getComputedStyle(el).backgroundImage.slice(5, -2);
+            await image.decode();
+            return image.naturalWidth === 152 && image.naturalHeight === 183;
+        }"""), load
+        if load == 'première pose':
+            await page.reload()
+
+
 async def production(browser,label,viewport):
     context=await browser.new_context(viewport=viewport,is_mobile=label!='desktop',has_touch=label!='desktop')
     page=await context.new_page()
@@ -172,6 +196,7 @@ async def production(browser,label,viewport):
     assert len(saved['board'])==2 and len(saved['board'][0])==12
     assert not saved.get('vfx')
     await check_tower_portrait_recovery(page)
+    await check_dungeon_portrait_recovery(page)
     assert not any(url.startswith(('http:','https:')) for url in requests),requests
     assert not errors,errors
     await context.close()
@@ -204,9 +229,10 @@ async def main():
             await page.reload()
             assert await page.locator('.turn-n').inner_text()=='2'
             await check_tower_portrait_recovery(page)
+            await check_dungeon_portrait_recovery(page)
             assert not errors,errors
             await page.close()
-            print('Sources modulaires HTTP : imports, déploiement, tour et reprise PASS')
+            print('Sources modulaires HTTP : imports, déploiement, Tour, embuscade et reprise PASS')
         finally:
             server.shutdown();server.server_close()
         await browser.close()

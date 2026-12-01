@@ -1,0 +1,402 @@
+{
+  "schemaVersion": 1,
+  "version": "01",
+  "artisticReview": "proposed",
+  "importScope": "Préparation sur branche dédiée à la demande du propriétaire le 30 novembre 2026. Validation des visuels en attente avant fusion.",
+  "provenance": "Trois planches originales générées avec OpenAI ImageGen pour Couronnes & Arcanes. Un personnage entier orienté vers la gauche dans chaque quadrant.",
+  "rights": "Illustrations originales générées pour ce projet, sans réemploi d’actifs externes. Le lot est destiné à la distribution du jeu après validation.",
+  "sourceArchive": {
+    "fileName": "Heros-des-donjons-v01-sources.zip",
+    "libraryFile": "libfile_06142e605a9c81919f2e05180f10a2a4",
+    "sha256": "39747f80922968770c464ca408c8064f2e50651bc39c913f9235c93fa22769b5"
+  },
+  "processing": {
+    "alphaBoundsThreshold": 24,
+    "fit": [
+      144,
+      174
+    ],
+    "resize": "Lanczos",
+    "canvas": [
+      152,
+      183
+    ],
+    "horizontalAlignment": "center",
+    "exclusiveBottom": 180,
+    "webp": {
+      "quality": 88,
+      "alphaQuality": 100,
+      "method": 6
+    }
+  },
+  "sources": {
+    "ysara": {
+      "fileName": "ysara-planche-originale.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1701508,
+      "sha256": "2e362f92b46aecb5fb4233a917532adc19b481cb8e22c0c321d88463aad78503",
+      "direction": "Sylve ancienne, Veilleur en armure de mousse et bouclier de bois, Prêtresse au bâton de ronces, Ancien sylvestre monumental, Chasseur en cuir vert.",
+      "originalLibraryFile": "libfile_7238da7d74c48191bf6b86d03a1da210"
+    },
+    "braise": {
+      "fileName": "braise-planche-originale.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2206752,
+      "sha256": "e12283c5956336b6e2b9052aa2a40162f535ccbc83fc34d8d1cfcabbd447565d",
+      "direction": "Forge de fer et de cuivre, Sapeur au marteau, Ingénieure aux runes et au monocle, Colosse en armure de soufre, Chasseur masqué à la hache.",
+      "prompt": "Couronnes & Arcanes, original French fantasy card game. Create a 2 by 2 sprite sheet on real transparent alpha of four original full-body dwarven forge enemies for La Fonderie des Cendres. Dark atmospheric hand-painted digital fantasy game assets, detailed realistic proportions, readable at 152×183 px. All four figures stand in 3/4 orientation turned toward screen LEFT, eyes and weapons face LEFT toward the player. All stand on the same foot baseline within their tile. Grid of four equal quadrants, one character centered per quadrant, entirely inside its quadrant including all accessories, wide empty gutters and outer margin, no line dividers, no writing, no logos, no scenery or platform. Canvas square. Top left Sapeur des Cendres: stocky ash-streaked miner in worn iron, russet mask, riveting maul and compact ember satchel. Top right Ingénieure des Runes: woman artificer wearing iron apron and dark turquoise runic gauntlet with pale gold tools, glowing monocle and mechanical staff. Bottom left Colosse du Soufre: boss giant of slag plate with sulphur yellow seams, a massive angular crown-like helmet and furnace hammer, intimidating silhouette and heavy feet, no sparks outside silhouette. Bottom right Chasseur de reliques: lean masked mercenary, charcoal canvas and copper fastenings, hooked axe, a short scarf and pouch of stolen cogs. Each fully rendered, visually distinct, neutral breathing-ready pose, feet and weapon tips visible. Four separate cutout illustrations, no ambient fog or ground shadows, don't touch quadrant borders."
+    },
+    "minuit": {
+      "fileName": "minuit-planche-originale.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1255256,
+      "sha256": "199124e94a8fd16cc6d19113b8508a5d84d7b13a30de15324924df2208db92fa",
+      "direction": "Crypte de pierre, Porte-Cendres au fanal, Conseiller spectral au sceptre, Reine couronnée à l’épée, Chasseur encapuchonné.",
+      "originalLibraryFile": "libfile_980ca49dedd88191a8a431f071facd06"
+    }
+  },
+  "assets": [
+    {
+      "id": "D_ysara_1",
+      "name": "Veilleur de mousse",
+      "dungeonId": "ysara",
+      "encounters": [
+        "D_ysara_1"
+      ],
+      "source": {
+        "cell": [
+          0,
+          0,
+          627,
+          627
+        ],
+        "alphaBoundsInCell": [
+          152,
+          16,
+          501,
+          610
+        ]
+      },
+      "export": {
+        "width": 152,
+        "height": 183,
+        "bytes": 11052,
+        "sha256": "edc9bbb3e3aff6dae3960c725a32fdb838457c7dffdd38f57927886222220c1a"
+      }
+    },
+    {
+      "id": "D_ysara_2",
+      "name": "Prêtresse des Ronces",
+      "dungeonId": "ysara",
+      "encounters": [
+        "D_ysara_2"
+      ],
+      "source": {
+        "cell": [
+          627,
+          0,
+          1254,
+          627
+        ],
+        "alphaBoundsInCell": [
+          109,
+          12,
+          514,
+          613
+        ]
+      },
+      "export": {
+        "width": 152,
+        "height": 183,
+        "bytes": 11234,
+        "sha256": "20682d53b526629fd9dbef15c8547de13b19e8f654a322cb3765527eb7a7d7b5"
+      }
+    },
+    {
+      "id": "D_ysara_3",
+      "name": "Ancien des Profondeurs",
+      "dungeonId": "ysara",
+      "encounters": [
+        "D_ysara_3"
+      ],
+      "source": {
+        "cell": [
+          0,
+          627,
+          627,
+          1254
+        ],
+        "alphaBoundsInCell": [
+          77,
+          18,
+          538,
+          614
+        ]
+      },
+      "export": {
+        "width": 152,
+        "height": 183,
+        "bytes": 16062,
+        "sha256": "e8a3a049da0684bafaacbff613528d9b8ad00e70449e0c8e66aa1fe618d82fae"
+      }
+    },
+    {
+      "id": "B_ysara",
+      "name": "Chasseur de reliques",
+      "dungeonId": "ysara",
+      "encounters": [
+        "B_ysara_2",
+        "B_ysara_3"
+      ],
+      "source": {
+        "cell": [
+          627,
+          627,
+          1254,
+          1254
+        ],
+        "alphaBoundsInCell": [
+          147,
+          15,
+          461,
+          615
+        ]
+      },
+      "export": {
+        "width": 152,
+        "height": 183,
+        "bytes": 8678,
+        "sha256": "fe104f2e8c65f35320668d7f8d140c598dbae7c6b8b208742350fba654df50c7"
+      }
+    },
+    {
+      "id": "D_braise_1",
+      "name": "Sapeur des Cendres",
+      "dungeonId": "braise",
+      "encounters": [
+        "D_braise_1"
+      ],
+      "source": {
+        "cell": [
+          0,
+          0,
+          650,
+          625
+        ],
+        "alphaBoundsInCell": [
+          19,
+          26,
+          590,
+          618
+        ]
+      },
+      "export": {
+        "width": 152,
+        "height": 183,
+        "bytes": 11582,
+        "sha256": "f5e85bcc3dd8966a2a49f74193254cf6e2fa2c04e199ecfb6bb97515728094e7"
+      }
+    },
+    {
+      "id": "D_braise_2",
+      "name": "Ingénieure des Runes",
+      "dungeonId": "braise",
+      "encounters": [
+        "D_braise_2"
+      ],
+      "source": {
+        "cell": [
+          650,
+          0,
+          1254,
+          625
+        ],
+        "alphaBoundsInCell": [
+          16,
+          6,
+          552,
+          617
+        ]
+      },
+      "export": {
+        "width": 152,
+        "height": 183,
+        "bytes": 14452,
+        "sha256": "f87b279ca409eadef3effdea86590cecfe3caa32aa83f0a6a71206f2c7dd6445"
+      }
+    },
+    {
+      "id": "D_braise_3",
+      "name": "Colosse du Soufre",
+      "dungeonId": "braise",
+      "encounters": [
+        "D_braise_3"
+      ],
+      "source": {
+        "cell": [
+          0,
+          625,
+          650,
+          1254
+        ],
+        "alphaBoundsInCell": [
+          3,
+          1,
+          641,
+          617
+        ]
+      },
+      "export": {
+        "width": 152,
+        "height": 183,
+        "bytes": 12616,
+        "sha256": "e3a94b49a8e578d78de785206d106a9cd16176a3bdf0c0389f155f0a40e3eeae"
+      }
+    },
+    {
+      "id": "B_braise",
+      "name": "Chasseur de reliques",
+      "dungeonId": "braise",
+      "encounters": [
+        "B_braise_2",
+        "B_braise_3"
+      ],
+      "source": {
+        "cell": [
+          650,
+          625,
+          1254,
+          1254
+        ],
+        "alphaBoundsInCell": [
+          13,
+          26,
+          598,
+          614
+        ]
+      },
+      "export": {
+        "width": 152,
+        "height": 183,
+        "bytes": 11334,
+        "sha256": "2e8584b95a83a196ea1ae6177e5fcb6064eafbc5fa2a738ed7052368c8f51ceb"
+      }
+    },
+    {
+      "id": "D_minuit_1",
+      "name": "Porte-Cendres",
+      "dungeonId": "minuit",
+      "encounters": [
+        "D_minuit_1"
+      ],
+      "source": {
+        "cell": [
+          0,
+          0,
+          627,
+          618
+        ],
+        "alphaBoundsInCell": [
+          156,
+          10,
+          441,
+          611
+        ]
+      },
+      "export": {
+        "width": 152,
+        "height": 183,
+        "bytes": 8638,
+        "sha256": "f1f26ec6a18c198193c5e7df695bf47e33f1bd0f86102cb9840f71cb23317081"
+      }
+    },
+    {
+      "id": "D_minuit_2",
+      "name": "Conseiller spectral",
+      "dungeonId": "minuit",
+      "encounters": [
+        "D_minuit_2"
+      ],
+      "source": {
+        "cell": [
+          627,
+          0,
+          1254,
+          618
+        ],
+        "alphaBoundsInCell": [
+          204,
+          9,
+          515,
+          614
+        ]
+      },
+      "export": {
+        "width": 152,
+        "height": 183,
+        "bytes": 7872,
+        "sha256": "139e1bf7708f27719a696be293548f09c218ebe656f97b6ecc0340c5f95e91ae"
+      }
+    },
+    {
+      "id": "D_minuit_3",
+      "name": "Reine des Sépulcres",
+      "dungeonId": "minuit",
+      "encounters": [
+        "D_minuit_3"
+      ],
+      "source": {
+        "cell": [
+          0,
+          618,
+          627,
+          1254
+        ],
+        "alphaBoundsInCell": [
+          107,
+          5,
+          557,
+          624
+        ]
+      },
+      "export": {
+        "width": 152,
+        "height": 183,
+        "bytes": 9110,
+        "sha256": "aaa5e2c8828766215752731c2fb6732d08fcd85da089f4175ec651c39ba93c4f"
+      }
+    },
+    {
+      "id": "B_minuit",
+      "name": "Chasseur de reliques",
+      "dungeonId": "minuit",
+      "encounters": [
+        "B_minuit_2",
+        "B_minuit_3"
+      ],
+      "source": {
+        "cell": [
+          627,
+          618,
+          1254,
+          1254
+        ],
+        "alphaBoundsInCell": [
+          172,
+          17,
+          497,
+          625
+        ]
+      },
+      "export": {
+        "width": 152,
+        "height": 183,
+        "bytes": 8294,
+        "sha256": "f2ef66215d31576ee4e18f6a0c0a2084578251b743fcfb24d17ec88d3a435fae"
+      }
+    }
+  ]
+}

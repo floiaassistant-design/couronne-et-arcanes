@@ -6,8 +6,8 @@ Les associations et les noms exacts des douze missions figurent dans le
 [reçu d’import](approvals/heros-adverses-v01.json).
 
 Dans la Tour, les étages 5, 10, 15 et 20 affichent chacun leur Gardien du
-Sceau. Les étages ordinaires partagent un visuel par faction. Les donjons
-et le laboratoire gardent un socle adverse libre. Le [registre des Gardiens](approvals/gardiens-tour-v01.json)
+Sceau. Les étages ordinaires partagent un visuel par faction. Le laboratoire
+garde un socle adverse libre. Le [registre des Gardiens](approvals/gardiens-tour-v01.json)
 identifie les WebP exacts et leur provenance dans l’atelier. Leur proposition
 artistique conserve le statut en revue dans le registre source.
 
@@ -43,7 +43,26 @@ de reprise est conservé séparément de l’accord d’intégration au jeu.
 
 Les octets WebP sont embarqués dans `assets/arena-enemies-art.css`, feuille
 partagée par le web et JOUER.html. Le builder vérifie les douze associations
-de campagne, les quatre boss et les seize étages ordinaires de la Tour,
+de campagne, les vingt étages de la Tour et les quinze rencontres de donjon,
 ainsi que les dimensions, la transparence, les octets et les empreintes.
 Les tests couvrent le rendu, les ancrages, le mouvement réduit, la reprise
 et l’export sans réseau.
+
+## Donjons
+
+| Donjon | Salle 1 | Salle 2 | Boss | Embuscades |
+| --- | --- | --- | --- | --- |
+| Les Racines d’Ysara | Veilleur de mousse | Prêtresse des Ronces | Ancien des Profondeurs | Chasseur de reliques sylvestre |
+| La Fonderie des Cendres | Sapeur des Cendres | Ingénieure des Runes | Colosse du Soufre | Chasseur de reliques de la forge |
+| Les Cryptes de Minuit | Porte-Cendres | Conseiller spectral | Reine des Sépulcres | Chasseur de reliques de la crypte |
+
+La vue sélectionne les visuels de donjon seulement pour le mode `dungeon`.
+Chaque salle prend sa clé `D_<donjon>_<salle>`. Les deux embuscades prennent
+la même clé `B_<donjon>` selon leurs identifiants `B_<donjon>_2` et `B_<donjon>_3`.
+L’identifiant de combat est déjà enregistré et suffit à retrouver le visuel
+à la reprise, y compris au milieu d’une embuscade.
+
+Le [reçu v01](approvals/heros-donjons-v01.json) conserve les planches originales,
+leur direction visuelle, le recadrage par quadrant et les empreintes des exports.
+Le lot conserve le statut de proposition artistique jusqu’à la validation du
+propriétaire.

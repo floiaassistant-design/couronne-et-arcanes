@@ -2,7 +2,8 @@ import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import path from 'node:path';
 import {CAMPAIGN,CLASSES,TOWER_MAX,towerMission} from '../../src/data.js';
-import {CAMPAIGN_HERO_ART_IDS,TOWER_HERO_ART_IDS,TOWER_TRIAL_HERO_ART} from '../../src/ui/painted-arena.js';
+import {DUNGEONS,dungeonStageMission,dungeonBonusMission} from '../../src/dungeons.js';
+import {CAMPAIGN_HERO_ART_IDS,TOWER_HERO_ART_IDS,TOWER_TRIAL_HERO_ART,DUNGEON_HERO_ART} from '../../src/ui/painted-arena.js';
 
 function validateHeroWebP(encoded,expected,width,height,id){
  const bytes=Buffer.from(encoded,'base64');
@@ -42,6 +43,7 @@ export function validateEnemyHeroArtwork(root,sheets){
  const receipt=JSON.parse(readFileSync(path.join(root,'docs/approvals/heros-adverses-v01.json'),'utf8'));
  const tower=JSON.parse(readFileSync(path.join(root,'docs/approvals/gardiens-tour-v01.json'),'utf8'));
  const trials=JSON.parse(readFileSync(path.join(root,'docs/approvals/epreuves-tour-v01.json'),'utf8'));
+ const dungeons=JSON.parse(readFileSync(path.join(root,'docs/approvals/heros-donjons-v01.json'),'utf8'));
  const sheet=sheets.find(({file})=>file===receipt.stylesheet);
  const hash=/^[0-9a-f]{64}$/;
  if(!sheet||receipt.schemaVersion!==1||!receipt.importApproval||!receipt.provenance||
@@ -53,12 +55,13 @@ export function validateEnemyHeroArtwork(root,sheets){
     !Array.isArray(trials.assets)){
   throw Error('Feuille, reçu ou provenance des héros adverses manquants');
  }
- const rules=[...sheet.css.matchAll(/\.arena-hero-actor\[data-enemy-hero="(T?\d{2}|tour-[a-z]+)"\]\{background-image:url\("data:image\/webp;base64,([A-Za-z0-9+/=]+)"\)\}/g)];
+ const rules=[...sheet.css.matchAll(/\.arena-hero-actor\[data-enemy-hero="(T?\d{2}|tour-[a-z]+|D_[a-z]+_\d+|B_[a-z]+)"\]\{background-image:url\("data:image\/webp;base64,([A-Za-z0-9+/=]+)"\)\}/g)];
  const images=new Map(rules.map(([,id,encoded])=>[id,encoded]));
  const campaign=new Map(receipt.assets.map(asset=>[asset.missionId,asset]));
  const guardians=new Map(tower.assets.map(asset=>[asset.missionId,asset]));
  const trialImages=new Set(Object.values(TOWER_TRIAL_HERO_ART));
- const count=CAMPAIGN_HERO_ART_IDS.length+TOWER_HERO_ART_IDS.length+trialImages.size;
+ const dungeonImages=new Set(Object.values(DUNGEON_HERO_ART));
+ const count=CAMPAIGN_HERO_ART_IDS.length+TOWER_HERO_ART_IDS.length+trialImages.size+dungeonImages.size;
  if(rules.length!==count||images.size!==count||[...sheet.css.matchAll(/url\(/g)].length!==count||
     receipt.assets.length!==CAMPAIGN_HERO_ART_IDS.length||tower.assets.length!==TOWER_HERO_ART_IDS.length||
     trials.assets.length!==trialImages.size||new Set(trials.assets.map(asset=>asset.id)).size!==trialImages.size){
@@ -89,5 +92,34 @@ export function validateEnemyHeroArtwork(root,sheets){
    throw Error('Visuel de la Tour absent ou mal associé : '+asset.id);
   }
   validateHeroWebP(images.get(asset.id),asset.export,152,183,asset.id);
+ }
+ validateDungeonArtwork(dungeons,images,dungeonImages,hash);
+}
+
+function validateDungeonArtwork(receipt,images,dungeonImages,hash){
+ const encounters=DUNGEONS.flatMap(({id,stages})=>stages.flatMap((_,stage)=>[
+  dungeonStageMission(id,stage),...(stage>0?[dungeonBonusMission(id,stage)]:[])
+ ]));
+ const {assets,sources,sourceArchive}=receipt;
+ if(receipt.schemaVersion!==1||!receipt.importScope||!receipt.provenance||!receipt.rights||
+    !Array.isArray(assets)||assets.length!==dungeonImages.size||new Set(assets.map(({id})=>id)).size!==assets.length||
+    !sources||Object.keys(sources).length!==DUNGEONS.length||
+    !sourceArchive?.libraryFile||!hash.test(sourceArchive.sha256)||
+    encounters.length!==Object.keys(DUNGEON_HERO_ART).length||
+    encounters.some(({id,bonusEncounter,dungeonId})=>DUNGEON_HERO_ART[id]!==(bonusEncounter?'B_'+dungeonId:id))){
+  throw Error('Reçu ou correspondance des héros de donjon invalide');
+ }
+ for(const {id,name,dungeonId,source,export:assetExport,encounters:registered} of assets){
+  const matches=encounters.filter(mission=>DUNGEON_HERO_ART[mission.id]===id);
+  const sheet=sources[dungeonId];
+  if(!dungeonImages.has(id)||!images.has(id)||!matches.length||
+     !Array.isArray(registered)||registered.join()!==matches.map(mission=>mission.id).join()||
+     matches.some(mission=>mission.dungeonId!==dungeonId||mission.enemy.split(' · ')[0]!==name)||
+     !sheet?.fileName||!sheet.direction||!hash.test(sheet.sha256)||
+     !Array.isArray(source?.cell)||source.cell.length!==4||!source.cell.every(Number.isInteger)||
+     assetExport?.width!==152||assetExport.height!==183){
+   throw Error('Visuel de donjon absent ou mal associé : '+id);
+  }
+  validateHeroWebP(images.get(id),assetExport,152,183,id);
  }
 }

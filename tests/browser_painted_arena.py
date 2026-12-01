@@ -13,6 +13,9 @@ async def check_heroes(page):
         mission = f'T{floor:02d}'
         faction = ('aube', 'sylve', 'ombre', 'forge', 'ether')[(floor - 1) // 4]
         missions.append((mission, mission if floor % 5 == 0 else f'tour-{faction}'))
+    for dungeon in ('ysara', 'braise', 'minuit'):
+        missions.extend((f'D_{dungeon}_{room}', f'D_{dungeon}_{room}') for room in range(1, 4))
+        missions.extend((f'B_{dungeon}_{room}', f'B_{dungeon}') for room in (2, 3))
     for index, (mission, portrait) in enumerate(missions):
         player_class = classes[index % len(classes)]
         if mission.startswith('T'):
@@ -20,6 +23,15 @@ async def check_heroes(page):
                 profile.heroClass=heroClass;profile.towerUnlocked=20;battle=null;
                 startTower(floor);
             }''', [player_class, int(mission[1:])])
+        elif mission.startswith(('D_', 'B_')):
+            kind, dungeon, room = mission.split('_')
+            await page.evaluate('''([heroClass, id, stage, phase]) => {
+                profile.heroClass=heroClass;
+                profile.dungeonRun={id, stage, hp:null, maxhp:null, phase};
+                battle=null;
+                startDungeonStage();
+            }''', [player_class, dungeon, int(room) - 1, 'bonus' if kind == 'B' else 'ready'])
+            assert await page.evaluate('battle.missionId') == mission
         else:
             await page.evaluate('''([heroClass, id]) => {
                 battle=createBattle({...profile, heroClass}, {id, name:'Arène peinte',
@@ -72,11 +84,12 @@ async def check_heroes(page):
     await page.emulate_media(reduced_motion='reduce')
     assert await heroes.evaluate_all(fixed_pose)
     await page.emulate_media(reduced_motion='no-preference')
-    for mode in ['campaign', 'dungeon', 'developer']:
+    for mode in ['campaign', 'tower', 'developer']:
         await page.evaluate('mode => { battle.mode=mode; render(); }', mode)
         assert await page.locator('[data-enemy-hero]').count() == 0
     await page.evaluate('''() => {
         battle=null;
+        profile.dungeonRun=null;
         startTower(6);
         battle=loadBattle();
         render();
@@ -121,7 +134,7 @@ async def run(browser,label,viewport):
         assert all(d['statsBottom']<=d['bottom']+1 and d['statsTop']>=d['top'] for d in dimensions),(label,dimensions)
     assert not errors,errors
     await page.close()
-    print(f'Arène peinte {label} : campagne, 20 étages de la Tour, reprise, mouvement réduit, clics 2/3/4, défilements et statistiques PASS')
+    print(f'Arène peinte {label} : campagne, Tour, 15 rencontres des donjons, reprise, mouvement réduit et clics PASS')
 
 async def main():
     async with async_playwright() as pw:
