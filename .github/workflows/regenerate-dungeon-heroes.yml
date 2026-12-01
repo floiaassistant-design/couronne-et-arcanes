@@ -1,4 +1,4 @@
-name: Générer JOUER pour les visuels des donjons
+name: Générer JOUER pour les donjons et les contours
 on:
   pull_request:
     types: [opened, synchronize]
