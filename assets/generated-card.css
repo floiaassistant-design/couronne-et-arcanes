@@ -32,6 +32,7 @@
 .collection-inspection-card .unit-card.generated-template{max-height:none;overflow:visible}
 .card-combat-mode .board-card.generated-board{border-color:transparent}
 .card-combat-mode .board-card.generated-board::after{display:none}
+.card-combat-mode .board-card.generated-board .generated-face{--rarity-frame-width:2px}
 .card-combat-mode .board-card.generated-board .generated-face .card-detail{visibility:hidden}
 .card-combat-mode .board-card.generated-board .generated-face .card-title{font-size:7cqw!important}
 .card-combat-mode .board-card.generated-board .generated-face:is([data-generated-layout="sylve"],[data-generated-layout="ombre"],[data-generated-layout="forge"],[data-generated-layout="ether"]) .card-title{font-size:5.8cqw!important}

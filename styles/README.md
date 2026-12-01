@@ -61,7 +61,8 @@ nécessaires pour les images, la sélection, les anciens combats et le hors lign
 ## Filet de rareté des cartes dessinées
 
 `assets/generated-card.css` applique un filet de 3 px autour de la zone peinte
-de `.generated-face`. L’illustration entière et les champs sont placés à
+de `.generated-face`. Les petites cartes posées sur le plateau ont un filet de 2 px.
+L’illustration entière et les champs sont placés à
 l’intérieur de la bordure. Le logement en main et sur le plateau réserve
 l’épaisseur du filet dans l’espace disponible. Ce composant est commun aux cartes
 de la main, des deux camps du plateau, de la Collection, des fiches, du deck,
