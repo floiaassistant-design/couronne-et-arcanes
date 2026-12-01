@@ -51,7 +51,6 @@ body.card-combat-mode #hand-card-inspection.illustrated-inspection:not([hidden])
 .illustrated-inspection .inspection-description p:last-child{margin-bottom:0}
 [data-card-preview]:focus-visible{outline:2px solid #ffe4a2;outline-offset:3px}
 .lab-card-preview{width:150px;max-width:100%;margin:12px 0;cursor:help}
-.lab-card-preview .generated-face{border:2px solid var(--rarity-border,#c9ae7c)}
 @media(max-height:540px){
  .illustrated-inspection .card-preview{display:block;overflow-y:auto}
  .illustrated-inspection .inspection-body{overflow:visible}

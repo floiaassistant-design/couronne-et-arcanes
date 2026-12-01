@@ -11,10 +11,13 @@ async def image_exact(face):
     assert await img.evaluate('(e)=>[e.naturalWidth,e.naturalHeight]')==[768,1152]
     src=await img.get_attribute('src')
     assert hashlib.sha256(base64.b64decode(src.split(',',1)[1])).hexdigest()==SHA
-    bounds=await face.bounding_box();assert abs(bounds['width']/bounds['height']-2/3)<.012,bounds
+    art=await img.bounding_box();assert abs(art['width']/art['height']-2/3)<.012,art
+    frame=await face.bounding_box()
+    assert frame['x']<art['x'] and frame['y']<art['y'],(frame,art)
+    assert art['x']+art['width']<frame['x']+frame['width'] and art['y']+art['height']<frame['y']+frame['height'],(frame,art)
     assert await face.locator('[data-card-field="counter"]').is_visible()
     assert await face.locator('[data-card-field]').evaluate_all('''els=>els.every(e=>{
-      const r=e.getBoundingClientRect(),p=e.closest('.generated-face').getBoundingClientRect();
+      const r=e.getBoundingClientRect(),p=e.closest('.generated-face').querySelector('.generated-card-image').getBoundingClientRect();
       return r.x>=p.x && r.y>=p.y && r.right<=p.right+1 && r.bottom<=p.bottom+1 && e.scrollWidth<=e.clientWidth+1 && e.scrollHeight<=e.clientHeight+1;
     })''')
 

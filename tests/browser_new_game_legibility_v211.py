@@ -36,8 +36,11 @@ async def run(browser,label,viewport):
     assert 'Ombre' in await page.locator('.unit-on-board.enemy').get_attribute('data-unit-summary')
     assert 'ÉPIQUE' in await page.locator('.hand .card-quality-tag').first.inner_text()
     assert 'LÉGENDAIRE' in await page.locator('.hand .card-quality-tag').last.inner_text()
-    colors=await page.evaluate("""() => [...document.querySelectorAll('.hand .unit-card')].map(e=>getComputedStyle(e).borderTopColor)""")
-    assert colors[0]!=colors[1],colors
+    frames=await page.locator('.hand .generated-face').evaluate_all("""cards => cards.map(card => {
+        const style=getComputedStyle(card);
+        return [style.borderTopColor,style.borderTopWidth];
+    })""")
+    assert frames==[['rgb(212, 162, 255)','3px'],['rgb(255, 212, 107)','3px']],frames
     assert await page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
 
     # Rechargement complet du HTML autonome, sans réseau, puis retour à l'ancienne sauvegarde.
