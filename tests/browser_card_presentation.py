@@ -8,21 +8,21 @@ async def contained(page,panel):
     box=await panel.bounding_box();vp=page.viewport_size
     assert box['x']>=11 and box['y']>=11 and box['x']+box['width']<=vp['width']-11 and box['y']+box['height']<=vp['height']-11,box
 
-async def check_rarity_contour(container):
-    checks=await container.locator('.generated-face').evaluate_all("""faces=>faces.map(face=>{
+async def check_rarity_contour(container, width='3px'):
+    checks=await container.locator('.generated-face').evaluate_all("""(faces,width)=>faces.map(face=>{
         const style=getComputedStyle(face);
         const image=face.querySelector('.generated-card-image');
         const frame=face.getBoundingClientRect(),art=image.getBoundingClientRect();
         const parent=face.closest('.unit-card.generated-template');
         return {
-            thinBorder:['Top','Right','Bottom','Left'].every(side=>style['border'+side+'Width']==='3px'),
+            thinBorder:['Top','Right','Bottom','Left'].every(side=>style['border'+side+'Width']===width),
             solid:style.borderTopStyle==='solid',
             imageInside:art.top>frame.top&&art.right<frame.right&&art.bottom<frame.bottom&&art.left>frame.left,
             imageFits:getComputedStyle(image).objectFit==='contain',
             noOverlay:getComputedStyle(face,'::after').content==='none',
             noSecondBorder:!parent||getComputedStyle(parent).borderTopWidth==='0px'
         };
-    })""")
+    })""",width)
     assert checks and all(all(check.values()) for check in checks),checks
 
 async def run(browser,label,viewport):
@@ -123,7 +123,7 @@ async def run(browser,label,viewport):
     }""")
     ally=page.locator('.board-card[data-side="p"]');enemy=page.locator('.board-card[data-side="e"]')
     for card,rarity,expected in [(ally,'éveillée','toutes les lignes'),(enemy,'divine','+3 ATQ')]:
-        await check_rarity_contour(card)
+        await check_rarity_contour(card,'2px')
         await inspect(card);assert await card.get_attribute('data-rarity')==rarity
         assert await card.locator('xpath=..').get_attribute('data-rarity')==rarity
         assert expected in await panel.inner_text();await contained(page,panel)
