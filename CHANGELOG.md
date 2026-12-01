@@ -1,5 +1,9 @@
 # Journal des changements
 
+## En préparation — contours de rareté plus visibles
+
+- Le filet intérieur des cartes dessinées passe de 4 à 5 pixels dans la main, le deck, les tirages de paquets, le plateau et les autres vues.
+
 ## Visuels des épreuves de la Tour — 30 novembre 2026
 
 - Les seize étages ordinaires affichent sur le socle adverse le visuel de leur faction, avec la respiration déjà utilisée par les Gardiens du Sceau.
