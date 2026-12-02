@@ -159,7 +159,15 @@ async def run_sylve_legendary(browser,label,viewport,url=None,scenario='sylve'):
     await page.keyboard.press('Escape')
     await click(page.locator('.combat-menu-link'));frozen=await saved(BATTLE)
     assert any(u and u.get(cfg['effect']) for row in frozen['board'] for u in row)
-    await page.reload();await page.locator('.combat-screen').wait_for();assert await saved(BATTLE)==frozen
+    # Avec le mouvement réduit, la reprise planifie l’IA à zéro milliseconde.
+    # Utiliser le délai normal pendant le rechargement pour lire le combat
+    # restauré avant que l’horloge de test fasse avancer le tour adverse.
+    await page.emulate_media(reduced_motion='no-preference')
+    await page.evaluate("localStorage.setItem('couronnes_arcanes_animations_v13', 'on')")
+    await page.reload()
+    await page.locator('.combat-screen').wait_for()
+    assert await saved(BATTLE)==frozen
+    await page.emulate_media(reduced_motion='reduce')
     if scenario=='ether-seer':
         hp=target['hp']
         await page.clock.run_for(1000)
