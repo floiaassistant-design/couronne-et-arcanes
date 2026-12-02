@@ -105,8 +105,8 @@ sur l’arbre contrôlé `3a8ba8261a11a54ff03e3124c140617e34c5939d`.
 
 La [portée du Feu follet](ETHER_PORTEE_FEU_FOLLET.md) est intégrée par la PR 94
 au commit `21e471cb9d1bc45a1e1d2abf4b7be3459e730bdf`. Les six raretés tirent
-à trois cases. Le Feu follet touche le premier ennemi à portée sur sa ligne,
-et une unité alliée fait écran.
+à trois cases. La décision du 1er décembre ouvre le tir par-dessus les alliés.
+Le premier ennemi à portée sur sa ligne reçoit le tir.
 
 - Aube : 51 versions, dont 41 évolutions obtenables.
 - Sylve : 59 versions, dont 48 évolutions jusqu’à Éveillée.

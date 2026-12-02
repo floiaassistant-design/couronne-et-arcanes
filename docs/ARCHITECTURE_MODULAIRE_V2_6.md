@@ -21,7 +21,7 @@ des empreintes et du reçu du lot de chaque image.
 
 ## Portée du Feu follet
 
-Le registre Éther déclare la géométrie et le tir sans traversée au rang natif, puis les transmet aux autres rangs. `unit-targets.js` fournit le contrôle de ligne au combat, à la qualification de la Garde et aux estimations de l’IA. La fiche lit la même définition. [Contrat](ETHER_PORTEE_FEU_FOLLET.md).
+Le registre Éther déclare la portée et le tir par-dessus les alliés au rang natif, puis les transmet aux autres rangs. `unit-targets.js` applique la même règle de ligne au combat, à la qualification de la Garde et aux estimations de l’IA. La fiche lit la même définition. [Contrat](ETHER_PORTEE_FEU_FOLLET.md).
 
 ## Éther — dernières Éveillées
 

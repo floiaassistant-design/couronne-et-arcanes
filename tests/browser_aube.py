@@ -101,7 +101,7 @@ async def run(browser,label,viewport,faction='aube'):
         await exact_preview(popup,card_id)
         if card_id=="spark":
             details=await popup.inner_text()
-            assert "Portée 3" in details and "alliée fait écran" in details
+            assert "Portée 3" in details and "par-dessus ses alliés" in details
         await page.keyboard.press('Escape')
         assert await popup.is_hidden(),card_id
     assert await page.evaluate('JSON.stringify(profile)')==before
