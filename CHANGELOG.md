@@ -3,7 +3,8 @@
 ## Interface d’Astravelle — 2 décembre 2026
 
 - Citadelle interactive, décors bord à bord et barre illustrée reliés aux écrans et au profil du jeu.
-- Décors dédiés pour l’Académie et la Tour, cadre commun pour les autres vues et raccourci plein écran en combat.
+- Panoramas dédiés pour la Campagne, le deck, la Tour, les Donjons, le Sanctuaire, l’Alchimie, l’Atelier, le Laboratoire et le Guide. Les décors de la Collection et de l’arène sont conservés.
+- La Forge ouvre les équipements et le bouton Plein écran reste accessible en combat.
 
 
 ## Contours de rareté plus visibles — 1er décembre 2026

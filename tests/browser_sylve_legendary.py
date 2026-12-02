@@ -41,7 +41,7 @@ async def run_sylve_legendary(browser,label,viewport,url=None,scenario='sylve'):
     await nav('alchemy');tile=page.locator(f'[data-fusion-id="{target_key}"]')
     assert await tile.locator('button').is_disabled() and 'Colosse des Fourneaux' in await tile.inner_text()
     unlocked=copy.deepcopy(profile_before);unlocked['completed'].append('06')
-    await nav('guide');await page.locator('#import-file').set_input_files({'name':'boss06.json','mimeType':'application/json','buffer':json.dumps(unlocked).encode()});await page.locator('#view .hero-copy').wait_for()
+    await nav('guide');await page.locator('#import-file').set_input_files({'name':'boss06.json','mimeType':'application/json','buffer':json.dumps(unlocked).encode()});await page.locator('#view #citadel-title').wait_for()
     await nav('alchemy');assert await tile.locator('button').is_disabled() and '1 dans le deck' in await tile.inner_text()
     await nav('deck');await click(page.locator(f'[data-deck-zone="current"] [data-deck-card="{source}"] [data-action="deck-remove"]'))
     await nav('alchemy');baseline=await saved();assert await tile.locator('button').is_enabled()
@@ -84,7 +84,7 @@ async def run_sylve_legendary(browser,label,viewport,url=None,scenario='sylve'):
     await nav('guide')
     async with page.expect_download() as info:await click(page.locator('[data-action="export-save"]'))
     exported=json.loads(Path(await (await info.value).path()).read_text());assert exported==profile
-    await page.locator('#import-file').set_input_files({'name':'sylve-legend.json','mimeType':'application/json','buffer':json.dumps(exported).encode()});await page.locator('#view .hero-copy').wait_for();assert await saved()==profile
+    await page.locator('#import-file').set_input_files({'name':'sylve-legend.json','mimeType':'application/json','buffer':json.dumps(exported).encode()});await page.locator('#view #citadel-title').wait_for();assert await saved()==profile
     if cfg.get('prepared'):
         fixture=json.loads(subprocess.check_output(['node',f'tests/fixtures/{cfg.get("fixture","foreur")}-battle.mjs',json.dumps(profile),card_id],cwd=ROOT))
         plan=fixture['plan']

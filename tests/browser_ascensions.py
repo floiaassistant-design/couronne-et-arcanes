@@ -160,7 +160,7 @@ async def run_ascension_cases(browser,part,url,*,make_case,click,select,replay,s
         async with page.expect_download() as info:await click(page.locator('[data-action="export-save"]'),touch)
         exported=json.loads(Path(await (await info.value).path()).read_text());assert exported==final
         await page.locator('#import-file').set_input_files({'name':'ascension.json','mimeType':'application/json','buffer':json.dumps(exported).encode()})
-        await page.locator('#view .hero-copy').wait_for();assert await stored(page)==final
+        await page.locator('#view #citadel-title').wait_for();assert await stored(page)==final
         seed=int(subprocess.check_output(['node','--input-type=module','-e',"import {createBattle} from './src/engine.js';import {CAMPAIGN} from './src/data.js';const p=JSON.parse(process.argv[1]);for(let s=1;s<=1000;s++){if(createBattle(p,CAMPAIGN[0],s).heroes.p.hand.some(c=>c.id===process.argv[3]&&c.rarity===process.argv[2])){console.log(s);break}}",json.dumps(final),s['trial']['to'],card_id],cwd=ROOT))
         await page.evaluate('(seed)=>{Date.now=()=>seed}',seed)
         await click(page.locator('#nav [data-page="campaign"]'),touch)

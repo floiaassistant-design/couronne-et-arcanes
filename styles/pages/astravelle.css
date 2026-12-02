@@ -6,11 +6,32 @@
   --astravelle-paper: #fff0cc;
   --astravelle-room: var(--astravelle-citadelle);
 }
-body[data-game-screen="deck"], body[data-game-screen="forge"], body[data-game-screen="alchemy"], body[data-game-screen="developer"], body[data-game-screen="guide"] {
+body[data-game-screen="deck"] {
   --astravelle-room: var(--astravelle-academie);
 }
-body[data-game-screen="tower"], body[data-game-screen="trials"], body[data-game-screen="dungeons"] {
+body[data-game-screen="tower"] {
   --astravelle-room: var(--astravelle-tour);
+}
+body[data-game-screen="dungeons"] {
+  --astravelle-room: var(--astravelle-donjons);
+}
+body[data-game-screen="trials"] {
+  --astravelle-room: var(--astravelle-sanctuaire);
+}
+body[data-game-screen="alchemy"] {
+  --astravelle-room: var(--astravelle-alchimie);
+}
+body[data-game-screen="campaign"] {
+  --astravelle-room: var(--astravelle-campagne);
+}
+body[data-game-screen="forge"] {
+  --astravelle-room: var(--astravelle-atelier);
+}
+body[data-game-screen="developer"] {
+  --astravelle-room: var(--astravelle-salle-essais);
+}
+body[data-game-screen="guide"] {
+  --astravelle-room: var(--astravelle-archives);
 }
 body[data-game-screen]:not([data-game-screen="home"], [data-game-screen="battle"], [data-game-screen="collection"]) {
   background: linear-gradient(180deg, #0d102e30, #0b0f27cc 84%), var(--astravelle-room) center / cover fixed, #101331;
@@ -46,7 +67,7 @@ body[data-game-screen="home"] #view > :not(.citadel-scene) {
   width: min(1120px, calc(100% - 30px)); margin-inline: auto;
 }
 body[data-game-screen="home"] { background: linear-gradient(#0d1226,#111533); }
-body[data-game-screen] :is(#atelier-heros,#atelier-batiments,#atelier-marchand,#guide-sauvegarde) {
+body[data-game-screen] :is(#atelier-heros,#atelier-forge,#atelier-marchand,#guide-sauvegarde) {
   scroll-margin-top: calc(var(--astravelle-top) + var(--astravelle-nav) + 14px);
 }
 body[data-game-screen] .brand { gap: 7px; }

@@ -200,7 +200,7 @@ export function createPages(getState, { btn, cardUI, esc, num, heroProgress }) {
     const own = Object.values(CARDS).filter((c) => totalOwnedCopies(profile,c.id)>0 && c.type === 'unité');
     return `<div class="kicker">AMÉLIORATIONS · ARTISANAT · HÉROS</div><h1 class="page-title">L’Atelier des Couronnes</h1><p class="page-sub">Développez la cité, renforcez vos cartes et choisissez la spécialité de votre héros. Chaque amélioration est conservée dans votre sauvegarde.</p>
  <section class="spaced"><div class="section-caption">PROGRESSION DU HÉROS</div><h2 class="section-title">Niveau ${heroLevel(profile)} / ${HERO_MAX_LEVEL}</h2><p class="page-sub">Expérience : ${profile.heroXp} XP. ${heroLevel(profile) === HERO_MAX_LEVEL ? 'Niveau maximum atteint.' : `Prochain niveau dans ${heroProgress(profile).needed - heroProgress(profile).shown} XP.`} Bouclier de départ : +${heroShieldBonus(profile)} aux niveaux 5 et 9. Les cartes deviennent maîtresses en étant jouées : les unités obtiennent au maximum +1 PV au rang 3 ; les sorts gagnent des insignes sans bonus de dégâts.</p><div class="progressbar"><span style="width:${heroLevel(profile) === HERO_MAX_LEVEL ? 100 : Math.min(100, heroProgress(profile).percent)}%"></span></div></section>
- <section class="spaced" id="atelier-batiments" tabindex="-1"><div class="section-caption">Les trois édifices</div><h2 class="section-title" style="margin-top:8px">Améliorer votre bastion</h2><div class="forge-grid">${Object.entries(
+ <section class="spaced"><div class="section-caption">Les trois édifices</div><h2 class="section-title" style="margin-top:8px">Améliorer votre bastion</h2><div class="forge-grid">${Object.entries(
    BUILDINGS
  )
    .map(([id, b]) => {
@@ -237,7 +237,7 @@ export function createPages(getState, { btn, cardUI, esc, num, heroProgress }) {
        .join('')}</div></div>`;
    })
    .join('')}</div></section>
- <section class="spaced"><div class="section-caption">ÉQUIPEMENT DU SOUVERAIN</div><h2 class="section-title" style="margin-top:8px">Forge et équipements</h2><p class="page-sub">Fabriquez vos pièces avec les ressources gagnées en jouant. Une seule pièce équipée par emplacement : arme, armure et relique.</p><div class="forge-grid">${Object.entries(
+ <section class="spaced" id="atelier-forge" tabindex="-1"><div class="section-caption">ÉQUIPEMENT DU SOUVERAIN</div><h2 class="section-title" style="margin-top:8px">Forge et équipements</h2><p class="page-sub">Fabriquez vos pièces avec les ressources gagnées en jouant. Une seule pièce équipée par emplacement : arme, armure et relique.</p><div class="forge-grid">${Object.entries(
    EQUIPMENT
  )
    .map(([key, item]) => {

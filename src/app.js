@@ -302,7 +302,7 @@ case 'lab-open':openDeveloper();break;
  case 'home':navigate('home');break;
  case 'nav':{
   navigate(page);
-  if(section&&screen===page&&['atelier-heros','atelier-batiments','atelier-marchand','guide-sauvegarde'].includes(section)){
+  if(section&&screen===page&&['atelier-heros','atelier-forge','atelier-marchand','guide-sauvegarde'].includes(section)){
    const target=$(section);
    target?.focus({preventScroll:true});
    target?.scrollIntoView();

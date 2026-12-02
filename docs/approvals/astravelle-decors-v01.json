@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "approvedOn": "2026-12-02",
+  "approvedBy": "Propriétaire du projet dans la conversation ChatGPT",
+  "instruction": "vasy fini la version compléte",
+  "scope": "Raccordement des trois exports précis de la galerie montrée juste avant cette demande. La revue artistique dans l’atelier reste indépendante.",
+  "reviewedArtifact": "https://github.com/floiaassistant-design/couronne-et-arcanes-art/blob/5d26cbd2af325f6a78bbf7babc876549da7bac84/ui/citadelle/decors-v01/README.md",
+  "sourceRepo": "floiaassistant-design/couronne-et-arcanes-art",
+  "sourceCommit": "5d26cbd2af325f6a78bbf7babc876549da7bac84",
+  "license": "Illustrations originales produites pour Couronnes & Arcanes avec OpenAI ImageGen, utilisables dans ce projet.",
+  "assets": [
+    {
+      "key": "donjons",
+      "sha256": "ac0822ed8c63ed3634bc46fe1fa02489724a163b45841b1381d862a3f7a8107f",
+      "sourceAsset": "ui/citadelle/decors-v01/assets/donjons.webp"
+    },
+    {
+      "key": "sanctuaire",
+      "sha256": "074f75f1261e5819044a7f548a3545bdbe1dc32cc3d651b1ab33c50e37df194f",
+      "sourceAsset": "ui/citadelle/decors-v01/assets/sanctuaire.webp"
+    },
+    {
+      "key": "alchimie",
+      "sha256": "99ad306dab090b595292db6ac5cc83031db32b53d6483f3dbb39c2a56900dad8",
+      "sourceAsset": "ui/citadelle/decors-v01/assets/alchimie.webp"
+    }
+  ]
+}

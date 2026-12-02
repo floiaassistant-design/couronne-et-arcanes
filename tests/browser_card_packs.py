@@ -48,7 +48,7 @@ async def run_card_packs(browser,label,viewport,url=None,scenario='aube'):
     assert await page.locator('[data-action="buy-pack"]').is_enabled()
     await click(page.locator('#nav [data-page="guide"]'))
     await page.locator('#import-file').set_input_files({'name':'boss-termine.json','mimeType':'application/json','buffer':json.dumps(PROFILE).encode()})
-    await page.locator('#view .hero-copy').wait_for();await forge();baseline=await saved()
+    await page.locator('#view #citadel-title').wait_for();await forge();baseline=await saved()
     text=await offer.inner_text()
     for word in ['125 or','60 %','35 %','5 %','tirages indépendants','aucun rang garanti']:assert word in text,word
     assert await offer.locator('.pack-rates li').count()==3
@@ -103,7 +103,7 @@ async def run_card_packs(browser,label,viewport,url=None,scenario='aube'):
     async with page.expect_download() as info:await click(page.locator('[data-action="export-save"]'))
     exported=json.loads(Path(await (await info.value).path()).read_text());assert exported==final
     await page.locator('#import-file').set_input_files({'name':'paquets.json','mimeType':'application/json','buffer':json.dumps(exported).encode()})
-    await page.locator('#view .hero-copy').wait_for();assert await saved()==final
+    await page.locator('#view #citadel-title').wait_for();assert await saved()==final
     seed=int(subprocess.check_output(['node','--input-type=module','-e',"import {createBattle} from './src/engine.js';import {CAMPAIGN} from './src/data.js';const p=JSON.parse(process.argv[1]);for(let s=1;s<=100;s++){if(createBattle(p,CAMPAIGN[0],s).heroes.p.hand.some(c=>c.id===process.argv[2]&&c.rarity==='épique')){console.log(s);break;}}",json.dumps(final),card_id],cwd=ROOT))
     await page.evaluate('(s)=>{Date.now=()=>s}',seed)
     await click(page.locator('#nav [data-page="campaign"]'));await click(page.locator('[data-action="start-mission"][data-id="01"]'))

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "approvedOn": "2026-12-02",
+  "approvedBy": "Propriétaire du projet dans la conversation ChatGPT",
+  "instruction": "Oui, les quatre",
+  "scope": "Ajout au jeu des quatre décors exacts de la Campagne, de l’Atelier, du Laboratoire et du Guide présentés dans cette galerie.",
+  "reviewedArtifact": "https://github.com/floiaassistant-design/couronne-et-arcanes-art/blob/dbd224714e15d5377ab68463d104ebe650f6d422/ui/citadelle/decors-v01/README.md",
+  "sourceRepo": "floiaassistant-design/couronne-et-arcanes-art",
+  "sourceCommit": "dbd224714e15d5377ab68463d104ebe650f6d422",
+  "license": "Illustrations originales produites pour Couronnes & Arcanes avec OpenAI ImageGen, utilisables dans ce projet.",
+  "assets": [
+    {
+      "key": "campagne",
+      "sha256": "2a804e78ad70480561f17eecaa975457ad5c04a8b2cf92d7b356904e0d52a21b",
+      "sourceAsset": "ui/citadelle/decors-v01/assets/campagne.webp"
+    },
+    {
+      "key": "atelier",
+      "sha256": "380f850f8e2d51abd576ed4ab055af2b89259cc9b007dfb18d05e8a109642a3f",
+      "sourceAsset": "ui/citadelle/decors-v01/assets/atelier.webp"
+    },
+    {
+      "key": "salle-essais",
+      "sha256": "71ea124f939d530fa98338c02a057a60b78779f0b34bbd3e3a14b6d0b9c23f1d",
+      "sourceAsset": "ui/citadelle/decors-v01/assets/salle-essais.webp"
+    },
+    {
+      "key": "archives",
+      "sha256": "c4c2ef0e5bc9fd747c00c7d60ae2578c79fbb941c438f547d42afbf9f6903abd",
+      "sourceAsset": "ui/citadelle/decors-v01/assets/archives.webp"
+    }
+  ]
+}

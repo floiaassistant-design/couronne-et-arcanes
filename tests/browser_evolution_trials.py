@@ -146,7 +146,7 @@ async def earned_flow(browser,scenario,label,viewport,*,full=False,touch=False,u
     await page.locator('#import-file').set_input_files({'name':'invalide.json','mimeType':'application/json','buffer':json.dumps(invalid).encode()})
     assert await stored(page)==changed
     await page.locator('#import-file').set_input_files({'name':'profil.json','mimeType':'application/json','buffer':json.dumps(exported).encode()})
-    await page.locator('#view .hero-copy').wait_for()
+    await page.locator('#view #citadel-title').wait_for()
     assert await stored(page)==changed
     # La carte réellement gagnée, remise dans le deck, est invoquée en campagne.
     await page.evaluate('(seed)=>{Date.now=()=>seed}',scenario['campaignSeed'])

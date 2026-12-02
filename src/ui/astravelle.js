@@ -4,7 +4,7 @@ const places = [
   ['Salle du trône', 'forge', 'atelier-heros', 48.5, 30, 27, 26, 'gold'],
   ['Académie', 'deck', '', 72.7, 34.5, 16.5, 23, 'blue'],
   ['Tour des Couronnes', 'tower', '', 87.6, 44.8, 15, 30, 'gold'],
-  ['Forge', 'forge', 'atelier-batiments', 24.7, 55.8, 22, 19, 'fire'],
+  ['Forge', 'forge', 'atelier-forge', 24.7, 55.8, 22, 19, 'fire'],
   ['Sanctuaire', 'trials', '', 63.1, 55.6, 19, 22, 'violet'],
   ['Marchand', 'forge', 'atelier-marchand', 12.2, 77.3, 20, 21, 'fire'],
   ['Portail des donjons', 'dungeons', '', 32.6, 82.4, 18, 21, 'violet'],

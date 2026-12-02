@@ -6,13 +6,14 @@ GitHub est la source officielle. À chaque reprise, lire [main](https://github.c
 Ce fichier conserve les jalons durables ; les PR portent le dernier commit, les
 preuves et les limites. Une CI ou une fusion ne prouve pas la publication.
 
-## Interface d’Astravelle proposée
+## Interface complète d’Astravelle en revue
 
 La direction du pilote V4 a été validée le 2 décembre 2026. La proposition de
-raccordement applique son cadre commun aux écrans du jeu. Le [contrat
-d’interface](INTERFACE_ASTRAVELLE.md) décrit les accès, la provenance précise et
-le cadrage par écran. Les lieux qui partagent un décor peuvent recevoir leur
-illustration dédiée à mesure que le lot graphique est revu.
+raccordement associe un décor à chaque écran de la navigation du jeu, y
+compris aux sept vues couvertes par le [lot complémentaire](https://github.com/floiaassistant-design/couronne-et-arcanes-art/pull/32).
+Le [contrat d’interface](INTERFACE_ASTRAVELLE.md) décrit les accès, la provenance
+et le cadrage par écran. La version est en revue dans la
+[PR du jeu](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/112).
 
 
 ## Héros de la Couronne

@@ -13,9 +13,10 @@ comprend 53 unités et 23 sorts illustrés.
 
 Depuis la citadelle illustrée, choisissez un bâtiment ou un lieu dans le menu.
 Le portrait, le niveau, la jauge d’XP et les ressources viennent de votre partie.
-L’Académie ouvre **Mon deck**, la Tour ses vingt étages et le Marchand les paquets
-dans l’Atelier. Les raccourcis donnent accès à la reprise d’un combat, au guide,
-aux sauvegardes, aux animations et au laboratoire. **Plein écran** est disponible
+L’Académie ouvre **Mon deck**, la Tour ses vingt étages, la Forge les équipements
+et le Marchand les paquets. La Campagne, les Donjons, le Sanctuaire et l’Alchimie
+ont chacun leur décor. Les raccourcis donnent accès à la reprise d’un combat, au
+guide, aux sauvegardes, aux animations et au laboratoire. **Plein écran** est disponible
 depuis les lieux et le combat. [Interface d’Astravelle](docs/INTERFACE_ASTRAVELLE.md)
 
 
