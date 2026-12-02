@@ -2,7 +2,7 @@
 name: Générer JOUER pour Astravelle
 on:
   pull_request:
-    types: [synchronize]
+    types: [synchronize, ready_for_review]
 permissions:
   contents: read
 jobs:
