@@ -4241,6 +4241,7 @@ body.card-combat-mode [data-card-layout=true] .combat-stage{overflow:clip;overfl
   --astravelle-ink: #0f1231;
   --astravelle-paper: #fff0cc;
   --astravelle-room: var(--astravelle-citadelle);
+  --astravelle-reading-shade: linear-gradient(90deg, #0b0e24eb, #0b0e24ab 43%, #0b0e2414 85%);
 }
 body[data-game-screen="deck"] {
   --astravelle-room: var(--astravelle-academie);
@@ -4270,10 +4271,9 @@ body[data-game-screen="guide"] {
   --astravelle-room: var(--astravelle-archives);
 }
 body[data-game-screen]:not([data-game-screen="home"], [data-game-screen="battle"], [data-game-screen="collection"]) {
-  background: linear-gradient(180deg, #0d102e30, #0b0f27cc 84%), var(--astravelle-room) center / cover fixed, #101331;
-}
-body[data-game-screen="deck"] {
-  background-position: center, center center;
+  background: var(--astravelle-reading-shade),
+    linear-gradient(180deg, #0d102e30, #0b0f27cc 84%),
+    var(--astravelle-room) center / cover fixed, #101331;
 }
 body[data-game-screen]:not([data-game-screen="battle"]) .topbar {
   position: fixed; z-index: 11; inset: 0 0 auto; max-width: none; margin: 0; gap: 7px;
@@ -4425,6 +4425,7 @@ body[data-game-screen] .combat-menu-link { background: #191638; border-color: #b
   .astravelle-counter { min-height: 34px; }
 }
 @media (max-width: 740px) {
+  :root { --astravelle-reading-shade: linear-gradient(#0b0e24b8, #0b0e2466); }
   body[data-game-screen]:not([data-game-screen="battle"]) .main-nav { justify-content: start; }
   body[data-game-screen]:not([data-game-screen="battle"]) .main-nav .nav-btn { padding: 8px 9px; }
   body[data-game-screen]:not([data-game-screen="battle"]) .topbar { padding-inline: 5px; }
