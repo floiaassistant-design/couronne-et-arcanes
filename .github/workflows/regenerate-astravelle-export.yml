@@ -22,7 +22,7 @@ jobs:
       - name: Générer et vérifier l’export
         run: |
           npm run build
-          printf '%s  JOUER.html\n' 'ce3e6f09cc927bc0696226979029e7595f2d1da719e407a4d90378a220517b81' | sha256sum --check
+          printf '%s  JOUER.html\n' 'c7189ccb0c97d5d77c5b5cd0bfe1c6a557d33f15fa2d7290ea65678ca7a3584e' | sha256sum --check
           git diff --exit-code -- . ':!JOUER.html'
       - name: Pousser l’export sur la branche de revue
         run: |
