@@ -13,7 +13,7 @@ const places = [
 ];
 
 function navigation(page, section = '') {
-  return `data-action="nav" data-page="${page}"${section ? ` data-section="${section}"` : ''}`;
+  return `data-action="nav" data-destination="${page}"${section ? ` data-section="${section}"` : ''}`;
 }
 
 export function citadelScene(startButton) {

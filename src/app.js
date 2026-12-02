@@ -267,7 +267,7 @@ function navigate(page){
  cancelEnemyTimer();screen=page;selectedCard=-1;render();if(page==='battle')scheduleEnemyStep();window.scrollTo(0,0);
 }
 function switchToSavedAdventure(){cancelEnemyTimer();stopBattleFx();deferredBattleModal='';hideModal();const state=inspectStoredProfile();profileLoadError=state.error;profile=state.profile??freshProfile();battle=profileLoadError?null:restoreBattle();screen=battle?'battle':'home';selectedCard=-1;render();if(!profileLoadError)notifyBattleUpdate();window.scrollTo(0,0);}
-function act(action,dataset){const {id,index,lane,col,page,section}=dataset;
+function act(action,dataset){const {id,index,lane,col,page=dataset.destination,section}=dataset;
  if(profileLoadError&&!['import-save','export-unreadable-save'].includes(action))return;
  // Toute clôture non sauvée doit rester récupérable, quel que soit le mode.
  if(!developer&&battle&&battle.status!=='active'&&!battle.rewardGiven&&

@@ -124,6 +124,9 @@ body[data-game-screen] .resource-bar { display: flex; align-items: center; gap: 
   position: absolute; bottom: max(14px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
   display: grid; justify-items: center; gap: 4px;
 }
+@media (min-width: 900px) {
+  .citadel-caption { grid-auto-flow: column; align-items: center; gap: 12px; }
+}
 .citadel-caption h1 { font-size: clamp(20px, 2.85vw, 40px); font-weight: normal; }
 .citadel-copy .button-row { margin-top: 8px; }
 

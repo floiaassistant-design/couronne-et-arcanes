@@ -2,7 +2,7 @@
 name: Générer JOUER pour Astravelle
 on:
   pull_request:
-    types: [opened]
+    types: [synchronize]
 permissions:
   contents: read
 jobs:
@@ -22,7 +22,7 @@ jobs:
       - name: Générer et vérifier l’export
         run: |
           npm run build
-          printf '%s  JOUER.html\n' '081137e08337714df06d130a5921875c45c0aa6d983ea15c94b36cb764276619' | sha256sum --check
+          printf '%s  JOUER.html\n' 'd9f250a88c7177f1df42cce4d7d6ee18796242f197f89644609eea5acfda6150' | sha256sum --check
           git diff --exit-code -- . ':!JOUER.html'
       - name: Pousser l’export sur la branche de revue
         run: |
