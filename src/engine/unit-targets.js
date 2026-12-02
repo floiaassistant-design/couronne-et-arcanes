@@ -2,13 +2,14 @@
 import {lastCell} from './board.js';
 import {versionUnitAbilities} from '../cards/definitions.js';
 
-// Les tirs qui l’exigent s’arrêtent à la première unité vivante interposée.
+// Certaines unités exigent une ligne de tir dégagée et peuvent survoler leurs alliés.
 export function hasClearAttackLine(b,lane,from,to,unit,ignored){
- if(!versionUnitAbilities(unit)?.ranged?.clearLine)return true;
+ const ranged=versionUnitAbilities(unit)?.ranged;
+ if(!ranged?.clearLine)return true;
  const row=b.board[lane];
  for(let col=Math.min(from,to)+1;col<Math.max(from,to);col++){
   const blocker=row[col];
-  if(blocker?.hp>0&&blocker!==ignored)return false;
+  if(blocker?.hp>0&&blocker!==ignored&&(!ranged.overAllies||blocker.side!==unit.side))return false;
  }
  return true;
 }

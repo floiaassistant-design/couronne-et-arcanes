@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {Script} from 'node:vm';
 import {endPlayerTurn,finishEnemyTurn,freshProfile,fuseEvolutionCopies,modifyDeck} from '../src/engine.js';
-import {resolveUnitDefinition} from '../src/cards/definitions.js';
+import {resolveUnitDefinition,unitVersions} from '../src/cards/definitions.js';
 import {hit,resolveRetaliation} from '../src/engine/battle-defense.js';
 import {applySilence,placeTrap,teleportUnit} from '../src/engine/battle-control.js';
 import {placeStillOmen,noteOmenMovement,resolveStillOmens} from '../src/engine/unit-omens.js';
@@ -29,20 +29,34 @@ const attack=c=>(c.u.side==='p'?endPlayerTurn:finishEnemyTurn)(c.b);
 const cycle=b=>{if(b.phase==='player')endPlayerTurn(b);if(b.status==='active')finishEnemyTurn(b);};
 const outcome={performed:true,damaged:true,suppressed:false};
 
-test('Feu follet : portée 3 à tous les rangs ; cible proche et ligne conservées aux deux camps/deux géométries',()=>{
+test('Feu follet : portée 3 et tir par-dessus les alliés à tous les rangs dans les deux camps',()=>{
  assert.equal(resolveUnitDefinition('spark').geometry.range,3);
- for(const rank of ['rare','épique','légendaire'])assert.equal(resolveUnitDefinition('spark',rank).geometry.range,3);
+ const versions=unitVersions('spark');assert.equal(versions.length,6);
+ for(const {rarity,geometry} of versions)for(const side of ['p','e']){
+  assert.equal(geometry.range,3);
+  const c=contact('spark',side),row=c.b.board[0];
+  row[c.col]=c.u=unit('spark',side,{rarity});
+  for(const step of [1,2])row[c.col+step*c.dir]=unit('militia',side,{stun:99});
+  row[c.col+3*c.dir]=c.target;
+  assert(attack(c).ok);
+  assert.equal(c.target.hp,40-c.u.atk);
+  assert(c.b.vfx.some(e=>e.type==='attack'&&e.from===c.col&&e.to===c.col+3*c.dir));
+ }
+});
+
+test('Feu follet : premier ennemi, même ligne et portée dans les deux géométries',()=>{
  for(const side of ['p','e'])for(const legacy of [false,true]){
   const c=contact('spark',side,legacy);c.b.board[0][c.col+c.dir]=null;c.b.board[0][c.col+3*c.dir]=c.target;
   const other=unit('militia',c.target.side,{hp:40,maxhp:40,stun:99});c.b.board[1][c.col+c.dir]=other;
   attack(c);assert.equal(c.target.hp,37);assert.equal(other.hp,40);assert.equal(c.b.board[0][c.col-c.dir],c.u);
   assert.equal(c.b.vfx.filter(e=>e.type==='attack'&&!e.riposte).length,1);
   const near=contact('spark',side,legacy),far=unit('militia',near.target.side,{hp:40,maxhp:40,stun:99});
+  const row=near.b.board[0];row[near.col+near.dir]=unit('militia',side,{stun:99});row[near.col+2*near.dir]=near.target;
   near.b.board[0][near.col+3*near.dir]=far;attack(near);assert.equal(near.target.hp,37);assert.equal(far.hp,40);
  }
 });
 
-test('Feu follet Commun : attaque à trois cases, écran allié et Garde réelle, deux camps',()=>{
+test('Feu follet Commun : attaque à trois cases et Garde de couronne avec ou sans allié',()=>{
  const setup=(side,legacy)=>{
   const c=contact('spark',side,legacy),row=c.b.board[0];
   row.fill(null);c.u=unit('spark',side);row[c.col]=c.u;
@@ -54,26 +68,24 @@ test('Feu follet Commun : attaque à trois cases, écran allié et Garde réelle
   assert.equal(target.hp,38);assert.equal(row[col],c.u);
   assert(b.vfx.some(e=>e.type==='attack'&&e.from===col&&e.to===col+3*dir));
   for(const offset of [1,2]){
-   const blocked=setup(side,legacy);
-   blocked.row[col+offset*dir]=unit('militia',side,{stun:99});blocked.row[col+3*dir]=blocked.target;
-   assert(attack(blocked).ok);assert.equal(blocked.target.hp,40);
+   const screened=setup(side,legacy);
+   screened.row[col+offset*dir]=unit('militia',side,{stun:99});screened.row[col+3*dir]=screened.target;
+   assert(attack(screened).ok);assert.equal(screened.target.hp,38);
   }
-  for(const defense of ['aucune','garde','écran']){
+  for(const defense of ['aucune','allié','garde','garde et allié']){
    const crown=setup(side,legacy),enemy=crown.target.side;
+   const guarded=defense.includes('garde');
    const nearCrown=side==='p'?crown.last-2:3;
    crown.row.fill(null);crown.row[nearCrown]=crown.u;
-   if(defense!=='aucune'){
-    const guardian=unit('sentinel',enemy,{rarity:'légendaire',stun:99});
-    crown.row[nearCrown+dir]=guardian;
-    if(defense==='écran')crown.row[nearCrown+2*dir]=unit('militia',side,{stun:99});
-   }
+   if(guarded)crown.row[nearCrown+2*dir]=unit('sentinel',enemy,{rarity:'légendaire',stun:99});
+   if(defense.includes('allié'))crown.row[nearCrown+dir]=unit('militia',side,{stun:99});
    assert(attack(crown).ok);
-   assert.equal(crown.b.heroes[enemy].hp,defense==='aucune'?98:100);
-   assert.equal(crown.u.prismPenalty?.amount,defense==='garde'?1:undefined);
+   assert.equal(crown.b.heroes[enemy].hp,guarded?100:98);
+   assert.equal(crown.u.prismPenalty?.amount,guarded?1:undefined);
   }
  }
  const model=cardPresentation('spark');
- assert.match(model.card.description,/Portée 3/);assert(model.details.some(line=>line.includes('alliée fait écran')));
+ assert.match(model.card.description,/Portée 3/);assert(model.details.some(line=>line.includes('par-dessus ses alliés')));
  assert.equal(resolveUnitDefinition('archer').geometry.range,2);
 });
 

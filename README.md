@@ -23,8 +23,8 @@ sont communs aux deux variantes, et le choix est conservé à la reprise.
 
 Un filet fin autour des cartes dessinées indique leur rareté dans toutes les vues.
 
-- Le Feu follet tire jusqu’à trois cases à ses six raretés. Il vise le premier
-  ennemi à portée sur sa ligne et une unité alliée interposée bloque le tir.
+- À ses six raretés, le Feu follet tire jusqu’à trois cases par-dessus ses alliés.
+  Il vise le premier ennemi à portée sur sa ligne.
   [Portée du Feu follet](docs/ETHER_PORTEE_FEU_FOLLET.md).
 
 - L’Impact de zone peut toucher l’unité ennemie immédiatement derrière la cible

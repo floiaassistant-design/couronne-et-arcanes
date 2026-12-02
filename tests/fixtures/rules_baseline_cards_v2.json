@@ -55,10 +55,10 @@
         "round": 8,
         "playerHp": 26,
         "enemyHp": 18,
-        "playerKills": 8,
+        "playerKills": 10,
         "enemyKills": 4
       },
-      "battleHash": "188244779f312061ac78f6e8ae1f307ee28eea28bc9265f16fb789c625451950",
+      "battleHash": "835de62544d6f4e3d24501a51bf8c4d655c0d102c66b904880781bf788b4727f",
       "profileHash": "9b875c09cb8ba364e31478e9898b91ef88aebae035e8168ebcc7c45b0e97c45a"
     },
     {
@@ -73,7 +73,7 @@
         "playerKills": 2,
         "enemyKills": 5
       },
-      "battleHash": "e38c0db0011562d0799756ee0da0f8edda3b8c71fd9ea2e75fe6d5042ce3eb9d",
+      "battleHash": "aa9579699b91af4f3dbcce93f7338c1bb9beceed1e29103ee05fb155f051396c",
       "profileHash": "60ad0b3fff1b536324c284d6088bcecd76c4bd3bf15622707cc34cbe8c4f8dc5"
     },
     {
@@ -84,11 +84,11 @@
         "status": "active",
         "round": 8,
         "playerHp": 26,
-        "enemyHp": 19,
+        "enemyHp": 11,
         "playerKills": 5,
-        "enemyKills": 3
+        "enemyKills": 2
       },
-      "battleHash": "d59c68e27a0372ce3dcd810b8760dea9a625574c7f19d313edc6383f336163db",
+      "battleHash": "0161a9958542c6e7b45c73cb583daf3c8f34d76c8a4967904e05fa8d48f55e58",
       "profileHash": "5c6bca4f24a0b18f29e0bf71ac9270b53871cf0cfdeda6fbaa6023840637798b"
     },
     {
@@ -98,12 +98,12 @@
       "outcome": {
         "status": "active",
         "round": 8,
-        "playerHp": 10,
+        "playerHp": 3,
         "enemyHp": 37,
         "playerKills": 1,
         "enemyKills": 7
       },
-      "battleHash": "ed1a82d1d5c9ea3666b135d13b9b264871bfb716b45acc2b3972ecf44da67958",
+      "battleHash": "57ffe729b5c25b7049726be2708d13f658f87be8b16048335087ae463d2ed4f7",
       "profileHash": "a676c885d023b71b0fd6d5f6fafed5b556327df4bf2544b289413b4a102259e8"
     },
     {
@@ -128,12 +128,12 @@
       "outcome": {
         "status": "active",
         "round": 8,
-        "playerHp": 11,
+        "playerHp": 6,
         "enemyHp": 39,
         "playerKills": 3,
         "enemyKills": 7
       },
-      "battleHash": "8f10e58e9c2ccd718df57d7d749b93e11dda55dd21481b1f8cc5d9f6f660f57d",
+      "battleHash": "629e542d02628f30a92b1a7e6e394fb1da99118400965d7779218f329829809f",
       "profileHash": "e4e5f6530efd6b4c01efb279f418f64c6db147524a3a37d30410decb6e80b612"
     },
     {
@@ -174,11 +174,11 @@
         "status": "active",
         "round": 8,
         "playerHp": 10,
-        "enemyHp": 32,
+        "enemyHp": 30,
         "playerKills": 4,
-        "enemyKills": 8
+        "enemyKills": 7
       },
-      "battleHash": "12f65ec71392e9de859c3d885758966becc9f06913e92338b06363255c8c8e0a",
+      "battleHash": "3ae4fd0026ae8182bb9d0b5b69129ed17a5444dd6b8ff54cf4466e894a6f200c",
       "profileHash": "fd509f258daf538fe64247a57f97add3bc9bc6c6bb746563f07d327dbcedfe25"
     },
     {
@@ -234,11 +234,11 @@
         "status": "active",
         "round": 8,
         "playerHp": 16,
-        "enemyHp": 12,
+        "enemyHp": 6,
         "playerKills": 6,
         "enemyKills": 3
       },
-      "battleHash": "0ae73f355964104841a96b09a1ea7fed088d08c72ccf0f6386046e4fbf6c433e",
+      "battleHash": "24433b77d4564a3c6988ba653e85c5cc3631518b8121c70c34aaf6d55f051d2f",
       "profileHash": "d6e0ec9a06a00bf746558c18456fc898ea7e49e618c2b73bf1c96c448fc60a87"
     },
     {
@@ -279,11 +279,11 @@
         "status": "active",
         "round": 8,
         "playerHp": 26,
-        "enemyHp": 7,
+        "enemyHp": 1,
         "playerKills": 3,
         "enemyKills": 5
       },
-      "battleHash": "282fe0a26750796f66714b2e1ac51aea9a79aa82bf92edfa57dcc4378129038e",
+      "battleHash": "3b27cbb0234ee8fc1f6b2485b1c9601e3ba7e5379b03f4877cf643238103f76f",
       "profileHash": "bc2f5d0e663e1cdbf43a8e411504f45a4591adc69b16ee204cc4930f3262e02d"
     },
     {
@@ -415,10 +415,10 @@
         "round": 8,
         "playerHp": 26,
         "enemyHp": 20,
-        "playerKills": 8,
+        "playerKills": 9,
         "enemyKills": 6
       },
-      "battleHash": "a584589047bc674e52d3b9b0e6c5c364e9b803a8167acbad589b1afbe5edc781",
+      "battleHash": "a9efc1e7addd11951c46e109014cb2dec3a890193c7089f15539fea36cd27275",
       "profileHash": "3ada70bdcc271dbee679f1d645010e32c3a9127778bb8b427420a4ceffaa9f3d"
     },
     {
@@ -428,12 +428,12 @@
       "outcome": {
         "status": "active",
         "round": 8,
-        "playerHp": 26,
+        "playerHp": 10,
         "enemyHp": 37,
         "playerKills": 4,
         "enemyKills": 8
       },
-      "battleHash": "43cbd810c2e6517a01d83d284c0501ada50ae886923a9e815fa3167440bb1557",
+      "battleHash": "951dd7e18bf3f0626a7316e66fca369431c0dc8aad093ef508da6a441710c852",
       "profileHash": "f26185156f4e291b51973cbd5e44aa83d75e11679b625464bb5e64efc53d5aa0"
     },
     {
@@ -445,10 +445,10 @@
         "round": 8,
         "playerHp": 20,
         "enemyHp": 21,
-        "playerKills": 3,
+        "playerKills": 4,
         "enemyKills": 3
       },
-      "battleHash": "43c519c02a690c35db6063677f986ccc5fdef67a4c61ae7f4fece4fb08a38660",
+      "battleHash": "af964eee5ef164fc7b936eb4b69495acc127823740ff721f05d19263abbf9c74",
       "profileHash": "bd89eeef0342886b525fed36ed375d844e72c1e9b96b61550f80c96bc3d9c805"
     },
     {
@@ -501,15 +501,15 @@
       "seed": 43,
       "mission": "08",
       "outcome": {
-        "status": "defeat",
-        "round": 7,
-        "playerHp": 0,
+        "status": "active",
+        "round": 8,
+        "playerHp": 12,
         "enemyHp": 26,
-        "playerKills": 1,
+        "playerKills": 2,
         "enemyKills": 5
       },
-      "battleHash": "6f39da38e0ece94e612bea06559716fe82aef10632b38a11cbd117ac86cf6b23",
-      "profileHash": "091414c7aabca09d793f833afcf43fb1f64b5f56152504adc51d4198663c882e"
+      "battleHash": "35cbcfe1ba50177905d8c68dcfee0e5ca5b1f81072d91435a841130f75966196",
+      "profileHash": "01b439d008e9c0c37a55988d44db0b7f0f09d74fa65b0faa7c1d0ea0dbe9d051"
     },
     {
       "layout": "3x5",
@@ -598,7 +598,7 @@
         "playerKills": 6,
         "enemyKills": 5
       },
-      "battleHash": "4eb4f6aed5d8497a540324bd7ab64a23eda9bc2232d70bea4afa30778491bf11",
+      "battleHash": "97bb108335318d4ff6560dccebffa4e5702937d70d8bff4c0f9aa2c75ffb487a",
       "profileHash": "54a192a3df69e679484d17f63408bf4b0e4eeb69c85216ea77e31e90b059f736"
     },
     {
@@ -658,7 +658,7 @@
         "playerKills": 3,
         "enemyKills": 7
       },
-      "battleHash": "6c634f6b6d3c0fc083fc3433ebc56bfe2677c7cf887aa3e29a3425a5e31186c8",
+      "battleHash": "5500396393c962083f3e25f12bc57f9a1f68d023d3679a51d3de034b575bed09",
       "profileHash": "8d64338642cabfa808e9416f0994bb03993f732500ebddb9cc13328e5d2facbb"
     },
     {
@@ -703,7 +703,7 @@
         "playerKills": 2,
         "enemyKills": 6
       },
-      "battleHash": "309e103183b0751a259e1cdec9b79bbc5c8f563854eb766ce2abf0248ac50917",
+      "battleHash": "7a5167200acbd1574dd6ee1b8c13b1c617f04a61ec00ae17268993516b9ac5cc",
       "profileHash": "145e096ad0db80e6fe2ceacee8dc1e387a246801cde9e6f6439bf843a64fbaef"
     },
     {
@@ -727,14 +727,14 @@
       "mission": "T19",
       "outcome": {
         "status": "defeat",
-        "round": 7,
+        "round": 6,
         "playerHp": 0,
-        "enemyHp": 37,
+        "enemyHp": 35,
         "playerKills": 2,
-        "enemyKills": 5
+        "enemyKills": 4
       },
-      "battleHash": "3dc9abc2ce4e07932ed4ccbbaaba9923fa8b0a5f0d1c7a8b3572fb1ab0352de5",
-      "profileHash": "d2f863255132a482bf25be3417c00d1fe5e841b0a32548a1067e300d25e5206c"
+      "battleHash": "8d31db4d607f5d145fd50c7f0a6b57238c23c7a72f7118597e1c2e40f94aac69",
+      "profileHash": "335d941fd61de75093ffdf1bae3e6276e8066c8b815f809bd9f1fc56d8f806c5"
     },
     {
       "layout": "3x5",
@@ -745,10 +745,10 @@
         "round": 7,
         "playerHp": 0,
         "enemyHp": 42,
-        "playerKills": 1,
+        "playerKills": 2,
         "enemyKills": 7
       },
-      "battleHash": "184ea6ffbed6e2cdf33ac021fd910778df4ca5c560898b7fe941b87887c4044c",
+      "battleHash": "2dcd7e22428403b7568be4ce429824554ce6c2f39e729ccd66b03ff81a2c4f4d",
       "profileHash": "4dc2a48654b7f6fc2ecd687cd081425df0552d390efd8234c707503f39e331a3"
     },
     {
@@ -838,7 +838,7 @@
         "playerKills": 3,
         "enemyKills": 7
       },
-      "battleHash": "7f99f46bf61718c6ad5be76012c6d60fe026ee21d87334b3b0d2add0cfb8b653",
+      "battleHash": "d7a45179f2b17f546a67cfd543eb3125c83c830d808b2db0695e3ffd70b7f591",
       "profileHash": "6d680ce2b62138e89deed2c8daa309c56f8f5cc440cbd9d373e979fe4d2d31a6"
     },
     {
@@ -898,7 +898,7 @@
         "playerKills": 3,
         "enemyKills": 5
       },
-      "battleHash": "2b2a5681965d9b293f5e2e7da5cd1af107bd3390ee8481042f2427db50aba2ad",
+      "battleHash": "e51b71f7fbd40b808012a52b9a9ff80aaa23b1d61b2ea2a82d7f712a7ea9190f",
       "profileHash": "01c6582baf8ca483e89777ac23778dcb8230b9f7d3cb8e4466c3d787b29bcb27"
     },
     {
@@ -955,10 +955,10 @@
         "round": 8,
         "playerHp": 26,
         "enemyHp": 18,
-        "playerKills": 5,
+        "playerKills": 7,
         "enemyKills": 3
       },
-      "battleHash": "6cbbac3359e2a74d7c1239341972159559637a74599b45f42beb9be2a730915b",
+      "battleHash": "1fbb3e732b0de9e59a8c57e8fd0e5414868ae355a8193bc913fbc1c73ffb3ab7",
       "profileHash": "9b875c09cb8ba364e31478e9898b91ef88aebae035e8168ebcc7c45b0e97c45a"
     },
     {
@@ -988,7 +988,7 @@
         "playerKills": 3,
         "enemyKills": 3
       },
-      "battleHash": "751d227f9d9f3b069554e62d768326d901c711a73448af9599882d4f6be9f911",
+      "battleHash": "c401bc25cb7e6d3080f81ada1579fe46585ce3f2751851a123c3b41e463066da",
       "profileHash": "5c6bca4f24a0b18f29e0bf71ac9270b53871cf0cfdeda6fbaa6023840637798b"
     },
     {
@@ -1078,7 +1078,7 @@
         "playerKills": 2,
         "enemyKills": 5
       },
-      "battleHash": "73d1bb5fb384843d6906175ae9be490a9035843cc10a179170afec017a47b4c2",
+      "battleHash": "de827f6918678cf73a42c831e3567cfef655820240d87a0afd008da28cd5d9cf",
       "profileHash": "fd509f258daf538fe64247a57f97add3bc9bc6c6bb746563f07d327dbcedfe25"
     },
     {
@@ -1135,10 +1135,10 @@
         "round": 8,
         "playerHp": 26,
         "enemyHp": 20,
-        "playerKills": 4,
+        "playerKills": 5,
         "enemyKills": 3
       },
-      "battleHash": "81625ed33bcc7391aef7d722cac85da8da2fa0cbfef937efcb728de605d30b8a",
+      "battleHash": "4f5f7e93e1af610e63ef6edf3204b71bfafcfc0d0f2acc8960ce81430650e971",
       "profileHash": "d6e0ec9a06a00bf746558c18456fc898ea7e49e618c2b73bf1c96c448fc60a87"
     },
     {
@@ -1180,10 +1180,10 @@
         "round": 8,
         "playerHp": 26,
         "enemyHp": 16,
-        "playerKills": 3,
+        "playerKills": 4,
         "enemyKills": 3
       },
-      "battleHash": "d0a8a90100da9e40d7f2b50bfe1ac4643a4624791ea4157c168b4a19c14832bc",
+      "battleHash": "2a7b583eead6f212b91ce852ddbc01e19027efb3dc75d0c2f1b9d739336043b1",
       "profileHash": "bc2f5d0e663e1cdbf43a8e411504f45a4591adc69b16ee204cc4930f3262e02d"
     },
     {
@@ -1348,7 +1348,7 @@
         "playerKills": 1,
         "enemyKills": 5
       },
-      "battleHash": "2c061c75255280301cfedd9ff08e99e61ee267b4704e72c5fba0ac4a6b1afbaf",
+      "battleHash": "0a32d400cd3ea06d307633844c4dfd224e7b3c7f4fc9e0d74ed68a611f7c5743",
       "profileHash": "bd89eeef0342886b525fed36ed375d844e72c1e9b96b61550f80c96bc3d9c805"
     },
     {
@@ -1405,10 +1405,10 @@
         "round": 8,
         "playerHp": 26,
         "enemyHp": 26,
-        "playerKills": 1,
+        "playerKills": 2,
         "enemyKills": 5
       },
-      "battleHash": "9ae92b8dc6497889f0de7819019b78504117d0d34f19167f352f9e20849cbd35",
+      "battleHash": "d1f053f25251592c660d0d523b4b7d3e25243a07f3964118f888b5520243148a",
       "profileHash": "01b439d008e9c0c37a55988d44db0b7f0f09d74fa65b0faa7c1d0ea0dbe9d051"
     },
     {
@@ -1468,7 +1468,7 @@
         "playerKills": 0,
         "enemyKills": 3
       },
-      "battleHash": "1439f6ee9b424f931ab05ec6f8248bccfef0b790ef93c7b3cf00c74d8e0970e4",
+      "battleHash": "aedd611c549c3ce4f2cd7a87226895d493038ae900b4ba1d8295b88122d51ac9",
       "profileHash": "02c3964b4e1d6974400f024ff9a98eecc245a30153979fcbc4cc7ea8f47c02f0"
     },
     {
@@ -1498,7 +1498,7 @@
         "playerKills": 5,
         "enemyKills": 2
       },
-      "battleHash": "d0f3164f65abe338607db5bebfdfbb66d34c637eb8b5d6edb86068beec3273ed",
+      "battleHash": "f2ab9bbe83fb633ee2fe250f72dbe16f5118c5b416cd9d0810f7441596daf350",
       "profileHash": "54a192a3df69e679484d17f63408bf4b0e4eeb69c85216ea77e31e90b059f736"
     },
     {
@@ -1558,7 +1558,7 @@
         "playerKills": 0,
         "enemyKills": 3
       },
-      "battleHash": "9853dc9c3820a56a444ff848503f10d267e6c279ca7d71effa5589af3e0046ac",
+      "battleHash": "29ae207ad1722c3bdf1890d847fadc2c04c4d7f923f43dfe1f75df6de7247097",
       "profileHash": "8d64338642cabfa808e9416f0994bb03993f732500ebddb9cc13328e5d2facbb"
     },
     {
@@ -1633,7 +1633,7 @@
         "playerKills": 1,
         "enemyKills": 4
       },
-      "battleHash": "2b6bf25b3f430cdd076cb09a44525fa339cbf21ed38caf98718f3b28936220e0",
+      "battleHash": "c12fd67ec622a6d719412cd87d8a04f877208173017777c84fc6176a5afc03c4",
       "profileHash": "145bb90ae75740e00056a78e5864617a5691f06a8f0a5d3aae7c9091356ca73c"
     },
     {
@@ -1693,7 +1693,7 @@
         "playerKills": 3,
         "enemyKills": 3
       },
-      "battleHash": "458bbcd0ee8a0bd86aa76bb42298766d5737ebc51d86a8841c7b1dbf797fb48a",
+      "battleHash": "c6b85419954e87189d8a7d7dfc7be04676b7154e0347587da9837771b1819c9d",
       "profileHash": "951deb249d97bceecdf00764031fbfbc9258a9bb38018826f7b14ef9bb7cb04b"
     },
     {
