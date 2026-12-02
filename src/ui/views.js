@@ -1,3 +1,4 @@
+import {astravelleResources} from './astravelle.js';
 import { esc } from './markup.js';
 import {cardPresentation,cardPreviewAttributes} from './card-presentation.js';
 import { generatedCardFace } from './generated-card.js';
@@ -42,7 +43,7 @@ export function createViews(getState) {
     };
   }
   function resourceUI() {
-    return `<div class="res-pill">♛ Niv. <b>${heroLevel(profile)}</b></div><div class="res-pill">◈ Or <b>${num(profile.gold)}</b></div><div class="res-pill">✧ Éclats <b>${num(profile.shards)}</b></div><div class="res-pill">✦ Renommée <b>${num(profile.stars)}</b></div>`;
+    return astravelleResources(profile, heroProgress(profile), num);
   }
   function navUI() {
     const pages = [

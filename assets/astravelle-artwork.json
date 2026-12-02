@@ -1,0 +1,318 @@
+{
+  "schemaVersion": 2,
+  "version": "v04",
+  "sourceRepo": "floiaassistant-design/couronne-et-arcanes-art",
+  "assets": [
+    {
+      "key": "citadelle",
+      "target": "assets/astravelle/citadelle.webp",
+      "sourceAsset": "ui/citadelle/pilote-v03/assets/citadelle.webp",
+      "sourceOriginal": "ui/citadelle/pilote-v03/assets/citadelle.png",
+      "sha256": "28b774cc1b59bde42d54f16fea4df6158b821ffb2642427e86411bb0f3b24a47",
+      "bytes": 624056,
+      "width": 1672,
+      "height": 941,
+      "source": "pilote-v04"
+    },
+    {
+      "key": "academie",
+      "target": "assets/astravelle/academie.webp",
+      "sourceAsset": "ui/citadelle/pilote-v03/assets/academie.webp",
+      "sourceOriginal": "ui/citadelle/pilote-v03/assets/academie.png",
+      "sha256": "95076b4b38db12e1230da83bc4b7b64b70a770a34c4e6964b4dbf147b66be7e5",
+      "bytes": 342428,
+      "width": 1672,
+      "height": 941,
+      "source": "pilote-v04"
+    },
+    {
+      "key": "tour",
+      "target": "assets/astravelle/tour.webp",
+      "sourceAsset": "ui/citadelle/pilote-v03/assets/tour.webp",
+      "sourceOriginal": "ui/citadelle/pilote-v03/assets/tour.png",
+      "sha256": "5f09abf9dcad3c3264b26faa6e2e843b73b9f75a981f9e1bc9c7d98d7ed5c362",
+      "bytes": 238074,
+      "width": 1672,
+      "height": 941,
+      "source": "pilote-v04"
+    },
+    {
+      "key": "medaillon",
+      "target": "assets/astravelle/medaillon.webp",
+      "sourceAsset": "ui/citadelle/pilote-v03/assets/ui/medaillon.webp",
+      "sourceOriginal": "ui/citadelle/pilote-v03/assets/ui/planche-cadres.png",
+      "sha256": "bd5247af692a13cef0b8d50ffcdf2b666ab8ccb6b974d28ea818716e4fc38bc3",
+      "bytes": 28740,
+      "width": 250,
+      "height": 256,
+      "source": "pilote-v04"
+    },
+    {
+      "key": "xp",
+      "target": "assets/astravelle/xp.webp",
+      "sourceAsset": "ui/citadelle/pilote-v03/assets/ui/xp.webp",
+      "sourceOriginal": "ui/citadelle/pilote-v03/assets/ui/planche-cadres.png",
+      "sha256": "098ef30e22792f628c21754828a36f50158348a2aaff50c23965b1828ef6f366",
+      "bytes": 9294,
+      "width": 360,
+      "height": 60,
+      "source": "pilote-v04"
+    },
+    {
+      "key": "compteur",
+      "target": "assets/astravelle/compteur.webp",
+      "sourceAsset": "ui/citadelle/pilote-v03/assets/ui/compteur.webp",
+      "sourceOriginal": "ui/citadelle/pilote-v03/assets/ui/planche-cadres.png",
+      "sha256": "1bf509429510e370f5a6a5eff6af85d7c6570d93b5a3f9bf4ef463d2293231e3",
+      "bytes": 23646,
+      "width": 380,
+      "height": 202,
+      "source": "pilote-v04"
+    },
+    {
+      "key": "octogone",
+      "target": "assets/astravelle/octogone.webp",
+      "sourceAsset": "ui/citadelle/pilote-v03/assets/ui/octogone.webp",
+      "sourceOriginal": "ui/citadelle/pilote-v03/assets/ui/planche-cadres.png",
+      "sha256": "9d3c01d7bdeb1d3a2a28f2a301ed60717b5e0d7396f137b5a223ce83cf1239cb",
+      "bytes": 20652,
+      "width": 243,
+      "height": 244,
+      "source": "pilote-v04"
+    },
+    {
+      "key": "enseigne",
+      "target": "assets/astravelle/enseigne.webp",
+      "sourceAsset": "ui/citadelle/pilote-v03/assets/ui/enseigne.webp",
+      "sourceOriginal": "ui/citadelle/pilote-v03/assets/ui/planche-cadres.png",
+      "sha256": "a9c83df4edf0b4e491eac3941b97c1a12e3f5de7794ae1dd245c252961c407b5",
+      "bytes": 24780,
+      "width": 400,
+      "height": 201,
+      "source": "pilote-v04"
+    },
+    {
+      "key": "action",
+      "target": "assets/astravelle/action.webp",
+      "sourceAsset": "ui/citadelle/pilote-v03/assets/ui/action.webp",
+      "sourceOriginal": "ui/citadelle/pilote-v03/assets/ui/planche-cadres.png",
+      "sha256": "93a330073f89fa333d6b49827a2b069dbf947fdeed3c51fe89a4cde5f1c55a88",
+      "bytes": 24076,
+      "width": 380,
+      "height": 192,
+      "source": "pilote-v04"
+    },
+    {
+      "key": "panneau",
+      "target": "assets/astravelle/panneau.webp",
+      "sourceAsset": "ui/citadelle/pilote-v03/assets/ui/panneau.webp",
+      "sourceOriginal": "ui/citadelle/pilote-v03/assets/ui/planche-cadres.png",
+      "sha256": "0b4d478edf5f76ddef3de06b153c07046b4a069a47cd8a5ad0f08b22bbe41563",
+      "bytes": 28568,
+      "width": 370,
+      "height": 355,
+      "source": "pilote-v04"
+    },
+    {
+      "key": "parchemin",
+      "target": "assets/astravelle/parchemin.webp",
+      "sourceAsset": "ui/citadelle/pilote-v03/assets/ui/parchemin.webp",
+      "sourceOriginal": "ui/citadelle/pilote-v03/assets/ui/planche-cadres.png",
+      "sha256": "a1be5289cfb2ea15ba1ee9a5ce0e91a8e9ea91f3b01a0132600962af2ca61a9b",
+      "bytes": 46454,
+      "width": 358,
+      "height": 360,
+      "source": "pilote-v04"
+    },
+    {
+      "key": "or",
+      "target": "assets/astravelle/or.webp",
+      "sourceAsset": "ui/citadelle/pilote-v03/assets/ui/icone-or.webp",
+      "sourceOriginal": "ui/citadelle/pilote-v03/assets/ui/planche-icones.png",
+      "sha256": "7324a16b611b3faddf60b15405cf05be95bdab1004ce4722d9b52d38e877ada1",
+      "bytes": 16236,
+      "width": 200,
+      "height": 165,
+      "source": "pilote-v04"
+    },
+    {
+      "key": "eclats",
+      "target": "assets/astravelle/eclats.webp",
+      "sourceAsset": "ui/citadelle/pilote-v03/assets/ui/icone-eclats.webp",
+      "sourceOriginal": "ui/citadelle/pilote-v03/assets/ui/planche-icones.png",
+      "sha256": "54ad5e0d76ad77e88928f17e6070c1ed57afc27dbe564471b824e817e869659e",
+      "bytes": 10658,
+      "width": 126,
+      "height": 200,
+      "source": "pilote-v04"
+    },
+    {
+      "key": "renommee",
+      "target": "assets/astravelle/renommee.webp",
+      "sourceAsset": "ui/citadelle/pilote-v03/assets/ui/icone-renommee.webp",
+      "sourceOriginal": "ui/citadelle/pilote-v03/assets/ui/planche-icones.png",
+      "sha256": "a1b2251dd6c76c87352bdb0e7b6e518a2e73105fe322cc6fae479a17606a71c2",
+      "bytes": 26152,
+      "width": 200,
+      "height": 181,
+      "source": "pilote-v04"
+    },
+    {
+      "key": "combat",
+      "target": "assets/astravelle/combat.webp",
+      "sourceAsset": "ui/citadelle/pilote-v03/assets/ui/icone-combat.webp",
+      "sourceOriginal": "ui/citadelle/pilote-v03/assets/ui/planche-icones.png",
+      "sha256": "022143612d32310fb21cb1010551489871a02f12afc23e4bcfefe66ff070cbab",
+      "bytes": 16582,
+      "width": 185,
+      "height": 200,
+      "source": "pilote-v04"
+    },
+    {
+      "key": "guide",
+      "target": "assets/astravelle/guide.webp",
+      "sourceAsset": "ui/citadelle/pilote-v03/assets/ui/icone-guide.webp",
+      "sourceOriginal": "ui/citadelle/pilote-v03/assets/ui/planche-icones.png",
+      "sha256": "a3872fd4e05fc417a42ab30a2ddd15afa0081ca0467267872fd2c3d3652a9f02",
+      "bytes": 15078,
+      "width": 200,
+      "height": 141,
+      "source": "pilote-v04"
+    },
+    {
+      "key": "sauvegarde",
+      "target": "assets/astravelle/sauvegarde.webp",
+      "sourceAsset": "ui/citadelle/pilote-v03/assets/ui/icone-sauvegarde.webp",
+      "sourceOriginal": "ui/citadelle/pilote-v03/assets/ui/planche-icones.png",
+      "sha256": "df4b335943961d5bd85019d6c45fe82d380e073dd6417e308b661d5a470b5779",
+      "bytes": 14786,
+      "width": 194,
+      "height": 200,
+      "source": "pilote-v04"
+    },
+    {
+      "key": "reglages",
+      "target": "assets/astravelle/reglages.webp",
+      "sourceAsset": "ui/citadelle/pilote-v03/assets/ui/icone-reglages.webp",
+      "sourceOriginal": "ui/citadelle/pilote-v03/assets/ui/planche-icones.png",
+      "sha256": "2a7d4f3ffa5610a8cd7210002cefab8e2ef06808d38a287cad2be8e0d34222e1",
+      "bytes": 17430,
+      "width": 200,
+      "height": 194,
+      "source": "pilote-v04"
+    },
+    {
+      "key": "laboratoire",
+      "target": "assets/astravelle/laboratoire.webp",
+      "sourceAsset": "ui/citadelle/pilote-v03/assets/ui/icone-laboratoire.webp",
+      "sourceOriginal": "ui/citadelle/pilote-v03/assets/ui/planche-icones.png",
+      "sha256": "55d8820181ac745821b9ed26ab22699023e339d83fd83467c7cf4e07bf17502f",
+      "bytes": 16118,
+      "width": 158,
+      "height": 200,
+      "source": "pilote-v04"
+    },
+    {
+      "key": "couronne",
+      "target": "assets/astravelle/couronne.webp",
+      "sourceAsset": "ui/citadelle/pilote-v03/assets/ui/icone-couronne.webp",
+      "sourceOriginal": "ui/citadelle/pilote-v03/assets/ui/planche-icones.png",
+      "sha256": "03f6cbe90da9ae5090b7e12bccace0d54fc3025dc3d487c72a935d672e9e27a6",
+      "bytes": 18104,
+      "width": 200,
+      "height": 179,
+      "source": "pilote-v04"
+    },
+    {
+      "key": "donjons",
+      "target": "assets/astravelle/donjons.webp",
+      "source": "decors-v01",
+      "sourceAsset": "ui/citadelle/decors-v01/assets/donjons.webp",
+      "sourceOriginal": "ui/citadelle/decors-v01/assets/donjons.png",
+      "sha256": "ac0822ed8c63ed3634bc46fe1fa02489724a163b45841b1381d862a3f7a8107f",
+      "bytes": 262590,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "sanctuaire",
+      "target": "assets/astravelle/sanctuaire.webp",
+      "source": "decors-v01",
+      "sourceAsset": "ui/citadelle/decors-v01/assets/sanctuaire.webp",
+      "sourceOriginal": "ui/citadelle/decors-v01/assets/sanctuaire.png",
+      "sha256": "074f75f1261e5819044a7f548a3545bdbe1dc32cc3d651b1ab33c50e37df194f",
+      "bytes": 303526,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "alchimie",
+      "target": "assets/astravelle/alchimie.webp",
+      "source": "decors-v01",
+      "sourceAsset": "ui/citadelle/decors-v01/assets/alchimie.webp",
+      "sourceOriginal": "ui/citadelle/decors-v01/assets/alchimie.png",
+      "sha256": "99ad306dab090b595292db6ac5cc83031db32b53d6483f3dbb39c2a56900dad8",
+      "bytes": 316778,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "campagne",
+      "target": "assets/astravelle/campagne.webp",
+      "source": "decors-complement",
+      "sourceAsset": "ui/citadelle/decors-v01/assets/campagne.webp",
+      "sourceOriginal": "ui/citadelle/decors-v01/assets/campagne.png",
+      "sha256": "2a804e78ad70480561f17eecaa975457ad5c04a8b2cf92d7b356904e0d52a21b",
+      "bytes": 316762,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "atelier",
+      "target": "assets/astravelle/atelier.webp",
+      "source": "decors-complement",
+      "sourceAsset": "ui/citadelle/decors-v01/assets/atelier.webp",
+      "sourceOriginal": "ui/citadelle/decors-v01/assets/atelier.png",
+      "sha256": "380f850f8e2d51abd576ed4ab055af2b89259cc9b007dfb18d05e8a109642a3f",
+      "bytes": 208284,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "salle-essais",
+      "target": "assets/astravelle/salle-essais.webp",
+      "source": "decors-complement",
+      "sourceAsset": "ui/citadelle/decors-v01/assets/salle-essais.webp",
+      "sourceOriginal": "ui/citadelle/decors-v01/assets/salle-essais.png",
+      "sha256": "71ea124f939d530fa98338c02a057a60b78779f0b34bbd3e3a14b6d0b9c23f1d",
+      "bytes": 189542,
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "archives",
+      "target": "assets/astravelle/archives.webp",
+      "source": "decors-complement",
+      "sourceAsset": "ui/citadelle/decors-v01/assets/archives.webp",
+      "sourceOriginal": "ui/citadelle/decors-v01/assets/archives.png",
+      "sha256": "c4c2ef0e5bc9fd747c00c7d60ae2578c79fbb941c438f547d42afbf9f6903abd",
+      "bytes": 215428,
+      "width": 1672,
+      "height": 941
+    }
+  ],
+  "sources": {
+    "pilote-v04": {
+      "commit": "ffdb02b5e9bb7db688f86a314e9897098b82eb84",
+      "approvalRef": "docs/approvals/astravelle-v04.json"
+    },
+    "decors-v01": {
+      "commit": "5d26cbd2af325f6a78bbf7babc876549da7bac84",
+      "approvalRef": "docs/approvals/astravelle-decors-v01.json"
+    },
+    "decors-complement": {
+      "commit": "dbd224714e15d5377ab68463d104ebe650f6d422",
+      "approvalRef": "docs/approvals/astravelle-decors-complement.json"
+    }
+  }
+}

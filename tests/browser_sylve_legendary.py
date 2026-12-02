@@ -41,7 +41,7 @@ async def run_sylve_legendary(browser,label,viewport,url=None,scenario='sylve'):
     await nav('alchemy');tile=page.locator(f'[data-fusion-id="{target_key}"]')
     assert await tile.locator('button').is_disabled() and 'Colosse des Fourneaux' in await tile.inner_text()
     unlocked=copy.deepcopy(profile_before);unlocked['completed'].append('06')
-    await nav('guide');await page.locator('#import-file').set_input_files({'name':'boss06.json','mimeType':'application/json','buffer':json.dumps(unlocked).encode()});await page.locator('#view .hero-copy').wait_for()
+    await nav('guide');await page.locator('#import-file').set_input_files({'name':'boss06.json','mimeType':'application/json','buffer':json.dumps(unlocked).encode()});await page.locator('#view #citadel-title').wait_for()
     await nav('alchemy');assert await tile.locator('button').is_disabled() and '1 dans le deck' in await tile.inner_text()
     await nav('deck');await click(page.locator(f'[data-deck-zone="current"] [data-deck-card="{source}"] [data-action="deck-remove"]'))
     await nav('alchemy');baseline=await saved();assert await tile.locator('button').is_enabled()
@@ -84,7 +84,7 @@ async def run_sylve_legendary(browser,label,viewport,url=None,scenario='sylve'):
     await nav('guide')
     async with page.expect_download() as info:await click(page.locator('[data-action="export-save"]'))
     exported=json.loads(Path(await (await info.value).path()).read_text());assert exported==profile
-    await page.locator('#import-file').set_input_files({'name':'sylve-legend.json','mimeType':'application/json','buffer':json.dumps(exported).encode()});await page.locator('#view .hero-copy').wait_for();assert await saved()==profile
+    await page.locator('#import-file').set_input_files({'name':'sylve-legend.json','mimeType':'application/json','buffer':json.dumps(exported).encode()});await page.locator('#view #citadel-title').wait_for();assert await saved()==profile
     if cfg.get('prepared'):
         fixture=json.loads(subprocess.check_output(['node',f'tests/fixtures/{cfg.get("fixture","foreur")}-battle.mjs',json.dumps(profile),card_id],cwd=ROOT))
         plan=fixture['plan']
@@ -159,7 +159,15 @@ async def run_sylve_legendary(browser,label,viewport,url=None,scenario='sylve'):
     await page.keyboard.press('Escape')
     await click(page.locator('.combat-menu-link'));frozen=await saved(BATTLE)
     assert any(u and u.get(cfg['effect']) for row in frozen['board'] for u in row)
-    await page.reload();await page.locator('.combat-screen').wait_for();assert await saved(BATTLE)==frozen
+    # Avec le mouvement réduit, la reprise planifie l’IA à zéro milliseconde.
+    # Utiliser le délai normal pendant le rechargement pour lire le combat
+    # restauré avant que l’horloge de test fasse avancer le tour adverse.
+    await page.emulate_media(reduced_motion='no-preference')
+    await page.evaluate("localStorage.setItem('couronnes_arcanes_animations_v13', 'on')")
+    await page.reload()
+    await page.locator('.combat-screen').wait_for()
+    assert await saved(BATTLE)==frozen
+    await page.emulate_media(reduced_motion='reduce')
     if scenario=='ether-seer':
         hp=target['hp']
         await page.clock.run_for(1000)

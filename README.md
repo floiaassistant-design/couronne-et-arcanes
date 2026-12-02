@@ -11,6 +11,15 @@ comprend 53 unités et 23 sorts illustrés.
 
 ## Jouer
 
+Depuis la citadelle illustrée, choisissez un bâtiment ou un lieu dans le menu.
+Le portrait, le niveau, la jauge d’XP et les ressources viennent de votre partie.
+L’Académie ouvre **Mon deck**, la Tour ses vingt étages, la Forge les équipements
+et le Marchand les paquets. La Campagne, les Donjons, le Sanctuaire et l’Alchimie
+ont chacun leur décor. Les raccourcis donnent accès à la reprise d’un combat, au
+guide, aux sauvegardes, aux animations et au laboratoire. **Plein écran** est disponible
+depuis les lieux et le combat. [Interface d’Astravelle](docs/INTERFACE_ASTRAVELLE.md)
+
+
 Dans l’arène peinte, votre classe apparaît sur le socle de gauche. Les douze adversaires de campagne et les quatre Gardiens du Sceau de la Tour ont chacun un visuel sur le socle de droite. Les seize autres étages de la Tour partagent cinq visuels, un par faction. Sur mobile, faites défiler le plateau pour voir le socle adverse. Désactivez les animations depuis le combat pour garder une pose fixe. [Héros du joueur](docs/HEROS_COURONNE_2026_11_07.md) · [Héros adverses](docs/HEROS_ADVERSES.md).
 
 Dans les donjons, les neuf adversaires des salles ont chacun leur visuel. Les deux embuscades d’un même donjon partagent un Chasseur de reliques propre au lieu.

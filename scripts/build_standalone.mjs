@@ -8,6 +8,7 @@ import {readArtwork} from './lib/artwork.mjs';
 import {readUIArtwork} from './lib/ui-artwork.mjs';
 import {validateHeroArtwork,validateEnemyHeroArtwork} from './lib/hero-artwork.mjs';
 import {readStylesheets} from './lib/stylesheets.mjs';
+import {embedAstravelle} from './lib/astravelle-artwork.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=file=>fs.readFileSync(path.join(root,file),'utf8');
@@ -59,6 +60,7 @@ const factoriesJs=[...factories].map(([file,body])=>`${JSON.stringify(file)}:fun
 const js=`(function(){\n'use strict';\nconst __factories={\n${factoriesJs}\n};\nconst __cache=Object.create(null);\nfunction __load(name){\n if(Object.prototype.hasOwnProperty.call(__cache,name))return __cache[name];\n const factory=__factories[name];if(!factory)throw Error('Module non trouvé : '+name);\n const exports={};__cache[name]=exports;factory(exports,__load);return exports;\n}\n__load('src/app.js');\n})();`;
 let html=read('index.html');
 const sheets=readStylesheets(root,html);
+embedAstravelle(root,sheets);
 if(!sheets.some(s=>s.file==='styles.css')||!html.includes('<script type="module" src="./src/app.js"></script>'))throw Error('Points d’entrée HTML non reconnus');
 validateHeroArtwork(root,sheets);
 validateEnemyHeroArtwork(root,sheets);

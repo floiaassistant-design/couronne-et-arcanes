@@ -83,7 +83,7 @@ async def run_evolution_fusion(browser,label,viewport,url=None):
     async with page.expect_download() as info:await click(page.locator('[data-action="export-save"]'))
     exported=json.loads(Path(await (await info.value).path()).read_text());assert exported==final
     await page.locator('#import-file').set_input_files({'name':'fusion.json','mimeType':'application/json','buffer':json.dumps(exported).encode()})
-    await page.locator('#view .hero-copy').wait_for();assert await saved()==final
+    await page.locator('#view #citadel-title').wait_for();assert await saved()==final
     # Le rang Légendaire reste verrouillé avant la victoire du deuxième boss.
     await open_alchemy()
     assert await tile('lancer:légendaire').locator('button').is_disabled()
@@ -92,7 +92,7 @@ async def run_evolution_fusion(browser,label,viewport,url=None):
     advanced['collection']['paladin']=3;advanced['evolvedCollection']['lancer:épique']=4
     await click(page.locator('#nav [data-page="guide"]'))
     await page.locator('#import-file').set_input_files({'name':'deuxieme-boss.json','mimeType':'application/json','buffer':json.dumps(advanced).encode()})
-    await page.locator('#view .hero-copy').wait_for();await open_alchemy();advanced=await saved()
+    await page.locator('#view #citadel-title').wait_for();await open_alchemy();advanced=await saved()
     assert await tile('lancer:légendaire').locator('button').is_enabled()
     assert await tile('paladin:légendaire').locator('button').is_enabled()
     await tile('lancer:légendaire').scroll_into_view_if_needed()
@@ -122,7 +122,7 @@ async def run_evolution_fusion(browser,label,viewport,url=None):
     async with page.expect_download() as info:await click(page.locator('[data-action="export-save"]'))
     exported=json.loads(Path(await (await info.value).path()).read_text());assert exported==final
     await page.locator('#import-file').set_input_files({'name':'legendaires.json','mimeType':'application/json','buffer':json.dumps(exported).encode()})
-    await page.locator('#view .hero-copy').wait_for();assert await saved()==final
+    await page.locator('#view #citadel-title').wait_for();assert await saved()==final
     # Graine déterministe choisie pour piocher l'exemplaire réellement créé.
     seed=int(subprocess.check_output(['node','--input-type=module','-e',"import {createBattle} from './src/engine.js';import {CAMPAIGN} from './src/data.js';const p=JSON.parse(process.argv[1]);for(let s=1;s<=10000;s++){const h=createBattle(p,CAMPAIGN[0],s).heroes.p.hand;if(['épique','légendaire'].every(r=>h.some(c=>c.id==='lancer'&&c.rarity===r))){console.log(s);break;}}",json.dumps(final)],cwd=ROOT))
     await page.evaluate('(s)=>{Date.now=()=>s}',seed)

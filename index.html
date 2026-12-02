@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<meta name="theme-color" content="#0b1421" />
+<meta name="theme-color" content="#101432" />
 <meta name="description" content="Couronnes & Arcanes — un jeu original de cartes tactiques fantasy, jouable hors ligne dans votre navigateur." />
 <title>Couronnes & Arcanes — Le Jeu</title>
 <link rel="stylesheet" href="./styles.css" />
@@ -39,19 +39,22 @@
 <link rel="stylesheet" href="./assets/collection.css" />
 <link rel="stylesheet" href="./assets/generated-card.css" />
 <link rel="stylesheet" href="./styles/cards/concorde.css" />
+<link rel="stylesheet" href="./styles/pages/astravelle-assets.css" />
+<link rel="stylesheet" href="./styles/pages/astravelle.css" />
 </head>
 <body class="card-combat-mode">
 <div class="noise" aria-hidden="true"></div>
 <div id="app">
  <header class="topbar">
    <a href="#" class="brand" data-action="home" aria-label="Retour à la citadelle">
-     <span class="brand-emblem">✦</span><span><small>LES CHRONIQUES DES CINQ ORDRES</small><strong>COURONNES <i>&</i> ARCANES</strong></span>
+     <span class="brand-emblem" aria-hidden="true"></span><strong>Couronnes <i>&amp;</i> Arcanes</strong>
    </a>
    <div class="resource-bar" id="resources" aria-label="Vos ressources"></div>
+   <div class="astravelle-shortcuts" id="shortcuts" aria-label="Raccourcis"></div>
  </header>
  <nav class="main-nav" id="nav" aria-label="Navigation principale"></nav>
  <main id="view" tabindex="-1" aria-live="polite"></main>
- <footer class="footer">JEU ORIGINAL · SOLO · HORS LIGNE · SAUVEGARDE LOCALE <span>VERSION 2.11 — ARÈNE FANTASY LO-FI</span></footer>
+ <footer class="footer">JEU ORIGINAL · SOLO · HORS LIGNE · SAUVEGARDE LOCALE <span>VERSION 2.11</span></footer>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <div id="modal-root"></div>

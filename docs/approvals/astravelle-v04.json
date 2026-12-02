@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "approvedOn": "2026-12-02",
+  "approvedBy": "Propriétaire du projet dans la conversation ChatGPT",
+  "instruction": "donc je valide cette direction tu peux continuer pour faire le jeux tous comme ca",
+  "scope": "Direction visuelle du pilote V4 et reprise dans le jeu des décors et pièces d’interface actuels ci-dessous.",
+  "reviewedArtifact": {
+    "name": "Maquette-citadelle-v04.html",
+    "sha256": "30f75b92a3121c46e696f05f734b3b2c12a73a7ce3a244da8d2a99a152412538"
+  },
+  "sourceRepo": "floiaassistant-design/couronne-et-arcanes-art",
+  "sourceCommit": "ffdb02b5e9bb7db688f86a314e9897098b82eb84",
+  "license": "Illustrations originales produites pour Couronnes & Arcanes avec OpenAI ImageGen, utilisables dans ce projet.",
+  "assets": [
+    {
+      "key": "citadelle",
+      "sha256": "28b774cc1b59bde42d54f16fea4df6158b821ffb2642427e86411bb0f3b24a47",
+      "sourceAsset": "ui/citadelle/pilote-v03/assets/citadelle.webp"
+    },
+    {
+      "key": "academie",
+      "sha256": "95076b4b38db12e1230da83bc4b7b64b70a770a34c4e6964b4dbf147b66be7e5",
+      "sourceAsset": "ui/citadelle/pilote-v03/assets/academie.webp"
+    },
+    {
+      "key": "tour",
+      "sha256": "5f09abf9dcad3c3264b26faa6e2e843b73b9f75a981f9e1bc9c7d98d7ed5c362",
+      "sourceAsset": "ui/citadelle/pilote-v03/assets/tour.webp"
+    },
+    {
+      "key": "medaillon",
+      "sha256": "bd5247af692a13cef0b8d50ffcdf2b666ab8ccb6b974d28ea818716e4fc38bc3",
+      "sourceAsset": "ui/citadelle/pilote-v03/assets/ui/medaillon.webp"
+    },
+    {
+      "key": "xp",
+      "sha256": "098ef30e22792f628c21754828a36f50158348a2aaff50c23965b1828ef6f366",
+      "sourceAsset": "ui/citadelle/pilote-v03/assets/ui/xp.webp"
+    },
+    {
+      "key": "compteur",
+      "sha256": "1bf509429510e370f5a6a5eff6af85d7c6570d93b5a3f9bf4ef463d2293231e3",
+      "sourceAsset": "ui/citadelle/pilote-v03/assets/ui/compteur.webp"
+    },
+    {
+      "key": "octogone",
+      "sha256": "9d3c01d7bdeb1d3a2a28f2a301ed60717b5e0d7396f137b5a223ce83cf1239cb",
+      "sourceAsset": "ui/citadelle/pilote-v03/assets/ui/octogone.webp"
+    },
+    {
+      "key": "enseigne",
+      "sha256": "a9c83df4edf0b4e491eac3941b97c1a12e3f5de7794ae1dd245c252961c407b5",
+      "sourceAsset": "ui/citadelle/pilote-v03/assets/ui/enseigne.webp"
+    },
+    {
+      "key": "action",
+      "sha256": "93a330073f89fa333d6b49827a2b069dbf947fdeed3c51fe89a4cde5f1c55a88",
+      "sourceAsset": "ui/citadelle/pilote-v03/assets/ui/action.webp"
+    },
+    {
+      "key": "panneau",
+      "sha256": "0b4d478edf5f76ddef3de06b153c07046b4a069a47cd8a5ad0f08b22bbe41563",
+      "sourceAsset": "ui/citadelle/pilote-v03/assets/ui/panneau.webp"
+    },
+    {
+      "key": "parchemin",
+      "sha256": "a1be5289cfb2ea15ba1ee9a5ce0e91a8e9ea91f3b01a0132600962af2ca61a9b",
+      "sourceAsset": "ui/citadelle/pilote-v03/assets/ui/parchemin.webp"
+    },
+    {
+      "key": "or",
+      "sha256": "7324a16b611b3faddf60b15405cf05be95bdab1004ce4722d9b52d38e877ada1",
+      "sourceAsset": "ui/citadelle/pilote-v03/assets/ui/icone-or.webp"
+    },
+    {
+      "key": "eclats",
+      "sha256": "54ad5e0d76ad77e88928f17e6070c1ed57afc27dbe564471b824e817e869659e",
+      "sourceAsset": "ui/citadelle/pilote-v03/assets/ui/icone-eclats.webp"
+    },
+    {
+      "key": "renommee",
+      "sha256": "a1b2251dd6c76c87352bdb0e7b6e518a2e73105fe322cc6fae479a17606a71c2",
+      "sourceAsset": "ui/citadelle/pilote-v03/assets/ui/icone-renommee.webp"
+    },
+    {
+      "key": "combat",
+      "sha256": "022143612d32310fb21cb1010551489871a02f12afc23e4bcfefe66ff070cbab",
+      "sourceAsset": "ui/citadelle/pilote-v03/assets/ui/icone-combat.webp"
+    },
+    {
+      "key": "guide",
+      "sha256": "a3872fd4e05fc417a42ab30a2ddd15afa0081ca0467267872fd2c3d3652a9f02",
+      "sourceAsset": "ui/citadelle/pilote-v03/assets/ui/icone-guide.webp"
+    },
+    {
+      "key": "sauvegarde",
+      "sha256": "df4b335943961d5bd85019d6c45fe82d380e073dd6417e308b661d5a470b5779",
+      "sourceAsset": "ui/citadelle/pilote-v03/assets/ui/icone-sauvegarde.webp"
+    },
+    {
+      "key": "reglages",
+      "sha256": "2a7d4f3ffa5610a8cd7210002cefab8e2ef06808d38a287cad2be8e0d34222e1",
+      "sourceAsset": "ui/citadelle/pilote-v03/assets/ui/icone-reglages.webp"
+    },
+    {
+      "key": "laboratoire",
+      "sha256": "55d8820181ac745821b9ed26ab22699023e339d83fd83467c7cf4e07bf17502f",
+      "sourceAsset": "ui/citadelle/pilote-v03/assets/ui/icone-laboratoire.webp"
+    },
+    {
+      "key": "couronne",
+      "sha256": "03f6cbe90da9ae5090b7e12bccace0d54fc3025dc3d487c72a935d672e9e27a6",
+      "sourceAsset": "ui/citadelle/pilote-v03/assets/ui/icone-couronne.webp"
+    }
+  ]
+}

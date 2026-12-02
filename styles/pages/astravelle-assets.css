@@ -1,0 +1,30 @@
+/* Exports WebP épinglés dans assets/astravelle-artwork.json. */
+:root {
+  --astravelle-citadelle: url("../../assets/astravelle/citadelle.webp");
+  --astravelle-academie: url("../../assets/astravelle/academie.webp");
+  --astravelle-tour: url("../../assets/astravelle/tour.webp");
+  --astravelle-donjons: url("../../assets/astravelle/donjons.webp");
+  --astravelle-sanctuaire: url("../../assets/astravelle/sanctuaire.webp");
+  --astravelle-alchimie: url("../../assets/astravelle/alchimie.webp");
+  --astravelle-campagne: url("../../assets/astravelle/campagne.webp");
+  --astravelle-atelier: url("../../assets/astravelle/atelier.webp");
+  --astravelle-salle-essais: url("../../assets/astravelle/salle-essais.webp");
+  --astravelle-archives: url("../../assets/astravelle/archives.webp");
+  --astravelle-medaillon: url("../../assets/astravelle/medaillon.webp");
+  --astravelle-xp: url("../../assets/astravelle/xp.webp");
+  --astravelle-compteur: url("../../assets/astravelle/compteur.webp");
+  --astravelle-octogone: url("../../assets/astravelle/octogone.webp");
+  --astravelle-enseigne: url("../../assets/astravelle/enseigne.webp");
+  --astravelle-action: url("../../assets/astravelle/action.webp");
+  --astravelle-panneau: url("../../assets/astravelle/panneau.webp");
+  --astravelle-parchemin: url("../../assets/astravelle/parchemin.webp");
+  --astravelle-or: url("../../assets/astravelle/or.webp");
+  --astravelle-eclats: url("../../assets/astravelle/eclats.webp");
+  --astravelle-renommee: url("../../assets/astravelle/renommee.webp");
+  --astravelle-combat: url("../../assets/astravelle/combat.webp");
+  --astravelle-guide: url("../../assets/astravelle/guide.webp");
+  --astravelle-sauvegarde: url("../../assets/astravelle/sauvegarde.webp");
+  --astravelle-reglages: url("../../assets/astravelle/reglages.webp");
+  --astravelle-laboratoire: url("../../assets/astravelle/laboratoire.webp");
+  --astravelle-couronne: url("../../assets/astravelle/couronne.webp");
+}

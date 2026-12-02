@@ -1,0 +1,209 @@
+/* Astravelle : un décor bord à bord, des commandes superposées et la même arène jouable. */
+:root {
+  --astravelle-top: 81px;
+  --astravelle-nav: 38px;
+  --astravelle-ink: #0f1231;
+  --astravelle-paper: #fff0cc;
+  --astravelle-room: var(--astravelle-citadelle);
+  --astravelle-reading-shade: linear-gradient(90deg, #0b0e24eb, #0b0e24ab 43%, #0b0e2414 85%);
+}
+body[data-game-screen="deck"] {
+  --astravelle-room: var(--astravelle-academie);
+}
+body[data-game-screen="tower"] {
+  --astravelle-room: var(--astravelle-tour);
+}
+body[data-game-screen="dungeons"] {
+  --astravelle-room: var(--astravelle-donjons);
+}
+body[data-game-screen="trials"] {
+  --astravelle-room: var(--astravelle-sanctuaire);
+}
+body[data-game-screen="alchemy"] {
+  --astravelle-room: var(--astravelle-alchimie);
+}
+body[data-game-screen="campaign"] {
+  --astravelle-room: var(--astravelle-campagne);
+}
+body[data-game-screen="forge"] {
+  --astravelle-room: var(--astravelle-atelier);
+}
+body[data-game-screen="developer"] {
+  --astravelle-room: var(--astravelle-salle-essais);
+}
+body[data-game-screen="guide"] {
+  --astravelle-room: var(--astravelle-archives);
+}
+body[data-game-screen]:not([data-game-screen="home"], [data-game-screen="battle"], [data-game-screen="collection"]) {
+  background: var(--astravelle-reading-shade),
+    linear-gradient(180deg, #0d102e30, #0b0f27cc 84%),
+    var(--astravelle-room) center / cover fixed, #101331;
+}
+body[data-game-screen]:not([data-game-screen="battle"]) .topbar {
+  position: fixed; z-index: 11; inset: 0 0 auto; max-width: none; margin: 0; gap: 7px;
+  padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 12px max(12px, env(safe-area-inset-left));
+  background: linear-gradient(180deg,#0b0c25f5,#101434d9 75%,#10143400);
+  pointer-events: none;
+}
+body[data-game-screen]:not([data-game-screen="battle"]) .topbar :is(a,button) { pointer-events: auto; }
+body[data-game-screen]:not([data-game-screen="battle"]) .main-nav {
+  position: fixed; z-index: 10; inset: var(--astravelle-top) 0 auto; max-width: none; min-height: 36px;
+  justify-content: safe center; align-items: center; gap: 2px; padding: 1px 9px 5px;
+  background: linear-gradient(#101432ed,#101432af 82%,#10143200); border: 0;
+}
+body[data-game-screen]:not([data-game-screen="battle"]) .main-nav .nav-btn {
+  padding: 8px 10px; border-radius: 6px; color: #ffe4a8; font: 600 12px/1.35 Georgia,serif;
+}
+body[data-game-screen]:not([data-game-screen="battle"]) .main-nav .nav-btn:is(.active,:hover,:focus-visible) {
+  background: #31204e; color: #fff4d8;
+}
+body[data-game-screen]:not([data-game-screen="battle"], [data-game-screen="home"]) #view {
+  min-height: 100vh; min-height: 100dvh;
+  padding-top: calc(var(--astravelle-top) + var(--astravelle-nav) + 32px);
+  scroll-margin-top: calc(var(--astravelle-top) + var(--astravelle-nav) + 12px);
+}
+body[data-game-screen="home"] #view { width: 100%; max-width: none; padding: 0 0 38px; }
+body[data-game-screen="home"] #view > :not(.citadel-scene) {
+  width: min(1120px, calc(100% - 30px)); margin-inline: auto;
+}
+body[data-game-screen="home"] { background: linear-gradient(#0d1226,#111533); }
+body[data-game-screen] :is(#atelier-heros,#atelier-forge,#atelier-marchand,#guide-sauvegarde) {
+  scroll-margin-top: calc(var(--astravelle-top) + var(--astravelle-nav) + 14px);
+}
+body[data-game-screen] .brand { gap: 7px; }
+body[data-game-screen] .brand-emblem {
+  width: clamp(31px, 4vw, 55px); height: clamp(30px, 4vw, 55px);
+  background: var(--astravelle-couronne) center / contain no-repeat;
+  border: 0; box-shadow: none; flex: none;
+}
+body[data-game-screen] .brand strong {
+  white-space: normal; color: #ffe0a2; font: 700 clamp(15px, 1.65vw, 26px)/1.05 Georgia,serif;
+  letter-spacing: 0; text-shadow: 0 2px 3px #000;
+}
+body[data-game-screen] .resource-bar { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; width: auto; }
+.sovereign-progress,.astravelle-counter { display: flex; align-items: center; gap: 4px; color: var(--astravelle-paper); }
+.sovereign-progress { font: 700 14px Georgia,serif; }
+.sovereign-progress > div { display: grid; justify-items: center; }
+.sovereign-medallion { width: 50px; height: 50px; background: var(--astravelle-medaillon) center / contain no-repeat; }
+.sovereign-progress meter { width: clamp(43px, 6vw, 92px); height: 13px; accent-color: #82caf4; }
+.sovereign-progress meter::-webkit-meter-bar { padding: 3px 8px; background: var(--astravelle-xp) center / 100% 100% no-repeat; border: 0; }
+.sovereign-progress meter::-webkit-meter-optimum-value { background: linear-gradient(#acdcfc,#407adb); }
+.astravelle-counter {
+  justify-content: center; min-width: 88px; min-height: 39px; padding: 4px 11px;
+  background: var(--astravelle-compteur) center / 100% 100% no-repeat; border: 0; box-shadow: none; font-size: 11px;
+}
+.astravelle-counter b { margin-left: 0; font-size: 12px; }
+.astravelle-shortcuts { display: flex; align-items: start; gap: 3px; }
+.astravelle-shortcut {
+  display: grid; justify-items: center; gap: 1px; min-width: 39px; padding: 0 2px;
+  background: none; border: 0; color: #ffe7b0; font-size: 10px; white-space: nowrap;
+}
+.shortcut-frame {
+  display: grid; place-items: center; width: 40px; height: 40px;
+  background: var(--astravelle-octogone) center / contain no-repeat;
+}
+.astravelle-shortcut:is(:hover,:focus-visible):not(:disabled) .shortcut-frame {
+  filter: brightness(1.25) drop-shadow(0 0 5px #ad73e1);
+}
+.astravelle-icon { display: block; width: 24px; height: 24px; background: var(--icon) center / contain no-repeat; }
+.astravelle-counter .astravelle-icon { width: 19px; height: 19px; }
+.fullscreen-mark { color: #ffe8ad; font: 24px/1 system-ui,sans-serif; }
+.astravelle-icon[data-icon="or"] { --icon: var(--astravelle-or); }
+.astravelle-icon[data-icon="eclats"] { --icon: var(--astravelle-eclats); }
+.astravelle-icon[data-icon="renommee"] { --icon: var(--astravelle-renommee); }
+.astravelle-icon[data-icon="combat"] { --icon: var(--astravelle-combat); }
+.astravelle-icon[data-icon="guide"] { --icon: var(--astravelle-guide); }
+.astravelle-icon[data-icon="sauvegarde"] { --icon: var(--astravelle-sauvegarde); }
+.astravelle-icon[data-icon="reglages"] { --icon: var(--astravelle-reglages); }
+.astravelle-icon[data-icon="laboratoire"] { --icon: var(--astravelle-laboratoire); }
+
+.citadel-scene { position: relative; isolation: isolate; overflow: clip; height: 100vh; height: 100dvh; }
+.citadel-plane {
+  position: absolute; inset: 50% auto auto 50%; width: max(100%, calc(100dvh * 1672 / 941));
+  aspect-ratio: 1672 / 941; transform: translate(-50%,-50%);
+  background: var(--astravelle-citadelle) center / 100% 100% no-repeat;
+}
+.citadel-place {
+  position: absolute; top: var(--y); left: var(--x); width: var(--w); height: var(--h);
+  transform: translate(-50%,-100%); background: transparent; border: 0; display: grid; align-items: end;
+  justify-items: center; padding: 0; --spark: #ffdc7f;
+}
+.citadel-place[inert] { visibility: hidden; }
+.citadel-place[data-tone="blue"] { --spark: #69ddff; }
+.citadel-place[data-tone="violet"] { --spark: #eea0ff; }
+.citadel-place[data-tone="fire"] { --spark: #ffb57d; }
+.citadel-place:is(:hover,:focus-visible) {
+  background: radial-gradient(ellipse at bottom, color-mix(in srgb,var(--spark) 50%,transparent),transparent 68%);
+}
+.citadel-sign {
+  margin: 0; display: inline-flex; align-items: center; justify-content: center; padding: .67em 1.1em .58em;
+  background: var(--astravelle-enseigne) center / 100% 100% no-repeat;
+  color: #ffe9aa; font: bold clamp(12px, 1.45vw, 20px)/1 Georgia,serif; text-shadow: 0 1px 4px #000; white-space: nowrap;
+}
+.citadel-place:is(:hover,:focus-visible) .citadel-sign { filter: brightness(1.18) drop-shadow(0 0 6px var(--spark)); }
+.citadel-caption {
+  position: absolute; bottom: max(14px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
+  display: grid; justify-items: center; gap: 4px;
+}
+@media (min-width: 900px) {
+  .citadel-caption { grid-auto-flow: column; align-items: center; gap: 12px; }
+}
+.citadel-caption h1 { font-size: clamp(20px, 2.85vw, 40px); font-weight: normal; }
+.citadel-copy .button-row { margin-top: 8px; }
+
+body[data-game-screen] {
+  --panel: #141831e8; --panel2: #252142eb; --line: #c8985f66;
+  --text: #fff1d2; --muted: #ddcfbb;
+}
+body[data-game-screen] :is(.card-panel,.mission,.forge-tile,.guide-step,.feature-card,.stat-box,.dungeon-card,.manual-card-library) {
+  border-color: #bd8f5985; background-color: var(--panel);
+}
+body[data-game-screen] :is(.modal,.manual-card-library,.manual-deck-aside) {
+  background: #131833 padding-box; border: 20px solid transparent;
+  border-image: var(--astravelle-panneau) 80 fill / 20px / 0 stretch;
+}
+body[data-game-screen="guide"] .guide-step {
+  background: #e8c994 padding-box; color: #3a253c; border: 14px solid transparent;
+  border-image: var(--astravelle-parchemin) 80 fill / 14px / 0 stretch;
+}
+body[data-game-screen="guide"] .guide-step :is(h3,p) { color: #382439; }
+body[data-game-screen] .btn.primary:not(:disabled) {
+  background: var(--astravelle-action) center / 100% 100% no-repeat, #30204d;
+  color: #fff1ce; border-color: #bd8f59; text-shadow: 0 1px 3px #000;
+}
+body[data-game-screen] .btn.primary:hover:not(:disabled) { filter: brightness(1.17); }
+body[data-game-screen] :is(.page-title,.section-title) { color: #ffe1a0; text-shadow: 0 2px 5px #0e0a21; }
+body[data-game-screen] .combat-titlebar {
+  border-color: #c8985966; background: linear-gradient(90deg, #10132f, #25204a 65%, #10132f);
+}
+body[data-game-screen] .combat-menu-link { background: #191638; border-color: #b8935d; }
+.astravelle-combat-fullscreen { flex: none; min-width: 32px; padding: 0 3px; }
+.combat-titlebar .shortcut-frame { width: 28px; height: 28px; }
+.combat-titlebar .fullscreen-mark { font-size: 18px; }
+.combat-titlebar .astravelle-shortcut > span:last-child { display: none; }
+
+@media (max-width: 1120px) {
+  body[data-game-screen] .topbar { flex-wrap: wrap; }
+  body[data-game-screen] .resource-bar { order: 2; flex: 1 1 100%; }
+  .sovereign-medallion { width: 40px; height: 40px; }
+  .astravelle-counter { min-height: 34px; }
+}
+@media (max-width: 740px) {
+  :root { --astravelle-reading-shade: linear-gradient(#0b0e24b8, #0b0e2466); }
+  body[data-game-screen]:not([data-game-screen="battle"]) .main-nav { justify-content: start; }
+  body[data-game-screen]:not([data-game-screen="battle"]) .main-nav .nav-btn { padding: 8px 9px; }
+  body[data-game-screen]:not([data-game-screen="battle"]) .topbar { padding-inline: 5px; }
+  .astravelle-shortcut { min-width: 29px; padding-inline: 0; }
+  .astravelle-shortcuts .astravelle-shortcut > span:last-child { display: none; }
+  .shortcut-frame { width: 29px; height: 29px; }
+  .shortcut-frame .astravelle-icon { width: 17px; height: 17px; }
+  .fullscreen-mark { font-size: 17px; }
+  .astravelle-shortcuts { gap: 1px; }
+  .citadel-sign { font-size: 13px; }
+}
+@media (max-width: 620px) {
+  .citadel-place { width: 34px; height: auto; min-height: 34px; transform: translate(-50%,-50%); }
+  .citadel-place .citadel-sign { padding: 5px 8px; }
+  body[data-game-screen] .brand strong { max-width: 82px; }
+  body[data-game-screen] :is(.modal,.manual-card-library,.manual-deck-aside) { border-width: 12px; border-image-width: 12px; }
+}

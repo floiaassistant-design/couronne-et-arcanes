@@ -1,81 +1,4 @@
 /* Accueil, campagne et présentation publique des adversaires. */
-.hero-banner {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  overflow: hidden;
-  min-height: 380px;
-  border: 1px solid #a28d634c;
-  border-radius: 16px;
-  background: radial-gradient(circle at 78% 40%, #3d4f5b 0%, #243744 23%, #101d2a 66%);
-  position: relative;
-}
-.hero-banner:before {
-  content: "✥";
-  font-family: Georgia, serif;
-  position: absolute;
-  right: 3%;
-  top: -92px;
-  font-size: 510px;
-  line-height: 1;
-  color: #d9bc7b0a;
-  pointer-events: none;
-}
-.hero-copy {
-  padding: 51px 55px;
-  z-index: 1;
-}
-.hero-copy h1 {
-  font-family: Georgia, serif;
-  font-size: clamp(39px, 4.7vw, 70px);
-  font-weight: 500;
-  line-height: 1.03;
-  margin: 15px 0 17px;
-}
-.hero-copy h1 em {
-  font-style: normal;
-  color: var(--gold);
-}
-.hero-copy p {
-  max-width: 500px;
-  font-size: 15px;
-  color: #c1c9cd;
-  line-height: 1.8;
-}
-.hero-crest {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 5px;
-  position: relative;
-  overflow: hidden;
-}
-.crest-ring {
-  display: grid;
-  place-items: center;
-  border: 1px solid #d4ad6278;
-  border-radius: 50%;
-  width: min(260px, 80%);
-  aspect-ratio: 1;
-  box-shadow:
-    0 0 0 15px #c8a45a13,
-    0 0 0 47px #dfae4408,
-    inset 0 0 50px #ecc68212;
-  background: radial-gradient(circle, #b69b6040, #18273770 70%);
-}
-.crest-ring span {
-  font-family: Georgia, serif;
-  font-size: clamp(105px, 16vw, 180px);
-  color: #e9c781;
-  text-shadow: 0 8px 32px #e6b96844;
-  line-height: 1;
-}
-.crest-sub {
-  font-size: 10px;
-  letter-spacing: 0.31em;
-  color: #cbb682;
-  margin-top: 17px;
-}
 .mission-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -149,30 +72,11 @@
   margin-top: 0;
 }
 @media (max-width: 950px) {
-  .hero-banner {
-    grid-template-columns: 1fr 0.5fr;
-  }
-  .hero-copy {
-    padding: 33px;
-  }
   .mission-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 660px) {
-  .hero-banner {
-    grid-template-columns: 1fr;
-    min-height: 0;
-  }
-  .hero-copy {
-    padding: 30px 24px;
-  }
-  .hero-crest {
-    display: none;
-  }
-  .hero-copy h1 {
-    font-size: 40px;
-  }
   .mission-list {
     grid-template-columns: 1fr;
   }

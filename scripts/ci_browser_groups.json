@@ -1,5 +1,6 @@
 {
   "interface": [
+    ["tests/browser_astravelle.py"],
     ["tests/browser_concorde.py"],
     ["tests/browser_card_preview.py"],
     ["tests/browser_collection.py"],

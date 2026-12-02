@@ -1,3 +1,4 @@
+import {astravelleShortcuts,bindAstravelleLayout} from './ui/astravelle.js';
 import {cardPreviewAttributes} from './ui/card-presentation.js';
 import {cardId,cardRarity,cardFromKey} from './cards/references.js';
 import {evolutionTrialResult} from './ui/evolution-trials.js';
@@ -24,6 +25,7 @@ const VFX_KEY='couronnes_arcanes_animations_v13';
 let animationsEnabled=(()=>{try{return localStorage.getItem(VFX_KEY)!=='off';}catch{return true;}})();
 
 const $=id=>document.getElementById(id);
+const refreshAstravelleLayout=bindAstravelleLayout({toast});
 const initialProfile=inspectStoredProfile();
 let profile=initialProfile.profile??freshProfile(),profileLoadError=initialProfile.error,
  battle=profileLoadError?null:restoreBattle(),screen=battle?'battle':'home',selectedCard=-1,collectionFilter='aube',collectionOwned=false;
@@ -117,6 +119,7 @@ function notifyBattleUpdate(){
 function render({frameUpdate=false}={}){
  if(!frameUpdate){stopBattleFx();displayBattle=null;}
  const fxFocus=frameUpdate?document.activeElement?.closest('.combat-readout button')?.dataset.action:null;
+ document.body.dataset.gameScreen=profileLoadError?'recovery':screen;
  document.body.classList.toggle('collection-mode',screen==='collection');
  const arenaScroll=document.querySelector('.battle-grid')?.scrollLeft||0;
  const arenaVertical=document.querySelector('.battle-grid')?.scrollTop||0;
@@ -124,10 +127,11 @@ function render({frameUpdate=false}={}){
  const stageScroll=document.querySelector('.combat-stage')?.scrollTop||0;
  closeCardInspection(true,'render');
  document.body.classList.toggle('animations-off',!animationsEnabled);
- if(profileLoadError){$('resources').textContent='';$('nav').textContent='';$('view').innerHTML=recoveryUI();return;}
+ if(profileLoadError){$('resources').textContent='';$('shortcuts').textContent='';$('nav').textContent='';$('view').innerHTML=recoveryUI();refreshAstravelleLayout();return;}
  $('resources').innerHTML=resourceUI();$('nav').innerHTML=navUI();
+ $('shortcuts').innerHTML=screen==='battle'?'':astravelleShortcuts(battle,animationsEnabled);
  $('view').innerHTML=screen==='home'?homeUI():screen==='campaign'?campaignUI():screen==='tower'?towerUI():screen==='dungeons'?dungeonUI():screen==='collection'?collectionUI():screen==='deck'?deckUI():screen==='trials'?trialsUI():screen==='alchemy'?alchemyUI():screen==='forge'?forgeUI():screen==='guide'?guideUI():screen==='developer'&&developer?developerLabUI(developer.draft,{btn,esc}):screen==='battle'&&battle?battleUI():homeUI();
- mountPaintedArena();syncFxControls();
+ refreshAstravelleLayout();mountPaintedArena();syncFxControls();
  if(fxFocus)document.querySelector(`[data-action="${fxFocus}"]`)?.focus({preventScroll:true});
  const arena=document.querySelector('.battle-grid');if(arena){arena.scrollLeft=arenaScroll;arena.scrollTop=arenaVertical;}
  const hand=document.querySelector('.combat-hand-dock .hand');if(hand)hand.scrollLeft=handScroll;
@@ -263,7 +267,7 @@ function navigate(page){
  cancelEnemyTimer();screen=page;selectedCard=-1;render();if(page==='battle')scheduleEnemyStep();window.scrollTo(0,0);
 }
 function switchToSavedAdventure(){cancelEnemyTimer();stopBattleFx();deferredBattleModal='';hideModal();const state=inspectStoredProfile();profileLoadError=state.error;profile=state.profile??freshProfile();battle=profileLoadError?null:restoreBattle();screen=battle?'battle':'home';selectedCard=-1;render();if(!profileLoadError)notifyBattleUpdate();window.scrollTo(0,0);}
-function act(action,dataset){const {id,index,lane,col,page}=dataset;
+function act(action,dataset){const {id,index,lane,col,page=dataset.destination,section}=dataset;
  if(profileLoadError&&!['import-save','export-unreadable-save'].includes(action))return;
  // Toute clôture non sauvée doit rester récupérable, quel que soit le mode.
  if(!developer&&battle&&battle.status!=='active'&&!battle.rewardGiven&&
@@ -296,7 +300,15 @@ case 'lab-open':openDeveloper();break;
   case 'confirm-restore-previous-game':if(!restorePreviousAdventure()){toast('Restauration impossible : vérifiez le stockage local.');break;}switchToSavedAdventure();toast('Partie précédente retrouvée.');break;
  case 'collection-faction':if(id==='all'||FACTIONS[id]){collectionFilter=id;render();}break;
  case 'home':navigate('home');break;
- case 'nav':navigate(page);break;
+ case 'nav':{
+  navigate(page);
+  if(section&&screen===page&&['atelier-heros','atelier-forge','atelier-marchand','guide-sauvegarde'].includes(section)){
+   const target=$(section);
+   target?.focus({preventScroll:true});
+   target?.scrollIntoView();
+  }
+  break;
+ }
  case 'start-next':startMission(CAMPAIGN[Math.min(profile.unlocked-1,11)].id);break;
  case 'start-mission':startMission(id);break;
  case 'start-hard-mission':startMission(id,'hard');break;
