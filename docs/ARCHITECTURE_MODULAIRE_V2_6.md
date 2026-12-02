@@ -1,5 +1,14 @@
 # Architecture modulaire — lecture courante
 
+## Interface d’Astravelle
+
+La citadelle et sa barre sont rendues par le module ui/astravelle.js. Les
+destinations utilisent la navigation et les actions déjà propriétaires des
+écrans dans app.js. Les couches de présentation et le registre WebP épinglé
+sont décrits dans le [contrat d’interface](INTERFACE_ASTRAVELLE.md). L’export
+incorpore les mêmes octets après vérification des empreintes et du reçu.
+
+
 ## Pilote de campagne Difficile
 
 `campaign-difficulty.js` dérive les deux variantes depuis le catalogue. `engine/unit-rules.js` partage l’autorisation du rang adverse entre classement des actions et invocation. Le moteur conserve le choix dans le combat et `ui/storage.js` le valide à la reprise. Les vues consomment le même contrat. [Pilote](CAMPAGNE_DIFFICILE_PILOTE.md).

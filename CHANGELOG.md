@@ -1,5 +1,11 @@
 # Journal des changements
 
+## Interface d’Astravelle — 2 décembre 2026
+
+- Citadelle interactive, décors bord à bord et barre illustrée reliés aux écrans et au profil du jeu.
+- Décors dédiés pour l’Académie et la Tour, cadre commun pour les autres vues et raccourci plein écran en combat.
+
+
 ## Contours de rareté plus visibles — 1er décembre 2026
 
 - Le filet intérieur des cartes dessinées passe de 4 à 5 pixels dans la main, le deck, les tirages de paquets, le plateau et les autres vues.

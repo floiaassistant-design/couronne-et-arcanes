@@ -1,3 +1,4 @@
+import {citadelScene} from './astravelle.js';
 import {cardPreviewAttributes} from './card-presentation.js';
 import { renderCollectionCatalogue } from './collection.js';
 import {renderManualDeck} from './deck-builder.js';
@@ -43,7 +44,8 @@ export function createPages(getState, { btn, cardUI, esc, num, heroProgress }) {
   function homeUI() {
     const next = CAMPAIGN[Math.min(profile.unlocked - 1, 11)];
     const cleared = profile.completed.length;
-    return `<section class="hero-banner"><div class="hero-copy"><div class="kicker">UN MONDE À RECONQUÉRIR · CHAPITRE I</div><h1>Forgez votre <em>légende.</em></h1><p>Cinq ordres se disputent les frontières du royaume. Collectionnez des créatures, assemblez votre deck et menez vos troupes à la victoire dans des combats tactiques sur deux à quatre lignes.</p><div class="button-row">${btn('⚔ Continuer la campagne', 'start-next', '', 'primary')}${btn('Découvrir les règles', 'nav', 'data-page="guide"', 'ghost')}${btn('Nouvelle partie · choisir une classe', 'new-game', '', 'ghost')}${previousGameAvailable ? btn('↶ Partie précédente', 'restore-previous-game', '', 'ghost') : ''}</div></div><div class="hero-crest"><div class="crest-ring"><span>♜</span></div><div class="crest-sub">LE SERMENT DES COURONNES</div></div></section>
+    return `${citadelScene(btn('Continuer la campagne', 'start-next', '', 'primary'))}
+ <section class="citadel-copy spaced"><div class="button-row">${btn('Découvrir les règles', 'nav', 'data-page="guide"', 'ghost')}${btn('Nouvelle partie · choisir une classe', 'new-game', '', 'ghost')}${previousGameAvailable ? btn('↶ Partie précédente', 'restore-previous-game', '', 'ghost') : ''}</div></section>
  <section class="spaced"><div class="card-panel progression-panel"><div class="split-head"><div><div class="section-caption">PROGRESSION DU SOUVERAIN</div><h2 class="section-title">Niveau ${heroLevel(profile)} / ${HERO_MAX_LEVEL}</h2></div><span class="pill">Bouclier de vétéran +${heroShieldBonus(profile)}</span></div><p class="page-sub">${heroLevel(profile) === HERO_MAX_LEVEL ? 'Maîtrise héroïque maximale atteinte.' : `${heroProgress(profile).shown} / ${heroProgress(profile).needed} XP vers le prochain niveau.`} Les niveaux améliorent progressivement la protection, sans ajouter d’attaque aux cartes.</p><div class="progressbar"><span style="width:${heroLevel(profile) === HERO_MAX_LEVEL ? 100 : Math.min(100, heroProgress(profile).percent)}%"></span></div></div></section>
  <section class="spaced stat-row"><div class="stat-box"><strong>${cleared}/12</strong><small>Missions accomplies</small></div><div class="stat-box"><strong>${new Set(ownedCardEntries(profile).map(e=>cardId(e.reference))).size}/${Object.keys(CARDS).length}</strong><small>Cartes découvertes</small></div><div class="stat-box"><strong>${profile.wins}</strong><small>Victoires</small></div><div class="stat-box"><strong>${profile.deck.length}</strong><small>Cartes du deck</small></div></section>
  <section class="spaced"><div class="split-head"><div><div class="section-caption">Votre prochain défi</div><h2 class="section-title" style="margin-top:8px">${esc(next.name)}</h2></div><span class="pill">Région · ${esc(next.region)}</span></div><div class="card-panel"><p class="page-sub">${esc(next.story)} Affrontez <strong class="gold">${esc(next.enemy)}</strong> et gagnez ${next.reward} pièces d’or et ${next.shards} éclats.</p><div class="progressbar"><span style="width:${(cleared / 12) * 100}%"></span></div><div class="button-row">${btn('Jouer cette mission', 'start-mission', `data-id="${next.id}"`, 'primary')}${btn('Voir la campagne', 'nav', 'data-page="campaign"', 'ghost')}</div></div></section>
@@ -198,7 +200,7 @@ export function createPages(getState, { btn, cardUI, esc, num, heroProgress }) {
     const own = Object.values(CARDS).filter((c) => totalOwnedCopies(profile,c.id)>0 && c.type === 'unité');
     return `<div class="kicker">AMÉLIORATIONS · ARTISANAT · HÉROS</div><h1 class="page-title">L’Atelier des Couronnes</h1><p class="page-sub">Développez la cité, renforcez vos cartes et choisissez la spécialité de votre héros. Chaque amélioration est conservée dans votre sauvegarde.</p>
  <section class="spaced"><div class="section-caption">PROGRESSION DU HÉROS</div><h2 class="section-title">Niveau ${heroLevel(profile)} / ${HERO_MAX_LEVEL}</h2><p class="page-sub">Expérience : ${profile.heroXp} XP. ${heroLevel(profile) === HERO_MAX_LEVEL ? 'Niveau maximum atteint.' : `Prochain niveau dans ${heroProgress(profile).needed - heroProgress(profile).shown} XP.`} Bouclier de départ : +${heroShieldBonus(profile)} aux niveaux 5 et 9. Les cartes deviennent maîtresses en étant jouées : les unités obtiennent au maximum +1 PV au rang 3 ; les sorts gagnent des insignes sans bonus de dégâts.</p><div class="progressbar"><span style="width:${heroLevel(profile) === HERO_MAX_LEVEL ? 100 : Math.min(100, heroProgress(profile).percent)}%"></span></div></section>
- <section class="spaced"><div class="section-caption">Les trois édifices</div><h2 class="section-title" style="margin-top:8px">Améliorer votre bastion</h2><div class="forge-grid">${Object.entries(
+ <section class="spaced" id="atelier-batiments" tabindex="-1"><div class="section-caption">Les trois édifices</div><h2 class="section-title" style="margin-top:8px">Améliorer votre bastion</h2><div class="forge-grid">${Object.entries(
    BUILDINGS
  )
    .map(([id, b]) => {
@@ -208,7 +210,7 @@ export function createPages(getState, { btn, cardUI, esc, num, heroProgress }) {
      return `<article class="forge-tile"><div class="glyph">${icon}</div><h3>${b.name}</h3><p>${b.description}</p><div class="pill">Niveau ${level} / ${b.max}</div>${btn(level === b.max ? 'Niveau maximum' : `Améliorer · ${cost} ◈`, 'building-upgrade', `data-id="${id}" ${level === b.max ? 'disabled' : ''}`, 'primary')}</article>`;
    })
    .join('')}</div></section>
- <section class="spaced"><div class="section-caption">Personnalisation</div><h2 class="section-title" style="margin-top:8px">Choisissez votre héros</h2><div class="class-options">${Object.entries(
+ <section class="spaced" id="atelier-heros" tabindex="-1"><div class="section-caption">Personnalisation</div><h2 class="section-title" style="margin-top:8px">Choisissez votre héros</h2><div class="class-options">${Object.entries(
    CLASSES
  )
    .map(
@@ -254,7 +256,7 @@ export function createPages(getState, { btn, cardUI, esc, num, heroProgress }) {
    )
    .join('')}</div></section>
  <section class="spaced"><div class="split-head"><div><div class="section-caption">Les fragments d’âme</div><h2 class="section-title" style="margin-top:8px">Renforcer vos unités</h2></div><span class="pill">✧ ${profile.shards} éclats disponibles</span></div><div class="card-grid">${own.map((c) => cardUI(entries.find(e=>cardId(e.reference)===c.id).reference, { upgradable: true })).join('')}</div></section>
- ${renderCardPackShop(profile,battle,{btn,esc})}`;
+ <section id="atelier-marchand" tabindex="-1">${renderCardPackShop(profile,battle,{btn,esc})}</section>`;
   }
   function guideUI() {
     return renderGuidePage({ btn, previousGameAvailable });

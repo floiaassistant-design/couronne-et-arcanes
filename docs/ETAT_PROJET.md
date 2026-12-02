@@ -6,6 +6,15 @@ GitHub est la source officielle. À chaque reprise, lire [main](https://github.c
 Ce fichier conserve les jalons durables ; les PR portent le dernier commit, les
 preuves et les limites. Une CI ou une fusion ne prouve pas la publication.
 
+## Interface d’Astravelle proposée
+
+La direction du pilote V4 a été validée le 2 décembre 2026. La proposition de
+raccordement applique son cadre commun aux écrans du jeu. Le [contrat
+d’interface](INTERFACE_ASTRAVELLE.md) décrit les accès, la provenance précise et
+le cadrage par écran. Les lieux qui partagent un décor peuvent recevoir leur
+illustration dédiée à mesure que le lot graphique est revu.
+
+
 ## Héros de la Couronne
 
 La PR 99 a intégré le visuel du joueur sur son socle dans l’arène peinte. Le [contrat des héros](HEROS_COURONNE_2026_11_07.md) documente le cadrage, la provenance et les contrôles.
