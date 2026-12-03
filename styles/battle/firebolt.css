@@ -1,0 +1,25 @@
+/* Effet peint de la Lame de feu, positionné par le lecteur de combat. */
+.combat-firebolt {
+  position: absolute;
+  width: var(--firebolt-size);
+  aspect-ratio: 1;
+  transform-origin: 0 0;
+  background: center / contain no-repeat;
+}
+.combat-firebolt-slash {
+  background-image: url("../../assets/combat-effects/firebolt-v01/slash.webp");
+}
+.combat-firebolt-trail {
+  width: calc(var(--firebolt-size) * 1.65);
+  aspect-ratio: 640 / 213;
+  background-image: url("../../assets/combat-effects/firebolt-v01/trail.webp");
+}
+.combat-firebolt-impact {
+  transform: translate(-50%, -77%);
+  background-image: url("../../assets/combat-effects/firebolt-v01/impact.webp");
+}
+.combat-firebolt-embers {
+  width: calc(var(--firebolt-size) * 1.15);
+  transform: translate(-50%, -72%);
+  background-image: url("../../assets/combat-effects/firebolt-v01/embers.webp");
+}

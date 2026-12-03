@@ -13,6 +13,14 @@ vue publié par `app.js`. L’export incorpore les mêmes octets après vérific
 des empreintes et du reçu du lot de chaque image.
 
 
+## Animation de la Lame de feu
+
+`ui/combat-effects.js` dessine les quatre couches de la Lame de feu.
+`ui/combat-fx.js` choisit cet effet pour l’événement du sort et partage son délai
+d’impact avec les chiffres. Le séquenceur garde la vitesse et le nettoyage
+communs. Le web charge la feuille `styles/battle/firebolt.css` et le builder
+valide et embarque ses WebP. [Contrat du pilote](LAME_DE_FEU_PILOTE.md).
+
 ## Pilote de campagne Difficile
 
 `campaign-difficulty.js` dérive les deux variantes depuis le catalogue. `engine/unit-rules.js` partage l’autorisation du rang adverse entre classement des actions et invocation. Le moteur conserve le choix dans le combat et `ui/storage.js` le valide à la reprise. Les vues consomment le même contrat. [Pilote](CAMPAGNE_DIFFICILE_PILOTE.md).
