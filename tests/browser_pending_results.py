@@ -47,7 +47,8 @@ async def pending_case(browser,scenario,label,viewport,*,touch=False,url=None):
     await click(page.locator('[data-action="start-next"]'))
     await unchanged()
     assert await page.locator('.combat-screen').count()==0
-    await click(page.locator('[data-action="new-game"]'))
+    await click(page.get_by_role('button', name='Sauvegardes'))
+    await click(page.locator('#guide-sauvegarde [data-action="new-game"]'))
     assert await page.locator('[data-action="new-game-select"]').count()==0
     await unchanged()
     await click(page.locator('#nav [data-page="deck"]'))

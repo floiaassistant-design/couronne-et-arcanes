@@ -69,8 +69,9 @@ test('rendu : identité de camp, Ordre, rareté et classe disponibles sans état
  assert.match(html,/Ombre/);
  assert.match(html,/Contour : rareté/);
  assert.match(v.cardUI('dragon'),/card-quality-tag[^>]*>LÉGENDAIRE/);
- assert.match(v.homeUI(),/data-action="new-game"/);
- assert.match(v.homeUI(),/data-action="restore-previous-game"/);
+ assert.doesNotMatch(v.homeUI(),/data-action="(?:new-game|restore-previous-game)"/);
+ assert.match(v.guideUI(),/data-action="new-game"/);
+ assert.match(v.guideUI(),/data-action="restore-previous-game"/);
 });
 test('six contours de rareté déclarés et contrôle séparé du camp',()=>{
  const css=readFileSync(new URL('../styles/cards/rarity.css',import.meta.url),'utf8')+readFileSync(new URL('../styles/battle/board.css',import.meta.url),'utf8');

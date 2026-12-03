@@ -16,9 +16,9 @@ async def scenario(browser, device, width, height):
     }''')
     await page.set_content((ROOT/'tests/JOUER.test.html').read_text(),wait_until='load')
     await page.locator('[data-action="welcome-guide"]').click()
-    await page.locator('[data-action="nav"][data-page="home"]').click()
-    assert await page.locator('.progression-panel').count()==1
-    assert 'Niveau 1 / 12' in await page.locator('.progression-panel').inner_text()
+    await page.locator('#nav [data-page="forge"]').click()
+    assert await page.locator('#atelier-heros.progression-panel').count()==1
+    assert 'Niveau 1 / 12' in await page.locator('#atelier-heros').inner_text()
     await page.evaluate('''() => {
       profile.heroXp=HERO_LEVEL_THRESHOLD(5)-5;
       profile.mastery.militia=21;
@@ -26,7 +26,8 @@ async def scenario(browser, device, width, height):
     }''')
     await page.locator('[data-action="nav"][data-page="collection"]').click()
     assert await page.locator('[data-action="deck-add"][data-id="militia"]').count()>0
-    assert await page.locator('.mastery-progress').count()>0
+    militia = page.locator('[data-card-id="militia"][data-current-version="true"]')
+    assert 'Maîtrise 2/3' in await militia.locator('.generated-card-progress').inner_text()
     await page.locator('.nav-btn[data-action="nav"][data-page="campaign"]').click()
     await page.locator('[data-action="start-mission"][data-id="01"]').click()
     await page.evaluate('''() => {
@@ -41,10 +42,12 @@ async def scenario(browser, device, width, height):
     assert await page.evaluate('masteryRank(profile,"militia")')==3
     await page.locator('[data-action="battle-exit"]').click()
     await page.locator('[data-action="nav"][data-page="collection"]').click()
-    assert await page.locator('.unit-card .mastery-seal').count()>0
-    assert await page.locator('.mastery-progress').count()>0
+    assert 'Maîtrise 3/3' in await militia.locator('.generated-card-progress').inner_text()
+    await page.locator('#nav [data-page="forge"]').click()
+    militia_progress = page.locator('.unit-card[data-card-id="militia"] .mastery-progress')
+    assert 'Maîtrise 3/3 · 23 (MAX) XP' in await militia_progress.inner_text()
     if device=='desktop':
-        await page.locator('[data-action="nav"][data-page="home"]').click()
+        await page.locator('#nav [data-page="forge"]').click()
         await page.screenshot(path=str(ROOT/'apercu_progression_V2.2.png'),full_page=False)
     storage=await page.evaluate('window.__storage')
     await page.close()

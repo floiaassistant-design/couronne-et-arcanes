@@ -157,6 +157,9 @@ export const CAMPAIGN = [
  {id:'11',aiStyle:'bastion',region:'Les Hautes Sphères',name:'La Tour aux Sept Astres',enemy:'Gardien des Âges',difficulty:4,hp:34,reward:135,shards:38,unlock:'griffin',deck:['elemental','sentinel','mystic','griffin','spark','elemental','elemental','sentinel','mystic','griffin','storm','spark','mystic','healing','sentinel','elemental','griffin','dragon'],story:'Les plus grands sortilèges protègent la tour.'},
  {id:'12',aiStyle:'assaut',region:'Les Hautes Sphères',name:'L’Éclipse des Rois',enemy:'Dragon des Sept Cieux',difficulty:5,hp:42,reward:200,shards:60,unlock:'dragon',boss:true,deck:['dragon','elemental','sentinel','mystic','griffin','dragon','spark','elemental','sentinel','mystic','storm','griffin','healing','dragon','elemental','storm','sentinel','mystic','griffin','dragon'],story:'Le combat final décidera du destin des Couronnes.'}
 ];
+export function nextCampaignMission(unlocked) {
+ return CAMPAIGN[Math.min(unlocked - 1, CAMPAIGN.length - 1)];
+}
 export const START_DECK=['militia','militia','militia','militia','shield','shield','archer','archer','ranger','ranger','wolf','wolf','firebolt','firebolt','healing','healing','smith','spark'];
 export const START_COLLECTION = {
  militia:4,shield:2,archer:2,ranger:2,wolf:2,firebolt:2,healing:2,smith:1,spark:1,

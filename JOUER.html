@@ -339,31 +339,6 @@ main {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 17px;
 }
-.feature-card {
-  padding: 24px;
-  min-height: 168px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: linear-gradient(150deg, #1c3040bd, #152330);
-}
-.feature-icon {
-  font-family: Georgia, serif;
-  font-size: 32px;
-  color: var(--gold);
-  margin-bottom: 12px;
-}
-.feature-card h3 {
-  margin: 0 0 7px;
-  font:
-    normal 21px Georgia,
-    serif;
-}
-.feature-card p {
-  font-size: 13px;
-  line-height: 1.7;
-  color: var(--muted);
-  margin: 0;
-}
 .spaced {
   margin-top: 28px;
 }
@@ -4298,10 +4273,8 @@ body[data-game-screen]:not([data-game-screen="battle"], [data-game-screen="home"
   padding-top: calc(var(--astravelle-top) + var(--astravelle-nav) + 32px);
   scroll-margin-top: calc(var(--astravelle-top) + var(--astravelle-nav) + 12px);
 }
-body[data-game-screen="home"] #view { width: 100%; max-width: none; padding: 0 0 38px; }
-body[data-game-screen="home"] #view > :not(.citadel-scene) {
-  width: min(1120px, calc(100% - 30px)); margin-inline: auto;
-}
+body[data-game-screen="home"] #view { width: 100%; max-width: none; padding: 0; }
+body[data-game-screen="home"] .footer { display: none; }
 body[data-game-screen="home"] { background: linear-gradient(#0d1226,#111533); }
 body[data-game-screen] :is(#atelier-heros,#atelier-forge,#atelier-marchand,#guide-sauvegarde) {
   scroll-margin-top: calc(var(--astravelle-top) + var(--astravelle-nav) + 14px);
@@ -4385,13 +4358,14 @@ body[data-game-screen] .resource-bar { display: flex; align-items: center; gap: 
   .citadel-caption { grid-auto-flow: column; align-items: center; gap: 12px; }
 }
 .citadel-caption h1 { font-size: clamp(20px, 2.85vw, 40px); font-weight: normal; }
-.citadel-copy .button-row { margin-top: 8px; }
+.campaign-progress .split-head { flex-wrap: wrap; }
+.campaign-progress-meter { width: 100%; height: 8px; accent-color: #dbb573; }
 
 body[data-game-screen] {
   --panel: #141831e8; --panel2: #252142eb; --line: #c8985f66;
   --text: #fff1d2; --muted: #ddcfbb;
 }
-body[data-game-screen] :is(.card-panel,.mission,.forge-tile,.guide-step,.feature-card,.stat-box,.dungeon-card,.manual-card-library) {
+body[data-game-screen] :is(.card-panel,.mission,.forge-tile,.guide-step,.stat-box,.dungeon-card,.manual-card-library) {
   border-color: #bd8f5985; background-color: var(--panel);
 }
 body[data-game-screen] :is(.modal,.manual-card-library,.manual-deck-aside) {
@@ -4485,7 +4459,7 @@ const {mountPaintedArena}=__load("src/ui/painted-arena.js");
 const {createCardInspection}=__load("src/ui/card-inspection.js");
 const {inspectStoredProfile,saveProfile,restoreBattle,storeBattle,storedBattleNeedsRestart,validateImportedProfile,startNewAdventure,hasPreviousAdventure,restorePreviousAdventure,SAVE_KEY}=__load("src/ui/storage.js");
 const {commitProfileChange}=__load("src/ui/profile-transactions.js");
-const {CARDS,FACTIONS,CLASSES,CAMPAIGN,TOWER_MAX,towerMission}=__load("src/data.js");
+const {CARDS,FACTIONS,CLASSES,CAMPAIGN,nextCampaignMission,TOWER_MAX,towerMission}=__load("src/data.js");
 const {campaignMission}=__load("src/campaign-difficulty.js");
 const {dungeonStageMission}=__load("src/dungeons.js");
 const {DECK_STYLES,proposeDeck,applyDeckStyle,createEvolutionTrial,settleEvolutionTrial,changeHeroClass,learnClassSkill,validateDeck,modifyDeck,createBattle,playPlayerCard,endPlayerTurn,playEnemyCard,finishEnemyTurn,usePower,completeBattle,upgradeCard,upgradeBuilding,craftEquipment,equipEquipment,chooseHeroTalent,extractCard,fuseCard,beginDungeon,chooseDungeonEvent,nextDungeonBattle,settleDungeonBattle,abandonDungeon,freshProfile}=__load("src/engine.js");
@@ -4777,7 +4751,7 @@ case 'lab-open':openDeveloper();break;
   }
   break;
  }
- case 'start-next':startMission(CAMPAIGN[Math.min(profile.unlocked-1,11)].id);break;
+ case 'start-next':startMission(nextCampaignMission(profile.unlocked).id);break;
  case 'start-mission':startMission(id);break;
  case 'start-hard-mission':startMission(id,'hard');break;
  case 'start-dungeon':startDungeon(id);break;
@@ -5322,6 +5296,9 @@ const CAMPAIGN = [
  {id:'11',aiStyle:'bastion',region:'Les Hautes Sphères',name:'La Tour aux Sept Astres',enemy:'Gardien des Âges',difficulty:4,hp:34,reward:135,shards:38,unlock:'griffin',deck:['elemental','sentinel','mystic','griffin','spark','elemental','elemental','sentinel','mystic','griffin','storm','spark','mystic','healing','sentinel','elemental','griffin','dragon'],story:'Les plus grands sortilèges protègent la tour.'},
  {id:'12',aiStyle:'assaut',region:'Les Hautes Sphères',name:'L’Éclipse des Rois',enemy:'Dragon des Sept Cieux',difficulty:5,hp:42,reward:200,shards:60,unlock:'dragon',boss:true,deck:['dragon','elemental','sentinel','mystic','griffin','dragon','spark','elemental','sentinel','mystic','storm','griffin','healing','dragon','elemental','storm','sentinel','mystic','griffin','dragon'],story:'Le combat final décidera du destin des Couronnes.'}
 ];
+function nextCampaignMission(unlocked) {
+ return CAMPAIGN[Math.min(unlocked - 1, CAMPAIGN.length - 1)];
+}
 const START_DECK=['militia','militia','militia','militia','shield','shield','archer','archer','ranger','ranger','wolf','wolf','firebolt','firebolt','healing','healing','smith','spark'];
 const START_COLLECTION = {
  militia:4,shield:2,archer:2,ranger:2,wolf:2,firebolt:2,healing:2,smith:1,spark:1,
@@ -5345,7 +5322,7 @@ function towerMission(floor){
  return {id:`T${String(n).padStart(2,'0')}`,aiStyle,mode:'tower',floor:n,region:'Tour des Couronnes',name:`Étage ${n} — ${boss?'Gardien du Sceau':FACTIONS[faction].short}`,enemy:boss?`Gardien du Sceau ${n}`:`Épreuve ${FACTIONS[faction].short}`,difficulty:Math.min(5,1+Math.floor((n-1)/4)),hp:(n<=4?15:17)+Math.ceil(n*1.15)+(boss?5:0),reward:25+n*6,shards:10+n*2,unlock:rewardCard,deck,boss,story:'Un nouveau cercle de la tour met votre stratégie à l’épreuve.'};
 }
 
-Object.assign(__exports,{CLASS_SKILLS,CARDS,FLYING_IDS,GUARD_IDS,CHARGE_IDS,RIPOSTE_IDS,cardTraits,FACTIONS,CLASSES,CAMPAIGN,START_DECK,START_COLLECTION,TOWER_MAX,towerMission});
+Object.assign(__exports,{CLASS_SKILLS,CARDS,FLYING_IDS,GUARD_IDS,CHARGE_IDS,RIPOSTE_IDS,cardTraits,FACTIONS,CLASSES,CAMPAIGN,nextCampaignMission,START_DECK,START_COLLECTION,TOWER_MAX,towerMission});
 
 },
 "src/cards/schema.js":function(__exports,__load){
@@ -9639,7 +9616,7 @@ const {renderEvolutionFusions}=__load("src/ui/evolution-fusion.js");
 const {renderCardPackShop}=__load("src/ui/card-packs.js");
 const {hardCampaignReinforcement}=__load("src/campaign-difficulty.js");
 // Écrans et cartes : rendu HTML sans gestion de navigation ni de sauvegarde.
-const { CARDS, CLASS_SKILLS, FACTIONS, CLASSES, CAMPAIGN, TOWER_MAX, towerMission }=__load("src/data.js");
+const { CARDS, CLASS_SKILLS, FACTIONS, CLASSES, CAMPAIGN, nextCampaignMission, TOWER_MAX, towerMission }=__load("src/data.js");
 const { AI_STYLES }=__load("src/ai.js");
 const { TALENT_TREE, TALENT_LEVELS }=__load("src/talents.js");
 const { DUNGEONS, dungeonById, dungeonStageMission, dungeonBonusMission }=__load("src/dungeons.js");
@@ -9669,19 +9646,30 @@ function createPages(getState, { btn, cardUI, esc, num, heroProgress }) {
       return fn(...args);
     };
   function homeUI() {
-    const next = CAMPAIGN[Math.min(profile.unlocked - 1, 11)];
-    const cleared = profile.completed.length;
-    return `${citadelScene(btn('Continuer la campagne', 'start-next', '', 'primary'))}
- <section class="citadel-copy spaced"><div class="button-row">${btn('Découvrir les règles', 'nav', 'data-page="guide"', 'ghost')}${btn('Nouvelle partie · choisir une classe', 'new-game', '', 'ghost')}${previousGameAvailable ? btn('↶ Partie précédente', 'restore-previous-game', '', 'ghost') : ''}</div></section>
- <section class="spaced"><div class="card-panel progression-panel"><div class="split-head"><div><div class="section-caption">PROGRESSION DU SOUVERAIN</div><h2 class="section-title">Niveau ${heroLevel(profile)} / ${HERO_MAX_LEVEL}</h2></div><span class="pill">Bouclier de vétéran +${heroShieldBonus(profile)}</span></div><p class="page-sub">${heroLevel(profile) === HERO_MAX_LEVEL ? 'Maîtrise héroïque maximale atteinte.' : `${heroProgress(profile).shown} / ${heroProgress(profile).needed} XP vers le prochain niveau.`} Les niveaux améliorent progressivement la protection, sans ajouter d’attaque aux cartes.</p><div class="progressbar"><span style="width:${heroLevel(profile) === HERO_MAX_LEVEL ? 100 : Math.min(100, heroProgress(profile).percent)}%"></span></div></div></section>
- <section class="spaced stat-row"><div class="stat-box"><strong>${cleared}/12</strong><small>Missions accomplies</small></div><div class="stat-box"><strong>${new Set(ownedCardEntries(profile).map(e=>cardId(e.reference))).size}/${Object.keys(CARDS).length}</strong><small>Cartes découvertes</small></div><div class="stat-box"><strong>${profile.wins}</strong><small>Victoires</small></div><div class="stat-box"><strong>${profile.deck.length}</strong><small>Cartes du deck</small></div></section>
- <section class="spaced"><div class="split-head"><div><div class="section-caption">Votre prochain défi</div><h2 class="section-title" style="margin-top:8px">${esc(next.name)}</h2></div><span class="pill">Région · ${esc(next.region)}</span></div><div class="card-panel"><p class="page-sub">${esc(next.story)} Affrontez <strong class="gold">${esc(next.enemy)}</strong> et gagnez ${next.reward} pièces d’or et ${next.shards} éclats.</p><div class="progressbar"><span style="width:${(cleared / 12) * 100}%"></span></div><div class="button-row">${btn('Jouer cette mission', 'start-mission', `data-id="${next.id}"`, 'primary')}${btn('Voir la campagne', 'nav', 'data-page="campaign"', 'ghost')}</div></div></section>
- <section class="spaced"><h2 class="section-title">Les trois piliers de votre aventure</h2><div class="three-grid"><div class="feature-card"><div class="feature-icon">♜</div><h3>Stratégie vivante</h3><p>Vos créatures avancent et combattent automatiquement. Choisissez le bon moment et la bonne ligne.</p></div><div class="feature-card"><div class="feature-icon">✧</div><h3>Collection & évolution</h3><p>Créez des combinaisons entre factions, améliorez vos unités et débloquez de nouveaux pouvoirs.</p></div><div class="feature-card"><div class="feature-icon">⚑</div><h3>Campagne, Tour & donjons</h3><p>Parcourez douze missions, vingt étages et trois donjons successifs avec des boss.</p></div></div></section>`;
+    return citadelScene(btn('Continuer la campagne', 'start-next', '', 'primary'));
   }
   function campaignUI() {
     const groups = [];
     for (let i = 0; i < CAMPAIGN.length; i += 3) groups.push(CAMPAIGN.slice(i, i + 3));
-    return `<div class="kicker">AVENTURE SOLO · 4 RÉGIONS</div><h1 class="page-title">La grande campagne</h1><p class="page-sub">Traversez les terres des cinq ordres. Chaque victoire offre de l’or, des éclats et, pour une première victoire, une nouvelle carte. Les missions déjà vaincues peuvent être rejouées pour obtenir des ressources.</p>
+    const cleared = profile.completed.length;
+    const complete = cleared === CAMPAIGN.length;
+    const next = nextCampaignMission(profile.unlocked);
+    return `<div class="kicker">AVENTURE SOLO · 4 RÉGIONS</div><h1 class="page-title">La grande campagne</h1>
+ <section class="card-panel spaced campaign-progress" aria-labelledby="campaign-progress-title">
+   <div class="split-head">
+     <div>${complete ? '' : '<div class="section-caption">Votre prochain défi</div>'}
+       <h2 class="section-title" id="campaign-progress-title">${complete ? 'Campagne terminée' : esc(next.name)}</h2>
+     </div>
+     <span class="pill">Missions accomplies · ${cleared}/${CAMPAIGN.length}</span>
+   </div>
+   <progress class="campaign-progress-meter" value="${cleared}" max="${CAMPAIGN.length}" aria-label="Missions accomplies"></progress>
+   ${complete ? '<p class="page-sub">Vous pouvez rejouer les batailles de votre choix dans la liste des missions.</p>' : `
+     <p class="page-sub">${esc(next.region)} · Affrontez <strong class="gold">${esc(next.enemy)}</strong>.</p>
+     <p class="page-sub">${esc(next.story)}</p>
+     <div class="reward">◈ ${next.reward} or · ✧ ${next.shards} éclats</div>
+     <div class="button-row">${btn('Jouer cette mission', 'start-next', '', 'primary')}</div>`}
+ </section>
+ <p class="page-sub">Chaque victoire offre de l’or et des éclats. La première ajoute aussi une carte à votre collection.</p>
  ${groups
    .map(
      (gr) =>
@@ -9824,9 +9812,9 @@ function createPages(getState, { btn, cardUI, esc, num, heroProgress }) {
   }
   function forgeUI() {
     const entries=ownedCardEntries(profile);
+    const progress = heroProgress(profile);
     const own = Object.values(CARDS).filter((c) => totalOwnedCopies(profile,c.id)>0 && c.type === 'unité');
     return `<div class="kicker">AMÉLIORATIONS · ARTISANAT · HÉROS</div><h1 class="page-title">L’Atelier des Couronnes</h1><p class="page-sub">Développez la cité, renforcez vos cartes et choisissez la spécialité de votre héros. Chaque amélioration est conservée dans votre sauvegarde.</p>
- <section class="spaced"><div class="section-caption">PROGRESSION DU HÉROS</div><h2 class="section-title">Niveau ${heroLevel(profile)} / ${HERO_MAX_LEVEL}</h2><p class="page-sub">Expérience : ${profile.heroXp} XP. ${heroLevel(profile) === HERO_MAX_LEVEL ? 'Niveau maximum atteint.' : `Prochain niveau dans ${heroProgress(profile).needed - heroProgress(profile).shown} XP.`} Bouclier de départ : +${heroShieldBonus(profile)} aux niveaux 5 et 9. Les cartes deviennent maîtresses en étant jouées : les unités obtiennent au maximum +1 PV au rang 3 ; les sorts gagnent des insignes sans bonus de dégâts.</p><div class="progressbar"><span style="width:${heroLevel(profile) === HERO_MAX_LEVEL ? 100 : Math.min(100, heroProgress(profile).percent)}%"></span></div></section>
  <section class="spaced"><div class="section-caption">Les trois édifices</div><h2 class="section-title" style="margin-top:8px">Améliorer votre bastion</h2><div class="forge-grid">${Object.entries(
    BUILDINGS
  )
@@ -9837,7 +9825,12 @@ function createPages(getState, { btn, cardUI, esc, num, heroProgress }) {
      return `<article class="forge-tile"><div class="glyph">${icon}</div><h3>${b.name}</h3><p>${b.description}</p><div class="pill">Niveau ${level} / ${b.max}</div>${btn(level === b.max ? 'Niveau maximum' : `Améliorer · ${cost} ◈`, 'building-upgrade', `data-id="${id}" ${level === b.max ? 'disabled' : ''}`, 'primary')}</article>`;
    })
    .join('')}</div></section>
- <section class="spaced" id="atelier-heros" tabindex="-1"><div class="section-caption">Personnalisation</div><h2 class="section-title" style="margin-top:8px">Choisissez votre héros</h2><div class="class-options">${Object.entries(
+ <section class="card-panel spaced progression-panel" id="atelier-heros" tabindex="-1">
+   <div class="section-caption">SALLE DU TRÔNE</div>
+   <div class="split-head"><h2 class="section-title">Niveau ${progress.level} / ${HERO_MAX_LEVEL}</h2><span class="pill">Victoires · ${profile.wins}</span></div>
+   <p class="page-sub">Expérience · ${profile.heroXp} XP. ${progress.level === HERO_MAX_LEVEL ? 'Niveau maximum atteint.' : `Prochain niveau dans ${progress.needed - progress.shown} XP.`} Bouclier de vétéran +${heroShieldBonus(profile)}.</p>
+   <div class="progressbar"><span style="width:${progress.percent}%"></span></div>
+   <h3>Choisissez votre héros</h3><div class="class-options">${Object.entries(
    CLASSES
  )
    .map(
@@ -9936,6 +9929,7 @@ function versionCell(profile,card,rank,{btn,cardUI,esc}){
 
 function renderCollectionCatalogue(profile,{faction='aube',ownedOnly=false}={},helpers){
  const {btn,cardUI,esc}=helpers,list=collectionEntries(profile,faction,ownedOnly);
+ const discovered=collectionEntries(profile,'all',true).length;
  const units=list.filter(c=>c.type==='unité'),spells=list.filter(c=>c.type==='sort');
  const tabs=['aube','sylve','ombre','forge','ether','sort','all'];
  const title=faction==='all'?'Les cinq ordres':FACTIONS[faction]?.name||'Les cinq ordres';
@@ -9944,7 +9938,7 @@ function renderCollectionCatalogue(profile,{faction='aube',ownedOnly=false}={},h
    <div class="button-row">${btn('Construire mon deck','nav','data-page="deck"','primary')}${btn('Épreuves d’évolution','nav','data-page="trials"','ghost')}<a class="btn ghost" href="#collection-deck">Compétences et compositions ↓</a></div>
   </header>
   <div class="collection-content"><nav class="collection-factions" aria-label="Ordres de la collection">${tabs.map(id=>`<button type="button" data-action="collection-faction" data-id="${id}" aria-pressed="${faction===id}">${id==='all'?'Tous':id==='sort'?'Sorts':esc(FACTIONS[id].short)}</button>`).join('')}</nav>
-   <div class="library-toolbar collection-toolbar"><label class="small"><input type="checkbox" id="owned-only" ${ownedOnly?'checked':''} /> Mes cartes uniquement</label><span class="pill">${list.length} cartes affichées</span></div>
+   <div class="library-toolbar collection-toolbar"><label class="small"><input type="checkbox" id="owned-only" ${ownedOnly?'checked':''} /> Mes cartes uniquement</label><span class="pill">${discovered}/${Object.keys(CARDS).length} cartes découvertes</span><span class="pill">${list.length} cartes affichées</span></div>
    <section class="collection-catalogue" aria-labelledby="collection-order-title"><div class="collection-order-heading"><h2 id="collection-order-title">${esc(title)}</h2><p>La fiche de chaque carte indique ses voies d’obtention : fusion, paquet ou épreuve. Le laboratoire permet de tester les versions définies ; les versions inconnues restent « À concevoir ».</p></div>
    ${units.length?`<div class="collection-table-scroll" role="region" aria-label="Évolutions des créatures ; défilement horizontal sur petit écran" tabindex="0"><table class="collection-table"><thead><tr><th scope="col">Personnage</th>${COLLECTION_RANKS.map(r=>`<th scope="col" data-rarity="${r.id}">${r.name}</th>`).join('')}</tr></thead><tbody>${units.map(c=>`<tr data-collection-character="${c.id}"><th scope="row" class="collection-character"><h3>${esc(c.name)}</h3><p>${esc(FACTIONS[c.faction].short)}</p></th>${COLLECTION_RANKS.map(r=>versionCell(profile,c,r,helpers)).join('')}</tr>`).join('')}</tbody></table></div>`:''}
    ${!units.length&&!spells.length?'<p class="hint">Aucune carte ne correspond à ce filtre.</p>':''}
@@ -10087,8 +10081,10 @@ function renderGuidePage({ btn, previousGameAvailable }) {
         'Chaque victoire apporte de la réputation aux factions de votre deck. Leurs unités gagnent des PV en atteignant les paliers de réputation.'
       ]
     ];
-    return `<div class="kicker">LES LOIS DU ROYAUME</div><h1 class="page-title">Apprendre à jouer</h1><p class="page-sub">Pas besoin d’avoir déjà joué à un jeu de cartes tactique. Le principe est simple : poser une carte au bon moment, sur la bonne ligne, puis laisser vos troupes agir.</p><div class="guide-list spaced">${steps.map(([title, desc], i) => `<div class="guide-step"><div class="step-num">${String(i + 1).padStart(2, '0')}</div><div><h3>${title}</h3><p>${desc}</p></div></div>`).join('')}</div>
- <div class="card-panel spaced"><div class="section-caption">RÈGLES AVANCÉES</div><div class="two-grid" style="margin-top:17px"><div><h3>Plateau et capacités</h3><p class="page-sub">Chaque ligne contient <b>10 cases jouables</b>, entre les deux couronnes : 2 lignes en duel, 3 pour les rencontres avancées, 4 contre les boss. Posez vos créatures sur une case libre parmi les trois premières de chaque ligne : 1, 2 ou 3. La zone adverse est symétrique : 10, 9 ou 8.</p><p class="page-sub"><b>Armure</b> réduit les dégâts. <b>Portée</b> fixe la distance d’attaque. <b>Rapidité</b> accélère le déplacement. <b>Poison</b> inflige des dégâts différés. <b>Soin</b> restaure un allié. <b>Éclaboussure</b> touche une seconde cible. <b>Charge</b> renforce une attaque après déplacement. <b>Garde</b> protège uniquement sa couronne : sur sa ligne, le gardien doit se trouver entre l’attaquant et elle. <b>Riposte</b> répond au contact après survie avec l’ATQ actuelle, bonus compris, sans Charge ; une fois par tour sauf indication contraire sur la fiche. Les valeurs, zones et fréquences de chaque version sont précisées sur sa fiche.</p></div><div><h3>Composition du deck</h3><p class="page-sub">Vous pouvez jouer au plus <b>deux cartes par tour</b>. Les cartes lentes sont puissantes mais doivent patienter dans votre main. Mélangez unités rapides, défenses, soutiens et sorts. Les cartes utilisées reviennent lorsque le paquet se reforme.</p></div></div></div><div class="card-panel spaced" id="guide-sauvegarde" tabindex="-1"><div class="section-caption">SAUVEGARDE & TRANSPORT</div><h2 class="section-title" style="margin-top:9px">Conserver votre progression</h2><p class="page-sub">La partie est enregistrée dans ce navigateur. Vous pouvez aussi exporter un fichier de sauvegarde et l’importer sur un autre appareil. « Nouvelle partie » conserve seulement un emplacement précédent sur cet appareil : exportez votre profil avant de multiplier les essais.</p><div class="button-row">${btn('↓ Exporter ma sauvegarde', 'export-save', '', 'primary')}${btn('↑ Importer une sauvegarde', 'import-save', '', 'ghost')}${previousGameAvailable ? btn('↶ Reprendre la partie précédente', 'restore-previous-game', '', 'ghost') : ''}<input id="import-file" type="file" accept="application/json,.json" hidden /></div></div><div class="button-row">${btn('Commencer la première mission', 'start-mission', 'data-id="01"', 'primary')}</div>`;
+    return `<div class="kicker">LES LOIS DU ROYAUME</div><h1 class="page-title">Apprendre à jouer</h1><section class="spaced" aria-labelledby="guide-premiers-pas"><h2 class="section-title" id="guide-premiers-pas">Premiers pas</h2>
+ <p class="page-sub">Posez vos cartes sur la bonne ligne, puis laissez vos troupes avancer et combattre. Combinez et faites évoluer vos cartes pour affronter les missions de la Campagne, gravir la Tour et explorer les Donjons.</p></section>
+ <div class="guide-list spaced">${steps.map(([title, desc], i) => `<div class="guide-step"><div class="step-num">${String(i + 1).padStart(2, '0')}</div><div><h3>${title}</h3><p>${desc}</p></div></div>`).join('')}</div>
+ <div class="card-panel spaced"><div class="section-caption">RÈGLES AVANCÉES</div><div class="two-grid" style="margin-top:17px"><div><h3>Plateau et capacités</h3><p class="page-sub">Chaque ligne contient <b>10 cases jouables</b>, entre les deux couronnes : 2 lignes en duel, 3 pour les rencontres avancées, 4 contre les boss. Posez vos créatures sur une case libre parmi les trois premières de chaque ligne : 1, 2 ou 3. La zone adverse est symétrique : 10, 9 ou 8.</p><p class="page-sub"><b>Armure</b> réduit les dégâts. <b>Portée</b> fixe la distance d’attaque. <b>Rapidité</b> accélère le déplacement. <b>Poison</b> inflige des dégâts différés. <b>Soin</b> restaure un allié. <b>Éclaboussure</b> touche une seconde cible. <b>Charge</b> renforce une attaque après déplacement. <b>Garde</b> protège uniquement sa couronne : sur sa ligne, le gardien doit se trouver entre l’attaquant et elle. <b>Riposte</b> répond au contact après survie avec l’ATQ actuelle, bonus compris, sans Charge ; une fois par tour sauf indication contraire sur la fiche. Les valeurs, zones et fréquences de chaque version sont précisées sur sa fiche.</p></div><div><h3>Composition du deck</h3><p class="page-sub">Vous pouvez jouer au plus <b>deux cartes par tour</b>. Les cartes lentes sont puissantes mais doivent patienter dans votre main. Mélangez unités rapides, défenses, soutiens et sorts. Les cartes utilisées reviennent lorsque le paquet se reforme.</p></div></div></div><div class="card-panel spaced" id="guide-sauvegarde" tabindex="-1"><div class="section-caption">SAUVEGARDE & TRANSPORT</div><h2 class="section-title" style="margin-top:9px">Conserver votre progression</h2><p class="page-sub">La partie est enregistrée dans ce navigateur. Vous pouvez aussi exporter un fichier de sauvegarde et l’importer sur un autre appareil. « Nouvelle partie » conserve seulement un emplacement précédent sur cet appareil : exportez votre profil avant de multiplier les essais.</p><div class="button-row">${btn('↓ Exporter ma sauvegarde', 'export-save', '', 'primary')}${btn('↑ Importer une sauvegarde', 'import-save', '', 'ghost')}${btn('Nouvelle partie · choisir une classe', 'new-game', '', 'ghost')}${previousGameAvailable ? btn('↶ Reprendre la partie précédente', 'restore-previous-game', '', 'ghost') : ''}<input id="import-file" type="file" accept="application/json,.json" hidden /></div></div><div class="button-row">${btn('Commencer la première mission', 'start-mission', 'data-id="01"', 'primary')}</div>`;
   }
 
 Object.assign(__exports,{renderGuidePage});

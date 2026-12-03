@@ -28,6 +28,7 @@ function versionCell(profile,card,rank,{btn,cardUI,esc}){
 
 export function renderCollectionCatalogue(profile,{faction='aube',ownedOnly=false}={},helpers){
  const {btn,cardUI,esc}=helpers,list=collectionEntries(profile,faction,ownedOnly);
+ const discovered=collectionEntries(profile,'all',true).length;
  const units=list.filter(c=>c.type==='unité'),spells=list.filter(c=>c.type==='sort');
  const tabs=['aube','sylve','ombre','forge','ether','sort','all'];
  const title=faction==='all'?'Les cinq ordres':FACTIONS[faction]?.name||'Les cinq ordres';
@@ -36,7 +37,7 @@ export function renderCollectionCatalogue(profile,{faction='aube',ownedOnly=fals
    <div class="button-row">${btn('Construire mon deck','nav','data-page="deck"','primary')}${btn('Épreuves d’évolution','nav','data-page="trials"','ghost')}<a class="btn ghost" href="#collection-deck">Compétences et compositions ↓</a></div>
   </header>
   <div class="collection-content"><nav class="collection-factions" aria-label="Ordres de la collection">${tabs.map(id=>`<button type="button" data-action="collection-faction" data-id="${id}" aria-pressed="${faction===id}">${id==='all'?'Tous':id==='sort'?'Sorts':esc(FACTIONS[id].short)}</button>`).join('')}</nav>
-   <div class="library-toolbar collection-toolbar"><label class="small"><input type="checkbox" id="owned-only" ${ownedOnly?'checked':''} /> Mes cartes uniquement</label><span class="pill">${list.length} cartes affichées</span></div>
+   <div class="library-toolbar collection-toolbar"><label class="small"><input type="checkbox" id="owned-only" ${ownedOnly?'checked':''} /> Mes cartes uniquement</label><span class="pill">${discovered}/${Object.keys(CARDS).length} cartes découvertes</span><span class="pill">${list.length} cartes affichées</span></div>
    <section class="collection-catalogue" aria-labelledby="collection-order-title"><div class="collection-order-heading"><h2 id="collection-order-title">${esc(title)}</h2><p>La fiche de chaque carte indique ses voies d’obtention : fusion, paquet ou épreuve. Le laboratoire permet de tester les versions définies ; les versions inconnues restent « À concevoir ».</p></div>
    ${units.length?`<div class="collection-table-scroll" role="region" aria-label="Évolutions des créatures ; défilement horizontal sur petit écran" tabindex="0"><table class="collection-table"><thead><tr><th scope="col">Personnage</th>${COLLECTION_RANKS.map(r=>`<th scope="col" data-rarity="${r.id}">${r.name}</th>`).join('')}</tr></thead><tbody>${units.map(c=>`<tr data-collection-character="${c.id}"><th scope="row" class="collection-character"><h3>${esc(c.name)}</h3><p>${esc(FACTIONS[c.faction].short)}</p></th>${COLLECTION_RANKS.map(r=>versionCell(profile,c,r,helpers)).join('')}</tr>`).join('')}</tbody></table></div>`:''}
    ${!units.length&&!spells.length?'<p class="hint">Aucune carte ne correspond à ce filtre.</p>':''}

@@ -27,8 +27,25 @@ test('Les vues réutilisées lisent le profil et les préférences actuels sans 
  const unchanged=JSON.stringify(state);
  assert.match(views.resourceUI(),/98[^\d]?765/);
  assert.doesNotMatch(views.cardUI('militia',{compact:true,cooldown:0}),/timer-motion/);
- assert.match(views.homeUI(),/restore-previous-game/);
+ assert.match(views.guideUI(),/restore-previous-game/);
  assert.equal(JSON.stringify(state),unchanged);
+});
+
+test('La campagne met en avant la mission débloquée puis affiche la progression terminée', () => {
+ const profile = freshProfile();
+ const views = createViews(() => ({ profile }));
+ profile.completed = CAMPAIGN.slice(0, 5).map(mission => mission.id);
+ profile.unlocked = 6;
+ const progressPanel = () => views.campaignUI().match(/<section class="card-panel spaced campaign-progress"[\s\S]*?<\/section>/)[0];
+ assert.match(progressPanel(), /La Couronne de Braise/);
+ assert.match(progressPanel(), /Colosse des Fourneaux/);
+ assert.match(progressPanel(), /5\/12/);
+ assert.match(progressPanel(), /data-action="start-next"/);
+ profile.completed = CAMPAIGN.map(mission => mission.id);
+ profile.unlocked = CAMPAIGN.length;
+ assert.match(progressPanel(), /Campagne terminée/);
+ assert.match(progressPanel(), /12\/12/);
+ assert.doesNotMatch(progressPanel(), /data-action="start-next"/);
 });
 
 test('Le plateau réutilisé relit la géométrie réelle après une reprise historique',()=>{

@@ -53,6 +53,9 @@ def visit(browser, url, viewport, offline=False):
         nav = page.locator('#nav')
         nav.locator('[data-page="home"]').click()
         expect(page.locator('#citadel-title')).to_be_visible()
+        expect(page.locator('#view > *')).to_have_class('citadel-scene')
+        expect(page.get_by_role('button', name='Continuer la campagne')).to_be_in_viewport()
+        assert page.evaluate('document.scrollingElement.scrollHeight <= innerHeight + 1')
 
         # Les enseignes ajustées à l’étroitesse de l’écran ont toujours un accès dans le menu.
         expect(nav.locator('button[data-page]')).to_have_count(11)
@@ -60,6 +63,14 @@ def visit(browser, url, viewport, offline=False):
             page.locator('.citadel-place[data-section="atelier-forge"]').click()
             expect(page.locator('#atelier-forge')).to_be_focused()
             nav.locator('[data-page="home"]').click()
+            page.get_by_role('button', name='Salle du trône').click()
+            hero = page.locator('#atelier-heros')
+            expect(hero).to_be_focused()
+            expect(hero).to_contain_text('Niveau 1 / 12')
+            expect(hero).to_contain_text('Victoires · 0')
+            nav.locator('[data-page="home"]').click()
+            page.get_by_role('button', name='Porte du royaume').click()
+            expect(body).to_have_attribute('data-game-screen', 'campaign')
 
         saved_before = page.evaluate("localStorage.getItem('couronnes_arcanes_v1')")
         for screen, art in SCENES.items():
@@ -75,11 +86,20 @@ def visit(browser, url, viewport, offline=False):
             if not offline:
                 assert basename == f'{art}.webp', (screen, basename)
 
+        expect(page.get_by_role('heading', name='Premiers pas')).to_be_visible()
+        page.get_by_role('button', name='Sauvegardes').click()
+        saves = page.locator('#guide-sauvegarde')
+        expect(saves).to_be_focused()
+        expect(saves.get_by_role('button', name='Nouvelle partie', exact=False)).to_be_visible()
         nav.locator('[data-page="collection"]').click()
         expect(page.locator('.collection-hero')).to_be_visible()
+        expect(page.locator('.collection-toolbar')).to_contain_text('cartes découvertes')
         assert page.evaluate("localStorage.getItem('couronnes_arcanes_v1')") == saved_before
         nav.locator('[data-page="campaign"]').click()
-        page.locator('[data-action="start-mission"][data-id="01"]').click()
+        challenge = page.locator('.campaign-progress')
+        expect(challenge).to_contain_text('Le Sentier des Brumes')
+        expect(challenge).to_contain_text('0/12')
+        challenge.get_by_role('button', name='Jouer cette mission').click()
         expect(body).to_have_attribute('data-game-screen', 'battle')
         expect(page.locator('.battle-grid')).to_be_visible()
         storage_key = 'couronnes_arcanes_bataille_v1'
