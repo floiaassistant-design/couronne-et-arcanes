@@ -100,7 +100,9 @@ async def check_effect_types(browser):
    assert await page.locator('.combat-fx-number.damage').text_content()=='−2 PV'
    assert await page.evaluate("""() => {
     const delay = selector => document.querySelector(selector).getAnimations()[0].effect.getTiming().delay;
-    return delay('.combat-firebolt-impact') === delay('.combat-fx-number.damage');
+    const impact = document.querySelector('.combat-firebolt-impact').getAnimations()[0].effect;
+    return impact.getKeyframes()[0].opacity === '0'
+      && impact.getTiming().delay === delay('.combat-fx-number.damage');
    }""")
   else:
    await page.wait_for_selector('.combat-fx-number.healing',state='attached')

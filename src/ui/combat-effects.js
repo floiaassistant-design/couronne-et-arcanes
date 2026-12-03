@@ -68,7 +68,8 @@ export function createCombatEffects(layer,speed,animations){
    {translate:travel,opacity:0}
   ],{delay:100,duration:COMBAT_IMPACT_MS-100,fill:'both',easing:'ease-in'});
   animate(sprite('impact',hit.x,hit.y),[
-   {scale:.55,opacity:1},{scale:.92,opacity:1,offset:.25},{scale:1.2,opacity:0}
+   {scale:.55,opacity:0},{scale:.75,opacity:1,offset:.06},
+   {scale:.92,opacity:1,offset:.25},{scale:1.2,opacity:0}
   ],{delay:COMBAT_IMPACT_MS,duration:250,fill:'both',easing:'ease-out'});
   animate(sprite('embers',hit.x,hit.y),[
    {translate:'0 8px',scale:.52,opacity:0},
