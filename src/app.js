@@ -16,7 +16,7 @@ import {mountPaintedArena} from './ui/painted-arena.js';
 import {createCardInspection} from './ui/card-inspection.js';
 import {inspectStoredProfile,saveProfile,restoreBattle,storeBattle,storedBattleNeedsRestart,validateImportedProfile,startNewAdventure,hasPreviousAdventure,restorePreviousAdventure,SAVE_KEY} from './ui/storage.js';
 import {commitProfileChange} from './ui/profile-transactions.js';
-import {CARDS,FACTIONS,CLASSES,CAMPAIGN,TOWER_MAX,towerMission} from './data.js';
+import {CARDS,FACTIONS,CLASSES,CAMPAIGN,nextCampaignMission,TOWER_MAX,towerMission} from './data.js';
 
 import {campaignMission} from './campaign-difficulty.js';
 import {dungeonStageMission} from './dungeons.js';
@@ -309,7 +309,7 @@ case 'lab-open':openDeveloper();break;
   }
   break;
  }
- case 'start-next':startMission(CAMPAIGN[Math.min(profile.unlocked-1,11)].id);break;
+ case 'start-next':startMission(nextCampaignMission(profile.unlocked).id);break;
  case 'start-mission':startMission(id);break;
  case 'start-hard-mission':startMission(id,'hard');break;
  case 'start-dungeon':startDungeon(id);break;

@@ -1,5 +1,11 @@
 # Journal des changements
 
+## Accueil de la Citadelle — 3 décembre 2026
+
+- Citadelle interactive sur un seul écran, avec un accès direct à la prochaine bataille.
+- Prochain défi et missions accomplies dans la Campagne, progression et victoires dans la Salle du trône.
+- Cartes découvertes dans la Collection, repères de départ et gestion des parties dans le Guide.
+
 ## Interface d’Astravelle — 2 décembre 2026
 
 - Citadelle interactive, décors bord à bord et barre illustrée reliés aux écrans et au profil du jeu.

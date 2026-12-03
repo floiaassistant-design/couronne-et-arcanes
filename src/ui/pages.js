@@ -9,7 +9,7 @@ import {renderEvolutionFusions} from './evolution-fusion.js';
 import {renderCardPackShop} from './card-packs.js';
 import {hardCampaignReinforcement} from '../campaign-difficulty.js';
 // Écrans et cartes : rendu HTML sans gestion de navigation ni de sauvegarde.
-import { CARDS, CLASS_SKILLS, FACTIONS, CLASSES, CAMPAIGN, TOWER_MAX, towerMission } from '../data.js';
+import { CARDS, CLASS_SKILLS, FACTIONS, CLASSES, CAMPAIGN, nextCampaignMission, TOWER_MAX, towerMission } from '../data.js';
 import { AI_STYLES } from '../ai.js';
 import { TALENT_TREE, TALENT_LEVELS } from '../talents.js';
 
@@ -42,19 +42,30 @@ export function createPages(getState, { btn, cardUI, esc, num, heroProgress }) {
       return fn(...args);
     };
   function homeUI() {
-    const next = CAMPAIGN[Math.min(profile.unlocked - 1, 11)];
-    const cleared = profile.completed.length;
-    return `${citadelScene(btn('Continuer la campagne', 'start-next', '', 'primary'))}
- <section class="citadel-copy spaced"><div class="button-row">${btn('Découvrir les règles', 'nav', 'data-page="guide"', 'ghost')}${btn('Nouvelle partie · choisir une classe', 'new-game', '', 'ghost')}${previousGameAvailable ? btn('↶ Partie précédente', 'restore-previous-game', '', 'ghost') : ''}</div></section>
- <section class="spaced"><div class="card-panel progression-panel"><div class="split-head"><div><div class="section-caption">PROGRESSION DU SOUVERAIN</div><h2 class="section-title">Niveau ${heroLevel(profile)} / ${HERO_MAX_LEVEL}</h2></div><span class="pill">Bouclier de vétéran +${heroShieldBonus(profile)}</span></div><p class="page-sub">${heroLevel(profile) === HERO_MAX_LEVEL ? 'Maîtrise héroïque maximale atteinte.' : `${heroProgress(profile).shown} / ${heroProgress(profile).needed} XP vers le prochain niveau.`} Les niveaux améliorent progressivement la protection, sans ajouter d’attaque aux cartes.</p><div class="progressbar"><span style="width:${heroLevel(profile) === HERO_MAX_LEVEL ? 100 : Math.min(100, heroProgress(profile).percent)}%"></span></div></div></section>
- <section class="spaced stat-row"><div class="stat-box"><strong>${cleared}/12</strong><small>Missions accomplies</small></div><div class="stat-box"><strong>${new Set(ownedCardEntries(profile).map(e=>cardId(e.reference))).size}/${Object.keys(CARDS).length}</strong><small>Cartes découvertes</small></div><div class="stat-box"><strong>${profile.wins}</strong><small>Victoires</small></div><div class="stat-box"><strong>${profile.deck.length}</strong><small>Cartes du deck</small></div></section>
- <section class="spaced"><div class="split-head"><div><div class="section-caption">Votre prochain défi</div><h2 class="section-title" style="margin-top:8px">${esc(next.name)}</h2></div><span class="pill">Région · ${esc(next.region)}</span></div><div class="card-panel"><p class="page-sub">${esc(next.story)} Affrontez <strong class="gold">${esc(next.enemy)}</strong> et gagnez ${next.reward} pièces d’or et ${next.shards} éclats.</p><div class="progressbar"><span style="width:${(cleared / 12) * 100}%"></span></div><div class="button-row">${btn('Jouer cette mission', 'start-mission', `data-id="${next.id}"`, 'primary')}${btn('Voir la campagne', 'nav', 'data-page="campaign"', 'ghost')}</div></div></section>
- <section class="spaced"><h2 class="section-title">Les trois piliers de votre aventure</h2><div class="three-grid"><div class="feature-card"><div class="feature-icon">♜</div><h3>Stratégie vivante</h3><p>Vos créatures avancent et combattent automatiquement. Choisissez le bon moment et la bonne ligne.</p></div><div class="feature-card"><div class="feature-icon">✧</div><h3>Collection & évolution</h3><p>Créez des combinaisons entre factions, améliorez vos unités et débloquez de nouveaux pouvoirs.</p></div><div class="feature-card"><div class="feature-icon">⚑</div><h3>Campagne, Tour & donjons</h3><p>Parcourez douze missions, vingt étages et trois donjons successifs avec des boss.</p></div></div></section>`;
+    return citadelScene(btn('Continuer la campagne', 'start-next', '', 'primary'));
   }
   function campaignUI() {
     const groups = [];
     for (let i = 0; i < CAMPAIGN.length; i += 3) groups.push(CAMPAIGN.slice(i, i + 3));
-    return `<div class="kicker">AVENTURE SOLO · 4 RÉGIONS</div><h1 class="page-title">La grande campagne</h1><p class="page-sub">Traversez les terres des cinq ordres. Chaque victoire offre de l’or, des éclats et, pour une première victoire, une nouvelle carte. Les missions déjà vaincues peuvent être rejouées pour obtenir des ressources.</p>
+    const cleared = profile.completed.length;
+    const complete = cleared === CAMPAIGN.length;
+    const next = nextCampaignMission(profile.unlocked);
+    return `<div class="kicker">AVENTURE SOLO · 4 RÉGIONS</div><h1 class="page-title">La grande campagne</h1>
+ <section class="card-panel spaced campaign-progress" aria-labelledby="campaign-progress-title">
+   <div class="split-head">
+     <div>${complete ? '' : '<div class="section-caption">Votre prochain défi</div>'}
+       <h2 class="section-title" id="campaign-progress-title">${complete ? 'Campagne terminée' : esc(next.name)}</h2>
+     </div>
+     <span class="pill">Missions accomplies · ${cleared}/${CAMPAIGN.length}</span>
+   </div>
+   <progress class="campaign-progress-meter" value="${cleared}" max="${CAMPAIGN.length}" aria-label="Missions accomplies"></progress>
+   ${complete ? '<p class="page-sub">Vous pouvez rejouer les batailles de votre choix dans la liste des missions.</p>' : `
+     <p class="page-sub">${esc(next.region)} · Affrontez <strong class="gold">${esc(next.enemy)}</strong>.</p>
+     <p class="page-sub">${esc(next.story)}</p>
+     <div class="reward">◈ ${next.reward} or · ✧ ${next.shards} éclats</div>
+     <div class="button-row">${btn('Jouer cette mission', 'start-next', '', 'primary')}</div>`}
+ </section>
+ <p class="page-sub">Chaque victoire offre de l’or et des éclats. La première ajoute aussi une carte à votre collection.</p>
  ${groups
    .map(
      (gr) =>
@@ -197,9 +208,9 @@ export function createPages(getState, { btn, cardUI, esc, num, heroProgress }) {
   }
   function forgeUI() {
     const entries=ownedCardEntries(profile);
+    const progress = heroProgress(profile);
     const own = Object.values(CARDS).filter((c) => totalOwnedCopies(profile,c.id)>0 && c.type === 'unité');
     return `<div class="kicker">AMÉLIORATIONS · ARTISANAT · HÉROS</div><h1 class="page-title">L’Atelier des Couronnes</h1><p class="page-sub">Développez la cité, renforcez vos cartes et choisissez la spécialité de votre héros. Chaque amélioration est conservée dans votre sauvegarde.</p>
- <section class="spaced"><div class="section-caption">PROGRESSION DU HÉROS</div><h2 class="section-title">Niveau ${heroLevel(profile)} / ${HERO_MAX_LEVEL}</h2><p class="page-sub">Expérience : ${profile.heroXp} XP. ${heroLevel(profile) === HERO_MAX_LEVEL ? 'Niveau maximum atteint.' : `Prochain niveau dans ${heroProgress(profile).needed - heroProgress(profile).shown} XP.`} Bouclier de départ : +${heroShieldBonus(profile)} aux niveaux 5 et 9. Les cartes deviennent maîtresses en étant jouées : les unités obtiennent au maximum +1 PV au rang 3 ; les sorts gagnent des insignes sans bonus de dégâts.</p><div class="progressbar"><span style="width:${heroLevel(profile) === HERO_MAX_LEVEL ? 100 : Math.min(100, heroProgress(profile).percent)}%"></span></div></section>
  <section class="spaced"><div class="section-caption">Les trois édifices</div><h2 class="section-title" style="margin-top:8px">Améliorer votre bastion</h2><div class="forge-grid">${Object.entries(
    BUILDINGS
  )
@@ -210,7 +221,12 @@ export function createPages(getState, { btn, cardUI, esc, num, heroProgress }) {
      return `<article class="forge-tile"><div class="glyph">${icon}</div><h3>${b.name}</h3><p>${b.description}</p><div class="pill">Niveau ${level} / ${b.max}</div>${btn(level === b.max ? 'Niveau maximum' : `Améliorer · ${cost} ◈`, 'building-upgrade', `data-id="${id}" ${level === b.max ? 'disabled' : ''}`, 'primary')}</article>`;
    })
    .join('')}</div></section>
- <section class="spaced" id="atelier-heros" tabindex="-1"><div class="section-caption">Personnalisation</div><h2 class="section-title" style="margin-top:8px">Choisissez votre héros</h2><div class="class-options">${Object.entries(
+ <section class="card-panel spaced progression-panel" id="atelier-heros" tabindex="-1">
+   <div class="section-caption">SALLE DU TRÔNE</div>
+   <div class="split-head"><h2 class="section-title">Niveau ${progress.level} / ${HERO_MAX_LEVEL}</h2><span class="pill">Victoires · ${profile.wins}</span></div>
+   <p class="page-sub">Expérience · ${profile.heroXp} XP. ${progress.level === HERO_MAX_LEVEL ? 'Niveau maximum atteint.' : `Prochain niveau dans ${progress.needed - progress.shown} XP.`} Bouclier de vétéran +${heroShieldBonus(profile)}.</p>
+   <div class="progressbar"><span style="width:${progress.percent}%"></span></div>
+   <h3>Choisissez votre héros</h3><div class="class-options">${Object.entries(
    CLASSES
  )
    .map(

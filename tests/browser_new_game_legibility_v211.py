@@ -9,14 +9,17 @@ async def run(browser,label,viewport):
     await page.locator('[data-action="welcome-start"]').click()
     await page.evaluate("""() => {profile.gold=789;profile.wins=3;save();persistBattle();}""")
     await page.locator('.combat-menu-link').click()
-    await page.locator('[data-action="new-game"]').click()
+    await page.get_by_role('button', name='Sauvegardes').click()
+    await page.locator('#guide-sauvegarde [data-action="new-game"]').click()
     assert await page.locator('[data-action="new-game-select"]').count()==4
     await page.locator('[data-action="new-game-select"][data-id="arcaniste"]').click()
     await page.locator('[data-action="confirm-new-game"]').click()
     state=await page.evaluate("() => ({hero:profile.heroClass,gold:profile.gold,wins:profile.wins,active:Boolean(battle)})")
     assert state=={'hero':'arcaniste','gold':110,'wins':0,'active':False},state
-    assert await page.locator('[data-action="restore-previous-game"]').count()==1
+    await page.get_by_role('button', name='Sauvegardes').click()
+    assert await page.locator('#guide-sauvegarde [data-action="restore-previous-game"]').count()==1
 
+    await page.locator('#nav [data-page="home"]').click()
     await page.locator('[data-action="start-next"]').click()
     await page.locator('[data-action="toggle-animations"]').click()
     await page.emulate_media(reduced_motion='reduce')
@@ -50,7 +53,8 @@ async def run(browser,label,viewport):
     assert await page.evaluate('profile.heroClass')=='arcaniste'
     assert 'Unité adverse' in await page.locator('.unit-on-board.enemy .board-card').get_attribute('aria-label')
     await page.locator('.combat-menu-link').click()
-    await page.locator('[data-action="restore-previous-game"]').click()
+    await page.get_by_role('button', name='Sauvegardes').click()
+    await page.locator('#guide-sauvegarde [data-action="restore-previous-game"]').click()
     await page.locator('[data-action="confirm-restore-previous-game"]').click()
     restored=await page.evaluate("() => ({hero:profile.heroClass,gold:profile.gold,wins:profile.wins,active:!!battle,mission:battle?.missionId})")
     assert restored=={'hero':'gardien','gold':789,'wins':3,'active':True,'mission':'01'},restored

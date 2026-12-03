@@ -6,12 +6,15 @@ parmi quatre classes, composez votre deck et affrontez la campagne de
 comprend 53 unités et 23 sorts illustrés.
 
 [Jouer en ligne](https://couronnes-arcanes-jeu.flo-ia-assistant.chatgpt.site) ·
-[Télécharger JOUER.html pour jouer hors ligne](https://raw.githubusercontent.com/floiaassistant-design/couronne-et-arcanes/a0e863d75c90ce7673121ef4c9dcddff4d81bb0c/JOUER.html) ·
+[Télécharger JOUER.html pour jouer hors ligne](https://raw.githubusercontent.com/floiaassistant-design/couronne-et-arcanes/main/JOUER.html) ·
 [État du projet et publication](docs/ETAT_PROJET.md) · [Journal des changements](CHANGELOG.md)
 
 ## Jouer
 
-Depuis la citadelle illustrée, choisissez un bâtiment ou un lieu dans le menu.
+La citadelle illustrée tient sur un seul écran. Choisissez un bâtiment ou un lieu
+dans le menu. **Continuer la campagne** lance la prochaine mission. La **Porte du
+royaume** ouvre la Campagne, avec le prochain défi et le bilan des missions.
+La **Salle du trône** affiche la progression et les victoires du héros.
 Le portrait, le niveau, la jauge d’XP et les ressources viennent de votre partie.
 L’Académie ouvre **Mon deck**, la Tour ses vingt étages, la Forge les équipements
 et le Marchand les paquets. La Campagne, les Donjons, le Sanctuaire et l’Alchimie
@@ -133,9 +136,10 @@ boss. Chaque tirage offre 60 % de chances pour une carte de base de la faction,
 
 ### Récupérer une partie
 
-La sauvegarde est locale à l’appareil et à l’adresse utilisée. Dans **Guide**,
-vous pouvez exporter et importer le profil en JSON. Les profils historiques
-lisibles restent compatibles.
+La sauvegarde est locale à l’appareil et à l’adresse utilisée. Le raccourci
+**Sauvegardes** ouvre la section du Guide où vous pouvez exporter ou importer
+un profil en JSON, commencer une nouvelle partie ou reprendre la partie
+précédente si elle existe. Les profils historiques lisibles restent compatibles.
 
 Si le profil local est illisible, l’écran de récupération permet d’exporter
 les données brutes si elles restent accessibles, puis d’importer une

@@ -4,8 +4,10 @@
 
 La citadelle et sa barre sont rendues par le module ui/astravelle.js. Les
 destinations utilisent la navigation et les actions déjà propriétaires des
-écrans dans app.js. Les couches de présentation et le registre WebP épinglé
-sont décrits dans le [contrat d’interface](INTERFACE_ASTRAVELLE.md).
+écrans dans app.js. `ui/pages.js` affiche le prochain défi en Campagne avec
+la même sélection du catalogue que le raccourci de l’accueil. Le Guide rend les
+commandes de sauvegarde déléguées à `app.js`. Les couches de présentation et le
+registre WebP épinglé sont décrits dans le [contrat d’interface](INTERFACE_ASTRAVELLE.md).
 La feuille de styles associe les panoramas aux écrans d’après le nom de la
 vue publié par `app.js`. L’export incorpore les mêmes octets après vérification
 des empreintes et du reçu du lot de chaque image.

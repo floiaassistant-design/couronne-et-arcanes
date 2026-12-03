@@ -62,10 +62,8 @@ body[data-game-screen]:not([data-game-screen="battle"], [data-game-screen="home"
   padding-top: calc(var(--astravelle-top) + var(--astravelle-nav) + 32px);
   scroll-margin-top: calc(var(--astravelle-top) + var(--astravelle-nav) + 12px);
 }
-body[data-game-screen="home"] #view { width: 100%; max-width: none; padding: 0 0 38px; }
-body[data-game-screen="home"] #view > :not(.citadel-scene) {
-  width: min(1120px, calc(100% - 30px)); margin-inline: auto;
-}
+body[data-game-screen="home"] #view { width: 100%; max-width: none; padding: 0; }
+body[data-game-screen="home"] .footer { display: none; }
 body[data-game-screen="home"] { background: linear-gradient(#0d1226,#111533); }
 body[data-game-screen] :is(#atelier-heros,#atelier-forge,#atelier-marchand,#guide-sauvegarde) {
   scroll-margin-top: calc(var(--astravelle-top) + var(--astravelle-nav) + 14px);
@@ -149,13 +147,14 @@ body[data-game-screen] .resource-bar { display: flex; align-items: center; gap: 
   .citadel-caption { grid-auto-flow: column; align-items: center; gap: 12px; }
 }
 .citadel-caption h1 { font-size: clamp(20px, 2.85vw, 40px); font-weight: normal; }
-.citadel-copy .button-row { margin-top: 8px; }
+.campaign-progress .split-head { flex-wrap: wrap; }
+.campaign-progress-meter { width: 100%; height: 8px; accent-color: #dbb573; }
 
 body[data-game-screen] {
   --panel: #141831e8; --panel2: #252142eb; --line: #c8985f66;
   --text: #fff1d2; --muted: #ddcfbb;
 }
-body[data-game-screen] :is(.card-panel,.mission,.forge-tile,.guide-step,.feature-card,.stat-box,.dungeon-card,.manual-card-library) {
+body[data-game-screen] :is(.card-panel,.mission,.forge-tile,.guide-step,.stat-box,.dungeon-card,.manual-card-library) {
   border-color: #bd8f5985; background-color: var(--panel);
 }
 body[data-game-screen] :is(.modal,.manual-card-library,.manual-deck-aside) {

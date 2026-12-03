@@ -1,4 +1,4 @@
-# État du projet — reprise du 1er décembre 2026
+# État du projet — reprise du 3 décembre 2026
 
 GitHub est la source officielle. À chaque reprise, lire [main](https://github.com/floiaassistant-design/couronne-et-arcanes/tree/main),
 [les PR ouvertes](https://github.com/floiaassistant-design/couronne-et-arcanes/pulls) et
@@ -6,14 +6,16 @@ GitHub est la source officielle. À chaque reprise, lire [main](https://github.c
 Ce fichier conserve les jalons durables ; les PR portent le dernier commit, les
 preuves et les limites. Une CI ou une fusion ne prouve pas la publication.
 
-## Interface complète d’Astravelle en revue
+## Interface d’Astravelle
 
-La direction du pilote V4 a été validée le 2 décembre 2026. La proposition de
-raccordement associe un décor à chaque écran de la navigation du jeu, y
-compris aux sept vues couvertes par le [lot complémentaire](https://github.com/floiaassistant-design/couronne-et-arcanes-art/pull/32).
-Le [contrat d’interface](INTERFACE_ASTRAVELLE.md) décrit les accès, la provenance
-et le cadrage par écran. La version est en revue dans la
-[PR du jeu](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/112).
+La V4 avec les décors dédiés est intégrée et publiée. Le bilan de la [PR 112](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/112)
+identifie le commit du jeu et la version 47 de Sites.
+
+L’évolution de l’accueil rassemble les accès sur un écran. Le prochain défi se
+trouve en Campagne, la progression dans la Salle du trône et les commandes de
+partie dans le Guide. Le [contrat d’interface](INTERFACE_ASTRAVELLE.md) décrit
+le parcours et la provenance des décors. Le bilan de la nouvelle PR suit son
+intégration et sa publication.
 
 
 ## Héros de la Couronne
@@ -128,7 +130,7 @@ et du [pilote Difficile](https://github.com/floiaassistant-design/couronne-et-ar
 consignent le suivi de publication.
 
 [Jeu public](https://couronnes-arcanes-jeu.flo-ia-assistant.chatgpt.site) ·
-[Export hors ligne avec les visuels de la Tour](https://raw.githubusercontent.com/floiaassistant-design/couronne-et-arcanes/a0e863d75c90ce7673121ef4c9dcddff4d81bb0c/JOUER.html) ·
+[Export hors ligne depuis main](https://raw.githubusercontent.com/floiaassistant-design/couronne-et-arcanes/main/JOUER.html) ·
 [Procédure](PUBLICATION_WEB_2026_10_23.md).
 
 ## Prochain travail utile

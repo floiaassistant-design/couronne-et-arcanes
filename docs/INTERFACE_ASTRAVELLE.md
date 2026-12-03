@@ -5,7 +5,9 @@ Le propriétaire a validé la direction V4 le 2 décembre 2026. [Pilote de l’a
 ## Navigation et affichage
 
 - Le panorama et ses dix repères partagent un même cadrage. Le menu supérieur couvre les formats où des repères sont recadrés. Les contrôles hors champ sont retirés de la navigation au clavier.
-- Les bâtiments ouvrent les destinations existantes. Salle du trône, Forge et Marchand ouvrent respectivement les classes du héros, les équipements et les paquets dans l’Atelier. Le bouton Sauvegardes ouvre la section correspondante du Guide.
+- L’accueil contient la carte interactive, la barre de commandes et le bouton **Continuer la campagne**, qui lance directement la mission accessible. La **Porte du royaume** ouvre la Campagne. Le prochain défi et le nombre de missions accomplies apparaissent en tête de cette page.
+- Salle du trône, Forge et Marchand ouvrent respectivement la progression et la classe du héros, les équipements et les paquets dans l’Atelier. La Collection affiche les cartes découvertes et Mon deck affiche le nombre de cartes équipées.
+- Les repères de début de jeu sont dans **Guide → Premiers pas**. Le raccourci **Sauvegardes** ouvre la section du Guide qui permet aussi de commencer une nouvelle partie et de restaurer la partie précédente.
 - Le niveau, la progression, les ressources et la reprise d’un combat lisent le profil actif. Le bouton Animations utilise le réglage de combat existant.
 - Le bouton Plein écran demande au navigateur de masquer ses barres. Le combat présente sa version compacte dans le titre. L’arène conserve ses commandes, sa main et son défilement.
 - La Citadelle, l’Académie et la Tour utilisent leurs trois images du pilote. La Campagne, les Donjons, le Sanctuaire, l’Alchimie, l’Atelier, le Laboratoire et le Guide ont leurs propres panoramas. La Collection et l’arène utilisent leurs décors intégrés. Le Guide conserve ses panneaux parchemin.
@@ -24,5 +26,6 @@ Les PNG originaux et les prompts disponibles figurent dans la
 et les empreintes des fichiers, puis encode les WebP dans la feuille autonome.
 Le paquet web distribue les assets locaux et le même `JOUER.html` régénéré.
 Le [parcours navigateur](../tests/browser_astravelle.py) décode les fonds par écran,
-vérifie les accès au clavier et à la souris ainsi que la reprise d’un combat
-sur ordinateur et dans les deux orientations du téléphone.
+vérifie que la Citadelle tient sur un écran, puis contrôle les accès déplacés,
+le clavier et la reprise d’un combat sur ordinateur et dans les deux
+orientations du téléphone.
