@@ -6,6 +6,13 @@ GitHub est la source officielle. À chaque reprise, lire [main](https://github.c
 Ce fichier conserve les jalons durables ; les PR portent le dernier commit, les
 preuves et les limites. Une CI ou une fusion ne prouve pas la publication.
 
+## Pilote de la Lame de feu en revue
+
+La Lame de feu est le premier essai d’animation peinte sur le plateau. Le
+[parcours du laboratoire](LAME_DE_FEU_PILOTE.md) décrit l’essai, ses quatre
+visuels et les vérifications. Le verdict artistique précède la production des
+autres animations.
+
 ## Interface d’Astravelle
 
 La V4 avec les décors dédiés est intégrée et publiée. Le bilan de la [PR 112](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/112)

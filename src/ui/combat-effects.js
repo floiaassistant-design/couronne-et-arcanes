@@ -1,4 +1,6 @@
 // Bibliothèque procédurale bornée : seulement des éléments temporaires, aucun moteur.
+export const COMBAT_IMPACT_MS = 420;
+
 const SPELL_THEMES=Object.freeze({
  firebolt:'forge',sundawn:'aube',bloodpact:'ombre',arcflare:'ombre',entangle:'sylve',vines:'sylve',
  healing:'sylve',warcry:'sylve',sanctuary:'aube',skill_guard_wall:'aube',skill_guard_rally:'aube',
@@ -31,7 +33,53 @@ export function createCombatEffects(layer,speed,animations){
  }
  function impact(target,kind,glyph){
   point('combat-fx-impact '+kind,target,glyph);
-  animate(target,[{translate:'0px 0px',filter:'brightness(1)'},{translate:'4px 0px',filter:'brightness(1.8)'},{translate:'-3px 0px'},{translate:'0px 0px',filter:'brightness(1)'}],{duration:280,delay:420,easing:'ease-out'});
+  animate(target,[{translate:'0px 0px',filter:'brightness(1)'},{translate:'4px 0px',filter:'brightness(1.8)'},{translate:'-3px 0px'},{translate:'0px 0px',filter:'brightness(1)'}],{duration:280,delay:COMBAT_IMPACT_MS,easing:'ease-out'});
+ }
+ function firebolt(source,target){
+  const origin=center(source),hit=center(target);
+  if(!origin||!hit)return false;
+  // Sur téléphone, le sort entre par le bord du plateau si la couronne est hors champ.
+  const grid=target.closest('.battle-grid')?.getBoundingClientRect();
+  const left=Math.max(0,grid?.left??0),right=Math.min(layer.clientWidth,grid?.right??layer.clientWidth);
+  const startX=Math.max(left,Math.min(right,origin.x));
+  const dx=hit.x-startX,dy=hit.y-origin.y;
+  const direction=Math.atan2(dy,dx);
+  const travel=`${dx}px ${dy}px`;
+  const size=Math.max(86,Math.min(142,target.getBoundingClientRect().width*1.55));
+  const sprite=(part,x,y)=>{
+   const node=element('combat-firebolt combat-firebolt-'+part);
+   node.style.left=x+'px';node.style.top=y+'px';
+   node.style.setProperty('--firebolt-size',size+'px');
+   return node;
+  };
+  const slash=sprite('slash',startX,origin.y);
+  slash.style.transform=`rotate(${direction}rad) translate(-50%, -50%)`;
+  animate(slash,[
+   {translate:'0 0',scale:.45,opacity:0},
+   {translate:'0 0',scale:.8,opacity:1,offset:.24},
+   {translate:`${dx*.92}px ${dy*.92}px`,scale:1,opacity:1,offset:.86},
+   {translate:travel,scale:1.04,opacity:0}
+  ],{duration:COMBAT_IMPACT_MS,fill:'both'});
+  const trail=sprite('trail',startX,origin.y);
+  trail.style.transform=`rotate(${direction}rad) translate(-94%, -50%)`;
+  animate(trail,[
+   {translate:'0 0',opacity:0},
+   {opacity:.85,offset:.27},{opacity:.8,offset:.8},
+   {translate:travel,opacity:0}
+  ],{delay:100,duration:COMBAT_IMPACT_MS-100,fill:'both',easing:'ease-in'});
+  animate(sprite('impact',hit.x,hit.y),[
+   {scale:.55,opacity:0},{scale:.75,opacity:1,offset:.06},
+   {scale:.92,opacity:1,offset:.25},{scale:1.2,opacity:0}
+  ],{delay:COMBAT_IMPACT_MS,duration:250,fill:'both',easing:'ease-out'});
+  animate(sprite('embers',hit.x,hit.y),[
+   {translate:'0 8px',scale:.52,opacity:0},
+   {scale:.76,opacity:.9,offset:.24},
+   {translate:'0 -28px',scale:1.1,opacity:0}
+  ],{delay:COMBAT_IMPACT_MS+24,duration:390,fill:'both',easing:'ease-out'});
+  animate(target,[{filter:'brightness(1.55)'},{filter:'brightness(1)'}],{
+   delay:COMBAT_IMPACT_MS,duration:150
+  });
+  return true;
  }
  function support(target,kind){
   point('combat-fx-aura '+kind,target,kind==='shield'?'⬡':kind==='heal'?'✚':'✧');
@@ -46,5 +94,5 @@ export function createCombatEffects(layer,speed,animations){
    animate(p,[{translate:'0px 0px',opacity:0},{opacity:1,offset:.2},{translate:`${Math.cos(a)*36}px ${Math.sin(a)*30}px`,opacity:0}],{duration:460,delay:420,fill:'both'});
   }
  }
- return {center,point,connect,animate,impact,support,particles};
+ return {center,point,connect,animate,impact,support,particles,firebolt};
 }

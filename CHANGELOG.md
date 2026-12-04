@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Pilote de la Lame de feu — 3 décembre 2026
+
+- Une animation en quatre couches accompagne la Lame de feu dans les deux camps. L’impact et les dégâts affichés suivent le même délai.
+
 ## Accueil de la Citadelle — 3 décembre 2026
 
 - Citadelle interactive sur un seul écran, avec un accès direct à la prochaine bataille.

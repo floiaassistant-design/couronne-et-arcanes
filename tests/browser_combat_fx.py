@@ -93,7 +93,17 @@ async def check_effect_types(browser):
   await page.locator('.hand [data-action="select-card"]').click()
   await target_spell(page,0)
   if card=='firebolt':
-   await page.wait_for_selector('.combat-fx-projectile.magic');assert 'Lame de feu' in await page.locator('.combat-action').inner_text()
+   await page.wait_for_selector('.combat-firebolt-slash',state='attached')
+   assert 'Lame de feu' in await page.locator('.combat-action').inner_text()
+   assert await page.locator('.combat-firebolt').count()==4
+   assert await page.locator('.combat-fx-projectile.magic').count()==0
+   assert await page.locator('.combat-fx-number.damage').text_content()=='−2 PV'
+   assert await page.evaluate("""() => {
+    const delay = selector => document.querySelector(selector).getAnimations()[0].effect.getTiming().delay;
+    const impact = document.querySelector('.combat-firebolt-impact').getAnimations()[0].effect;
+    return impact.getKeyframes()[0].opacity === '0'
+      && impact.getTiming().delay === delay('.combat-fx-number.damage');
+   }""")
   else:
    await page.wait_for_selector('.combat-fx-number.healing',state='attached')
    assert await page.locator('.combat-fx-number.healing').count()==2
@@ -107,6 +117,31 @@ async def check_effect_types(browser):
  await skip_if_playing(page);await page.wait_for_function('battle.round===2');await idle(page)
  assert not errors,errors
  await ctx.close();print('Effets distincts : tir, magie, sort nommé, soins partiels et poison plafonné PASS')
+
+async def check_firebolt_pilot(browser):
+ ctx=await browser.new_context(viewport={'width':1366,'height':900},offline=True)
+ page=await ctx.new_page();errors=[]
+ page.on('pageerror',lambda e:errors.append(str(e)))
+ await page.goto((ROOT/'tests/JOUER.test.html').as_uri())
+ await page.locator('[data-action="welcome-start"]').click()
+ # Une Lame adverse choisie par l’IA, avec le lecteur à ×2.
+ await page.evaluate(SETUP)
+ await page.evaluate("""()=>{battle.board[0][5]=null;battle.heroes.e.hand=[{id:'firebolt',wait:0}];persistBattle();render()}""")
+ await page.locator('[data-action="fx-speed"]').click()
+ await page.locator('[data-action="end-turn"]').click()
+ await page.wait_for_selector('.combat-fx-layer[data-side="e"] .combat-firebolt-impact',state='attached')
+ timings=await page.evaluate("""()=>{
+  const delay=selector=>document.querySelector(selector).getAnimations()[0].effect.getTiming().delay;
+  return [delay('.combat-firebolt-impact'),delay('.combat-fx-number.damage')];
+ }""")
+ assert timings==[210,210],timings
+ assert await page.locator('.combat-fx-number.damage').text_content()=='−4 PV'
+ await page.wait_for_function('battle.round===2')
+ await idle(page)
+ assert await page.locator('.combat-firebolt').count()==0
+ assert not errors,errors
+ await ctx.close()
+ print('Lame de feu adverse : mouvement peint à ×2, impact synchronisé et nettoyage PASS')
 async def check_laboratory_integration(browser):
  ctx=await browser.new_context(viewport={'width':1366,'height':900},offline=True)
  page=await ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
@@ -202,6 +237,7 @@ async def main():
    await check_cross_lane_guard(b,label,vp,reduce,off)
   await check_skip_while_active(b)
   await check_effect_types(b)
+  await check_firebolt_pilot(b)
   await check_laboratory_integration(b)
   await b.close()
 if __name__=='__main__':asyncio.run(main())

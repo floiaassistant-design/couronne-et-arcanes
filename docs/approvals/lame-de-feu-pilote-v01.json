@@ -1,0 +1,80 @@
+{
+  "cardId": "firebolt",
+  "version": "v01",
+  "status": "review",
+  "approval": {
+    "date": "2026-12-03",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "Demande de créer une PR de test limitée à la Lame de feu, après présentation des quatre images."
+  },
+  "provenance": "Quatre PNG transparents originaux générés avec ImageGen pour Couronnes & Arcanes.",
+  "rights": "Usage pour le pilote de Couronnes & Arcanes autorisé par le propriétaire. Aucun actif tiers ajouté.",
+  "export": "Redimensionnement proportionnel sans recadrage. WebP qualité 91, alpha 100.",
+  "assets": {
+    "slash": {
+      "target": "assets/combat-effects/firebolt-v01/slash.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 37220,
+      "sha256": "19b51ec390b7fd9c0393a294d3e22a73b445b571309a8bf9785d9647e8561ce6",
+      "source": {
+        "name": "Lame de feu en croissant.png",
+        "libraryFileId": "libfile_60bbe1094224819181346c8e184ce874",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 775461,
+        "sha256": "b47ffee7e323f1b1bae1e5e475d5519a01d1fd02d8a7e4f208d36c6fbd5e0248"
+      },
+      "prompt": "Original standalone 2D game VFX sprite for \"Lame de feu\", the fire spell of an illustrated medieval fantasy card game. Export a single isolated asset on a REAL TRANSPARENT background (true alpha, empty transparent canvas around it), intended for layering above a board in a game. Premium hand-painted fantasy VFX, sharp fluid fire silhouettes, yellow-white core, amber and molten orange body, selective vermilion accents with a few red-hot flecks. Clean readable shape at small gameplay size, soft falloff confined immediately to its silhouette, clean translucent antialiased edges. Entire effect in frame with ample margin on all four sides. No colored or dark matte, no checkerboard rendered into the image, no rectangular glow, no black smoke cloud, no illustration background, no card, no text, no frame, no physical weapon. Create one broad, bold C-shaped cutting arc of fire, sweeping diagonally from lower left to upper right. Its two tapered tips point to the right, and the upper point reaches further right, so the left half is one dominant curved outer edge and the inner space remains visibly transparent. A slim white-hot ribbon tracks the curved leading edge; orange flame tongues trail behind it. The silhouette is a fluid scything crescent, not a circle, ring, or sword. Use one unified shape with just a handful of closely adjacent flecks. Center it on a square canvas."
+    },
+    "trail": {
+      "target": "assets/combat-effects/firebolt-v01/trail.webp",
+      "width": 640,
+      "height": 213,
+      "bytes": 26498,
+      "sha256": "d86bcb13a7636c267c977ef181d371a983d36299007d5a472b15258530e5887a",
+      "source": {
+        "name": "Lame de feu directionnelle.png",
+        "libraryFileId": "libfile_f7572b9ae8e8819184132bb18de90c4d",
+        "width": 2172,
+        "height": 724,
+        "bytes": 551524,
+        "sha256": "dfba6ca68cf1a30c5ad4d76d3912d9abea3cffccf02e0159d0993f2f573592cf"
+      },
+      "prompt": "Original standalone 2D game VFX sprite for \"Lame de feu\", the fire spell of an illustrated medieval fantasy card game. Export a single isolated asset on a REAL TRANSPARENT background (true alpha, empty transparent canvas around it), intended for layering above a board in a game. Premium hand-painted fantasy VFX, sharp fluid fire silhouettes, yellow-white core, amber and molten orange body, selective vermilion accents with a few red-hot flecks. Clean readable shape at small gameplay size, soft falloff confined immediately to its silhouette, clean translucent antialiased edges. Entire effect in frame with ample margin on all four sides. No colored or dark matte, no checkerboard rendered into the image, no rectangular glow, no black smoke cloud, no illustration background, no card, no text, no frame, no physical weapon. Create one narrow, sideways fire streak to follow a moving spell. Horizontal axis with a pointed concentrated amber-white head on the right and long wispy flame strands tapering and breaking away toward the left. Keep it convincingly directional, with clean gaps between 3 to 5 interweaving flame strands. The silhouette is long and slender, not an explosion, flame wall, or any separate object. Center the complete streak on a wide landscape canvas."
+    },
+    "impact": {
+      "target": "assets/combat-effects/firebolt-v01/impact.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 44500,
+      "sha256": "c6f5e6c4b1d6061f7b20fcc9dafcc05b387b0d5a2fa8de71615e415838231720",
+      "source": {
+        "name": "Impact de lame de feu.png",
+        "libraryFileId": "libfile_bbd3a077adb4819188b3b0246edb7c89",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 673375,
+        "sha256": "09b01133b10b668afab79714d6071b6a951d07a78b8c2038a442ed71ff70a85f"
+      },
+      "prompt": "Original standalone 2D game VFX sprite for \"Lame de feu\", the fire spell of an illustrated medieval fantasy card game. Export a single isolated asset on a REAL TRANSPARENT background (true alpha, empty transparent canvas around it), intended for layering above a board in a game. Premium hand-painted fantasy VFX, sharp fluid fire silhouettes, yellow-white core, amber and molten orange body, selective vermilion accents with a few red-hot flecks. Clean readable shape at small gameplay size, soft falloff confined immediately to its silhouette, clean translucent antialiased edges. Entire effect in frame with ample margin on all four sides. No colored or dark matte, no checkerboard rendered into the image, no rectangular glow, no black smoke cloud, no illustration background, no card, no text, no frame, no physical weapon. Create one small, sharp point-of-contact eruption of flame. Bright tight white-yellow center, pointed flame petals and sharp orange shards expanding radially and upward from that center, with clear transparent gaps outlining separate tongues. Give it a striking silhouette of a short-lived magical hit. It is localized, open and jagged, with no massive cloudy fireball, no solid ring and no debris from any environment. Center the solitary effect on a square canvas."
+    },
+    "embers": {
+      "target": "assets/combat-effects/firebolt-v01/embers.webp",
+      "width": 384,
+      "height": 384,
+      "bytes": 11326,
+      "sha256": "084f71e738748ef6e070b5ea77fdd341302e9d63f59b60b0ccc47b0dff63d847",
+      "source": {
+        "name": "Braises montantes de la lame de feu.png",
+        "libraryFileId": "libfile_88f195659c60819199fffb5cb8cb840a",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 199481,
+        "sha256": "ece40c8fd0a34db31abf3f5e3ebfc1fedf0fc2f87c0dc40baf8826f3569b6e06"
+      },
+      "prompt": "Original standalone 2D game VFX sprite for \"Lame de feu\", the fire spell of an illustrated medieval fantasy card game. Export a single isolated asset on a REAL TRANSPARENT background (true alpha, empty transparent canvas around it), intended for layering above a board in a game. Premium hand-painted fantasy VFX, sharp fluid fire silhouettes, yellow-white core, amber and molten orange body, selective vermilion accents with a few red-hot flecks. Clean readable shape at small gameplay size, soft falloff confined immediately to its silhouette, clean translucent antialiased edges. Entire effect in frame with ample margin on all four sides. No colored or dark matte, no checkerboard rendered into the image, no rectangular glow, no black smoke cloud, no illustration background, no card, no text, no frame, no physical weapon. Create a single loose cluster of approximately 12 to 16 small rising embers for the spell's final fade, suspended in entirely transparent space. Each fleck is separate with clear empty space around it, shaped like a tiny sliver of glowing orange charcoal or short teardrop with a narrow golden tip. Vary their size gently, cluster the warmer flecks in the lower middle, spread and fade into smaller isolated flecks toward the upper half. No continuous central flame, no ring, no fireball, no star-field or large diffuse glow. Center the whole cloud inside a square canvas."
+    }
+  }
+}

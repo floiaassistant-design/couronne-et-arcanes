@@ -1,4 +1,4 @@
-import {combatEffectProfile,createCombatEffects} from './combat-effects.js';
+import {COMBAT_IMPACT_MS,combatEffectProfile,createCombatEffects} from './combat-effects.js';
 // Lecteur DOM des événements publics. Le résultat est déjà calculé et sauvegardé.
 export function createCombatFx(getState){
  let timer=null,token=0,playing=false,speed=1,finish=null,layer=null;
@@ -47,9 +47,10 @@ export function createCombatFx(getState){
  function animateStep(step){
   clean();layer=document.createElement('div');layer.className='combat-fx-layer';layer.setAttribute('aria-hidden','true');document.body.appendChild(layer);
   const e=step,side=e.side==='e'?'e':'p',profile=combatEffectProfile(e);layer.dataset.side=side;layer.dataset.faction=profile.faction;
-  const {center,point,connect,animate,impact,support,particles}=createCombatEffects(layer,speed,animations);
-  layer.style.setProperty('--impact-delay',420/speed+'ms');layer.style.setProperty('--impact-duration',500/speed+'ms');layer.style.setProperty('--number-duration',580/speed+'ms');
+  const {center,point,connect,animate,impact,support,particles,firebolt}=createCombatEffects(layer,speed,animations);
+  layer.style.setProperty('--impact-delay',COMBAT_IMPACT_MS/speed+'ms');layer.style.setProperty('--impact-duration',500/speed+'ms');layer.style.setProperty('--number-duration',580/speed+'ms');
   const source=anchor(e.fromLane??e.lane,e.from??e.col,side),target=e.type==='hero-damage'?anchor(null,null,side):anchor(e.lane,e.to??e.col,side);
+  const illustrated=e.type==='spell'&&e.sourceId==='firebolt'&&firebolt(source,target);
   if(['attack','spell','power','move','teleport'].includes(e.type)){
    source?.classList.add('fx-source');target?.classList.add('fx-target');
    if(e.type!=='spell')connect(source,target,profile.kind);
@@ -65,14 +66,16 @@ export function createCombatFx(getState){
     if(target)animate(target,[{opacity:1,filter:'grayscale(0)'},{opacity:0,filter:'grayscale(1)'}],{duration:420,fill:'forwards'});
    }else if(!step.changes.length)point('combat-fx-tag',target,({spawn:'DÉPLOIEMENT',silence:'SILENCE',poison:'POISON','trap-trigger':'PIÈGE','trap-place':'PIÈGE ARMÉ','trap-expire':'EXPIRÉ',damage:'ABSORBÉ','hero-damage':'ABSORBÉ'})[e.type]||'✦');
   }
-  if(e.type==='spell'&&!step.changes.length){support(target,'status');point('combat-fx-tag',target,e.name);}
+  if(e.type==='spell'&&!step.changes.length){if(!illustrated)support(target,'status');point('combat-fx-tag',target,e.name);}
   for(const c of step.changes){
-   const n=c.hero?anchor(null,null,c.side):anchor(c.lane,c.col,c.side);
+   const n=c.hero?(illustrated?target:anchor(null,null,c.side)):anchor(c.lane,c.col,c.side);
    n?.classList.add('fx-target');
    if(c.hp<0){
-    if(e.type==='spell')connect(source,n,profile.kind);
-    if(e.type!=='attack'||n!==target||c.shield<0)impact(n,c.shield<0?'shield':profile.kind,profile.glyph);
-    if(e.type==='spell'||profile.kind==='magic')particles(n,profile);
+    if(!illustrated){
+     if(e.type==='spell')connect(source,n,profile.kind);
+     if(e.type!=='attack'||n!==target||c.shield<0)impact(n,c.shield<0?'shield':profile.kind,profile.glyph);
+     if(e.type==='spell'||profile.kind==='magic')particles(n,profile);
+    }
    }else if(c.hp>0)support(n,'heal');
    if(c.shield>0)support(n,'shield');
    if(c.shield<0&&c.hp>=0)impact(n,'shield','⬡');
