@@ -1,0 +1,61 @@
+{
+  "effectId": "unit-gestures",
+  "version": "v01",
+  "status": "review",
+  "approval": {
+    "date": "2026-12-04",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "Demande de commencer le premier lot d’animations de contact. L’entaille, la griffure et la poussière de cette version sont proposées à la revue visuelle."
+  },
+  "provenance": "Trois PNG transparents originaux générés séparément pour Couronnes & Arcanes.",
+  "rights": "Créations destinées à Couronnes & Arcanes. Aucun actif tiers ajouté.",
+  "export": "Redimensionnement proportionnel sans recadrage. WebP qualité 91, alpha 100.",
+  "assets": {
+    "sword": {
+      "target": "assets/combat-effects/unit-gestures-v01/sword.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 7878,
+      "sha256": "66c13b5f09afc8536fb863af3616f53e4d211d91b329cf5ee4914918a6fad151",
+      "source": {
+        "name": "exec-0b648d99-1602-4cdb-818c-b965b786c3c7.png",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 181178,
+        "sha256": "cc70e74ec948075ebec232d1350b71c9b3b3a10057a47ebba0d5bf1661804765"
+      },
+      "prompt": "Use case: stylized-concept. Create one isolated original 2D game VFX sprite for a painted medieval fantasy tactical card game. Transparent canvas with REAL clear alpha all around the object. Entire effect in frame, 12% safe margin. Premium hand-painted game effect, clear silhouette at 48 CSS pixels, sharp purposeful details, clean antialiasing. No checkerboard, matte, card, character, weapon, typography, frame, background, or logos. The image is a single static animation layer, never a sheet. Asset type: a small physical sword contact streak. Square canvas. ONE thin steel-white tapered slanted streak, going from upper left down to lower right, balanced around its midpoint. Bright narrow metal edge, with a quietly feathered cool silver trailing edge and two tiny warm metallic flecks close to the streak only. The streak is nearly straight, with very shallow bow and no enclosed space. Look like the brief trace of an actual sword connecting, not a crescent, ring, letter C, wave blade, lightning, or broad magical glow. About 66% of the canvas diagonal. Keep it modest and clean."
+    },
+    "claw": {
+      "target": "assets/combat-effects/unit-gestures-v01/claw.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 22686,
+      "sha256": "e1de0c7f98947fb0c81e593ee1010a87a731d9e2c0ce562be1ebb395fd04c2e8",
+      "source": {
+        "name": "exec-8c1a9a51-c404-4e5d-8e54-1776fe6f55b0.png",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 470030,
+        "sha256": "67a5930586b3fefb0b9e08d3e0451fe91be140e857a489906f9ef7c5f9509c14"
+      },
+      "prompt": "Use case: stylized-concept. Create one isolated original 2D game VFX sprite for a painted medieval fantasy tactical card game. Transparent canvas with REAL clear alpha all around the object. Entire effect in frame, 12% safe margin. Premium hand-painted game effect, clear silhouette at 48 CSS pixels, sharp purposeful details, clean antialiasing. No checkerboard, matte, card, character, weapon, typography, frame, background, or logos. The image is a single static animation layer, never a sheet. Asset type: wolf claw contact VFX. Square canvas. EXACTLY three short tapered pale silver claw slashes angled from upper left down to lower right, parallel and slightly staggered, each subtly curved like a paw swipe. The three hairs of light are distinct at small scale. Crisp antique ivory silver center, tiny desaturated pine-teal edge, subtle soft trailing edge only. The cluster occupies the middle 65% of the canvas. No wolf, paw, nails, damage wound, blood, pentagram, emblem, smoke cloud or parallel paths reaching the edge."
+    },
+    "dust": {
+      "target": "assets/combat-effects/unit-gestures-v01/dust.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 28620,
+      "sha256": "24d4a6087dca59315fdef9a797b2314b0e0593313e1579d83bc9ea0203d9720d",
+      "source": {
+        "name": "exec-f017748d-8a25-42b2-9688-f25b2695132b.png",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 670790,
+        "sha256": "28acbc1d3bd6f68931b94acb813434d9d4fc85e37cd52daf4797a9dcfccdaddb"
+      },
+      "prompt": "Use case: stylized-concept. Create one isolated original 2D game VFX sprite for a painted medieval fantasy tactical card game. Transparent canvas with REAL clear alpha all around the object. Entire effect in frame, 12% safe margin. Premium hand-painted game effect, clear silhouette at 48 CSS pixels, sharp purposeful details, clean antialiasing. No checkerboard, matte, card, character, weapon, typography, frame, background, or logos. The image is a single static animation layer, never a sheet. Asset type: grounded compact dust and stone chips from a heavy hammer contact in a tactical game. Square canvas. At its center a low flat dense puff of slate-gray and warm sandy ochre dust, seen front-oblique, flaring laterally along an implied invisible ground line. A few chips of stone and tiny copper sparks hop upward from the center. All texture is in and near the compact shape, with clear transparent gaps outlining its fragments. Small flash of dusty impact, no fireball, no crater or floor surface, no ring, no floodlight, no straight energy line. The compact tuft spans about 75% of canvas width and 43% height."
+    }
+  }
+}

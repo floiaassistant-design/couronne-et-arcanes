@@ -37,7 +37,7 @@ function describe(e,before,after,changes) {
  const targetName=target?unitName(target):(e.to===0?crown('p'):crown('e'));
  const line=Number.isInteger(e.lane)?` · ligne ${e.lane+1}`:'';
  const titles={spawn:`${e.side==='e'?'L’IA invoque':'Vous invoquez'} ${unitName(at(after,e.lane,e.col))}`,
-  move:`${source} avance de ${e.from} à ${e.to}`,attack:`${e.riposte?'Riposte':e.charged?'Charge':e.magic?'Attaque magique':e.ranged?'Tir à distance':'Attaque'} : ${source} → ${targetName}`,
+  move:e.knockback?`Recul de ${source} vers la case ${e.to}`:`${source} avance de ${e.from} à ${e.to}`,attack:`${e.riposte?'Riposte':e.charged?'Charge':e.magic?'Attaque magique':e.ranged?'Tir à distance':'Attaque'} : ${source} → ${targetName}`,
   spell:`${e.side==='e'?'Sort adverse':'Votre sort'}${e.name?' : '+e.name:''}`,power:'Pouvoir du souverain',
   damage:changes.length?'Dégâts subis':'Coup absorbé', 'hero-damage':changes.length?'Couronne touchée':'Coup absorbé par la couronne',
   death:`${unitName(at(before,e.lane,e.col))} est vaincu`,heal:'Soin',poison:'Poison',

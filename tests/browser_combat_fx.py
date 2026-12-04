@@ -12,6 +12,15 @@ SETUP=r'''()=>{
  battle.board[0][4]=unit(900,'p');battle.board[0][5]=unit(901,'e',{hp:2,maxhp:5,armor:2});
  persistBattle();render();
 }'''
+LOT_SCENARIO=r'''({id,charged=false,knockback=false,blocked=false})=>{
+ const source=battle.board[0][4],target=battle.board[0][5];
+ Object.assign(source,{id,ability:id==='wolf'?'haste':'none',atk:4});
+ Object.assign(target,{id:'bone',hp:20,maxhp:20,armor:0,stun:9});
+ if(charged){battle.board[0][2]=source;battle.board[0][4]=null;}
+ if(knockback)source.rarity='légendaire';
+ if(blocked)battle.board[0][6]={...target,uid:902};
+ persistBattle();render();
+}'''
 async def idle(page):await page.wait_for_function("!document.querySelector('.combat-playing')")
 async def skip_if_playing(page):
  # La lecture peut finir entre deux appels Playwright ; cliquer le contrôle
@@ -63,7 +72,7 @@ async def run(browser,label,viewport,reduced=False,off=False):
   assert await page.locator('[data-action="end-turn"]').is_disabled()
   await page.evaluate("act('end-turn',{})")
   assert await page.evaluate('battle.round')==1
-  await assert_painted_attack(page,'melee')
+  await assert_painted_attack(page,'sword')
   assert '−2 PV' in await page.locator('.combat-action').inner_text()
   assert 'armure : 2' in await page.locator('.combat-action').inner_text()
   # Le défilement automatique doit amener la cible et ses vrais nombres dans l'écran.
@@ -258,6 +267,43 @@ async def check_cross_lane_guard(browser,label,viewport,reduced=False,off=False)
  assert not network,network
  await ctx.close();print(f'Garde {label}: attaque interligne, ancres exactes, dégâts, couronne, reprise et hors ligne PASS')
 
+async def check_first_lot(browser):
+ ctx=await browser.new_context(viewport={'width':1366,'height':900},offline=True)
+ page=await ctx.new_page();errors=[]
+ page.on('pageerror',lambda e:errors.append(str(e)))
+ await page.goto((ROOT/'tests/JOUER.test.html').as_uri())
+ await page.locator('[data-action="welcome-start"]').click()
+ for id,charged,knockback,blocked in [
+  ('wolf',False,False,False),('wolf',True,False,False),
+  ('smith',False,True,False),('smith',False,True,True)
+ ]:
+  await page.evaluate(SETUP)
+  await page.evaluate(LOT_SCENARIO,dict(id=id,charged=charged,knockback=knockback,blocked=blocked))
+  await page.locator('[data-action="end-turn"]').click()
+  kind='claw' if id=='wolf' else 'dust'
+  await page.locator(f'.combat-card-attack-{kind}:not(.is-knockback)').wait_for(state='attached')
+  await assert_painted_attack(page,kind)
+  assert (await page.locator('.combat-card-attack-claw.is-charge').count()==1)==charged
+  assert (await page.locator('.combat-action').inner_text()).startswith('Charge')==charged
+  assert await page.locator('.combat-card-attack-dust.is-knockback').count()==0
+  if knockback and not blocked:
+   await page.locator('.combat-card-attack-dust.is-knockback').wait_for(state='attached')
+   assert 'Recul de Guerrier d’ossements' in await page.locator('.combat-action').inner_text()
+   assert await page.locator('.combat-fx-path').count()==0
+   assert await page.locator('.fx-target').evaluate('(node)=>getComputedStyle(node).outlineStyle')=='none'
+   assert await page.locator('[data-unit-id="901"]').evaluate('(node)=>node.closest(".battle-cell").dataset.col')=='5'
+   assert await page.evaluate('battle.board[0][6]?.uid')==901
+   # Laisser se terminer la projection du déplacement déjà calculé.
+   await page.locator('.battle-cell[data-col="6"] [data-unit-id="901"]').wait_for(state="attached")
+  if blocked:
+   assert await page.evaluate('battle.board[0][5]?.uid')==901
+  await skip_if_playing(page)
+  await page.wait_for_function('battle.round===2');await idle(page)
+  assert await page.locator('.combat-card-attack').count()==0
+ assert not errors,errors
+ await ctx.close()
+ print('Premier lot : griffure, charge réelle, frappe lourde et recul réel ou bloqué PASS')
+
 async def check_skip_while_active(browser):
  ctx=await browser.new_context(viewport={'width':1366,'height':900},offline=True)
  page=await ctx.new_page()
@@ -278,6 +324,7 @@ async def main():
    await check_cross_lane_guard(b,label,vp,reduce,off)
   await check_skip_while_active(b)
   await check_effect_types(b)
+  await check_first_lot(b)
   await check_firebolt_pilot(b)
   await check_laboratory_integration(b)
   await b.close()

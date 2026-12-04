@@ -1,5 +1,10 @@
 # Journal des changements
 
+## Premier lot de gestes au contact — 4 décembre 2026
+
+- Entaille du Milicien, griffure du Loup et frappe lourde du Marteau des Monts.
+- Bond du Loup lors d’une Charge et poussière au départ d’un recul du Marteau réellement résolu.
+
 ## Attaques peintes des cartes — 4 décembre 2026
 
 - Arc de mêlée, projectile physique, projectile arcanique et impact peint pour les deux camps. Suppression des liaisons et des pointillés des attaques.
