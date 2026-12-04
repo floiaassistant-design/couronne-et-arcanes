@@ -27,6 +27,11 @@ dégâts restent lus dans les changements publics. `scripts/lib/combat-artwork.m
 vérifie les deux lots de WebP avant leur inclusion. Les effets peints sont
 absents du moteur et des sauvegardes. [Contrat des attaques](ATTAQUES_DES_CARTES.md).
 
+Le [premier lot](PREMIER_LOT_GESTES.md) associe trois identifiants de cartes à
+leurs gestes de contact dans le lecteur. Les accents suivent les indicateurs
+`charged` et `knockback` déjà émis. Le recul conserve la projection de la case
+d’origine vers la destination calculée.
+
 ## Pilote de campagne Difficile
 
 `campaign-difficulty.js` dérive les deux variantes depuis le catalogue. `engine/unit-rules.js` partage l’autorisation du rang adverse entre classement des actions et invocation. Le moteur conserve le choix dans le combat et `ui/storage.js` le valide à la reprise. Les vues consomment le même contrat. [Pilote](CAMPAGNE_DIFFICILE_PILOTE.md).

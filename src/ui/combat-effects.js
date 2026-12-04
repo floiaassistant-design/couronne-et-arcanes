@@ -6,6 +6,9 @@ const SPELL_THEMES=Object.freeze({
  healing:'sylve',warcry:'sylve',sanctuary:'aube',skill_guard_wall:'aube',skill_guard_rally:'aube',
  skill_cleric_light:'aube',skill_cleric_bless:'aube',seal_silence:'ombre',rune_trap:'forge'
 });
+const MELEE_GESTURES=Object.freeze({
+ militia:'sword',wolf:'claw',smith:'dust'
+});
 const GLYPHS={aube:'✧',sylve:'❧',ombre:'◈',forge:'✦',ether:'ϟ'};
 export function combatEffectProfile(step){
  const faction=SPELL_THEMES[step.sourceId]||(['aube','sylve','ombre','forge','ether'].includes(step.faction)?step.faction:'ether');
@@ -36,10 +39,10 @@ export function createCombatEffects(layer,speed,animations){
   sprite.style.left=x+'px';sprite.style.top=y+'px';sprite.style.width=size+'px';
   return sprite;
  }
- function attackImpact(target){
+ function attackImpact(target,sizeFactor=1.55){
   const hit=center(target);
   if(!hit)return;
-  animate(attackSprite('impact',target,hit.x,hit.y,1.55),[
+  animate(attackSprite('impact',target,hit.x,hit.y,sizeFactor),[
    {scale:.44,opacity:0},{scale:.74,opacity:1,offset:.12},
    {scale:.94,opacity:.8,offset:.37},{scale:1.18,opacity:0}
   ],{delay:COMBAT_IMPACT_MS,duration:280,fill:'both',easing:'ease-out'});
@@ -49,13 +52,56 @@ export function createCombatEffects(layer,speed,animations){
    {translate:'0 0',filter:'brightness(1)'}
   ],{delay:COMBAT_IMPACT_MS,duration:190,easing:'ease-out'});
  }
- function cardAttack(source,target,kind){
+ function hammerDust(target,pushed=false){
+  const hit=center(target);
+  if(!hit)return;
+  const dust=attackSprite('dust',target,hit.x,hit.y+target.getBoundingClientRect().height*.38,pushed?1.8:1.28);
+  if(pushed)dust.classList.add('is-knockback');
+  animate(dust,[
+   {scale:.41,opacity:0},{scale:.74,opacity:.94,offset:.12},
+   {scale:.95,opacity:.74,offset:.42},{scale:pushed?1.45:1.11,opacity:0}
+  ],{delay:pushed?0:COMBAT_IMPACT_MS,duration:pushed?310:230,fill:'both',easing:'ease-out'});
+ }
+ function meleeGesture(source,target,gesture,{dx,dy,distance,charged}){
+  const leap=gesture==='claw'&&charged,heavy=gesture==='dust';
+  const reach=leap?Math.min(32,distance*.37):Math.min(18,distance*.23);
+  const shift=(length,height=0)=>`${dx*length/distance}px ${dy*length/distance+height}px`;
+  const duration=heavy?685:608;
+  animate(source,[
+   {translate:'0 0'},
+   {translate:shift(-reach*.34,heavy?-11:0),offset:heavy ? .48 : .41},
+   {translate:shift(reach*.62,leap?-15:heavy?-5:0),offset:(COMBAT_IMPACT_MS-56)/duration},
+   {translate:shift(reach,leap?-5:0),offset:COMBAT_IMPACT_MS/duration},
+   {translate:'0 0'}
+  ],{duration,easing:'ease-in-out'});
+  if(heavy){
+   hammerDust(target);
+   return;
+  }
+  const b=center(target),approach=target.getBoundingClientRect().width*.22;
+  const slash=attackSprite(gesture,target,b.x-dx*approach/distance,b.y-dy*approach/distance,gesture==='sword'?1.06:1.11);
+  if(leap)slash.classList.add('is-charge');
+  slash.style.transform=`rotate(${Math.atan2(dy,dx)}rad) translate(-50%, -50%)`;
+  const lead=gesture==='sword'?40:50;
+  animate(slash,[
+   {translate:shift(-approach*.48),scale:.67,opacity:0},
+   {translate:'0 0',scale:leap?1.14:.94,opacity:1,offset:.26},
+   {translate:shift(approach*.56),scale:leap?1.22:1.04,opacity:.86,offset:.49},
+   {translate:shift(approach*.76),scale:1.1,opacity:0}
+  ],{delay:COMBAT_IMPACT_MS-lead,duration:gesture==='sword'?146:178,fill:'both',easing:'ease-out'});
+ }
+ function cardAttack(source,target,kind,{sourceId,charged}){
   const a=center(source),b=center(target);
   if(!b)return;
-  attackImpact(target);
+  const gesture=kind==='melee'?MELEE_GESTURES[sourceId]:null;
+  attackImpact(target,gesture?1.02:1.55);
   if(!a)return;
   const dx=b.x-a.x,dy=b.y-a.y,distance=Math.hypot(dx,dy);
   if(distance<2)return;
+  if(gesture){
+   meleeGesture(source,target,gesture,{dx,dy,distance,charged});
+   return;
+  }
   const direction=Math.atan2(dy,dx);
   if(kind==='melee'){
    const shift=length=>`${dx*length/distance}px ${dy*length/distance}px`;
@@ -148,5 +194,5 @@ export function createCombatEffects(layer,speed,animations){
    animate(p,[{translate:'0px 0px',opacity:0},{opacity:1,offset:.2},{translate:`${Math.cos(a)*36}px ${Math.sin(a)*30}px`,opacity:0}],{duration:460,delay:420,fill:'both'});
   }
  }
- return {center,point,connect,animate,impact,support,particles,firebolt,cardAttack,attackImpact};
+ return {center,point,connect,animate,impact,support,particles,firebolt,cardAttack,attackImpact,hammerDust};
 }

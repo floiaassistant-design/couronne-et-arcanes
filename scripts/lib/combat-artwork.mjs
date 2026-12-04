@@ -8,6 +8,8 @@ const EFFECTS=[
   receipt:'lame-de-feu-pilote-v01',parts:['slash','trail','impact','embers']},
  {id:'unit-attacks',idField:'effectId',folder:'unit-attacks-v01',sheet:'card-attacks',
   receipt:'attaques-des-cartes-v01',parts:['melee','ranged','magic','impact']},
+ {id:'unit-gestures',idField:'effectId',folder:'unit-gestures-v01',sheet:'unit-gestures',
+  receipt:'gestes-premier-lot-v01',parts:['sword','claw','dust']},
 ];
 
 export function embedCombatArtwork(root,sheets) {

@@ -1,0 +1,10 @@
+/* Premier lot de gestes peints au contact. */
+.combat-card-attack-sword {
+  background-image: url("../../assets/combat-effects/unit-gestures-v01/sword.webp");
+}
+.combat-card-attack-claw {
+  background-image: url("../../assets/combat-effects/unit-gestures-v01/claw.webp");
+}
+.combat-card-attack-dust {
+  background-image: url("../../assets/combat-effects/unit-gestures-v01/dust.webp");
+}
