@@ -12,6 +12,8 @@ const EFFECTS=[
   receipt:'gestes-premier-lot-v01',parts:['sword','claw','dust']},
  {id:'guardian-gestures',idField:'effectId',folder:'guardian-gestures-v01',sheet:'guardian-gestures',
   receipt:'gestes-de-garde-v01',parts:['ward','stone','crystal','steel']},
+ {id:'guardian-strikes',idField:'effectId',folder:'guardian-strikes-v01',sheet:'guardian-gestures',
+  receipt:'frappes-des-gardiens-v01',parts:['fist','edge','bash']},
 ];
 
 export function embedCombatArtwork(root,sheets) {

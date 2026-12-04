@@ -7,6 +7,11 @@ const SPELL_THEMES=Object.freeze({
  skill_cleric_light:'aube',skill_cleric_bless:'aube',seal_silence:'ombre',rune_trap:'forge'
 });
 const GUARD_MATERIALS=Object.freeze({golem:'stone',sentinel:'crystal',shield:'steel'});
+const GUARD_STRIKES=Object.freeze({
+ stone:{part:'fist',lead:168,reach:26,lift:-10,arc:-.21,size:1.32},
+ crystal:{part:'edge',lead:212,reach:22,lift:14,arc:.57,size:1.41},
+ steel:{part:'bash',lead:118,reach:29,lift:0,arc:-.12,size:1.06}
+});
 const MELEE_GESTURES=Object.freeze({
  militia:'sword',wolf:'claw',smith:'dust',...GUARD_MATERIALS
 });
@@ -77,9 +82,37 @@ export function createCombatEffects(layer,speed,animations){
   ],{delay:COMBAT_IMPACT_MS-160,duration:280,fill:'both',easing:'ease-out'});
   materialImpact(target,material);
  }
+ function guardianStrike(source,target,material,{dx,dy,distance,guarded}){
+  const {part,lead,reach,lift,arc,size}=GUARD_STRIKES[material];
+  const origin=center(source),ux=dx/distance,uy=dy/distance;
+  const start=source.getBoundingClientRect().width*.23;
+  const travel=Math.max(0,distance-start-target.getBoundingClientRect().width*.42);
+  const shift=(length,height=0)=>`${ux*length}px ${uy*length+height}px`;
+  const direction=dx<0?-1:1,axis=Math.atan2(uy*direction,ux*direction);
+  const pose=turn=>`translate(-50%, -50%) rotate(${axis+turn*direction}rad) scaleX(${direction})`;
+  const onset=COMBAT_IMPACT_MS-lead,duration=660;
+  const step=Math.min(reach,distance*.36);
+  animate(source,[
+   {translate:'0 0'},{translate:shift(-step*.38,lift*.35),offset:onset/duration},
+   {translate:shift(step),offset:COMBAT_IMPACT_MS/duration},{translate:'0 0'}
+  ],{duration,easing:'ease-in-out'});
+  const strike=attackSprite(part,source,origin.x+ux*start,origin.y+uy*start,size);
+  const sweep=lead+96;
+  animate(strike,[
+   {translate:shift(-10,lift),transform:pose(arc),scale:.7,opacity:0},
+   {translate:shift(travel*.17,lift*.63),transform:pose(arc*.7),scale:.92,opacity:1,offset:.22},
+   {translate:shift(travel),transform:pose(0),scale:1,opacity:1,offset:lead/sweep},
+   {translate:shift(travel-8),transform:pose(-arc*.23),scale:.91,opacity:0}
+  ],{delay:onset,duration:sweep,fill:'both',easing:'linear'});
+  if(!guarded)materialImpact(target,material);
+ }
  function meleeGesture(source,target,gesture,{dx,dy,distance,charged,guarded}){
+  if(GUARD_STRIKES[gesture]){
+   guardianStrike(source,target,gesture,{dx,dy,distance,guarded});
+   return;
+  }
   const leap=gesture==='claw'&&charged;
-  const heavy=gesture!=='sword'&&gesture!=='claw';
+  const heavy=gesture==='dust';
   const reach=leap?Math.min(32,distance*.37):Math.min(18,distance*.23);
   const shift=(length,height=0)=>`${dx*length/distance}px ${dy*length/distance+height}px`;
   const duration=heavy?685:608;

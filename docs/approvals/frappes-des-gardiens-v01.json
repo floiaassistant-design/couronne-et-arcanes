@@ -1,0 +1,61 @@
+{
+  "effectId": "guardian-strikes",
+  "version": "v01",
+  "status": "review",
+  "approval": {
+    "date": "2026-12-04",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "La revue du lot de Garde distingue les gestes produits par les trois unités des impacts reçus. Ces trois nouvelles couches sont proposées en combat."
+  },
+  "provenance": "Trois PNG transparents originaux générés séparément pour Couronnes & Arcanes.",
+  "rights": "Créations destinées à Couronnes & Arcanes. Aucun actif tiers ajouté.",
+  "export": "Redimensionnement proportionnel sans recadrage. WebP qualité 91, alpha 100.",
+  "assets": {
+    "fist": {
+      "target": "assets/combat-effects/guardian-strikes-v01/fist.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 32780,
+      "sha256": "8f78d467199c8301c64b30296b98cc1a7ec2331f943f88ff3b77b55052ac2919",
+      "source": {
+        "name": "exec-48272e23-a897-4067-9f52-704e94a95274.png",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 989258,
+        "sha256": "93303ef89f4ab55ed4d740a3d4aee3b0dd175e006b606373dcbf1441c52d373e"
+      },
+      "prompt": "Use case: stylized-concept. A single isolated, original attack sprite layer for Couronnes & Arcanes, a hand-painted medieval fantasy tactical card game. Square transparent canvas with real clean alpha all around the object. Full silhouette with 12% safety margin. Premium polished painted game effect, clear silhouette at 55 CSS pixels, sharp purposeful details, clean antialiasing. Left-to-right motion, trailing side on left and striking edge facing right. The object represents the instant the weapon launches from the attacking card, with a tiny motion tail confined to the left of the object. No hit flash, explosion, crater, floor, background, checkerboard, card, character, frame, text, logo or sprite sheet. Attacking gesture of the Runic Golem: ONE broad closed fist made of jagged dark basalt with thin amber-magmatic cracks, in three-quarter side view extending from left to right with knuckles clearly leading toward the right. Show only the fist and one short fragment of stony wrist. Bright amber runes within the wrist only, dark rock body, a narrow warm motion-smear pointing backwards onto the left. Read unmistakably as a punch before contact. No floating debris in front, no human skin, no molten ball."
+    },
+    "edge": {
+      "target": "assets/combat-effects/guardian-strikes-v01/edge.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 19890,
+      "sha256": "6bdfc1fe4b85fd62dc00d0933665bdcc0b89370ef824087aa6e47d54130faa8d",
+      "source": {
+        "name": "exec-c2e7a2a5-148f-4b12-98b8-f59c77747b6c.png",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 465733,
+        "sha256": "6a6d744068df69161bb49cb65ec83a5227af0bb7a77dcffd409b163e65bad819"
+      },
+      "prompt": "Use case: stylized-concept. A single isolated, original attack sprite layer for Couronnes & Arcanes, a hand-painted medieval fantasy tactical card game. Square transparent canvas with real clean alpha all around the object. Full silhouette with 12% safety margin. Premium polished painted game effect, clear silhouette at 55 CSS pixels, sharp purposeful details, clean antialiasing. Left-to-right motion, trailing side on left and striking edge facing right. The object represents the instant the weapon launches from the attacking card, with a tiny motion tail confined to the left of the object. No hit flash, explosion, crater, floor, background, checkerboard, card, character, frame, text, logo or sprite sheet. Attacking gesture of the Prismatic Sentinel: ONE elongated faceted cobalt-blue crystalline forearm blade, angled upward to the right, with a tapered pointed tip on the right, ice-blue bevels and one quiet slim diamond-white swing trail behind and below it on the left. Similar to the crystalline arm of a dark-blue quartz construct, with a thicker asymmetric natural quartz base. A believable short melee sweep, not a floating gem, beam, magic orb or an explosion of loose fragments. Avoid whiteout. Bright sculpted contours and subtle violet refraction."
+    },
+    "bash": {
+      "target": "assets/combat-effects/guardian-strikes-v01/bash.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 39118,
+      "sha256": "c76b6b862287f6536142d35119df40725bb7cfb8b112d5ff6bd4aaa98d2ee4f4",
+      "source": {
+        "name": "exec-0bd6d67a-e9df-470c-a424-edf095b0c715.png",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1344503,
+        "sha256": "fa161eb76894a28e81c334aa4466cf9edeec36def46fec264114aba5e4c68796"
+      },
+      "prompt": "Use case: stylized-concept. A single isolated, original attack sprite layer for Couronnes & Arcanes, a hand-painted medieval fantasy tactical card game. Square transparent canvas with real clean alpha all around the object. Full silhouette with 12% safety margin. Premium polished painted game effect, clear silhouette at 55 CSS pixels, sharp purposeful details, clean antialiasing. Left-to-right motion, trailing side on left and striking edge facing right. The object represents the instant the weapon launches from the attacking card, with a tiny motion tail confined to the left of the object. No hit flash, explosion, crater, floor, background, checkerboard, card, character, frame, text, logo or sprite sheet. Attacking gesture of the Shield-Bearer of Dawn: a single shield thrust forward to the right, three-quarter angle. Tall medieval ivory kite shield, warm brushed steel rim, antique gold edge and simple engraved rising sun on the front, based on a pale medieval knight's shield. Its heavy right-hand leading rim is crisp and angled forward and the bottom tip remains fully visible. A compact warm streak only behind it on the left to indicate a quick short shield bash. Mostly solid material, not a magical ward, logo, impact spark or energy dome. No person, sword or debris."
+    }
+  }
+}

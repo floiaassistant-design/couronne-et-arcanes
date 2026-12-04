@@ -21,6 +21,22 @@ LOT_SCENARIO=r'''({id,charged=false,knockback=false,blocked=false})=>{
  if(blocked)battle.board[0][6]={...target,uid:902};
  persistBattle();render();
 }'''
+GUARD_SCENARIO=r'''({guardian,mode})=>{
+ const left=battle.board[0][4],right=battle.board[0][5];
+ const attacker=mode==='enemy'?right:left,defender=mode==='enemy'?left:right;
+ Object.assign(attacker,{hp:20,maxhp:20,armor:0});
+ Object.assign(defender,{id:'bone',hp:20,maxhp:20,armor:0,stun:9});
+ if(mode==='attack'||mode==='enemy')attacker.id=guardian;
+ else {
+  Object.assign(attacker,{id:'archer',ranged:true,ability:'ranged'});
+  Object.assign(defender,{id:guardian,rarity:'légendaire'});
+ }
+ if(mode==='interposed'){
+  battle.board[0][4]=battle.board[0][5]=null;
+  battle.board[0][9]=attacker;battle.board[0][10]=defender;
+ }
+ persistBattle();render();
+}'''
 async def idle(page):await page.wait_for_function("!document.querySelector('.combat-playing')")
 async def skip_if_playing(page):
  # La lecture peut finir entre deux appels Playwright ; cliquer le contrôle
@@ -332,27 +348,32 @@ async def check_guardian_gestures(browser):
  page.on('pageerror',lambda e:errors.append(str(e)))
  await page.goto((ROOT/'tests/JOUER.test.html').as_uri())
  await page.locator('[data-action="welcome-start"]').click()
- for guardian,material in [('golem','stone'),('sentinel','crystal'),('shield','steel')]:
-  for mode in ('attack','ordinary','interposed') if guardian!='shield' else ('attack',):
+ for guardian,material,strike in [('golem','stone','fist'),('sentinel','crystal','edge'),('shield','steel','bash')]:
+  modes=('attack','enemy','ordinary','interposed') if guardian!='shield' else ('attack','enemy')
+  for mode in modes:
    await page.evaluate(SETUP)
-   await page.evaluate("""({guardian,mode})=>{
-    const attacker=battle.board[0][4],defender=battle.board[0][5];
-    Object.assign(defender,{id:'bone',hp:20,maxhp:20,armor:0,stun:9});
-    if(mode==='attack')attacker.id=guardian;
-    else {
-     Object.assign(attacker,{id:'archer',ranged:true,ability:'ranged'});
-     Object.assign(defender,{id:guardian,rarity:'légendaire'});
-    }
-    if(mode==='interposed'){
-     battle.board[0][4]=battle.board[0][5]=null;
-     battle.board[0][9]=attacker;battle.board[0][10]=defender;
-    }
-    persistBattle();render();
-   }""",dict(guardian=guardian,mode=mode))
+   await page.evaluate(GUARD_SCENARIO,dict(guardian=guardian,mode=mode))
    await page.locator('[data-action="end-turn"]').click()
-   await page.wait_for_selector('.combat-playing')
+   mark=strike if mode in ('attack','enemy') else 'impact'
+   await page.locator(f'.combat-card-attack-{mark}').wait_for(state='attached')
    ward=page.locator('.combat-card-attack-ward')
    assert await ward.count()==int(mode=='interposed'),(guardian,mode)
+   if mode in ('attack','enemy'):
+    await assert_painted_attack(page,strike)
+    outgoing=await page.locator(f'.combat-card-attack-{strike}').evaluate("""sprite=>{
+     const [a,b]=['.fx-source','.fx-target'].map(s=>document.querySelector(s).getBoundingClientRect());
+     const effect=sprite.getAnimations()[0].effect,frames=effect.getKeyframes();
+     const timing=effect.getTiming(),x=parseFloat(sprite.style.left);
+     return {
+      mirrored:frames[2].transform.includes('scaleX(-1)'),
+      nearSource:Math.abs(x-a.x-a.width/2)<Math.abs(x-b.x-b.width/2),
+      contact:Math.round(timing.delay+timing.duration*frames[2].computedOffset),
+      windsUp:timing.delay<310,advances:frames[1].translate!==frames[2].translate
+     };
+    }""")
+    assert outgoing==dict(mirrored=mode=='enemy',nearSource=True,contact=420,windsUp=True,advances=True),(guardian,mode,outgoing)
+   else:
+    assert await page.locator(f'.combat-card-attack-{strike}').count()==0
    if mode=='ordinary':
     await assert_painted_attack(page,'ranged')
     assert await page.locator(f'.combat-card-attack-{material}').count()==0
@@ -364,7 +385,7 @@ async def check_guardian_gestures(browser):
    assert await page.locator('.combat-card-attack').count()==0
  assert not errors,errors
  await ctx.close()
- print('Gestes de Garde : trois impacts de contact, deux gardes placées et coups ordinaires hors de portée de la couronne PASS')
+ print('Gardiens : trois gestes depuis la source dans les deux sens, impacts et interceptions vérifiés hors ligne PASS')
 
 async def check_skip_while_active(browser):
  ctx=await browser.new_context(viewport={'width':1366,'height':900},offline=True)

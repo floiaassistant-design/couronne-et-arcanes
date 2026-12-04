@@ -3,6 +3,7 @@
 ## Lot de Garde — 4 décembre 2026
 
 - Écu lumineux lors des interceptions du Golem runique, de la Sentinelle prismatique et du Porte-égide.
+- Attaques propres aux trois unités avec un poing runique, un balayage de cristal et une frappe au bouclier.
 - Impacts de contact en pierre, en cristal et en acier.
 
 ## Orientation de la Lame de feu — 4 décembre 2026

@@ -34,3 +34,10 @@ follet. Terminer le tour quand une cible est à portée et regarder le projectil
 ou l’arc, puis l’impact. Le parcours automatisé `tests/browser_combat_fx.py`
 vérifie aussi les deux camps, le garde interligne, l’export hors réseau, la
 reprise et la désactivation des animations.
+
+## Validation visuelle
+
+Le 4 décembre 2026, le propriétaire a validé le projectile arcanique du Feu
+follet et le tir de l’Arbalétrière vus sur le plateau. L’entaille courte du
+Milicien, la griffure du Loup et la frappe du Marteau des Monts ont été
+validées dans le [premier lot d’animations de contact](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/116).

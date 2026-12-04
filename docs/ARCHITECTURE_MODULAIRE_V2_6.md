@@ -34,6 +34,9 @@ d’origine vers la destination calculée.
 Le [lot de Garde](GESTES_DE_GARDE.md) utilise `guardedBy`, issu du même choix de
 Garde ou du même test d’interposition, pour placer l’écu et ses éclats sur le
 gardien effectivement ciblé.
+Quand un de ces gardiens attaque au contact, le lecteur part de sa carte et
+anime son geste orienté vers la cible. Une seule échéance synchronise la fin
+du geste, l’impact reçu et le nombre de dégâts.
 
 ## Pilote de campagne Difficile
 

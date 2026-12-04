@@ -11,3 +11,14 @@
 .combat-card-attack-steel {
   background-image: url("../../assets/combat-effects/guardian-gestures-v01/steel.webp");
 }
+
+/* Calques projetés depuis le gardien lorsqu’il donne le coup. */
+.combat-card-attack-fist {
+  background-image: url("../../assets/combat-effects/guardian-strikes-v01/fist.webp");
+}
+.combat-card-attack-edge {
+  background-image: url("../../assets/combat-effects/guardian-strikes-v01/edge.webp");
+}
+.combat-card-attack-bash {
+  background-image: url("../../assets/combat-effects/guardian-strikes-v01/bash.webp");
+}
