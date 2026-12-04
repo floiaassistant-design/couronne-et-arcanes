@@ -37,6 +37,9 @@ gardien effectivement ciblé.
 Quand un de ces gardiens attaque au contact, le lecteur part de sa carte et
 anime son geste orienté vers la cible. Une seule échéance synchronise la fin
 du geste, l’impact reçu et le nombre de dégâts.
+Le [lot d’estoc](GESTES_ESTOC.md) réutilise ce trajet depuis la carte source et
+l’impact peint commun. Le calque est partagé. La feuille de style adapte sa
+teinte et le lecteur accentue l’élan sur l’indicateur de Charge du moteur.
 
 ## Pilote de campagne Difficile
 

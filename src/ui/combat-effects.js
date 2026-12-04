@@ -7,10 +7,12 @@ const SPELL_THEMES=Object.freeze({
  skill_cleric_light:'aube',skill_cleric_bless:'aube',seal_silence:'ombre',rune_trap:'forge'
 });
 const GUARD_MATERIALS=Object.freeze({golem:'stone',sentinel:'crystal',shield:'steel'});
-const GUARD_STRIKES=Object.freeze({
+const THRUST_COLORS=Object.freeze({lancer:'aube',aetherknight:'ether',drill:'forge'});
+const CONTACT_STRIKES=Object.freeze({
  stone:{part:'fist',lead:168,reach:26,lift:-10,arc:-.21,size:1.32},
  crystal:{part:'edge',lead:212,reach:22,lift:14,arc:.57,size:1.41},
- steel:{part:'bash',lead:118,reach:29,lift:0,arc:-.12,size:1.06}
+ steel:{part:'bash',lead:118,reach:29,lift:0,arc:-.12,size:1.06},
+ thrust:{part:'thrust',lead:144,reach:26,lift:0,arc:0,size:1.34}
 });
 const MELEE_GESTURES=Object.freeze({
  militia:'sword',wolf:'claw',smith:'dust',...GUARD_MATERIALS
@@ -82,8 +84,8 @@ export function createCombatEffects(layer,speed,animations){
   ],{delay:COMBAT_IMPACT_MS-160,duration:280,fill:'both',easing:'ease-out'});
   materialImpact(target,material);
  }
- function guardianStrike(source,target,material,{dx,dy,distance,guarded}){
-  const {part,lead,reach,lift,arc,size}=GUARD_STRIKES[material];
+ function contactStrike(source,target,gesture,{dx,dy,distance,guarded,charged,thrustColor}){
+  const {part,lead,reach,lift,arc,size}=CONTACT_STRIKES[gesture];
   const origin=center(source),ux=dx/distance,uy=dy/distance;
   const start=source.getBoundingClientRect().width*.23;
   const travel=Math.max(0,distance-start-target.getBoundingClientRect().width*.42);
@@ -91,12 +93,15 @@ export function createCombatEffects(layer,speed,animations){
   const direction=dx<0?-1:1,axis=Math.atan2(uy*direction,ux*direction);
   const pose=turn=>`translate(-50%, -50%) rotate(${axis+turn*direction}rad) scaleX(${direction})`;
   const onset=COMBAT_IMPACT_MS-lead,duration=660;
-  const step=Math.min(reach,distance*.36);
+  const chargedThrust=gesture==='thrust'&&charged;
+  const step=chargedThrust?Math.min(reach+10,distance*.46):Math.min(reach,distance*.36);
   animate(source,[
    {translate:'0 0'},{translate:shift(-step*.38,lift*.35),offset:onset/duration},
    {translate:shift(step),offset:COMBAT_IMPACT_MS/duration},{translate:'0 0'}
   ],{duration,easing:'ease-in-out'});
   const strike=attackSprite(part,source,origin.x+ux*start,origin.y+uy*start,size);
+  if(thrustColor)strike.classList.add('thrust-'+thrustColor);
+  if(chargedThrust)strike.classList.add('is-charge');
   const sweep=lead+96;
   animate(strike,[
    {translate:shift(-10,lift),transform:pose(arc),scale:.7,opacity:0},
@@ -104,11 +109,11 @@ export function createCombatEffects(layer,speed,animations){
    {translate:shift(travel),transform:pose(0),scale:1,opacity:1,offset:lead/sweep},
    {translate:shift(travel-8),transform:pose(-arc*.23),scale:.91,opacity:0}
   ],{delay:onset,duration:sweep,fill:'both',easing:'linear'});
-  if(!guarded)materialImpact(target,material);
+  if(!guarded&&gesture!=='thrust')materialImpact(target,gesture);
  }
- function meleeGesture(source,target,gesture,{dx,dy,distance,charged,guarded}){
-  if(GUARD_STRIKES[gesture]){
-   guardianStrike(source,target,gesture,{dx,dy,distance,guarded});
+ function meleeGesture(source,target,gesture,{dx,dy,distance,charged,guarded,thrustColor}){
+  if(CONTACT_STRIKES[gesture]){
+   contactStrike(source,target,gesture,{dx,dy,distance,guarded,charged,thrustColor});
    return;
   }
   const leap=gesture==='claw'&&charged;
@@ -142,7 +147,8 @@ export function createCombatEffects(layer,speed,animations){
  function cardAttack(source,target,kind,{sourceId,charged,guardedBy,ranged,magic}){
   const a=center(source),b=center(target);
   if(!b)return;
-  const gesture=!ranged&&!magic?MELEE_GESTURES[sourceId]:null;
+  const thrustColor=THRUST_COLORS[sourceId];
+  const gesture=!ranged&&!magic?(thrustColor?'thrust':MELEE_GESTURES[sourceId]):null;
   const guardMaterial=GUARD_MATERIALS[guardedBy];
   attackImpact(target,gesture||guardMaterial?1.02:1.55);
   if(guardMaterial)guardInterception(source,target,guardMaterial);
@@ -150,7 +156,7 @@ export function createCombatEffects(layer,speed,animations){
   const dx=b.x-a.x,dy=b.y-a.y,distance=Math.hypot(dx,dy);
   if(distance<2)return;
   if(gesture){
-   meleeGesture(source,target,gesture,{dx,dy,distance,charged,guarded:!!guardMaterial});
+   meleeGesture(source,target,gesture,{dx,dy,distance,charged,guarded:!!guardMaterial,thrustColor});
    return;
   }
   const direction=Math.atan2(dy,dx);

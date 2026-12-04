@@ -19,7 +19,10 @@ Le [premier lot de gestes](PREMIER_LOT_GESTES.md) est intégré avec une entaill
 une griffure avec bond de Charge et une frappe lourde avec lecture du recul.
 
 Le [lot des gardiens](GESTES_DE_GARDE.md) propose trois gestes offensifs et
-un écu de Garde commun. Les animations sont à revoir en combat avant intégration.
+un écu de Garde commun. Les trois attaques ont reçu la validation visuelle.
+
+Le [lot d’estoc](GESTES_ESTOC.md) réutilise un mouvement droit et le même éclat
+de contact pour trois cartes. Il est proposé à la revue visuelle.
 
 ## Interface d’Astravelle
 

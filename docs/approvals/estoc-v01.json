@@ -1,0 +1,31 @@
+{
+  "effectId": "estoc",
+  "version": "v01",
+  "status": "review",
+  "approval": {
+    "date": "2026-12-04",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "Suite du chantier des animations confiée à Codex, à présenter pour validation visuelle."
+  },
+  "provenance": "Un PNG transparent original généré pour Couronnes & Arcanes et décliné en jeu.",
+  "rights": "Création destinée à Couronnes & Arcanes. Aucun actif tiers ajouté.",
+  "export": "Redimensionnement proportionnel et marges transparentes, WebP qualité 91, alpha 100.",
+  "assets": {
+    "thrust": {
+      "target": "assets/combat-effects/estoc-v01/thrust.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 12572,
+      "sha256": "319f449989d8ae99c8a0db33db024839d265e32a01dad57e75315eb29728358d",
+      "source": {
+        "name": "exec-780408b8-62ae-4274-b1f1-c178f625d074.png",
+        "width": 2172,
+        "height": 724,
+        "bytes": 977908,
+        "sha256": "d0cbc251500aeddd3c3318e4a957f5ad995ae4be8cbf1b5ed8ae5637af8ac819"
+      },
+      "prompt": "Create one original VFX sprite for a painted fantasy card game. Transparent square canvas with true clean alpha. An isolated SOLID chunky side-view lance head at the instant of a short close-range thrust. Its silhouette reads as a single short leaf-shaped forged spearhead of silver-gray metal, pointing ALL THE WAY TO THE RIGHT, a raised central bevel, a thick hexagonal metal collar at the LEFT, and only a tiny stub of shaft trailing back from the collar into a tight folded pale motion smear. Entire asset spans 75% of canvas width and 26% of canvas height, centered. The large spearhead with its pointed triangular shape takes at least the right 70% of sprite length. It must read as 3D polished dark metal with cold ivory bevel along the edge, a small warm white glint near the leading tip and a faint gray shadow in the metal. Keep overall colors neutral enough to tint. Utterly physical and compact, a clear piece of metal as legible as a sword or shield at 60 px. Do not include an extended pole, straight streak spanning the whole length, any thin light line, full weapon, blast, magical beam, arrow feathers, character, hand, card, border, textures in the transparent space, floor, typography, logos or sprite sheet. No background, actual clear alpha outside the object. Stylized premium fantasy card-game illustration."
+    }
+  }
+}

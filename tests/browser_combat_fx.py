@@ -387,6 +387,38 @@ async def check_guardian_gestures(browser):
  await ctx.close()
  print('Gardiens : trois gestes depuis la source dans les deux sens, impacts et interceptions vérifiés hors ligne PASS')
 
+async def check_thrusts(browser):
+ ctx=await browser.new_context(viewport={'width':1366,'height':900},offline=True)
+ page=await ctx.new_page();errors=[]
+ page.on('pageerror',lambda e:errors.append(str(e)))
+ await page.goto((ROOT/'tests/JOUER.test.html').as_uri())
+ await page.locator('[data-action="welcome-start"]').click()
+ for id,palette,charged in [('lancer','aube',False),('lancer','aube',True),('aetherknight','ether',False),('drill','forge',False)]:
+  await page.evaluate(SETUP)
+  await page.evaluate(LOT_SCENARIO,dict(id=id,charged=charged))
+  await page.evaluate("""charged=>{
+    const attacker=battle.board[0][charged?2:4];
+    attacker.ability=attacker.id==='drill'?'armor':'pierce';
+    if(charged){
+     attacker.rarity='divine';
+     battle.board[0][3]=attacker;battle.board[0][2]=null;
+    }
+    persistBattle();render();
+  }""",charged)
+  await page.locator('[data-action="end-turn"]').click()
+  thrust=page.locator(f'.combat-card-attack-thrust.thrust-{palette}')
+  await thrust.wait_for(state='attached')
+  await assert_painted_attack(page,'thrust')
+  assert await thrust.evaluate("(node)=>getComputedStyle(node).filter!=='none'")
+  assert (await page.locator('.combat-card-attack-thrust.is-charge').count()==1)==charged
+  assert (await page.locator('.combat-action').inner_text()).startswith('Charge')==charged
+  await skip_if_playing(page)
+  await page.wait_for_function('battle.round===2');await idle(page)
+  assert await page.locator('.combat-card-attack').count()==0
+ assert not errors,errors
+ await ctx.close()
+ print('Estoc : trois variantes, image partagée, charge réelle et retour au plateau PASS')
+
 async def check_skip_while_active(browser):
  ctx=await browser.new_context(viewport={'width':1366,'height':900},offline=True)
  page=await ctx.new_page()
@@ -409,6 +441,7 @@ async def main():
   await check_effect_types(b)
   await check_first_lot(b)
   await check_guardian_gestures(b)
+  await check_thrusts(b)
   await check_firebolt_pilot(b)
   await check_laboratory_integration(b)
   await b.close()
