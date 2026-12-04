@@ -1,0 +1,26 @@
+/* Sprites peints au-dessus des cartes, positionnés par le lecteur de combat. */
+.combat-card-attack {
+  position: absolute;
+  aspect-ratio: 1;
+  opacity: 0;
+  transform-origin: 0 0;
+  transform: translate(-50%, -50%);
+  background: center / contain no-repeat;
+}
+.combat-card-attack-melee {
+  background-image: url("../../assets/combat-effects/unit-attacks-v01/melee.webp");
+}
+.combat-card-attack-ranged {
+  aspect-ratio: 2;
+  background-image: url("../../assets/combat-effects/unit-attacks-v01/ranged.webp");
+}
+.combat-card-attack-magic {
+  aspect-ratio: 2;
+  background-image: url("../../assets/combat-effects/unit-attacks-v01/magic.webp");
+}
+.combat-card-attack-impact {
+  background-image: url("../../assets/combat-effects/unit-attacks-v01/impact.webp");
+}
+.combat-fx-number.card-attack-number {
+  margin-top: -12px;
+}

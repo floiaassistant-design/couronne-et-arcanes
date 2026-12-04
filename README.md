@@ -6,7 +6,7 @@ parmi quatre classes, composez votre deck et affrontez la campagne de
 comprend 53 unités et 23 sorts illustrés.
 
 [Jouer en ligne](https://couronnes-arcanes-jeu.flo-ia-assistant.chatgpt.site) ·
-[Télécharger JOUER.html pour jouer hors ligne](https://raw.githubusercontent.com/floiaassistant-design/couronne-et-arcanes/main/JOUER.html) ·
+[Télécharger JOUER.html pour jouer hors ligne](https://github.com/floiaassistant-design/couronne-et-arcanes/blob/main/JOUER.html) ·
 [État du projet et publication](docs/ETAT_PROJET.md) · [Journal des changements](CHANGELOG.md)
 
 ## Jouer
@@ -43,7 +43,7 @@ Un filet fin autour des cartes dessinées indique leur rareté dans toutes les v
   principale, dans le sens de la frappe. [Contrat de ciblage](docs/IMPACT_ZONE_2026_11_02.md).
 
 - **Jeu web en local** avec `npm run dev` et la page `index.html`.
-- **Jeu hors ligne** en ouvrant l’unique export jouable `JOUER.html` dans un navigateur.
+- **Jeu hors ligne** avec `JOUER.html`. Sur GitHub, cliquer sur « Download raw file », puis ouvrir le fichier téléchargé dans un navigateur.
 - **Diagnostic automatisé** dans `tests/JOUER.test.html`, réservé aux tests.
 
 Le délai de base minimum est de 1. Une carte piochée avec ce délai est
@@ -67,8 +67,10 @@ allié le plus blessé. Le moteur calcule l’aperçu sur une copie du combat.
 **Les sorts sont immédiats après confirmation. Les unités attaquent après
 validation du tour.**
 
-Contact avec avancée/retour, tir avec projectile, magie selon les cinq ordres,
-soins ascendants, barrières et états actifs rendent les actions visibles.
+Les cartes de mêlée se fendent vers leur cible avec un arc de frappe. Les tirs
+et les attaques magiques ont leurs propres projectiles peints. Un éclat marque
+l’impact et les dégâts apparaissent au même moment. Les soins, barrières et
+états actifs conservent leurs effets. [Animations des attaques](docs/ATTAQUES_DES_CARTES.md).
 L’ordre et les résultats sont ceux du moteur. Vitesse ×2, Passer, mouvement réduit
 et désactivation des animations restent disponibles. Le résultat réel est
 sauvegardé avant les effets ; une interruption ne rejoue aucune attaque.

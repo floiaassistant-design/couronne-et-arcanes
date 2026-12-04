@@ -13,13 +13,19 @@ vue publié par `app.js`. L’export incorpore les mêmes octets après vérific
 des empreintes et du reçu du lot de chaque image.
 
 
-## Animation de la Lame de feu
+## Animations peintes du combat
 
 `ui/combat-effects.js` dessine les quatre couches de la Lame de feu.
 `ui/combat-fx.js` choisit cet effet pour l’événement du sort et partage son délai
 d’impact avec les chiffres. Le séquenceur garde la vitesse et le nettoyage
 communs. Le web charge la feuille `styles/battle/firebolt.css` et le builder
 valide et embarque ses WebP. [Contrat du pilote](LAME_DE_FEU_PILOTE.md).
+
+Pour les étapes d’attaque, les mêmes primitives positionnent l’arc de mêlée,
+les projectiles et l’impact sur les ancres de l’événement. Les protections et
+dégâts restent lus dans les changements publics. `scripts/lib/combat-artwork.mjs`
+vérifie les deux lots de WebP avant leur inclusion. Les effets peints sont
+absents du moteur et des sauvegardes. [Contrat des attaques](ATTAQUES_DES_CARTES.md).
 
 ## Pilote de campagne Difficile
 

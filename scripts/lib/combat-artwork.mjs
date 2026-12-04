@@ -1,0 +1,35 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {createHash} from 'node:crypto';
+
+// Le web sert les WebP locaux et JOUER.html embarque exactement les mêmes octets.
+const EFFECTS=[
+ {id:'firebolt',idField:'cardId',folder:'firebolt-v01',sheet:'firebolt',
+  receipt:'lame-de-feu-pilote-v01',parts:['slash','trail','impact','embers']},
+ {id:'unit-attacks',idField:'effectId',folder:'unit-attacks-v01',sheet:'card-attacks',
+  receipt:'attaques-des-cartes-v01',parts:['melee','ranged','magic','impact']},
+];
+
+export function embedCombatArtwork(root,sheets) {
+ for(const {id,idField,folder,sheet:sheetName,receipt:receiptName,parts} of EFFECTS){
+  const sheet=sheets.find(item=>item.file===`styles/battle/${sheetName}.css`);
+  const receipt=JSON.parse(fs.readFileSync(path.join(root,`docs/approvals/${receiptName}.json`),'utf8'));
+  if(!sheet||receipt[idField]!==id||receipt.version!=='v01'||
+     receipt.approval.scope!=='test en PR'||Object.keys(receipt.assets).length!==parts.length){
+   throw Error('Reçu d’effet de combat invalide : '+id);
+  }
+  for(const part of parts){
+   const asset=receipt.assets[part];
+   const target=`assets/combat-effects/${folder}/${part}.webp`;
+   const bytes=fs.readFileSync(path.join(root,target));
+   if(asset?.target!==target||!asset.source.sha256||bytes.length!==asset.bytes||
+      createHash('sha256').update(bytes).digest('hex')!==asset.sha256){
+    throw Error(`Empreinte d’effet incorrecte : ${id}/${part}`);
+   }
+   const url=`url("../../${target}")`;
+   if(sheet.css.split(url).length!==2)throw Error(`Effet non relié : ${id}/${part}`);
+   sheet.css=sheet.css.replace(url,`url("data:image/webp;base64,${bytes.toString('base64')}")`);
+  }
+ }
+ if(sheets.some(({css})=>css.includes('../../assets/combat-effects/')))throw Error('Effet de combat non catalogué');
+}

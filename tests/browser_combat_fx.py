@@ -23,6 +23,28 @@ async def skip_if_playing(page):
   button.click();return true;
  }""")
 
+async def assert_painted_attack(page,kind,delay=420):
+ assert await page.locator('.combat-fx-path,.combat-fx-projectile').count()==0
+ assert await page.locator('.combat-card-attack-impact').count()==1
+ mechanics=await page.evaluate("""async ({kind,delay})=>{
+  const sprite=document.querySelector('.combat-card-attack-'+kind);
+  const impact=document.querySelector('.combat-card-attack-impact');
+  const number=document.querySelector('.combat-fx-number.damage');
+  const isEmbedded=async node=>{
+   const style=getComputedStyle(node).backgroundImage;
+   if(!style.startsWith('url("data:image/webp;base64,'))return false;
+   const picture=new Image();picture.src=style.slice(5,-2);await picture.decode();
+   return picture.naturalWidth===448;
+  };
+  if(!sprite||!impact||!number)return false;
+  const effect=impact.getAnimations()[0].effect;
+  const border=getComputedStyle(document.querySelector('.fx-target')).outlineStyle;
+  return border==='none'&&effect.getKeyframes()[0].opacity==='0'
+    &&effect.getTiming().delay===delay&&number.getAnimations()[0].effect.getTiming().delay===delay
+    &&await isEmbedded(sprite)&&await isEmbedded(impact);
+ }""",{'kind':kind,'delay':delay})
+ assert mechanics,(kind,delay)
+
 async def run(browser,label,viewport,reduced=False,off=False):
  ctx=await browser.new_context(viewport=viewport,offline=True,reduced_motion='reduce' if reduced else 'no-preference')
  page=await ctx.new_page();errors=[];network=[]
@@ -41,7 +63,7 @@ async def run(browser,label,viewport,reduced=False,off=False):
   assert await page.locator('[data-action="end-turn"]').is_disabled()
   await page.evaluate("act('end-turn',{})")
   assert await page.evaluate('battle.round')==1
-  assert await page.locator('.combat-fx-path').count()==1
+  await assert_painted_attack(page,'melee')
   assert '−2 PV' in await page.locator('.combat-action').inner_text()
   assert 'armure : 2' in await page.locator('.combat-action').inner_text()
   # Le défilement automatique doit amener la cible et ses vrais nombres dans l'écran.
@@ -53,6 +75,7 @@ async def run(browser,label,viewport,reduced=False,off=False):
   assert await page.locator('[data-action="fx-speed"]').inner_text()=='×2'
   await skip_if_playing(page)
  await page.wait_for_function('battle.round===2');await idle(page)
+ assert await page.locator('.combat-card-attack,.combat-unit-attack').count()==0
  assert await page.locator('[data-unit-id="901"]').count()==0
  assert await page.locator('[data-action="end-turn"]').is_enabled()
  await page.locator('.combat-intel>summary').click()
@@ -69,6 +92,7 @@ async def run(browser,label,viewport,reduced=False,off=False):
   await page.locator('[data-action="end-turn"]').click();await page.wait_for_selector('.combat-playing')
   assert await page.locator('[data-unit-id="900"]').evaluate('(e)=>e.closest(".battle-cell").dataset.col')=='4'
   assert await page.evaluate('battle.board[0][5]?.uid')==900
+  assert await page.locator('.combat-fx-path.travel').count()==1
   # Coupure pendant la lecture : reprendre le résultat sauvé, sans rejouer l'action.
   await page.reload()
   await page.wait_for_function('battle.round===2');await idle(page)
@@ -84,9 +108,25 @@ async def check_effect_types(browser):
   await page.evaluate(SETUP)
   await page.evaluate("kind=>{const e=battle.board[0][5];e.hp=e.maxhp=20;e.armor=0;if(kind==='ranged'){battle.board[0][6]=e;battle.board[0][5]=null;battle.board[0][4].ranged=true}else battle.board[0][4].ability='splash';persistBattle();render()}",kind)
   await page.locator('[data-action="end-turn"]').click()
-  await page.wait_for_selector('.combat-fx-projectile.'+kind)
+  await page.wait_for_selector('.combat-card-attack-'+kind,state='attached')
+  await assert_painted_attack(page,kind)
   assert ('Tir à distance' if kind=='ranged' else 'Attaque magique') in await page.locator('.combat-action').inner_text()
   await skip_if_playing(page);await page.wait_for_function('battle.round===2');await idle(page)
+ # Une attaque retournée démarre de la droite et atteint sa cible à ×2.
+ await page.evaluate(SETUP)
+ await page.evaluate("""()=>{
+  battle.board[0][4].stun=9;
+  Object.assign(battle.board[0][5],{id:'spark',hp:20,maxhp:20,armor:0,ranged:true});
+  persistBattle();render();
+ }""")
+ await page.locator('[data-action="fx-speed"]').click()
+ await page.locator('[data-action="end-turn"]').click()
+ shot=page.locator('.combat-fx-layer[data-side="e"] .combat-card-attack-magic')
+ await shot.wait_for(state='attached')
+ await assert_painted_attack(page,'magic',210)
+ assert await shot.evaluate("""n=>parseFloat(n.getAnimations()[0].effect.getKeyframes().at(-1).translate)<0""")
+ await skip_if_playing(page);await page.wait_for_function('battle.round===2');await idle(page)
+ await page.locator('[data-action="fx-speed"]').click()
  for card in ['firebolt','healing']:
   await page.evaluate(SETUP)
   await page.evaluate("id=>{battle.heroes.p.hand=[{id,wait:0}];if(id==='healing'){battle.board[0][5]=null;battle.board[0][4].hp=7;battle.heroes.p.hp=99}else battle.board[0][4]=null;persistBattle();render()}",card)
@@ -202,7 +242,8 @@ async def check_cross_lane_guard(browser,label,viewport,reduced=False,off=False)
   assert projection['target']==['1','9'],projection
   assert 'Porte-égide' in projection['label'],projection
   assert '−3 PV' in projection['label'],projection
-  assert projection['paths']==1,projection
+  assert projection['paths']==0,projection
+  await assert_painted_attack(page,'melee')
   saved=json.loads(await page.evaluate('(k)=>localStorage.getItem(k)',KEY))
   assert saved['board'][1][9]['hp']==10 and saved['heroes']['e']['hp']==100 and 'vfx' not in saved
   await page.screenshot(path=f'/tmp/ca-guard-{label}.png')

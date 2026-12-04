@@ -1,0 +1,80 @@
+{
+  "effectId": "unit-attacks",
+  "version": "v01",
+  "status": "review",
+  "approval": {
+    "date": "2026-12-04",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "Après validation de la direction de la Lame de feu, demande de peindre les attaques des cartes et de retirer les traits existants. Les quatre visuels de cette version sont proposés pour revue."
+  },
+  "provenance": "Quatre créations originales ImageGen à fond transparent, générées séparément pour Couronnes & Arcanes et conservées dans la conversation de travail du 4 décembre 2026.",
+  "rights": "Créations destinées à Couronnes & Arcanes. Aucun actif tiers ajouté.",
+  "export": "Redimensionnement proportionnel sans recadrage. WebP qualité 91, alpha 100.",
+  "assets": {
+    "melee": {
+      "target": "assets/combat-effects/unit-attacks-v01/melee.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 41668,
+      "sha256": "d8163b7e79d16ef5a611e5ed118db80c836a8ae4dbff28eecdcb18db75e14cbe",
+      "source": {
+        "name": "exec-364507a0-1178-4a59-af0a-16580d934501.png",
+        "label": "Arc de frappe",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 851522,
+        "sha256": "c72fdd527ade1525d151c6d246f1ff4d7243cbf2a3b59196c8e4800bb68944b8"
+      },
+      "prompt": "Render one original 2D game VFX sprite for an illustrated medieval fantasy card battle game. Premium hand-painted digital art, crisp readable shape at small gameplay size, clean alpha-edged cutout on a genuinely transparent empty canvas, with ample margin on all four sides. Fine gradients and texture inside the main shape, restrained local glow. One complete effect and a clear visual focal point. No text, logo, card, interface, frame, background illustration, checkerboard, black matte, outlines suggesting a rectangle, or multiple panels.  One silver-white sword-strike wind arc facing right, thin sharply curved steel-bright leading rim, smoky blue-steel inner brushwork and a hint of warm reflected gold along the lower edge. Broad sweeping slanted crescent with two clean tapered ends and transparent interior, clearly open to the right, a handful of nearby flecks only. Depict only the arc made by a blade in motion, with no solid sword, hilt or character. Balanced energetic C-shaped silhouette, square composition."
+    },
+    "ranged": {
+      "target": "assets/combat-effects/unit-attacks-v01/ranged.webp",
+      "width": 448,
+      "height": 224,
+      "bytes": 8572,
+      "sha256": "a5ff04eb9f09a5c3838c86720795097befe455da86414f93c223af7207e49e9b",
+      "source": {
+        "name": "exec-254b56f6-5a99-498a-95b6-fa871d756ef8.png",
+        "label": "Projectiles des unités",
+        "width": 1774,
+        "height": 887,
+        "bytes": 312543,
+        "sha256": "b83cde36a4cfa6b61ec8cd92d1761064b09a0b4e56d6a641d4d8194b664df796"
+      },
+      "prompt": "Render one original 2D game VFX sprite for an illustrated medieval fantasy card battle game. Premium hand-painted digital art, crisp readable shape at small gameplay size, clean alpha-edged cutout on a genuinely transparent empty canvas, with ample margin on all four sides. Fine gradients and texture inside the main shape, restrained local glow. One complete effect and a clear visual focal point. No text, logo, card, interface, frame, background illustration, checkerboard, black matte, outlines suggesting a rectangle, or multiple panels.  One compact original medieval fantasy arrow in flight, aligned horizontally and pointing strictly right. Readable warm silver triangular tip, slim dark wooden shaft, ivory fletching, and short subtle gold air-stream wisps behind the tail. Make the arrow itself distinct from the streaks even when shown small; preserve a visible shaft and arrowhead. Short tapered wake only, no long solid beam, no bow, hand, extra arrows, or orange flames. Wide landscape composition."
+    },
+    "magic": {
+      "target": "assets/combat-effects/unit-attacks-v01/magic.webp",
+      "width": 448,
+      "height": 224,
+      "bytes": 18222,
+      "sha256": "a2fa1f03bde7c219c04e05fc7656cb1235d8b0838ffc8644d65a7edea21c79d0",
+      "source": {
+        "name": "exec-221d4856-1ebe-4a19-b0da-20257febd7fc.png",
+        "label": "Projectile arcanique",
+        "width": 1774,
+        "height": 887,
+        "bytes": 705574,
+        "sha256": "6a36c53917b8df5e67e8bad6f45e6e0be969aa92d94d8dae5f5bcac8953bbdec"
+      },
+      "prompt": "Render one original 2D game VFX sprite for an illustrated medieval fantasy card battle game. Premium hand-painted digital art, crisp readable shape at small gameplay size, clean alpha-edged cutout on a genuinely transparent empty canvas, with ample margin on all four sides. Fine gradients and texture inside the main shape, restrained local glow. One complete effect and a clear visual focal point. No text, logo, card, interface, frame, background illustration, checkerboard, black matte, outlines suggesting a rectangle, or multiple panels.  One compact arcane bolt, pointing right, violet and deep indigo vapor wrapped around a brilliant icy blue-white nucleus. A small seed of magic with a few crystal-like motes and a short brushy comet tail tapering to the left. Energetic teardrop, no laser, straight thin guide line, starburst or orange fire. Render luminous material with shape and body, as an effect seen near a card on a painted stone grid. Wide landscape composition."
+    },
+    "impact": {
+      "target": "assets/combat-effects/unit-attacks-v01/impact.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 62352,
+      "sha256": "2d9c5b3fbff7a8f6daedab8d2bc4d1c251dd2a8de6cffc0e836d13cddcf8b8c1",
+      "source": {
+        "name": "exec-6de5daf2-73dd-4e0b-8690-49a62db8529c.png",
+        "label": "Éclat à l’impact",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1010603,
+        "sha256": "b64f976b528b695a014e7513344adc07588b8388bd332f061bda5e7970781699"
+      },
+      "prompt": "Render one original 2D game VFX sprite for an illustrated medieval fantasy card battle game. Premium hand-painted digital art, crisp readable shape at small gameplay size, clean alpha-edged cutout on a genuinely transparent empty canvas, with ample margin on all four sides. Fine gradients and texture inside the main shape, restrained local glow. One complete effect and a clear visual focal point. No text, logo, card, interface, frame, background illustration, checkerboard, black matte, outlines suggesting a rectangle, or multiple panels.  An open radial scatter of bright ivory and warm gold impact shards with a transparent center around the point of contact. Individual angular flecks and small near-white sparks, asymmetric starburst, glowing mostly near the base of each shard, dark orange edge only on a few. Leave gaps between sparks, center not a solid white disk. No intact circle, fireball, smoke, words, real-world weapons or scenery. Neutral metal-on-magic hit spark, square composition."
+    }
+  }
+}
