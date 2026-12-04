@@ -72,7 +72,7 @@ et les attaques magiques ont leurs propres projectiles peints. Un éclat marque
 l’impact et les dégâts apparaissent au même moment. Les soins, barrières et
 états actifs conservent leurs effets. [Animations des attaques](docs/ATTAQUES_DES_CARTES.md).
 Le [premier lot de gestes](docs/PREMIER_LOT_GESTES.md) donne au Milicien, au
-Loup et au Marteau une attaque de contact distincte.
+Loup et au Marteau une attaque de contact distincte. Le [lot de Garde](docs/GESTES_DE_GARDE.md) partage un écu lumineux et distingue ses trois impacts.
 L’ordre et les résultats sont ceux du moteur. Vitesse ×2, Passer, mouvement réduit
 et désactivation des animations restent disponibles. Le résultat réel est
 sauvegardé avant les effets ; une interruption ne rejoue aucune attaque.

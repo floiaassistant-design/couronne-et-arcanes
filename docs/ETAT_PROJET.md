@@ -19,6 +19,9 @@ et publication. [Effets et tests](ATTAQUES_DES_CARTES.md).
 Le [premier lot de gestes](PREMIER_LOT_GESTES.md) propose une entaille courte,
 une griffure avec bond de Charge et une frappe lourde avec lecture du recul.
 
+Le [lot de Garde](GESTES_DE_GARDE.md) propose un écu commun et des impacts de
+pierre, de cristal et d’acier.
+
 ## Interface d’Astravelle
 
 La V4 avec les décors dédiés est intégrée et publiée. Le bilan de la [PR 112](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/112)

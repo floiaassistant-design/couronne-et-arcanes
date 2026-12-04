@@ -273,6 +273,8 @@ async def check_cross_lane_guard(browser,label,viewport,reduced=False,off=False)
   assert '−3 PV' in projection['label'],projection
   assert projection['paths']==0,projection
   await assert_painted_attack(page,'melee')
+  assert await page.locator('.combat-card-attack-ward').count()==1
+  await assert_painted_attack(page,'steel')
   saved=json.loads(await page.evaluate('(k)=>localStorage.getItem(k)',KEY))
   assert saved['board'][1][9]['hp']==10 and saved['heroes']['e']['hp']==100 and 'vfx' not in saved
   await page.screenshot(path=f'/tmp/ca-guard-{label}.png')
@@ -324,6 +326,46 @@ async def check_first_lot(browser):
  await ctx.close()
  print('Premier lot : griffure, charge réelle, frappe lourde et recul réel ou bloqué PASS')
 
+async def check_guardian_gestures(browser):
+ ctx=await browser.new_context(viewport={'width':1366,'height':900},offline=True)
+ page=await ctx.new_page();errors=[]
+ page.on('pageerror',lambda e:errors.append(str(e)))
+ await page.goto((ROOT/'tests/JOUER.test.html').as_uri())
+ await page.locator('[data-action="welcome-start"]').click()
+ for guardian,material in [('golem','stone'),('sentinel','crystal'),('shield','steel')]:
+  for mode in ('attack','ordinary','interposed') if guardian!='shield' else ('attack',):
+   await page.evaluate(SETUP)
+   await page.evaluate("""({guardian,mode})=>{
+    const attacker=battle.board[0][4],defender=battle.board[0][5];
+    Object.assign(defender,{id:'bone',hp:20,maxhp:20,armor:0,stun:9});
+    if(mode==='attack')attacker.id=guardian;
+    else {
+     Object.assign(attacker,{id:'archer',ranged:true,ability:'ranged'});
+     Object.assign(defender,{id:guardian,rarity:'légendaire'});
+    }
+    if(mode==='interposed'){
+     battle.board[0][4]=battle.board[0][5]=null;
+     battle.board[0][9]=attacker;battle.board[0][10]=defender;
+    }
+    persistBattle();render();
+   }""",dict(guardian=guardian,mode=mode))
+   await page.locator('[data-action="end-turn"]').click()
+   await page.wait_for_selector('.combat-playing')
+   ward=page.locator('.combat-card-attack-ward')
+   assert await ward.count()==int(mode=='interposed'),(guardian,mode)
+   if mode=='ordinary':
+    await assert_painted_attack(page,'ranged')
+    assert await page.locator(f'.combat-card-attack-{material}').count()==0
+   else:
+    await assert_painted_attack(page,material)
+   assert await page.evaluate('battle.heroes.e.hp')==100
+   await skip_if_playing(page)
+   await page.wait_for_function('battle.round===2');await idle(page)
+   assert await page.locator('.combat-card-attack').count()==0
+ assert not errors,errors
+ await ctx.close()
+ print('Gestes de Garde : trois impacts de contact, deux gardes placées et coups ordinaires hors de portée de la couronne PASS')
+
 async def check_skip_while_active(browser):
  ctx=await browser.new_context(viewport={'width':1366,'height':900},offline=True)
  page=await ctx.new_page()
@@ -345,6 +387,7 @@ async def main():
   await check_skip_while_active(b)
   await check_effect_types(b)
   await check_first_lot(b)
+  await check_guardian_gestures(b)
   await check_firebolt_pilot(b)
   await check_laboratory_integration(b)
   await b.close()

@@ -295,8 +295,14 @@ function resolveAttacks(b,sideFilter,wakeStrikes){
   }
   const guardIntercept = target.type==='hero' ? findCrownGuardian(b,lane,target.side,intent.col) : null;
   const targetColForFx = guardIntercept?guardIntercept.col:(target.type==='hero'?crownColumn(b,target.side):target.col);
-  const targetLane=guardIntercept?.lane??target.lane??lane;
-  fx(b,{type:'attack',side:u.side,lane:targetLane,...(targetLane!==lane?{fromLane:lane}:{}),from:intent.col,to:targetColForFx,ranged:!!u.ranged||!!target.echo,magic:!!target.echo||['splash','poison'].includes(ability),damage:atk,charged,icon:CARDS[u.id]?.icon||'⚔'});
+  const targetLane=guardIntercept?.lane??target.lane??lane,sameLine=targetLane===lane;
+  const guardAbilities=target.type==='hero'?null:versionUnitAbilities(target.target);
+  const interposed=sameLine&&(guardAbilities?.guardWard?.interposedCrownThreat||guardAbilities?.guardPrism)&&isInterposedCrownGuardian(b,lane,intent.col,u,target.target);
+  const guardian=guardIntercept?.u||(interposed?target.target:null);
+  fx(b,{type:'attack',side:u.side,lane:targetLane,...(targetLane!==lane?{fromLane:lane}:{}),
+   from:intent.col,to:targetColForFx,ranged:!!u.ranged||!!target.echo,
+   magic:!!target.echo||['splash','poison'].includes(ability),damage:atk,charged,icon:CARDS[u.id]?.icon||'⚔',
+   ...(guardian&&atk>0?{guardedBy:guardian.id}:{})});
   if(charged)note(b,`Charge de ${CARDS[u.id]?.name||'la créature'} : +${unitChargeAmount(u)} attaque sur la ligne ${lane+1}.`);
   if(target.type==='hero'){
    if(guardIntercept){
@@ -317,9 +323,6 @@ function resolveAttacks(b,sideFilter,wakeStrikes){
     resolveSpectralRetreat(b,u,guardIntercept.u,{...result,suppressed:intent.suppressed},controlHooks);
    }else{damageHero(b,target.side,atk);if(ability==='lifesteal')resolveLifesteal(b,u);}
   } else {
-   const guardAbilities=versionUnitAbilities(target.target);
-   const sameLine=targetLane===lane;
-   const interposed=sameLine&&(guardAbilities?.guardWard?.interposedCrownThreat||guardAbilities?.guardPrism)&&isInterposedCrownGuardian(b,lane,intent.col,u,target.target);
    const result=strike(b,u,target.target,atk,intent.col,target.col,sameLine,charged,intent.suppressed,intent.attackState);
    performed=result.performed&&result.primaryAlive;
    if(ability==='lifesteal')resolveLifesteal(b,u);

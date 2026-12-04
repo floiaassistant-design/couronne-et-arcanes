@@ -31,6 +31,9 @@ Le [premier lot](PREMIER_LOT_GESTES.md) associe trois identifiants de cartes à
 leurs gestes de contact dans le lecteur. Les accents suivent les indicateurs
 `charged` et `knockback` déjà émis. Le recul conserve la projection de la case
 d’origine vers la destination calculée.
+Le [lot de Garde](GESTES_DE_GARDE.md) utilise `guardedBy`, issu du même choix de
+Garde ou du même test d’interposition, pour placer l’écu et ses éclats sur le
+gardien effectivement ciblé.
 
 ## Pilote de campagne Difficile
 

@@ -1,0 +1,13 @@
+/* Garde commune et matières des trois gestes de contact. */
+.combat-card-attack-ward {
+  background-image: url("../../assets/combat-effects/guardian-gestures-v01/ward.webp");
+}
+.combat-card-attack-stone {
+  background-image: url("../../assets/combat-effects/guardian-gestures-v01/stone.webp");
+}
+.combat-card-attack-crystal {
+  background-image: url("../../assets/combat-effects/guardian-gestures-v01/crystal.webp");
+}
+.combat-card-attack-steel {
+  background-image: url("../../assets/combat-effects/guardian-gestures-v01/steel.webp");
+}
