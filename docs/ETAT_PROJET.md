@@ -10,7 +10,7 @@ preuves et les limites. Une CI ou une fusion ne prouve pas la publication.
 
 La Lame de feu est intégrée et publiée dans Sites. Le
 [bilan de la PR 114](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/114)
-et le [parcours du laboratoire](LAME_DE_FEU_PILOTE.md) donnent le détail.
+et le [parcours du laboratoire](LAME_DE_FEU_PILOTE.md) donnent le détail. Le croissant en miroir est proposé à la revue.
 
 Les attaques des cartes suivent cette direction avec trois visuels de frappe
 et un impact partagé. Cette proposition est à revoir en combat avant fusion

@@ -109,6 +109,24 @@ async def run(browser,label,viewport,reduced=False,off=False):
  assert not errors,errors
  assert not network,network
  await ctx.close();print(f'Effets {label}: attaque réelle, armure, cible, verrou, journal, vitesse, reprise et hors ligne PASS')
+async def assert_firebolt_mirror(page,direction):
+ assert await page.evaluate("""direction=>{
+  const slash=document.querySelector('.combat-firebolt-slash');
+  const trail=document.querySelector('.combat-firebolt-trail');
+  const impact=document.querySelector('.combat-firebolt-impact');
+  const cssMatrix=node=>new DOMMatrix(getComputedStyle(node).transform);
+  const handedness=({a,b,c,d})=>a*d-b*c;
+  const matrix=cssMatrix(slash);
+  const centered=new DOMPoint(slash.offsetWidth/2,slash.offsetHeight/2).matrixTransform(matrix);
+  const travel=slash.getAnimations()[0].effect.getKeyframes().at(-1).translate;
+  const [dx,dy=0]=travel.split(' ').map(parseFloat);
+  const near=(a,b)=>Math.abs(a-b)<1;
+  return handedness(matrix)<0&&handedness(cssMatrix(trail))>0
+    &&near(centered.x,0)&&near(centered.y,0)&&Math.sign(dx)===direction
+    &&near(parseFloat(slash.style.left)+dx,parseFloat(impact.style.left))
+    &&near(parseFloat(slash.style.top)+dy,parseFloat(impact.style.top));
+ }""",direction), 'Croissant en miroir, centré, qui atteint l’impact dans le bon sens'
+
 async def check_effect_types(browser):
  ctx=await browser.new_context(viewport={'width':1366,'height':900},offline=True)
  page=await ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
@@ -145,6 +163,7 @@ async def check_effect_types(browser):
    await page.wait_for_selector('.combat-firebolt-slash',state='attached')
    assert 'Lame de feu' in await page.locator('.combat-action').inner_text()
    assert await page.locator('.combat-firebolt').count()==4
+   await assert_firebolt_mirror(page,1)
    assert await page.locator('.combat-fx-projectile.magic').count()==0
    assert await page.locator('.combat-fx-number.damage').text_content()=='−2 PV'
    assert await page.evaluate("""() => {
@@ -179,6 +198,7 @@ async def check_firebolt_pilot(browser):
  await page.locator('[data-action="fx-speed"]').click()
  await page.locator('[data-action="end-turn"]').click()
  await page.wait_for_selector('.combat-fx-layer[data-side="e"] .combat-firebolt-impact',state='attached')
+ await assert_firebolt_mirror(page,-1)
  timings=await page.evaluate("""()=>{
   const delay=selector=>document.querySelector(selector).getAnimations()[0].effect.getTiming().delay;
   return [delay('.combat-firebolt-impact'),delay('.combat-fx-number.damage')];

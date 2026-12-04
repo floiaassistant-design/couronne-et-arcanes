@@ -11003,7 +11003,8 @@ function createCombatEffects(layer,speed,animations){
    return node;
   };
   const slash=sprite('slash',startX,origin.y);
-  slash.style.transform=`rotate(${direction}rad) translate(-50%, -50%)`;
+  // Miroir dans l’axe du projectile, avec le même point d’ancrage.
+  slash.style.transform=`rotate(${direction}rad) scaleX(-1) translate(-50%, -50%)`;
   animate(slash,[
    {translate:'0 0',scale:.45,opacity:0},
    {translate:'0 0',scale:.8,opacity:1,offset:.24},

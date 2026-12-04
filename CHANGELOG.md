@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Orientation de la Lame de feu — 4 décembre 2026
+
+- Le croissant de la Lame de feu est retourné en miroir chez les deux camps. Le point d’impact reste aligné sur la cible.
+
 ## Premier lot de gestes au contact — 4 décembre 2026
 
 - Entaille du Milicien, griffure du Loup et frappe lourde du Marteau des Monts.
