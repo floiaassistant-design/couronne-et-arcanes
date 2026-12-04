@@ -24,7 +24,7 @@ valide et embarque ses WebP. [Contrat du pilote](LAME_DE_FEU_PILOTE.md).
 Pour les étapes d’attaque, les mêmes primitives positionnent l’arc de mêlée,
 les projectiles et l’impact sur les ancres de l’événement. Les protections et
 dégâts restent lus dans les changements publics. `scripts/lib/combat-artwork.mjs`
-vérifie les deux lots de WebP avant leur inclusion. Les effets peints sont
+vérifie les WebP de chaque lot par empreinte avant leur inclusion. Les effets peints sont
 absents du moteur et des sauvegardes. [Contrat des attaques](ATTAQUES_DES_CARTES.md).
 
 Le [premier lot](PREMIER_LOT_GESTES.md) associe trois identifiants de cartes à
