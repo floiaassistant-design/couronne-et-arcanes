@@ -35,3 +35,11 @@ camps, le lien entre le délai d’impact et celui des chiffres, la vitesse ×2 
 nettoyage. Le parcours des sorts couvre l’annulation de la sélection, la reprise
 et le repli en cas d’erreur. Les contrôles et les limites sont consignés dans la
 PR de revue.
+
+## Orientation du croissant
+
+Le croissant est présenté en miroir dans son propre axe, pour le joueur et
+pour l’adversaire. La traînée, l’impact et les braises conservent leur place
+et leur rythme. Le contrôle navigateur compare le centre du croissant à son
+point d’ancrage et vérifie que le trajet atteint toujours le point d’impact
+dans les deux sens.
