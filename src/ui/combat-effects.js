@@ -22,11 +22,6 @@ export function createCombatEffects(layer,speed,animations){
   const dx=b.x-a.x,dy=b.y-a.y,length=Math.hypot(dx,dy);if(length<2)return;
   const trail=element('combat-fx-path '+kind);trail.style.left=a.x+'px';trail.style.top=a.y+'px';
   trail.style.width=length+'px';trail.style.transform=`rotate(${Math.atan2(dy,dx)}rad)`;
-  if(kind==='melee'){
-   const scale=Math.min(22,length*.2)/length;
-   animate(source,[{translate:'0px 0px'},{translate:`${dx*scale}px ${dy*scale}px`,offset:.4},{translate:'0px 0px'}],{duration:620,easing:'ease-in-out'});
-   return;
-  }
   const projectile=element('combat-fx-projectile '+kind);projectile.style.left=a.x+'px';projectile.style.top=a.y+'px';projectile.style.rotate=Math.atan2(dy,dx)+'rad';
   animate(source,[{filter:'brightness(1)'},{filter:'brightness(1.6)'},{filter:'brightness(1)'}],{duration:260});
   animate(projectile,[{translate:'0px 0px',opacity:0},{translate:'0px 0px',opacity:1,offset:.18},{translate:`${dx}px ${dy}px`,opacity:1}],{duration:420,fill:'forwards',easing:'ease-in'});
@@ -34,6 +29,65 @@ export function createCombatEffects(layer,speed,animations){
  function impact(target,kind,glyph){
   point('combat-fx-impact '+kind,target,glyph);
   animate(target,[{translate:'0px 0px',filter:'brightness(1)'},{translate:'4px 0px',filter:'brightness(1.8)'},{translate:'-3px 0px'},{translate:'0px 0px',filter:'brightness(1)'}],{duration:280,delay:COMBAT_IMPACT_MS,easing:'ease-out'});
+ }
+ function attackSprite(part,target,x,y,sizeFactor){
+  const size=Math.max(70,Math.min(142,target.getBoundingClientRect().width*sizeFactor));
+  const sprite=element('combat-card-attack combat-card-attack-'+part);
+  sprite.style.left=x+'px';sprite.style.top=y+'px';sprite.style.width=size+'px';
+  return sprite;
+ }
+ function attackImpact(target){
+  const hit=center(target);
+  if(!hit)return;
+  animate(attackSprite('impact',target,hit.x,hit.y,1.55),[
+   {scale:.44,opacity:0},{scale:.74,opacity:1,offset:.12},
+   {scale:.94,opacity:.8,offset:.37},{scale:1.18,opacity:0}
+  ],{delay:COMBAT_IMPACT_MS,duration:280,fill:'both',easing:'ease-out'});
+  animate(target,[
+   {translate:'0 0',filter:'brightness(1)'},
+   {translate:'2px 0',filter:'brightness(1.45)',offset:.15},
+   {translate:'0 0',filter:'brightness(1)'}
+  ],{delay:COMBAT_IMPACT_MS,duration:190,easing:'ease-out'});
+ }
+ function cardAttack(source,target,kind){
+  const a=center(source),b=center(target);
+  if(!b)return;
+  attackImpact(target);
+  if(!a)return;
+  const dx=b.x-a.x,dy=b.y-a.y,distance=Math.hypot(dx,dy);
+  if(distance<2)return;
+  const direction=Math.atan2(dy,dx);
+  if(kind==='melee'){
+   const shift=length=>`${dx*length/distance}px ${dy*length/distance}px`;
+   const reach=Math.min(24,distance*.3);
+   animate(source,[
+    {translate:'0 0'},{translate:shift(-reach*.34),offset:.36},
+    {translate:shift(reach),offset:COMBAT_IMPACT_MS/640},{translate:'0 0'}
+   ],{duration:640,easing:'ease-in-out'});
+   const arc=attackSprite('melee',target,b.x,b.y,1.65);
+   arc.style.transform=`rotate(${direction}rad) translate(-50%, -50%)`;
+   animate(arc,[
+    {translate:shift(-distance*.29),rotate:'-42deg',scale:.7,opacity:0},
+    {rotate:'-13deg',opacity:1,offset:.36},
+    {translate:'0 0',rotate:'17deg',scale:1,opacity:1,offset:.62},
+    {rotate:'37deg',scale:1.12,opacity:0}
+   ],{delay:240,duration:290,fill:'both',easing:'ease-out'});
+   return;
+  }
+  // Une source hors du cadre défilant arrive à l’écran par le bord de l’arène.
+  const grid=target.closest('.battle-grid')?.getBoundingClientRect();
+  const left=Math.max(0,grid?.left??0),right=Math.min(layer.clientWidth,grid?.right??layer.clientWidth);
+  const x=Math.max(left,Math.min(right,a.x));
+  const y=a.y+(b.y-a.y)*(dx?(x-a.x)/dx:0);
+  const projectile=attackSprite(kind,target,x,y,kind==='magic'?1.68:1.3);
+  projectile.style.transform=`rotate(${direction}rad) translate(-50%, -50%)`;
+  animate(source,[{filter:'brightness(1)'},{filter:'brightness(1.5)'},{filter:'brightness(1)'}],{duration:225});
+  animate(projectile,[
+   {translate:'0 0',scale:.6,opacity:0},
+   {translate:'0 0',scale:.88,opacity:1,offset:.22},
+   {scale:1,opacity:1,offset:.92},
+   {translate:`${b.x-x}px ${b.y-y}px`,scale:.85,opacity:0}
+  ],{duration:COMBAT_IMPACT_MS,fill:'both',easing:'ease-in'});
  }
  function firebolt(source,target){
   const origin=center(source),hit=center(target);
@@ -94,5 +148,5 @@ export function createCombatEffects(layer,speed,animations){
    animate(p,[{translate:'0px 0px',opacity:0},{opacity:1,offset:.2},{translate:`${Math.cos(a)*36}px ${Math.sin(a)*30}px`,opacity:0}],{duration:460,delay:420,fill:'both'});
   }
  }
- return {center,point,connect,animate,impact,support,particles,firebolt};
+ return {center,point,connect,animate,impact,support,particles,firebolt,cardAttack,attackImpact};
 }

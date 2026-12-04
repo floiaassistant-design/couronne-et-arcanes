@@ -1,4 +1,4 @@
-# État du projet — reprise du 3 décembre 2026
+# État du projet — reprise du 4 décembre 2026
 
 GitHub est la source officielle. À chaque reprise, lire [main](https://github.com/floiaassistant-design/couronne-et-arcanes/tree/main),
 [les PR ouvertes](https://github.com/floiaassistant-design/couronne-et-arcanes/pulls) et
@@ -6,12 +6,15 @@ GitHub est la source officielle. À chaque reprise, lire [main](https://github.c
 Ce fichier conserve les jalons durables ; les PR portent le dernier commit, les
 preuves et les limites. Une CI ou une fusion ne prouve pas la publication.
 
-## Pilote de la Lame de feu en revue
+## Animations peintes sur le plateau
 
-La Lame de feu est le premier essai d’animation peinte sur le plateau. Le
-[parcours du laboratoire](LAME_DE_FEU_PILOTE.md) décrit l’essai, ses quatre
-visuels et les vérifications. Le verdict artistique précède la production des
-autres animations.
+La Lame de feu est intégrée et publiée dans Sites. Le
+[bilan de la PR 114](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/114)
+et le [parcours du laboratoire](LAME_DE_FEU_PILOTE.md) donnent le détail.
+
+Les attaques des cartes suivent cette direction avec trois visuels de frappe
+et un impact partagé. Cette proposition est à revoir en combat avant fusion
+et publication. [Effets et tests](ATTAQUES_DES_CARTES.md).
 
 ## Interface d’Astravelle
 

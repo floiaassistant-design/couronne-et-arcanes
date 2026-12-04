@@ -1,0 +1,36 @@
+# Animations des attaques de cartes
+
+Les événements d’attaque des deux camps pilotent quatre images indépendantes.
+Les attaquants et les cibles viennent de l’étape de combat. Une interception
+affiche l’impact sur le garde, et une frappe de zone affiche un impact sur
+chaque carte blessée. La charge et la riposte restent nommées dans le bandeau.
+
+| Événement | Visuel | Déroulé à ×1 |
+| --- | --- | --- |
+| Mêlée | Arc d’acier, léger mouvement de la carte | Armement, coup au contact, retour de la carte |
+| Tir | Projectile physique orienté vers la cible | Départ et arrivée en 420 ms |
+| Attaque magique | Projectile arcanique orienté vers la cible | Départ et arrivée en 420 ms |
+| Impact | Éclat peint et brève réaction | Départ à 420 ms avec les nombres de dégâts, puis fondu de 280 ms |
+
+Au bord du plateau mobile, un projectile peut entrer par le côté visible.
+L’orientation utilise les positions réelles, y compris pour le camp adverse
+et les interceptions en diagonale. Le défilement, les nombres, le journal
+et les effets de bouclier restent disponibles. ×2, Passer et mouvement réduit
+réutilisent les commandes du lecteur.
+
+## Sources et distributions
+
+Le [reçu v01](approvals/attaques-des-cartes-v01.json) identifie les quatre
+origines, leurs prompts et leurs empreintes. Les WebP transparents sont
+enregistrés dans `assets/combat-effects/unit-attacks-v01/` et référencés dans
+`styles/battle/card-attacks.css`. Le builder vérifie ces quatre exports
+(~128 Kio) et les embarque dans `JOUER.html`. La Lame de feu utilise toujours
+ses quatre couches.
+
+## Observer en jeu
+
+En campagne ou au Laboratoire, déployer un Milicien, une Arbalétrière ou un Feu
+follet. Terminer le tour quand une cible est à portée et regarder le projectile
+ou l’arc, puis l’impact. Le parcours automatisé `tests/browser_combat_fx.py`
+vérifie aussi les deux camps, le garde interligne, l’export hors réseau, la
+reprise et la désactivation des animations.

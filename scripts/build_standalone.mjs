@@ -9,7 +9,7 @@ import {readUIArtwork} from './lib/ui-artwork.mjs';
 import {validateHeroArtwork,validateEnemyHeroArtwork} from './lib/hero-artwork.mjs';
 import {readStylesheets} from './lib/stylesheets.mjs';
 import {embedAstravelle} from './lib/astravelle-artwork.mjs';
-import {embedFirebolt} from './lib/firebolt-artwork.mjs';
+import {embedCombatArtwork} from './lib/combat-artwork.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=file=>fs.readFileSync(path.join(root,file),'utf8');
@@ -62,7 +62,7 @@ const js=`(function(){\n'use strict';\nconst __factories={\n${factoriesJs}\n};\n
 let html=read('index.html');
 const sheets=readStylesheets(root,html);
 embedAstravelle(root,sheets);
-embedFirebolt(root,sheets);
+embedCombatArtwork(root,sheets);
 if(!sheets.some(s=>s.file==='styles.css')||!html.includes('<script type="module" src="./src/app.js"></script>'))throw Error('Points d’entrée HTML non reconnus');
 validateHeroArtwork(root,sheets);
 validateEnemyHeroArtwork(root,sheets);

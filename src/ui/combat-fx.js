@@ -6,6 +6,7 @@ export function createCombatFx(getState){
  const root=()=>document.querySelector('.combat-screen');
  function clean(){
   layer?.remove();layer=null;animations.splice(0).forEach(a=>a.cancel());
+  root()?.classList.remove('combat-unit-attack');
   document.querySelectorAll('.fx-source,.fx-target').forEach(n=>n.classList.remove('fx-source','fx-target'));
  }
  function lock(value){
@@ -47,14 +48,17 @@ export function createCombatFx(getState){
  function animateStep(step){
   clean();layer=document.createElement('div');layer.className='combat-fx-layer';layer.setAttribute('aria-hidden','true');document.body.appendChild(layer);
   const e=step,side=e.side==='e'?'e':'p',profile=combatEffectProfile(e);layer.dataset.side=side;layer.dataset.faction=profile.faction;
-  const {center,point,connect,animate,impact,support,particles,firebolt}=createCombatEffects(layer,speed,animations);
+  const {center,point,connect,animate,impact,support,particles,firebolt,cardAttack,attackImpact}=createCombatEffects(layer,speed,animations);
   layer.style.setProperty('--impact-delay',COMBAT_IMPACT_MS/speed+'ms');layer.style.setProperty('--impact-duration',500/speed+'ms');layer.style.setProperty('--number-duration',580/speed+'ms');
   const source=anchor(e.fromLane??e.lane,e.from??e.col,side),target=e.type==='hero-damage'?anchor(null,null,side):anchor(e.lane,e.to??e.col,side);
+  const attack=e.type==='attack';
   const illustrated=e.type==='spell'&&e.sourceId==='firebolt'&&firebolt(source,target);
   if(['attack','spell','power','move','teleport'].includes(e.type)){
    source?.classList.add('fx-source');target?.classList.add('fx-target');
-   if(e.type!=='spell')connect(source,target,profile.kind);
-   if(e.type==='attack'){impact(target,profile.kind,e.riposte?'↶':e.charged?'⚡':profile.glyph);if(profile.kind==='magic')particles(target,profile);}
+   if(attack){
+    root()?.classList.add('combat-unit-attack');
+    cardAttack(source,target,profile.kind);
+   }else if(e.type!=='spell')connect(source,target,profile.kind);
    if((e.type==='move'||e.type==='teleport')&&source?.classList.contains('board-card')){
     const a=center(source),b=center(target);
     if(a&&b)animate(source,[{translate:'0px 0px'},{translate:`${b.x-a.x}px ${b.y-a.y}px`}],{duration:420,fill:'forwards',easing:'ease-in-out'});
@@ -71,17 +75,19 @@ export function createCombatFx(getState){
    const n=c.hero?(illustrated?target:anchor(null,null,c.side)):anchor(c.lane,c.col,c.side);
    n?.classList.add('fx-target');
    if(c.hp<0){
-    if(!illustrated){
+    if(attack){
+     if(n!==target&&(!c.hero||!target?.classList.contains('lane-gate')))attackImpact(n);
+    }else if(!illustrated){
      if(e.type==='spell')connect(source,n,profile.kind);
-     if(e.type!=='attack'||n!==target||c.shield<0)impact(n,c.shield<0?'shield':profile.kind,profile.glyph);
+     impact(n,c.shield<0?'shield':profile.kind,profile.glyph);
      if(e.type==='spell'||profile.kind==='magic')particles(n,profile);
     }
    }else if(c.hp>0)support(n,'heal');
    if(c.shield>0)support(n,'shield');
-   if(c.shield<0&&c.hp>=0)impact(n,'shield','⬡');
+   if(c.shield<0&&(attack||c.hp>=0))impact(n,'shield','⬡');
    if(c.effects?.length){if(e.type==='spell')connect(source,n,'magic');support(n,e.variant==='spell_root'?'root':'status');point('combat-fx-tag',n,c.effects.join(' · '));}
    const value=[c.hp?(c.hp>0?'+':'−')+Math.abs(c.hp)+' PV':'',c.shield?(c.shield>0?'+':'−')+Math.abs(c.shield)+' ⬡':''].filter(Boolean).join(' · ');
-   if(value)point('combat-fx-number '+(c.hp>0||c.shield>0?'healing':'damage'),n,value);
+   if(value)point('combat-fx-number '+(c.hp>0||c.shield>0?'healing':'damage')+(attack?' card-attack-number':''),n,value);
   }
  }
  function readout(phase,label){

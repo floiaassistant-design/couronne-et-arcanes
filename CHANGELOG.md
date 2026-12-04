@@ -1,5 +1,10 @@
 # Journal des changements
 
+## Attaques peintes des cartes — 4 décembre 2026
+
+- Arc de mêlée, projectile physique, projectile arcanique et impact peint pour les deux camps. Suppression des liaisons et des pointillés des attaques.
+- L’impact et les dégâts apparaissent au même moment. Une Garde interligne reçoit l’effet sur la carte qui intercepte.
+
 ## Pilote de la Lame de feu — 3 décembre 2026
 
 - Une animation en quatre couches accompagne la Lame de feu dans les deux camps. L’impact et les dégâts affichés suivent le même délai.
