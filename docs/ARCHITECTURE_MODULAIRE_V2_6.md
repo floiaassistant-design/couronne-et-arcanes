@@ -24,13 +24,20 @@ valide et embarque ses WebP. [Contrat du pilote](LAME_DE_FEU_PILOTE.md).
 Pour les étapes d’attaque, les mêmes primitives positionnent l’arc de mêlée,
 les projectiles et l’impact sur les ancres de l’événement. Les protections et
 dégâts restent lus dans les changements publics. `scripts/lib/combat-artwork.mjs`
-vérifie les deux lots de WebP avant leur inclusion. Les effets peints sont
+vérifie les WebP de chaque lot par empreinte avant leur inclusion. Les effets peints sont
 absents du moteur et des sauvegardes. [Contrat des attaques](ATTAQUES_DES_CARTES.md).
 
 Le [premier lot](PREMIER_LOT_GESTES.md) associe trois identifiants de cartes à
 leurs gestes de contact dans le lecteur. Les accents suivent les indicateurs
 `charged` et `knockback` déjà émis. Le recul conserve la projection de la case
 d’origine vers la destination calculée.
+Le [lot de Garde](GESTES_DE_GARDE.md) utilise `guardedBy`, issu du même choix de
+Garde ou du même test d’interposition, pour placer l’écu sur le gardien
+effectivement ciblé. Le geste offensif choisit le calque d’impact et le lecteur
+l’affiche sur la cible calculée, y compris si un gardien intercepte.
+Quand un de ces gardiens attaque au contact, le lecteur part de sa carte et
+anime son geste orienté vers la cible. Une seule échéance synchronise la fin
+du geste, l’impact reçu et le nombre de dégâts.
 
 ## Pilote de campagne Difficile
 

@@ -1,0 +1,76 @@
+{
+  "effectId": "guardian-gestures",
+  "version": "v01",
+  "status": "review",
+  "approval": {
+    "date": "2026-12-04",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "Suite du chantier des animations de combat. Les quatre images de Garde et d’impact sont proposées à la revue visuelle."
+  },
+  "provenance": "Quatre PNG transparents originaux générés séparément pour Couronnes & Arcanes.",
+  "rights": "Créations destinées à Couronnes & Arcanes. Aucun actif tiers ajouté.",
+  "export": "Redimensionnement proportionnel sans recadrage. WebP qualité 91, alpha 100.",
+  "assets": {
+    "ward": {
+      "target": "assets/combat-effects/guardian-gestures-v01/ward.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 21624,
+      "sha256": "54be9285f6c4c3aafdbd7f3faf9be7c363324d73fe68639a59fcae42b807bfb9",
+      "source": {
+        "name": "exec-cf5e1685-ec5e-4e54-a5d3-403975d44821.png",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 379446,
+        "sha256": "d24974b95f1df0febe9e151fc9205fda71ea4b6c2d3143e230ba2a1eb38486f4"
+      },
+      "prompt": "Use case: stylized-concept. A single isolated original 2D game VFX sprite for a hand-painted medieval fantasy tactical card game. True transparent square canvas with clean alpha around the drawn effect. Clear silhouette even when rendered 55 px wide. No card, character, text, interface, weapon, dark matte, background, checkerboard, or sprite sheet. Keep all strokes and fragments inside a 12% safety margin. Restricted and polished, not huge or spectacular. The brief cue for a guardian intercepting a blow: a small protective shield silhouette implied by two thin broken curves of deep cobalt glass with a warm, brushed gold diagonal edge, one small triangular spark at the middle. Viewed front-on, largely transparent inside. The shape occupies the central 43% of the canvas and is open and delicate, never a solid shield covering the portrait or a large aura."
+    },
+    "stone": {
+      "target": "assets/combat-effects/guardian-gestures-v01/stone.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 20250,
+      "sha256": "b080a973e2f959295106074cf218dd4d01ded7ab613f33153b067fe4a1750dd7",
+      "source": {
+        "name": "exec-05e04671-735d-4d70-b618-0f5d9a441253.png",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 445995,
+        "sha256": "c857837153c2b2056708e1dd980add5dc0299641b8ce2f4dcaa262150c2df7dd"
+      },
+      "prompt": "Use case: stylized-concept. A single isolated original 2D game VFX sprite for a hand-painted medieval fantasy tactical card game. True transparent square canvas with clean alpha around the drawn effect. Clear silhouette even when rendered 55 px wide. No card, character, text, interface, weapon, dark matte, background, checkerboard, or sprite sheet. Keep all strokes and fragments inside a 12% safety margin. Restricted and polished, not huge or spectacular. A blunt stone gauntlet impact sprite without the gauntlet: a compact tuft of dark slate chips and soft warm greige dust, with two amber sparks where the stone struck. One dense small central impact, six or seven clean angular gray fragments tightly spaced around the central lower third. Little haze. Keep the solidity of weathered stone distinct from crystal, no magic flames."
+    },
+    "crystal": {
+      "target": "assets/combat-effects/guardian-gestures-v01/crystal.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 31794,
+      "sha256": "22aa52c146ce8144c7237b6d037b4a7f40dc565eaa1df63801a23511c6385b07",
+      "source": {
+        "name": "exec-8d41044c-7e2c-4912-8aad-1d27b2bcf9a0.png",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 562997,
+        "sha256": "93cb7bcabe0a1a44d38255a4018869c43027a42d4d096d31285b35402fa3faa3"
+      },
+      "prompt": "Use case: stylized-concept. A single isolated original 2D game VFX sprite for a hand-painted medieval fantasy tactical card game. True transparent square canvas with clean alpha around the drawn effect. Clear silhouette even when rendered 55 px wide. No card, character, text, interface, weapon, dark matte, background, checkerboard, or sprite sheet. Keep all strokes and fragments inside a 12% safety margin. Restricted and polished, not huge or spectacular. A crystal sentinel's close impact: a compact group of slender blue-violet and cyan translucent prism shards fanning from one bright point in the center. Diverse small triangular facets, one touch of pale pink dispersion, no long rays, no cloud, no sharp white bloom flooding the effect. All fragments compact and individually visible."
+    },
+    "steel": {
+      "target": "assets/combat-effects/guardian-gestures-v01/steel.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 29646,
+      "sha256": "8d2a455718ebcd11d0d8e85fbd1f6c545f64cceda00eee945c88ae6e9befd075",
+      "source": {
+        "name": "exec-99547ad1-7038-44f0-a292-3e1b08f7b35e.png",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 545770,
+        "sha256": "3d36856f0716d10837652cc925dc61359f83b56e5510eae57e72d0f2899c706f"
+      },
+      "prompt": "Use case: stylized-concept. A single isolated original 2D game VFX sprite for a hand-painted medieval fantasy tactical card game. True transparent square canvas with clean alpha around the drawn effect. Clear silhouette even when rendered 55 px wide. No card, character, text, interface, weapon, dark matte, background, checkerboard, or sprite sheet. Keep all strokes and fragments inside a 12% safety margin. Restricted and polished, not huge or spectacular. A restrained shield contact impact: a tight bright silver-white strike point with five dynamic short metal shavings and warm straw-yellow sparks breaking outward. Brushed steel streaks and a touch of gold, very little haze, no object or physical shield visible. One compact focal point around the center, with narrow sharp silhouettes rather than a big flare."
+    }
+  }
+}

@@ -1,0 +1,24 @@
+/* Garde commune et matières des trois gestes de contact. */
+.combat-card-attack-ward {
+  background-image: url("../../assets/combat-effects/guardian-gestures-v01/ward.webp");
+}
+.combat-card-attack-stone {
+  background-image: url("../../assets/combat-effects/guardian-gestures-v01/stone.webp");
+}
+.combat-card-attack-crystal {
+  background-image: url("../../assets/combat-effects/guardian-gestures-v01/crystal.webp");
+}
+.combat-card-attack-steel {
+  background-image: url("../../assets/combat-effects/guardian-gestures-v01/steel.webp");
+}
+
+/* Calques projetés depuis le gardien lorsqu’il donne le coup. */
+.combat-card-attack-fist {
+  background-image: url("../../assets/combat-effects/guardian-strikes-v01/fist.webp");
+}
+.combat-card-attack-edge {
+  background-image: url("../../assets/combat-effects/guardian-strikes-v01/edge.webp");
+}
+.combat-card-attack-bash {
+  background-image: url("../../assets/combat-effects/guardian-strikes-v01/bash.webp");
+}

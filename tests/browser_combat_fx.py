@@ -21,6 +21,22 @@ LOT_SCENARIO=r'''({id,charged=false,knockback=false,blocked=false})=>{
  if(blocked)battle.board[0][6]={...target,uid:902};
  persistBattle();render();
 }'''
+GUARD_SCENARIO=r'''({guardian,mode})=>{
+ const left=battle.board[0][4],right=battle.board[0][5];
+ const attacker=mode==='enemy'?right:left,defender=mode==='enemy'?left:right;
+ Object.assign(attacker,{hp:20,maxhp:20,armor:0});
+ Object.assign(defender,{id:'bone',hp:20,maxhp:20,armor:0,stun:9});
+ if(mode==='attack'||mode==='enemy')attacker.id=guardian;
+ else {
+  Object.assign(attacker,{id:'archer',ranged:true,ability:'ranged'});
+  Object.assign(defender,{id:guardian,rarity:'légendaire'});
+ }
+ if(mode==='interposed'){
+  battle.board[0][4]=battle.board[0][5]=null;
+  battle.board[0][9]=attacker;battle.board[0][10]=defender;
+ }
+ persistBattle();render();
+}'''
 async def idle(page):await page.wait_for_function("!document.querySelector('.combat-playing')")
 async def skip_if_playing(page):
  # La lecture peut finir entre deux appels Playwright ; cliquer le contrôle
@@ -246,19 +262,19 @@ async def check_laboratory_integration(browser):
  assert await page.evaluate("[localStorage.getItem('couronnes_arcanes_v1'),localStorage.getItem('couronnes_arcanes_bataille_v1')]")==snapshot
  assert not errors,errors
  await ctx.close();print('Effets + laboratoire : Milicien Divin niveau 2, vitesse, passage, sortie pendant lecture et victoire sans sauvegarde PASS')
-async def check_cross_lane_guard(browser,label,viewport,reduced=False,off=False):
+async def check_cross_lane_guard(browser,label,viewport,reduced=False,off=False,attacker='bone'):
  ctx=await browser.new_context(viewport=viewport,offline=True,reduced_motion='reduce' if reduced else 'no-preference')
  page=await ctx.new_page();errors=[];network=[]
  page.on('pageerror',lambda e:errors.append(str(e)))
  page.on('request',lambda r:network.append(r.url) if r.url.startswith(('http:','https:')) else None)
  await page.goto((ROOT/'tests/JOUER.test.html').as_uri());await page.locator('[data-action="welcome-start"]').click()
  await page.evaluate(SETUP)
- await page.evaluate("""()=>{
+ await page.evaluate("""attacker=>{
   battle.board[0][4]=null;battle.board[0][5]=null;
-  battle.board[0][10]={uid:900,id:'bone',side:'p',atk:5,hp:20,maxhp:20,armor:0,ranged:false,ability:'none',stun:0,poison:0,poisonTurns:0};
+  battle.board[0][10]={uid:900,id:attacker,side:'p',atk:5,hp:20,maxhp:20,armor:0,ranged:false,ability:'none',stun:0,poison:0,poisonTurns:0};
   battle.board[1][9]={uid:901,id:'shield',rarity:'éveillée',side:'e',atk:2,hp:13,maxhp:13,armor:2,ranged:false,ability:'armor',stun:99,poison:0,poisonTurns:0};
   persistBattle();render();
- }""")
+ }""",attacker)
  if off:await page.locator('[data-action="toggle-animations"]').click()
  await page.locator('[data-action="end-turn"]').click()
  if not reduced and not off:
@@ -272,7 +288,14 @@ async def check_cross_lane_guard(browser,label,viewport,reduced=False,off=False)
   assert 'Porte-égide' in projection['label'],projection
   assert '−3 PV' in projection['label'],projection
   assert projection['paths']==0,projection
-  await assert_painted_attack(page,'melee')
+  await assert_painted_attack(page,'fist' if attacker=='golem' else 'melee')
+  assert await page.locator('.combat-card-attack-ward').count()==1
+  assert await page.locator('.combat-card-attack-steel,.combat-card-attack-crystal').count()==0
+  if attacker=='golem':
+   await assert_painted_attack(page,'stone')
+   assert await page.locator('.combat-card-attack-stone').count()==1
+  else:
+   assert await page.locator('.combat-card-attack-stone').count()==0
   saved=json.loads(await page.evaluate('(k)=>localStorage.getItem(k)',KEY))
   assert saved['board'][1][9]['hp']==10 and saved['heroes']['e']['hp']==100 and 'vfx' not in saved
   await page.screenshot(path=f'/tmp/ca-guard-{label}.png')
@@ -324,6 +347,51 @@ async def check_first_lot(browser):
  await ctx.close()
  print('Premier lot : griffure, charge réelle, frappe lourde et recul réel ou bloqué PASS')
 
+async def check_guardian_gestures(browser):
+ ctx=await browser.new_context(viewport={'width':1366,'height':900},offline=True)
+ page=await ctx.new_page();errors=[]
+ page.on('pageerror',lambda e:errors.append(str(e)))
+ await page.goto((ROOT/'tests/JOUER.test.html').as_uri())
+ await page.locator('[data-action="welcome-start"]').click()
+ for guardian,material,strike in [('golem','stone','fist'),('sentinel','crystal','edge'),('shield','steel','bash')]:
+  modes=('attack','enemy','ordinary','interposed') if guardian!='shield' else ('attack','enemy')
+  for mode in modes:
+   await page.evaluate(SETUP)
+   await page.evaluate(GUARD_SCENARIO,dict(guardian=guardian,mode=mode))
+   await page.locator('[data-action="end-turn"]').click()
+   mark=strike if mode in ('attack','enemy') else 'impact'
+   await page.locator(f'.combat-card-attack-{mark}').wait_for(state='attached')
+   ward=page.locator('.combat-card-attack-ward')
+   assert await ward.count()==int(mode=='interposed'),(guardian,mode)
+   if mode in ('attack','enemy'):
+    await assert_painted_attack(page,strike)
+    outgoing=await page.locator(f'.combat-card-attack-{strike}').evaluate("""sprite=>{
+     const [a,b]=['.fx-source','.fx-target'].map(s=>document.querySelector(s).getBoundingClientRect());
+     const effect=sprite.getAnimations()[0].effect,frames=effect.getKeyframes();
+     const timing=effect.getTiming(),x=parseFloat(sprite.style.left);
+     return {
+      mirrored:frames[2].transform.includes('scaleX(-1)'),
+      nearSource:Math.abs(x-a.x-a.width/2)<Math.abs(x-b.x-b.width/2),
+      contact:Math.round(timing.delay+timing.duration*frames[2].computedOffset),
+      windsUp:timing.delay<310,advances:frames[1].translate!==frames[2].translate
+     };
+    }""")
+    assert outgoing==dict(mirrored=mode=='enemy',nearSource=True,contact=420,windsUp=True,advances=True),(guardian,mode,outgoing)
+   else:
+    assert await page.locator(f'.combat-card-attack-{strike}').count()==0
+   if mode in ('ordinary','interposed'):
+    await assert_painted_attack(page,'ranged')
+    assert await page.locator(f'.combat-card-attack-{material}').count()==0
+   else:
+    await assert_painted_attack(page,material)
+   assert await page.evaluate('battle.heroes.e.hp')==100
+   await skip_if_playing(page)
+   await page.wait_for_function('battle.round===2');await idle(page)
+   assert await page.locator('.combat-card-attack').count()==0
+ assert not errors,errors
+ await ctx.close()
+ print('Gardiens : trois gestes depuis la source dans les deux sens, impacts et interceptions vérifiés hors ligne PASS')
+
 async def check_skip_while_active(browser):
  ctx=await browser.new_context(viewport={'width':1366,'height':900},offline=True)
  page=await ctx.new_page()
@@ -342,9 +410,11 @@ async def main():
   for label,vp,reduce,off in [('desktop',{'width':1366,'height':900},False,False),('portrait',{'width':390,'height':844},False,False),('landscape',{'width':844,'height':390},False,False),('reduced',{'width':390,'height':844},True,False),('off',{'width':1366,'height':900},False,True)]:
    await run(b,label,vp,reduce,off)
    await check_cross_lane_guard(b,label,vp,reduce,off)
+  await check_cross_lane_guard(b,'golem-intercepte',{'width':1366,'height':900},attacker='golem')
   await check_skip_while_active(b)
   await check_effect_types(b)
   await check_first_lot(b)
+  await check_guardian_gestures(b)
   await check_firebolt_pilot(b)
   await check_laboratory_integration(b)
   await b.close()
