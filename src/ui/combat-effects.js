@@ -265,7 +265,13 @@ export function createCombatEffects(layer,speed,animations){
   });
   return true;
  }
- function support(target,kind){
+ function support(target,kind,painted=false){
+  if(painted&&target){
+   const {width,height}=target.getBoundingClientRect();
+   const shell=point('combat-fx-aura shield painted-protection',target);
+   shell.style.width=Math.max(80,Math.min(164,Math.max(width,height)*1.28))+'px';
+   return;
+  }
   point('combat-fx-aura '+kind,target,kind==='shield'?'⬡':kind==='heal'?'✚':'✧');
   if(kind==='heal')for(let i=0;i<4;i++){
    const p=point('combat-fx-mote',target,'✧');

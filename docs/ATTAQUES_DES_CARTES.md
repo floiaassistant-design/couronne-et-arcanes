@@ -53,6 +53,19 @@ utilisés sur le web et intégrés dans le fichier hors ligne. Le parcours
 navigateur vérifie les deux camps, les rangs, le Hurlement à deux cibles,
 un malus plus fort, le Silence, la recharge et le coup fatal.
 
+## Protections peintes
+
+Sanctuaire, le Mur des Serments et la Bénédiction du refuge partagent une
+coque de lumière. Elle se dessine autour du souverain pour Sanctuaire, ou
+autour de chaque carte qui gagne de la barrière. Si le souverain est hors champ,
+l’effet rejoint son indicateur de vie. Le montant affiché et la coque
+commencent au même instant. Une protection déjà au plafond ne déclenche
+aucune coque.
+
+Le [reçu v01](approvals/protections-peintes-v01.json) identifie le calque
+commun. Le parcours de ciblage vérifie l’effet sur le souverain, sur les
+alliés protégés et son absence lorsque le gain est nul.
+
 ## Sources et distributions
 
 Le [reçu des attaques de base](approvals/attaques-des-cartes-v01.json) identifie les quatre

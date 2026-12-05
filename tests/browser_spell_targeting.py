@@ -16,6 +16,27 @@ SETUP=r'''({id,legacy})=>{
  selectedCard=-1;persistBattle();render();
 }'''
 async def idle(page):await page.wait_for_function("!document.querySelector('.combat-playing')")
+async def assert_protection(page,targets):
+ marks=page.locator('.painted-protection')
+ assert await marks.count()==len(targets)
+ assert (await page.locator('.combat-fx-number.healing').count())==len(targets)
+ assert await page.locator('.combat-fx-path,.combat-fx-projectile,.combat-fx-aura.status').count()==0
+ assert await marks.evaluate_all("""async (nodes,targets)=>{
+  return (await Promise.all(nodes.map(async (node,i)=>{
+   const anchors=document.querySelectorAll(targets[i]);
+   const visible=Array.from(anchors).some(anchor=>{
+    const box=anchor.getBoundingClientRect();
+    return Math.abs(parseFloat(node.style.left)-box.x-box.width/2)<1
+     && Math.abs(parseFloat(node.style.top)-box.y-box.height/2)<1;
+   });
+   const style=getComputedStyle(node).backgroundImage;
+   if(!visible||!style.startsWith('url("data:image/webp;base64,'))return false;
+   const picture=new Image();picture.src=style.slice(5,-2);await picture.decode();
+   const shell=node.getAnimations()[0].effect.getTiming();
+   const amount=document.querySelectorAll('.combat-fx-number.healing')[i].getAnimations()[0].effect.getTiming();
+   return picture.naturalWidth===448 && shell.delay===amount.delay && shell.delay===420;
+  }))).every(Boolean);
+ }""",targets)
 async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
  ctx=await browser.new_context(viewport=vp,has_touch=touch,is_mobile=touch,offline=True,reduced_motion='reduce' if reduced else 'no-preference')
  page=await ctx.new_page();errors=[];network=[]
@@ -92,7 +113,8 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
   await click('[data-action="spell-confirm"]')
   if not reduced:
    await page.wait_for_selector('.combat-playing')
-   assert await page.locator('.combat-fx-aura').count()>0
+   if id=='skill_cleric_bless':await assert_protection(page,['[data-unit-id="900"]'])
+   else:assert await page.locator('.combat-fx-aura').count()>0
    await page.evaluate("document.querySelector('[data-action=\"fx-skip\"]:not([hidden])')?.click()")
   await idle(page)
   if id=='healing':assert await page.evaluate('battle.board[0][2].hp')==expected
@@ -113,8 +135,29 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
  await setup('sanctuary')
  assert await page.locator('[data-action="spell-lane"]').count()==0
  assert await page.locator('[data-action="spell-confirm"]').count()==1
- await click('[data-action="spell-confirm"]');await idle(page)
+ await click('[data-action="spell-confirm"]')
+ if not reduced:await assert_protection(page,['.arena-hero-slot[data-side="p"],.fighter:not(.enemy)'])
+ else:assert await page.locator('.painted-protection').count()==0
+ await idle(page)
  assert await page.evaluate('battle.heroes.p.shield')==5
+ await page.evaluate(SETUP,{'id':'skill_guard_wall','legacy':legacy})
+ await page.evaluate("""()=>{
+  const ally=battle.board[0][2],row=battle.board[0];
+  row[1]={...ally,uid:906,barrier:3};
+  row[4]={...ally,uid:907,barrier:4};
+  persistBattle();render();
+ }""")
+ await select_hand();await click('[data-unit-id="900"]')
+ await click('[data-action="spell-confirm"]')
+ if not reduced:await assert_protection(page,['[data-unit-id="906"]','[data-unit-id="900"]'])
+ await idle(page)
+ assert await page.evaluate('[1,2,4].map(col=>battle.board[0][col].barrier)')==[4,3,4]
+ await page.evaluate(SETUP,{'id':'sanctuary','legacy':legacy})
+ await page.evaluate('()=>{battle.heroes.p.shield=15;persistBattle();render()}')
+ await select_hand();await click('[data-action="spell-confirm"]')
+ assert await page.locator('.painted-protection,.combat-fx-aura.status').count()==0
+ await idle(page)
+ assert await page.evaluate('battle.heroes.p.shield')==15
  # Annulation au clavier puis validation réelle du tour et IA automatique.
  await setup('firebolt');await page.keyboard.press('Escape')
  assert await page.locator('.spell-targeting').count()==0
