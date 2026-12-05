@@ -24,6 +24,12 @@
 .combat-card-attack-cannonball {
   background-image: url("../../assets/combat-effects/physical-shots-v01/cannonball.webp");
 }
+.combat-card-attack-starshot {
+  background-image: url("../../assets/combat-effects/star-omens-v01/starshot.webp");
+}
+.combat-card-attack-omen {
+  background-image: url("../../assets/combat-effects/star-omens-v01/omen.webp");
+}
 .combat-card-attack-dust.is-shot-smoke {
   filter: saturate(.58);
 }
