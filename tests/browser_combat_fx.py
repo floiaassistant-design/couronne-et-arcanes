@@ -58,6 +58,17 @@ OMEN_SCENARIO=r'''({id,rank,enemy=false,cooldown=false})=>{
  if(cooldown)shooter[id==='seer'?'stillOmenReadyRound':'retaliatoryOmenReadyRound']=4;
  persistBattle();render();
 }'''
+SPECTRAL_SCENARIO=r'''({mode,enemy=false})=>{
+ const origin=enemy?6:4,hit=enemy?4:6;
+ const shooter=battle.board[0][origin],target=battle.board[0][hit];
+ shooter.rarity=mode==='base'?'épique':['howl','protected'].includes(mode)?'éveillée':'divine';
+ if(mode==='cooldown')shooter.harassReadyRound=4;
+ if(mode==='fatal')target.hp=1;
+ if(mode==='silenced')shooter.silenceUntil=4;
+ if(mode==='protected')target.attackPenalty={amount:3,remaining:2,minimum:1};
+ if(mode==='howl'||mode==='protected')battle.board[0][7]={...target,uid:902,attackPenalty:undefined};
+ persistBattle();render();
+}'''
 async def idle(page):await page.wait_for_function("!document.querySelector('.combat-playing')")
 async def skip_if_playing(page):
  # La lecture peut finir entre deux appels Playwright ; cliquer le contrôle
@@ -471,6 +482,65 @@ async def check_star_omens(browser):
  await ctx.close()
  print('Tirs étoilés et présages : déclenchements réels, deux camps, rang natif et recharge PASS')
 
+async def check_spectral_shot(browser):
+ ctx=await browser.new_context(viewport={'width':1366,'height':900},offline=True)
+ page=await ctx.new_page();errors=[]
+ page.on('pageerror',lambda e:errors.append(str(e)))
+ await page.goto((ROOT/'tests/JOUER.test.html').as_uri())
+ await page.locator('[data-action="welcome-start"]').click()
+ for mode,enemy,marked in [
+  ('base',False,[]),('cry',True,[900]),('howl',False,[901,902]),('protected',False,[902]),
+  ('cooldown',False,[]),('fatal',False,[]),('silenced',False,[])
+ ]:
+  await page.evaluate(SETUP)
+  await page.evaluate(SHOT_SCENARIO,dict(id='banshee',enemy=enemy))
+  await page.evaluate(SPECTRAL_SCENARIO,dict(mode=mode,enemy=enemy))
+  await page.evaluate("""()=>{
+   window.harassObserver?.disconnect();
+   window.harassCount=0;
+   window.harassObserver=new MutationObserver(records=>{
+    for(const record of records)for(const n of record.addedNodes)
+     if(n instanceof HTMLElement&&n.matches('.combat-card-attack-harass'))window.harassCount++;
+   });
+   window.harassObserver.observe(document.body,{subtree:true,childList:true});
+  }""")
+  await page.locator('[data-action="end-turn"]').click()
+  shot=page.locator('.combat-card-attack-spectral')
+  await shot.wait_for(state='attached')
+  await assert_painted_attack(page,'spectral')
+  assert await shot.evaluate("""(node,enemy)=>{
+   const flight=node.getAnimations()[0].effect;
+   return (parseFloat(flight.getKeyframes().at(-1).translate)<0)===enemy
+    && flight.getTiming().duration===420;
+  }""",enemy)
+  assert await page.locator('.combat-card-attack-harass').count()==0
+  if marked:
+   mark=page.locator('.combat-card-attack-harass')
+   await mark.first.wait_for(state='attached')
+   assert (await page.locator('.combat-action').inner_text()).startswith('Harcèlement')
+   assert await mark.evaluate_all("""async (nodes,ids)=>{
+    if(nodes.length!==ids.length)return false;
+    return (await Promise.all(nodes.map(async (node,i)=>{
+     const target=document.querySelector('[data-unit-id="'+ids[i]+'"]');
+     const box=target.getBoundingClientRect(),style=getComputedStyle(node).backgroundImage;
+     if(!style.startsWith('url("data:image/webp;base64,'))return false;
+     const picture=new Image();picture.src=style.slice(5,-2);await picture.decode();
+     return picture.naturalWidth===448 && Math.abs(parseFloat(node.style.left)-box.x-box.width/2)<1
+      && Math.abs(parseFloat(node.style.top)-box.y-box.height/2)<1;
+    }))).every(Boolean);
+   }""",marked),mode
+  await page.wait_for_function('battle.round===2');await idle(page)
+  assert await page.evaluate('window.harassCount')==len(marked),mode
+  assert await page.locator('.combat-card-attack-harass').count()==0
+  affected=await page.evaluate('battle.board[0].filter(u=>u?.attackPenalty).map(u=>[u.uid,u.attackPenalty.amount])')
+  expected={
+   'cry':[[900,1]],'howl':[[901,2],[902,1]],'protected':[[901,3],[902,1]]
+  }.get(mode,[])
+  assert affected==expected,(mode,affected)
+ assert not errors,errors
+ await ctx.close()
+ print('Banshee : tir spectral des deux camps, Cri, Hurlement, malus fort, recharge, Silence et coup fatal PASS')
+
 async def check_guardian_gestures(browser):
  ctx=await browser.new_context(viewport={'width':1366,'height':900},offline=True)
  page=await ctx.new_page();errors=[]
@@ -573,6 +643,7 @@ async def main():
   await check_shared_sword(b)
   await check_physical_projectiles(b)
   await check_star_omens(b)
+  await check_spectral_shot(b)
   await check_guardian_gestures(b)
   await check_thrusts(b)
   await check_firebolt_pilot(b)

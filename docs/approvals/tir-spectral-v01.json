@@ -1,0 +1,46 @@
+{
+  "effectId": "spectral-harassment",
+  "version": "v01",
+  "status": "review",
+  "approval": {
+    "date": "2026-12-05",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "Suite du chantier des animations à présenter pour validation visuelle. Tir spectral et accent activé par le Harcèlement de la Banshee, prévus dans Notion."
+  },
+  "provenance": "Deux PNG transparents originaux générés séparément pour Couronnes & Arcanes.",
+  "rights": "Créations destinées à Couronnes & Arcanes. Aucun actif tiers ajouté.",
+  "export": "Redimensionnement proportionnel et marges transparentes, WebP qualité 91, alpha 100.",
+  "assets": {
+    "spectral": {
+      "target": "assets/combat-effects/spectral-v01/spectral.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 13478,
+      "sha256": "20863f1289731aa94eade27b6bc7da3084435cdf8a580e7a808c5265266a7f0f",
+      "source": {
+        "name": "exec-a2c35b96-f097-4db2-a66b-710d29ea49cb.png",
+        "width": 1774,
+        "height": 887,
+        "bytes": 429766,
+        "sha256": "6119bda7bcab0bbebf23e592421016f0bf4121c0a2c886aa1f8746cbeaff7a40"
+      },
+      "prompt": "Transparent hand-painted VFX sprite for an original medieval fantasy tactical card game. ONE isolated compact spectral projectile, flying from left to right with a luminous pale lavender tip at the RIGHT edge and short curled violet and ashen blue ghost mist fading to the LEFT. Shape like a narrow curling wisp just released by a banshee, readable at a small card size on a dark blue board, a few curved tendrils, tight bright leading tip, subtle cold purple. No face, no character, no ground, no halo surrounding the whole canvas, no frame, no lettering. Horizontal silhouette centered at 75 percent canvas width, with comfortable fully transparent padding, genuinely transparent background."
+    },
+    "harass": {
+      "target": "assets/combat-effects/spectral-v01/harass.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 28356,
+      "sha256": "89ca62bd78958f924025e37713f265efa05ab19fa0229c3155a783715108b7f0",
+      "source": {
+        "name": "exec-0ea111bc-cee1-4409-813d-59d16def715b.png",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 1470800,
+        "sha256": "d337c64ad4380ca35c6b4c44c3dd6c4669ca064dccd34e1e2d2b0359255c656c"
+      },
+      "prompt": "Transparent hand-painted VFX sprite for an original medieval fantasy tactical card game. ONE compact burst of spectral violet mist forming a broken circular ripple with wisps falling outward, lit with pale lavender along two leading curved edges, fading to plum. This is a brief curse or cry effect anchored on a card, so keep its center nearly empty and transparent to reveal the card face, concentrated translucent outward wisps, readable at small scale on a dark board. Centered with fully transparent padding, isolated layer with true alpha. No faces, objects, symbols or text, no full canvas glow, no scene or solid backdrop."
+    }
+  }
+}

@@ -75,6 +75,8 @@ Le [Hibou du Crépuscule et le Canon des Terres Rouges](docs/ATTAQUES_DES_CARTES
 tirent respectivement une plume et un boulet.
 L’[Oracle et la Voyante](docs/ATTAQUES_DES_CARTES.md#tir-étoilé-et-présages)
 partagent un tir étoilé. Un sceau apparaît si leur présage marque la cible.
+La [Banshee des Voiles](docs/ATTAQUES_DES_CARTES.md#tir-spectral-de-la-banshee)
+lance un trait de brume. Un cercle spectral se dissipe sur chaque unité qui subit son Harcèlement.
 Le [premier lot de gestes](docs/PREMIER_LOT_GESTES.md) donne au Milicien, au
 Loup et au Marteau une attaque de contact distincte. Le [lot des gardiens](docs/GESTES_DE_GARDE.md) anime le poing du Golem, le bras cristallin de la Sentinelle et le coup de bouclier du Porte-égide. L’impact correspond au coup qui touche. Un écu lumineux désigne le gardien lors d’une interception.
 L’ordre et les résultats sont ceux du moteur. Vitesse ×2, Passer, mouvement réduit

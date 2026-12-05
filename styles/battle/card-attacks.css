@@ -30,6 +30,12 @@
 .combat-card-attack-omen {
   background-image: url("../../assets/combat-effects/star-omens-v01/omen.webp");
 }
+.combat-card-attack-spectral {
+  background-image: url("../../assets/combat-effects/spectral-v01/spectral.webp");
+}
+.combat-card-attack-harass {
+  background-image: url("../../assets/combat-effects/spectral-v01/harass.webp");
+}
 .combat-card-attack-dust.is-shot-smoke {
   filter: saturate(.58);
 }

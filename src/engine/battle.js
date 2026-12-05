@@ -310,7 +310,7 @@ function resolveAttacks(b,sideFilter,wakeStrikes){
     performed=result.performed&&result.primaryAlive;
     note(b,`${CARDS[guardIntercept.u.id]?.name||'Le gardien'} intercepte une attaque destinée à ${target.side==='p'?'votre couronne':'la couronne ennemie'} sur la ligne ${lane+1}.`);
     if(ability==='lifesteal')resolveLifesteal(b,u);
-    applyAttackEffects(u,guardIntercept.u,intent.suppressed,b.round,atk>0,{battle:b,lane:guardIntercept.lane,col:guardIntercept.col,skipPoison:result.catalysed});
+    applyAttackEffects(u,guardIntercept.u,intent.suppressed,b.round,atk>0,{battle:b,lane:guardIntercept.lane,col:guardIntercept.col,skipPoison:result.catalysed,emit:fx});
     if(result.performed)resolveStrikeRewards(b,u,lane,intent.col,{...intent,...result,victim:guardIntercept.u},fx);
     if(ability==='splash')resolveSplash(b,u,lane,intent.col,guardIntercept.lane,guardIntercept.col,atk,true,result.primaryAlive,intent.suppressed);
     resolveAttackExtras(b,u,lane,intent.col,guardIntercept.lane,guardIntercept.col,hit,silenced(b,u));
@@ -326,7 +326,7 @@ function resolveAttacks(b,sideFilter,wakeStrikes){
    const result=strike(b,u,target.target,atk,intent.col,target.col,sameLine,charged,intent.suppressed,intent.attackState);
    performed=result.performed&&result.primaryAlive;
    if(ability==='lifesteal')resolveLifesteal(b,u);
-   applyAttackEffects(u,target.target,intent.suppressed,b.round,atk>0,{battle:b,lane:targetLane,col:target.col,skipPoison:result.catalysed});
+   applyAttackEffects(u,target.target,intent.suppressed,b.round,atk>0,{battle:b,lane:targetLane,col:target.col,skipPoison:result.catalysed,emit:fx});
    if(result.performed)resolveStrikeRewards(b,u,lane,intent.col,{...intent,...result,victim:target.target},fx);
    if(ability==='splash')resolveSplash(b,u,lane,intent.col,targetLane,target.col,atk,false,result.primaryAlive,intent.suppressed);
    resolveAttackExtras(b,u,lane,intent.col,targetLane,target.col,hit,silenced(b,u));
