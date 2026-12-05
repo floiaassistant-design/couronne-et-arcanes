@@ -92,6 +92,9 @@ Milicien, au Capitaine de l’Aube, au Paladin solaire et à la Lame nocturne.
 Les trois [sorts de protection](docs/ATTAQUES_DES_CARTES.md#protections-peintes)
 font apparaître une coque de lumière à l’endroit où le bouclier ou la barrière augmente.
 
+Les [sorts de soin](docs/ATTAQUES_DES_CARTES.md#soins-peints) entourent d’un halo
+les cartes et la couronne qui récupèrent des PV.
+
 La **Lame de feu** sert de pilote pour les effets peints. Le croissant, sa
 traînée, l’impact et les braises se succèdent dans les deux camps. Le
 [parcours du laboratoire](docs/LAME_DE_FEU_PILOTE.md) permet de l’essayer.

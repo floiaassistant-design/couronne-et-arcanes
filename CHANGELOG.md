@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Soins peints — 5 décembre 2026
+
+- Halo animé pour Souffle vital, Lumière de concorde et Pacte vital sur les unités ou la couronne qui récupèrent réellement des PV.
+
 ## Protections peintes — 5 décembre 2026
 
 - Coque de lumière partagée par Sanctuaire, le Mur des Serments et la Bénédiction du refuge. Elle suit les gains de bouclier ou de barrière calculés en jeu.

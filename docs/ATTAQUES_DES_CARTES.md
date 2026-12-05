@@ -66,6 +66,18 @@ Le [reçu v01](approvals/protections-peintes-v01.json) identifie le calque
 commun. Le parcours de ciblage vérifie l’effet sur le souverain, sur les
 alliés protégés et son absence lorsque le gain est nul.
 
+## Soins peints
+
+Souffle vital, Lumière de concorde et Pacte vital partagent un halo ascendant.
+Il est vert pour Souffle vital, doré pour Lumière de concorde et rouge feutré
+pour Pacte vital. Seuls les bénéficiaires d’un gain de PV le reçoivent. Pour la
+couronne, le halo se place autour du souverain visible ou sur son indicateur.
+Le chiffre de soin apparaît au début de la montée du halo.
+
+Le [reçu v01](approvals/soins-peints-v01.json) identifie le calque commun.
+Le ciblage automatisé vérifie la couronne, les alliés effectivement soignés,
+le soin partiel, le soin ramené à zéro par un malus et le mouvement réduit.
+
 ## Sources et distributions
 
 Le [reçu des attaques de base](approvals/attaques-des-cartes-v01.json) identifie les quatre

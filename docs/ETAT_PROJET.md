@@ -42,6 +42,9 @@ affectées par le Cri d’effroi ou le Hurlement.
 Les [protections peintes](ATTAQUES_DES_CARTES.md#protections-peintes) proposent
 un effet commun pour Sanctuaire, le Mur des Serments et la Bénédiction du refuge.
 
+Les [soins peints](ATTAQUES_DES_CARTES.md#soins-peints) proposent un halo
+commun pour Souffle vital, Lumière de concorde et Pacte vital.
+
 ## Interface d’Astravelle
 
 La V4 avec les décors dédiés est intégrée et publiée. Le bilan de la [PR 112](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/112)
