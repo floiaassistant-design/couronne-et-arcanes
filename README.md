@@ -95,6 +95,10 @@ font apparaître une coque de lumière à l’endroit où le bouclier ou la barr
 Les [sorts de soin](docs/ATTAQUES_DES_CARTES.md#soins-peints) entourent d’un halo
 les cartes et la couronne qui récupèrent des PV.
 
+Les [sorts d’immobilisation](docs/ATTAQUES_DES_CARTES.md#entraves-peintes)
+font apparaître du lierre, des racines ou des cristaux sur la cible entravée.
+Gel astral signale aussi son contact par un éclat de givre.
+
 La **Lame de feu** sert de pilote pour les effets peints. Le croissant, sa
 traînée, l’impact et les braises se succèdent dans les deux camps. Le
 [parcours du laboratoire](docs/LAME_DE_FEU_PILOTE.md) permet de l’essayer.

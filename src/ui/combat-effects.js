@@ -79,6 +79,20 @@ export function createCombatEffects(layer,speed,animations){
    {scale:.95,opacity:.74,offset:.42},{scale:pushed?1.45:1.11,opacity:0}
   ],{delay:pushed?0:COMBAT_IMPACT_MS,duration:pushed?310:230,fill:'both',easing:'ease-out'});
  }
+ function immobilization(target,kind){
+  const hit=center(target);
+  if(!hit)return;
+  const ivy=kind==='ivy';
+  const base=target.getBoundingClientRect().height*(ivy?.26:.39);
+  const mark=attackSprite(kind==='frost'?'frost':'tangle',target,hit.x,hit.y+base,ivy?1.58:1.75);
+  if(ivy)mark.classList.add('is-ivy');
+  animate(mark,[
+   {scale:kind==='frost'?.54:1.13,translate:'0 8px',opacity:0},
+   {scale:1,translate:'0 0',opacity:.98,offset:.3},
+   {scale:.97,translate:'0 0',opacity:.9,offset:.65},
+   {scale:1.05,translate:'0 -3px',opacity:0}
+  ],{delay:COMBAT_IMPACT_MS,duration:485,fill:'both',easing:'ease-out'});
+ }
  function guardInterception(source,target){
   const a=center(source),b=center(target);
   if(!a||!b)return;
@@ -284,5 +298,5 @@ export function createCombatEffects(layer,speed,animations){
    animate(p,[{translate:'0px 0px',opacity:0},{opacity:1,offset:.2},{translate:`${Math.cos(a)*36}px ${Math.sin(a)*30}px`,opacity:0}],{duration:460,delay:420,fill:'both'});
   }
  }
- return {center,point,connect,animate,impact,support,particles,firebolt,cardAttack,attackImpact,materialImpact,abilityMark};
+ return {center,point,connect,animate,impact,support,particles,firebolt,cardAttack,attackImpact,materialImpact,immobilization,abilityMark};
 }

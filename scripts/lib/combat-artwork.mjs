@@ -18,6 +18,8 @@ const EFFECTS=[
   receipt:'protections-peintes-v01',parts:['shell']},
  {id:'spell-healing',idField:'effectId',folder:'healing-v01',sheet:'effect-library',
   receipt:'soins-peints-v01',parts:['halo']},
+ {id:'spell-immobilization',idField:'effectId',folder:'immobilization-v01',sheet:'card-attacks',
+  receipt:'entraves-peintes-v01',parts:['tangle','frost','frosthit']},
  {id:'unit-gestures',idField:'effectId',folder:'unit-gestures-v01',sheet:'unit-gestures',
   receipt:'gestes-premier-lot-v01',parts:['sword','claw','dust']},
  {id:'guardian-gestures',idField:'effectId',folder:'guardian-gestures-v01',sheet:'guardian-gestures',

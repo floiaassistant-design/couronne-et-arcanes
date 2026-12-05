@@ -45,3 +45,16 @@
 .combat-fx-number.card-attack-number {
   margin-top: -12px;
 }
+.combat-card-attack-tangle {
+  background-image: url("../../assets/combat-effects/immobilization-v01/tangle.webp");
+  filter: saturate(.82) sepia(.17);
+}
+.combat-card-attack-tangle.is-ivy {
+  filter: saturate(1.34);
+}
+.combat-card-attack-frost {
+  background-image: url("../../assets/combat-effects/immobilization-v01/frost.webp");
+}
+.combat-card-attack-frosthit {
+  background-image: url("../../assets/combat-effects/immobilization-v01/frosthit.webp");
+}

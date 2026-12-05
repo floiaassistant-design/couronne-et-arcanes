@@ -39,11 +39,12 @@ Le [tir spectral de la Banshee](ATTAQUES_DES_CARTES.md#tir-spectral-de-la-banshe
 est intégré sur GitHub avec un projectile de brume et un accent sur les unités
 affectées par le Cri d’effroi ou le Hurlement.
 
-Les [protections peintes](ATTAQUES_DES_CARTES.md#protections-peintes) proposent
-un effet commun pour Sanctuaire, le Mur des Serments et la Bénédiction du refuge.
+Les [protections peintes](ATTAQUES_DES_CARTES.md#protections-peintes) sont intégrées sur GitHub pour Sanctuaire, le Mur des Serments et la Bénédiction du refuge.
 
-Les [soins peints](ATTAQUES_DES_CARTES.md#soins-peints) proposent un halo
-commun pour Souffle vital, Lumière de concorde et Pacte vital.
+Les [soins peints](ATTAQUES_DES_CARTES.md#soins-peints) sont intégrés sur GitHub avec un halo commun pour Souffle vital, Lumière de concorde et Pacte vital.
+
+Les [entraves peintes](ATTAQUES_DES_CARTES.md#entraves-peintes) proposent du
+lierre, des racines et du givre pour les sorts d’immobilisation.
 
 ## Interface d’Astravelle
 

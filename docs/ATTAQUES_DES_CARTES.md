@@ -78,6 +78,18 @@ Le [reçu v01](approvals/soins-peints-v01.json) identifie le calque commun.
 Le ciblage automatisé vérifie la couronne, les alliés effectivement soignés,
 le soin partiel, le soin ramené à zéro par un malus et le mouvement réduit.
 
+## Entraves peintes
+
+Prison de lierre et Racines du Monde partagent un calque végétal. Le lierre
+remonte autour de la carte, tandis que les racines se resserrent à sa base.
+Gel astral déclenche un éclat de givre au contact. Des cristaux se forment aux
+pieds de la cible si le sort augmente sa durée d’immobilisation. Une cible
+déjà immobilisée pour la même durée ne reçoit pas de nouvelle entrave peinte.
+
+Le [reçu v01](approvals/entraves-peintes-v01.json) identifie les trois calques.
+Le parcours navigateur vérifie la cible, la synchronisation, le mouvement
+réduit et le Gel astral sur une cible vaincue ou déjà immobilisée.
+
 ## Sources et distributions
 
 Le [reçu des attaques de base](approvals/attaques-des-cartes-v01.json) identifie les quatre
