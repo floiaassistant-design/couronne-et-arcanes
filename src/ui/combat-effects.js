@@ -22,6 +22,7 @@ const PHYSICAL_PROJECTILES=Object.freeze({
  owl:{part:'feather',size:1.04},
  cannon:{part:'cannonball',size:1.15}
 });
+const STAR_SHOT_CARDS=new Set(['mystic','seer']);
 const GLYPHS={aube:'✧',sylve:'❧',ombre:'◈',forge:'✦',ether:'ϟ'};
 export function combatEffectProfile(step){
  const faction=SPELL_THEMES[step.sourceId]||(['aube','sylve','ombre','forge','ether'].includes(step.faction)?step.faction:'ether');
@@ -87,6 +88,15 @@ export function createCombatEffects(layer,speed,animations){
    {scale:.66,opacity:0},{scale:.91,opacity:.93,offset:.39},
    {scale:1,opacity:.8,offset:.66},{scale:1.08,opacity:0}
   ],{delay:COMBAT_IMPACT_MS-160,duration:280,fill:'both',easing:'ease-out'});
+ }
+ function omenMark(target){
+  const hit=center(target);
+  if(!hit)return;
+  const mark=attackSprite('omen',target,hit.x,hit.y,1.26);
+  animate(mark,[
+   {scale:.58,opacity:0},{scale:.92,opacity:.94,offset:.29},
+   {scale:1.04,opacity:.85,offset:.67},{scale:1.14,opacity:0}
+  ],{duration:420,fill:'both',easing:'ease-out'});
  }
  function contactStrike(source,target,gesture,{dx,dy,distance,charged,thrustColor}){
   const {impact,lead,reach,lift,arc,size}=CONTACT_STRIKES[gesture];
@@ -186,7 +196,9 @@ export function createCombatEffects(layer,speed,animations){
   const x=Math.max(left,Math.min(right,a.x));
   const y=a.y+(b.y-a.y)*(dx?(x-a.x)/dx:0);
   const variant=kind==='ranged'?PHYSICAL_PROJECTILES[sourceId]:null;
-  const projectile=attackSprite(variant?.part||kind,target,x,y,variant?.size??(kind==='magic'?1.68:1.3));
+  const star=kind==='magic'&&ranged&&STAR_SHOT_CARDS.has(sourceId);
+  const part=star?'starshot':variant?.part||kind;
+  const projectile=attackSprite(part,target,x,y,variant?.size??(kind==='magic'?1.68:1.3));
   projectile.style.transform=`rotate(${direction}rad) translate(-50%, -50%)`;
   if(variant?.part==='cannonball'&&a.x>=left&&a.x<=right){
    const offset=source.getBoundingClientRect().width*.23;
@@ -265,5 +277,5 @@ export function createCombatEffects(layer,speed,animations){
    animate(p,[{translate:'0px 0px',opacity:0},{opacity:1,offset:.2},{translate:`${Math.cos(a)*36}px ${Math.sin(a)*30}px`,opacity:0}],{duration:460,delay:420,fill:'both'});
   }
  }
- return {center,point,connect,animate,impact,support,particles,firebolt,cardAttack,attackImpact,materialImpact};
+ return {center,point,connect,animate,impact,support,particles,firebolt,cardAttack,attackImpact,materialImpact,omenMark};
 }

@@ -10,6 +10,8 @@ const EFFECTS=[
   receipt:'attaques-des-cartes-v01',parts:['melee','ranged','magic','impact']},
  {id:'physical-shots',idField:'effectId',folder:'physical-shots-v01',sheet:'card-attacks',
   receipt:'tirs-physiques-v01',parts:['feather','cannonball']},
+ {id:'star-omens',idField:'effectId',folder:'star-omens-v01',sheet:'card-attacks',
+  receipt:'tirs-et-presages-v01',parts:['starshot','omen']},
  {id:'unit-gestures',idField:'effectId',folder:'unit-gestures-v01',sheet:'unit-gestures',
   receipt:'gestes-premier-lot-v01',parts:['sword','claw','dust']},
  {id:'guardian-gestures',idField:'effectId',folder:'guardian-gestures-v01',sheet:'guardian-gestures',

@@ -31,6 +31,10 @@ GitHub pour le Capitaine de l’Aube, le Paladin solaire et la Lame nocturne.
 Le [lot des tirs physiques](ATTAQUES_DES_CARTES.md#tirs-du-hibou-et-du-canon)
 propose les variantes du Hibou du Crépuscule et du Canon des Terres Rouges.
 
+Le [tir étoilé](ATTAQUES_DES_CARTES.md#tir-étoilé-et-présages) propose une
+attaque partagée pour l’Oracle et la Voyante, avec une marque quand le présage
+se déclenche.
+
 ## Interface d’Astravelle
 
 La V4 avec les décors dédiés est intégrée et publiée. Le bilan de la [PR 112](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/112)
