@@ -27,8 +27,8 @@ dégâts restent lus dans les changements publics. `scripts/lib/combat-artwork.m
 vérifie les WebP de chaque lot par empreinte avant leur inclusion. Les effets peints sont
 absents du moteur et des sauvegardes. [Contrat des attaques](ATTAQUES_DES_CARTES.md).
 
-Le [premier lot](PREMIER_LOT_GESTES.md) associe trois identifiants de cartes à
-leurs gestes de contact dans le lecteur. Les accents suivent les indicateurs
+Les [gestes de contact](PREMIER_LOT_GESTES.md) associent les identifiants des
+cartes à un geste partagé dans le lecteur. Les accents suivent les indicateurs
 `charged` et `knockback` déjà émis. Le recul conserve la projection de la case
 d’origine vers la destination calculée.
 Le [lot de Garde](GESTES_DE_GARDE.md) utilise `guardedBy`, issu du même choix de

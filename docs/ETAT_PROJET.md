@@ -1,4 +1,4 @@
-# État du projet — reprise du 4 décembre 2026
+# État du projet — reprise du 5 décembre 2026
 
 GitHub est la source officielle. À chaque reprise, lire [main](https://github.com/floiaassistant-design/couronne-et-arcanes/tree/main),
 [les PR ouvertes](https://github.com/floiaassistant-design/couronne-et-arcanes/pulls) et
@@ -25,6 +25,9 @@ vérifie l’association des impacts aux attaques pendant une interception.
 
 Le [lot d’estoc](GESTES_ESTOC.md) réutilise un mouvement droit et le même éclat
 de contact pour trois cartes. Il est proposé à la revue visuelle.
+
+L’[entaille partagée](PREMIER_LOT_GESTES.md#entaille-partagée) propose le geste
+du Milicien au Capitaine de l’Aube, au Paladin solaire et à la Lame nocturne.
 
 ## Interface d’Astravelle
 

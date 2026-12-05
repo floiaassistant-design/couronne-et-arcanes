@@ -16,6 +16,13 @@ l’instant d’impact commun à 420 ms. Le recul se lit dans sa propre étape e
 poussière ne se renforce que lorsque cette étape existe. Les attaques, les
 déplacements, la Charge et le recul viennent des événements du combat.
 
+## Entaille partagée
+
+Le Capitaine de l’Aube, le Paladin solaire et la Lame nocturne partagent
+l’entaille courte du Milicien. Le même calque et son éclat de contact suivent
+la cible réelle. La Riposte du Paladin réutilise ce geste quand le moteur la
+déclenche. Le navigateur vérifie les quatre situations hors ligne.
+
 ## Distributions et revue
 
 Le [reçu v01](approvals/gestes-premier-lot-v01.json) identifie les trois dessins
@@ -24,5 +31,5 @@ utilise ces fichiers sur le web. Le constructeur de `JOUER.html` vérifie leurs
 empreintes et embarque les mêmes octets. Le lecteur existant fournit ×2, Passer,
 la reprise sans relecture et le résultat immédiat en mouvement réduit.
 
-Le [pilotage des attaques peintes](ATTAQUES_DES_CARTES.md) fournit la base de
-cette proposition. Le premier lot reste à valider visuellement avant fusion.
+Le [pilotage des attaques peintes](ATTAQUES_DES_CARTES.md) fournit la base du
+premier lot intégré. L’entaille partagée est proposée à la revue visuelle.
