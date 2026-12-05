@@ -47,6 +47,11 @@ par carte et place la poudre du Canon sur la source visible.
 Le [tir étoilé](ATTAQUES_DES_CARTES.md#tir-étoilé-et-présages) reprend la
 trajectoire du projectile magique. La marque s’affiche à l’étape `state`
 émise par le moteur avec `stillOmen` ou `retaliatoryOmen`.
+Le [tir spectral](ATTAQUES_DES_CARTES.md#tir-spectral-de-la-banshee) utilise la
+trajectoire du tir à distance. Pour les malus d’attaque périodiques,
+`unit-effects.js` émet une étape `state` avec les colonnes sur lesquelles
+l’application a réussi. Le lecteur y place la brume sans consulter les rangs,
+les délais ou les paramètres du pouvoir.
 
 ## Pilote de campagne Difficile
 

@@ -48,7 +48,7 @@ export function createCombatFx(getState){
  function animateStep(step){
   clean();layer=document.createElement('div');layer.className='combat-fx-layer';layer.setAttribute('aria-hidden','true');document.body.appendChild(layer);
   const e=step,side=e.side==='e'?'e':'p',profile=combatEffectProfile(e);layer.dataset.side=side;layer.dataset.faction=profile.faction;
-  const {center,point,connect,animate,impact,support,particles,firebolt,cardAttack,attackImpact,materialImpact,omenMark}=createCombatEffects(layer,speed,animations);
+  const {center,point,connect,animate,impact,support,particles,firebolt,cardAttack,attackImpact,materialImpact,abilityMark}=createCombatEffects(layer,speed,animations);
   layer.style.setProperty('--impact-delay',COMBAT_IMPACT_MS/speed+'ms');layer.style.setProperty('--impact-duration',500/speed+'ms');layer.style.setProperty('--number-duration',580/speed+'ms');
   const source=anchor(e.fromLane??e.lane,e.from??e.col,side),target=e.type==='hero-damage'?anchor(null,null,side):anchor(e.lane,e.to??e.col,side);
   const attack=e.type==='attack',pushed=e.type==='move'&&e.knockback;
@@ -64,8 +64,10 @@ export function createCombatFx(getState){
     const a=center(source),b=center(target);
     if(a&&b)animate(source,[{translate:'0px 0px'},{translate:`${b.x-a.x}px ${b.y-a.y}px`}],{duration:420,fill:'forwards',easing:'ease-in-out'});
    }
+  }else if(e.type==='state'&&e.harassTargets){
+   for(const col of e.harassTargets)abilityMark(anchor(e.lane,col,side),'harass');
   }else if(omen){
-   omenMark(target);
+   abilityMark(target,'omen');
   }else{
    target?.classList.add('fx-target');
    if(e.type==='death'){

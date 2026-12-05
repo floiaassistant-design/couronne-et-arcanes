@@ -37,6 +37,10 @@ function describe(e,before,after,changes) {
  const source=unitName(at(before,e.fromLane??e.lane,e.from)),target=at(before,e.lane,e.to??e.col);
  const targetName=target?unitName(target):(e.to===0?crown('p'):crown('e'));
  const line=Number.isInteger(e.lane)?` · ligne ${e.lane+1}`:'';
+ if(e.type==='state'&&e.harassTargets){
+  const names=e.harassTargets.map(col=>unitName(at(after,e.lane,col)));
+  return `Harcèlement sur ${names.join(' et ')}${line}`;
+ }
  const omen=e.stillOmen?'Étoile immobile':e.retaliatoryOmen?retaliatoryOmenName(at(after,e.lane,e.col)?.retaliatoryOmen):null;
  if(e.type==='state'&&omen)return `${omen} sur ${targetName}${line}`;
  const titles={spawn:`${e.side==='e'?'L’IA invoque':'Vous invoquez'} ${unitName(at(after,e.lane,e.col))}`,

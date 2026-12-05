@@ -12,6 +12,8 @@ const EFFECTS=[
   receipt:'tirs-physiques-v01',parts:['feather','cannonball']},
  {id:'star-omens',idField:'effectId',folder:'star-omens-v01',sheet:'card-attacks',
   receipt:'tirs-et-presages-v01',parts:['starshot','omen']},
+ {id:'spectral-harassment',idField:'effectId',folder:'spectral-v01',sheet:'card-attacks',
+  receipt:'tir-spectral-v01',parts:['spectral','harass']},
  {id:'unit-gestures',idField:'effectId',folder:'unit-gestures-v01',sheet:'unit-gestures',
   receipt:'gestes-premier-lot-v01',parts:['sword','claw','dust']},
  {id:'guardian-gestures',idField:'effectId',folder:'guardian-gestures-v01',sheet:'guardian-gestures',

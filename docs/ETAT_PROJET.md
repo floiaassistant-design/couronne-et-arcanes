@@ -35,6 +35,10 @@ Le [tir étoilé](ATTAQUES_DES_CARTES.md#tir-étoilé-et-présages) propose une
 attaque partagée pour l’Oracle et la Voyante, avec une marque quand le présage
 se déclenche.
 
+Le [tir spectral de la Banshee](ATTAQUES_DES_CARTES.md#tir-spectral-de-la-banshee)
+propose un projectile de brume et un accent sur les unités affectées par le
+Cri d’effroi ou le Hurlement.
+
 ## Interface d’Astravelle
 
 La V4 avec les décors dédiés est intégrée et publiée. Le bilan de la [PR 112](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/112)

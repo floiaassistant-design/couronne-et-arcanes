@@ -18,7 +18,8 @@ const MELEE_GESTURES=Object.freeze({
  militia:'sword',scoutcaptain:'sword',paladin:'sword',nightblade:'sword',
  wolf:'claw',smith:'dust',golem:'fist',sentinel:'edge',shield:'bash'
 });
-const PHYSICAL_PROJECTILES=Object.freeze({
+const RANGED_PROJECTILES=Object.freeze({
+ banshee:{part:'spectral',size:1.55},
  owl:{part:'feather',size:1.04},
  cannon:{part:'cannonball',size:1.15}
 });
@@ -89,10 +90,10 @@ export function createCombatEffects(layer,speed,animations){
    {scale:1,opacity:.8,offset:.66},{scale:1.08,opacity:0}
   ],{delay:COMBAT_IMPACT_MS-160,duration:280,fill:'both',easing:'ease-out'});
  }
- function omenMark(target){
+ function abilityMark(target,part){
   const hit=center(target);
   if(!hit)return;
-  const mark=attackSprite('omen',target,hit.x,hit.y,1.26);
+  const mark=attackSprite(part,target,hit.x,hit.y,part==='harass'?1.66:1.26);
   animate(mark,[
    {scale:.58,opacity:0},{scale:.92,opacity:.94,offset:.29},
    {scale:1.04,opacity:.85,offset:.67},{scale:1.14,opacity:0}
@@ -195,7 +196,7 @@ export function createCombatEffects(layer,speed,animations){
   const left=Math.max(0,grid?.left??0),right=Math.min(layer.clientWidth,grid?.right??layer.clientWidth);
   const x=Math.max(left,Math.min(right,a.x));
   const y=a.y+(b.y-a.y)*(dx?(x-a.x)/dx:0);
-  const variant=kind==='ranged'?PHYSICAL_PROJECTILES[sourceId]:null;
+  const variant=kind==='ranged'?RANGED_PROJECTILES[sourceId]:null;
   const star=kind==='magic'&&ranged&&STAR_SHOT_CARDS.has(sourceId);
   const part=star?'starshot':variant?.part||kind;
   const projectile=attackSprite(part,target,x,y,variant?.size??(kind==='magic'?1.68:1.3));
@@ -277,5 +278,5 @@ export function createCombatEffects(layer,speed,animations){
    animate(p,[{translate:'0px 0px',opacity:0},{opacity:1,offset:.2},{translate:`${Math.cos(a)*36}px ${Math.sin(a)*30}px`,opacity:0}],{duration:460,delay:420,fill:'both'});
   }
  }
- return {center,point,connect,animate,impact,support,particles,firebolt,cardAttack,attackImpact,materialImpact,omenMark};
+ return {center,point,connect,animate,impact,support,particles,firebolt,cardAttack,attackImpact,materialImpact,abilityMark};
 }

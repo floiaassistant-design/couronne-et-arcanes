@@ -1,5 +1,10 @@
 # Journal des changements
 
+## Tir spectral de la Banshee — 5 décembre 2026
+
+- Projectile spectral de la Banshee des Voiles et éclat de contact à l’arrivée.
+- La brume du Cri d’effroi ou du Hurlement apparaît sur les unités qui reçoivent le malus.
+
 ## Tirs étoilés et présages — 5 décembre 2026
 
 - Projectile étoilé partagé par l’Oracle des Astres et la Voyante des Étoiles. Une marque apparaît sur la cible lorsqu’un présage est appliqué.

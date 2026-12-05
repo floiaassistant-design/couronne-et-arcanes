@@ -39,6 +39,20 @@ Le [reçu v01](approvals/tirs-et-presages-v01.json) identifie le projectile et
 la marque. Le navigateur vérifie le tir et la marque dans les deux camps. Il
 vérifie aussi le tir seul au rang natif et pendant la recharge du présage.
 
+## Tir spectral de la Banshee
+
+La Banshee des Voiles projette une traînée violette depuis sa carte. Le tir
+rejoint la cible calculée à 420 ms, avec l’éclat de contact synchronisé aux
+dégâts. Une brume circulaire apparaît ensuite sur chaque unité qui reçoit le
+malus du Cri d’effroi (Divine) ou du Hurlement (Éveillée). Une cible qui
+conserve un malus plus fort ne reçoit pas cette marque. Si le pouvoir est
+indisponible ou que la cible tombe au contact, seul le tir joue.
+
+Le [reçu v01](approvals/tir-spectral-v01.json) identifie les deux calques
+utilisés sur le web et intégrés dans le fichier hors ligne. Le parcours
+navigateur vérifie les deux camps, les rangs, le Hurlement à deux cibles,
+un malus plus fort, le Silence, la recharge et le coup fatal.
+
 ## Sources et distributions
 
 Le [reçu des attaques de base](approvals/attaques-des-cartes-v01.json) identifie les quatre

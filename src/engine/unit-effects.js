@@ -18,7 +18,7 @@ export function consumeAttackPenalty(u,raw,round=0){
  if(u.fury)delete u.fury;
  return result;
 }
-export function applyAttackEffects(source,target,suppressed=false,round=0,touched=true,{battle,lane,col,skipPoison=false}={}){
+export function applyAttackEffects(source,target,suppressed=false,round=0,touched=true,{battle,lane,col,skipPoison=false,emit}={}){
  if(suppressed||!target||target.side===source.side)return;
  const a=versionUnitAbilities(source);
  if(a?.poison&&source.ability==='poison'&&!skipPoison&&(!a.catalysis||touched)){
@@ -31,12 +31,14 @@ export function applyAttackEffects(source,target,suppressed=false,round=0,touche
    else target.attackPenalty={amount:p.amount,remaining:p.attacks};
   }
   else if(touched&&!(source.harassReadyRound>round)){
-   source.harassReadyRound=round+p.period;applyAttackPenalty(target,p);
+   source.harassReadyRound=round+p.period;
+   const harassTargets=applyAttackPenalty(target,p)?[col]:[];
    if(p.secondary&&battle){
     const other=battle.board[lane].map((u,col)=>({u,col})).filter(t=>t.u&&t.u.hp>0&&t.u.side===target.side&&t.u.uid!==target.uid&&Math.abs(t.col-col)<=p.secondary.range)
      .sort((a,z)=>Math.abs(a.col-col)-Math.abs(z.col-col)||a.col-z.col||a.u.uid-z.u.uid).slice(0,p.secondary.targets);
-    for(const t of other)applyAttackPenalty(t.u,{...p,amount:p.secondary.amount});
+    for(const t of other)if(applyAttackPenalty(t.u,{...p,amount:p.secondary.amount}))harassTargets.push(t.col);
    }
+   if(battle&&harassTargets.length)emit?.(battle,{type:'state',side:target.side,lane,col:harassTargets[0],harassTargets});
   }
  }
  if(touched&&target.hp>0&&a?.entangle&&round>0){
@@ -45,8 +47,9 @@ export function applyAttackEffects(source,target,suppressed=false,round=0,touche
  }
 }
 function applyAttackPenalty(target,p){
- const old=target.attackPenalty;if(old&&old.amount>p.amount)return;
+ const old=target.attackPenalty;if(old&&old.amount>p.amount)return false;
  target.attackPenalty={amount:p.amount,remaining:Math.max(p.attacks,old?.remaining||0),minimum:old&&old.amount===p.amount?Math.min(old.minimum||0,p.minimum):p.minimum};
+ return true;
 }
 export function executionBonus(u,target,suppressed=false){
  const p=versionUnitAbilities(u)?.execution;
