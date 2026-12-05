@@ -27,6 +27,18 @@ Ils arrivent à 420 ms sur la cible calculée pour chacun des deux camps.
 Le [reçu v01](approvals/tirs-physiques-v01.json) identifie les deux nouveaux
 calques WebP utilisés sur le web et embarqués dans le jeu hors ligne.
 
+## Tir étoilé et présages
+
+L’Oracle des Astres et la Voyante des Étoiles partagent un projectile bleu et
+or et l’éclat commun à l’arrivée. Lorsque l’une de leurs évolutions applique
+un présage, une étoile apparaît brièvement sur l’unité marquée. L’animation
+suit l’événement du moteur, y compris si un gardien intercepte le tir.
+Le bandeau indique le nom de la capacité déclenchée.
+
+Le [reçu v01](approvals/tirs-et-presages-v01.json) identifie le projectile et
+la marque. Le navigateur vérifie le tir et la marque dans les deux camps. Il
+vérifie aussi le tir seul au rang natif et pendant la recharge du présage.
+
 ## Sources et distributions
 
 Le [reçu des attaques de base](approvals/attaques-des-cartes-v01.json) identifie les quatre

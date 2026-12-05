@@ -1,5 +1,6 @@
 // Lecture pure des événements publics : aucune règle de combat recalculée.
 import {CARDS} from '../data.js';
+import {retaliatoryOmenName} from '../cards/ability-text.js';
 const unitName=u=>CARDS[u?.id]?.name||'Unité';
 const crown=side=>side==='p'?'Votre couronne':'Couronne adverse';
 const at=(frame,lane,col)=>frame.board[lane]?.[col];
@@ -36,6 +37,8 @@ function describe(e,before,after,changes) {
  const source=unitName(at(before,e.fromLane??e.lane,e.from)),target=at(before,e.lane,e.to??e.col);
  const targetName=target?unitName(target):(e.to===0?crown('p'):crown('e'));
  const line=Number.isInteger(e.lane)?` · ligne ${e.lane+1}`:'';
+ const omen=e.stillOmen?'Étoile immobile':e.retaliatoryOmen?retaliatoryOmenName(at(after,e.lane,e.col)?.retaliatoryOmen):null;
+ if(e.type==='state'&&omen)return `${omen} sur ${targetName}${line}`;
  const titles={spawn:`${e.side==='e'?'L’IA invoque':'Vous invoquez'} ${unitName(at(after,e.lane,e.col))}`,
   move:e.knockback?`Recul de ${source} vers la case ${e.to}`:`${source} avance de ${e.from} à ${e.to}`,attack:`${e.riposte?'Riposte':e.charged?'Charge':e.magic?'Attaque magique':e.ranged?'Tir à distance':'Attaque'} : ${source} → ${targetName}`,
   spell:`${e.side==='e'?'Sort adverse':'Votre sort'}${e.name?' : '+e.name:''}`,power:'Pouvoir du souverain',

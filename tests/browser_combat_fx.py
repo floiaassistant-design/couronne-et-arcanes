@@ -52,6 +52,12 @@ SHOT_SCENARIO=r'''({id,enemy=false})=>{
  battle.board[0][5]=null;battle.board[0][6]=right;
  persistBattle();render();
 }'''
+OMEN_SCENARIO=r'''({id,rank,enemy=false,cooldown=false})=>{
+ const shooter=battle.board[0][enemy?6:4];
+ if(rank)shooter.rarity=rank;
+ if(cooldown)shooter[id==='seer'?'stillOmenReadyRound':'retaliatoryOmenReadyRound']=4;
+ persistBattle();render();
+}'''
 async def idle(page):await page.wait_for_function("!document.querySelector('.combat-playing')")
 async def skip_if_playing(page):
  # La lecture peut finir entre deux appels Playwright ; cliquer le contrôle
@@ -415,6 +421,56 @@ async def check_physical_projectiles(browser):
  await ctx.close()
  print('Tirs physiques : plume et boulet, trajectoires des deux camps, poudre au départ et impact commun PASS')
 
+async def check_star_omens(browser):
+ ctx=await browser.new_context(viewport={'width':1366,'height':900},offline=True)
+ page=await ctx.new_page();errors=[]
+ page.on('pageerror',lambda e:errors.append(str(e)))
+ await page.goto((ROOT/'tests/JOUER.test.html').as_uri())
+ await page.locator('[data-action="welcome-start"]').click()
+ for id,rank,key,label in [
+  ('mystic','divine','retaliatoryOmen','Présage rétributif'),
+  ('seer','légendaire','stillOmen','Étoile immobile')
+ ]:
+  for mode in ('base','active','cooldown'):
+   active=mode=='active'
+   enemy=id=='seer' and active
+   await page.evaluate(SETUP)
+   await page.evaluate(SHOT_SCENARIO,dict(id=id,enemy=enemy))
+   await page.evaluate(OMEN_SCENARIO,dict(id=id,rank=None if mode=='base' else rank,enemy=enemy,cooldown=mode=='cooldown'))
+   await page.evaluate("""()=>{
+    window.omenObserver?.disconnect();
+    window.omenCount=0;
+    window.omenObserver=new MutationObserver(records=>{
+     for(const record of records)for(const n of record.addedNodes)
+      if(n instanceof HTMLElement&&n.matches('.combat-card-attack-omen'))window.omenCount++;
+    });
+    window.omenObserver.observe(document.body,{subtree:true,childList:true});
+   }""")
+   await page.locator('[data-action="end-turn"]').click()
+   await page.locator('.combat-card-attack-starshot').wait_for(state='attached')
+   await assert_painted_attack(page,'starshot')
+   assert await page.locator('.combat-card-attack-omen').count()==0
+   if active:
+    mark=page.locator('.combat-card-attack-omen')
+    await mark.wait_for(state='attached')
+    assert (await page.locator('.combat-action').inner_text()).startswith(label)
+    assert await mark.evaluate("""(node,uid)=>{
+     const target=document.querySelector('[data-unit-id="'+uid+'"]');
+     const box=target.getBoundingClientRect();
+     return Math.abs(parseFloat(node.style.left)-box.x-box.width/2)<1
+      && Math.abs(parseFloat(node.style.top)-box.y-box.height/2)<1
+      && getComputedStyle(target).outlineStyle==='none';
+    }""",'900' if enemy else '901')
+    assert await mark.evaluate("(node)=>getComputedStyle(node).backgroundImage.startsWith('url(\"data:image/webp;base64,')")
+    await skip_if_playing(page)
+   await page.wait_for_function('battle.round===2');await idle(page)
+   assert await page.evaluate('window.omenCount')==int(active),(id,mode)
+   assert await page.evaluate('([col,key])=>!!battle.board[0][col][key]',[4 if enemy else 6,key])==active
+   assert await page.locator('.combat-card-attack-omen').count()==0
+ assert not errors,errors
+ await ctx.close()
+ print('Tirs étoilés et présages : déclenchements réels, deux camps, rang natif et recharge PASS')
+
 async def check_guardian_gestures(browser):
  ctx=await browser.new_context(viewport={'width':1366,'height':900},offline=True)
  page=await ctx.new_page();errors=[]
@@ -516,6 +572,7 @@ async def main():
   await check_first_lot(b)
   await check_shared_sword(b)
   await check_physical_projectiles(b)
+  await check_star_omens(b)
   await check_guardian_gestures(b)
   await check_thrusts(b)
   await check_firebolt_pilot(b)

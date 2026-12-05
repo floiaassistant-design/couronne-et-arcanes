@@ -1,0 +1,46 @@
+{
+  "effectId": "star-omens",
+  "version": "v01",
+  "status": "review",
+  "approval": {
+    "date": "2026-12-05",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "Suite du chantier des animations à présenter pour validation visuelle. Tir étoilé partagé et marque de présage pour l’Oracle et la Voyante, prévus dans Notion."
+  },
+  "provenance": "Deux PNG transparents originaux générés séparément pour Couronnes & Arcanes.",
+  "rights": "Créations destinées à Couronnes & Arcanes. Aucun actif tiers ajouté.",
+  "export": "Redimensionnement proportionnel et marges transparentes, WebP qualité 91, alpha 100.",
+  "assets": {
+    "starshot": {
+      "target": "assets/combat-effects/star-omens-v01/starshot.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 12842,
+      "sha256": "0ebe41598fa19e19187f96d730a0acf944ecdae27be2d53a444d4b53dfbfa838",
+      "source": {
+        "name": "exec-796fde84-03c8-4433-9360-c10fa42bfd61.png",
+        "width": 1881,
+        "height": 836,
+        "bytes": 565965,
+        "sha256": "6e561bcdcce5c224d89077ceb67ab58dec6258358cca0eabfd1bbf4beb652fe0"
+      },
+      "prompt": "Use case: stylized-concept. A single isolated original 2D VFX sprite for Couronnes & Arcanes, a richly hand-painted medieval fantasy tactical card game. Transparent canvas with actual clean alpha in all outside areas. Compact centered square composition with clear alpha margins. Readable at small game board sizes; refined sharp edges with subtle controlled outer glow. No background, frame, text, logo, checkerboard, card, character, weapon, floor or sprite sheet. ONE small magical blue-white star comet shot. The compact bright four-point star with icy blue core and fine pale gold edge leads at the RIGHT. A short airy midnight-blue and cyan curved stardust wake extends to the LEFT with three tiny cold-blue sparks close to the wake. The visible painted shape occupies 76% width and 34% height of canvas. A nimble magical bolt, not an explosion, no beam stretching across the canvas, no planet, no straight ray. Strong distinct star silhouette and carefully controlled soft glow, made to pair with blue and gold seer cards."
+    },
+    "omen": {
+      "target": "assets/combat-effects/star-omens-v01/omen.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 44572,
+      "sha256": "ca3392583281e06cfe0254471a24fca2cac50c2f4d423b6c390a3b17847da827",
+      "source": {
+        "name": "exec-514ccde6-dd13-42ce-aa35-1b3a269b3f9b.png",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1276261,
+        "sha256": "a89d5c2a17b68ef3bdd56d478a85d1051c8dc7f5fc7e25d9a1629802adb84b96"
+      },
+      "prompt": "Use case: stylized-concept. A single isolated original 2D VFX sprite for Couronnes & Arcanes, a richly hand-painted medieval fantasy tactical card game. Transparent canvas with actual clean alpha in all outside areas. Compact centered square composition with clear alpha margins. Readable at small game board sizes; refined sharp edges with subtle controlled outer glow. No background, frame, text, logo, checkerboard, card, character, weapon, floor or sprite sheet. ONE compact readable celestial sigil that marks a fantasy card when a prophecy actually lands. A sharp four-point cold-blue-white star at the center, inside an incomplete delicately broken circular line of pale gold starlight with exactly three small blue constellation points joined by tiny gold filaments. Sparse thin details, blue-white star is the dominant shape, airy alpha gaps within emblem; shape occupies about 64% of canvas width. An ephemeral stamp of light rather than a solid badge or bright explosion. No letters, no zodiac text, no heraldic shield."
+    }
+  }
+}

@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Tirs étoilés et présages — 5 décembre 2026
+
+- Projectile étoilé partagé par l’Oracle des Astres et la Voyante des Étoiles. Une marque apparaît sur la cible lorsqu’un présage est appliqué.
+
 ## Tirs du Hibou et du Canon — 5 décembre 2026
 
 - Plume du Hibou du Crépuscule, boulet du Canon des Terres Rouges et poudre au départ du Canon. Les deux tirs partagent l’éclat de contact des tirs physiques.

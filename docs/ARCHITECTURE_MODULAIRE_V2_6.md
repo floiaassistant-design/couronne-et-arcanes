@@ -44,6 +44,9 @@ teinte et le lecteur accentue l’élan sur l’indicateur de Charge du moteur.
 Le [tir physique](ATTAQUES_DES_CARTES.md#tirs-du-hibou-et-du-canon) conserve
 la trajectoire et l’impact communs. Le lecteur choisit le calque de projectile
 par carte et place la poudre du Canon sur la source visible.
+Le [tir étoilé](ATTAQUES_DES_CARTES.md#tir-étoilé-et-présages) reprend la
+trajectoire du projectile magique. La marque s’affiche à l’étape `state`
+émise par le moteur avec `stillOmen` ou `retaliatoryOmen`.
 
 ## Pilote de campagne Difficile
 
