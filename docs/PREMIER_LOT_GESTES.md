@@ -32,4 +32,4 @@ empreintes et embarque les mêmes octets. Le lecteur existant fournit ×2, Passe
 la reprise sans relecture et le résultat immédiat en mouvement réduit.
 
 Le [pilotage des attaques peintes](ATTAQUES_DES_CARTES.md) fournit la base du
-premier lot intégré. L’entaille partagée est proposée à la revue visuelle.
+premier lot et de l’entaille partagée intégrés sur GitHub.

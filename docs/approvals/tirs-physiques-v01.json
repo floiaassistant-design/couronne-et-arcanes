@@ -1,0 +1,46 @@
+{
+  "effectId": "physical-shots",
+  "version": "v01",
+  "status": "review",
+  "approval": {
+    "date": "2026-12-05",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "Suite du chantier des animations à présenter pour validation visuelle. Variantes des tirs du Hibou et du Canon prévues dans Notion."
+  },
+  "provenance": "Deux PNG transparents originaux générés séparément pour Couronnes & Arcanes.",
+  "rights": "Créations destinées à Couronnes & Arcanes. Aucun actif tiers ajouté.",
+  "export": "Redimensionnement proportionnel et marges transparentes, WebP qualité 91, alpha 100.",
+  "assets": {
+    "feather": {
+      "target": "assets/combat-effects/physical-shots-v01/feather.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 20274,
+      "sha256": "054ae87a459230d458488bb0ba871653752f2fed923f4fe9c6673bf223a1c0cf",
+      "source": {
+        "name": "exec-e2c16f52-afd9-4be0-bfb5-d1f69b1d37ce.png",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 658280,
+        "sha256": "89d36d75206bb3c5ba6bf2151149f20394dbcc852c899f9f7a1c2878f33723d6"
+      },
+      "prompt": "Use case: stylized-concept. A single isolated original attack sprite layer for Couronnes & Arcanes, a richly painted medieval fantasy tactical card game. Transparent canvas with real clean alpha. An art asset that remains crisp and readable on the game board at small size. Show an object moving in a horizontal plane from left to right with the leading tip/body on the right and its wake at the left. Keep this one compact finished isolated sprite surrounded by generous clear alpha margins. No card, frame, text, logo, background, checkerboard, character, weapon apparatus, target, impact or sprite sheet. One large swept barred owl flight feather. Deep charcoal blue and soft slate-purple at its edges, a few subtly illuminated pale lilac highlights, clearly recognizable paired feather barbs and a bright delicate quill on the LEFT. The dominant slender feather tip points to the RIGHT, shaped like a fantasy feather dart but clearly an organic feather and no metal spearhead. Its narrow semi-transparent lavender wake hugs the last third of its quill, no extra objects. Visually readable as a feather, intricate and coherent rather than a glowing beam. Prefer a centered square composition."
+    },
+    "cannonball": {
+      "target": "assets/combat-effects/physical-shots-v01/cannonball.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 39454,
+      "sha256": "13e3e25b70843ba9aa82c9299052ea94a85545c3d763acb9377e9574d44f98a9",
+      "source": {
+        "name": "exec-2a92df08-c352-4990-a1a4-f91f87360a39.png",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1094213,
+        "sha256": "d605b5a57f5ce4d5bd532a780e3cc7c0d7fd70057a704c6564bd34c63a95122c"
+      },
+      "prompt": "Use case: stylized-concept. A single isolated original attack sprite layer for Couronnes & Arcanes, a richly painted medieval fantasy tactical card game. Transparent canvas with real clean alpha. An art asset that remains crisp and readable on the game board at small size. Show an object moving in a horizontal plane from left to right with the leading tip/body on the right and its wake at the left. Keep this one compact finished isolated sprite surrounded by generous clear alpha margins. No card, frame, text, logo, background, checkerboard, character, weapon apparatus, target, impact or sprite sheet. One chunky, dark blue-gray cast iron fantasy cannonball, painted dimensional rough surface, sharp warm copper rim light, broad graphite charcoal silhouette clearly readable against a busy illustrated background. Perfectly spherical, not a meteor, with a compact tapering trail of soft copper soot and warm bistre-gray smoke on its LEFT, 3 very small embers hugging the smoke. The ball occupies one third to half of overall sprite width, the trail covers the balance. No explosive detonation, weapons or guns, no radial flash. The shape has a short wide classic fantasy artillery projectile profile. Prefer a centered square composition."
+    }
+  }
+}
