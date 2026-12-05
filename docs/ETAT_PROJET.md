@@ -29,15 +29,18 @@ L’[entaille partagée](PREMIER_LOT_GESTES.md#entaille-partagée) est intégré
 GitHub pour le Capitaine de l’Aube, le Paladin solaire et la Lame nocturne.
 
 Le [lot des tirs physiques](ATTAQUES_DES_CARTES.md#tirs-du-hibou-et-du-canon)
-propose les variantes du Hibou du Crépuscule et du Canon des Terres Rouges.
+est intégré sur GitHub pour le Hibou du Crépuscule et le Canon des Terres Rouges.
 
-Le [tir étoilé](ATTAQUES_DES_CARTES.md#tir-étoilé-et-présages) propose une
+Le [tir étoilé](ATTAQUES_DES_CARTES.md#tir-étoilé-et-présages) est intégré sur GitHub avec une
 attaque partagée pour l’Oracle et la Voyante, avec une marque quand le présage
 se déclenche.
 
 Le [tir spectral de la Banshee](ATTAQUES_DES_CARTES.md#tir-spectral-de-la-banshee)
-propose un projectile de brume et un accent sur les unités affectées par le
-Cri d’effroi ou le Hurlement.
+est intégré sur GitHub avec un projectile de brume et un accent sur les unités
+affectées par le Cri d’effroi ou le Hurlement.
+
+Les [protections peintes](ATTAQUES_DES_CARTES.md#protections-peintes) proposent
+un effet commun pour Sanctuaire, le Mur des Serments et la Bénédiction du refuge.
 
 ## Interface d’Astravelle
 

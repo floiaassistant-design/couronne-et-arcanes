@@ -1,0 +1,31 @@
+{
+  "effectId": "spell-protection",
+  "version": "v01",
+  "status": "review",
+  "approval": {
+    "date": "2026-12-05",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "Suite du chantier des animations à présenter pour validation visuelle. Coque commune de Sanctuaire, du Mur des Serments et de la Bénédiction du refuge définie dans le tableau Notion."
+  },
+  "provenance": "PNG transparent original généré pour Couronnes & Arcanes.",
+  "rights": "Création destinée à Couronnes & Arcanes. Aucun actif tiers ajouté.",
+  "export": "Redimensionnement proportionnel à 418 px avec marge transparente jusqu’à 448 px, WebP qualité 91, alpha 100.",
+  "assets": {
+    "shell": {
+      "target": "assets/combat-effects/protection-v01/shell.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 33500,
+      "sha256": "aa3bb15ad2013d05e49d1f8c44ac0d163e4e21508f60d5830cf2337849ed1ca5",
+      "source": {
+        "name": "exec-92e8d78c-99c1-4586-8d3f-87ee7165304c.png",
+        "width": 1086,
+        "height": 1448,
+        "bytes": 945608,
+        "sha256": "70661c70c40d497f368594fdefdbdb884267a63883f0ab0f421779c6b9079545"
+      },
+      "prompt": "A single isolated painted 2D game VFX sprite for an original medieval fantasy tactical card game. An upright translucent protective shell, a very slight rounded arch at top and swept edges curling inward at the bottom, leaning toward the silhouette of a slim standing playing card. Front view, symmetrical silhouette, luminous champagne-gold edges with a hint of pearl-white light and sparse tiny gold particles only at the rim. Nearly completely transparent in the middle so the underlying card remains fully readable. Refined hand-painted edge texture, strong readable silhouette at 70 to 130 pixels, airy edges, no thick hard line. Canvas centered with generous true alpha margins. No literal metal shield, no character, no card, no scenery, no text, no full canvas bloom, no ground or solid backdrop. Transparent background, one original sprite."
+    }
+  }
+}

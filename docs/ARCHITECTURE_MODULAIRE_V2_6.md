@@ -53,6 +53,12 @@ trajectoire du tir à distance. Pour les malus d’attaque périodiques,
 l’application a réussi. Le lecteur y place la brume sans consulter les rangs,
 les délais ou les paramètres du pouvoir.
 
+Les [protections peintes](ATTAQUES_DES_CARTES.md#protections-peintes) sont
+sélectionnées par l’identifiant du sort et un gain positif dans `step.changes`.
+Le lecteur cible la carte ou le souverain concerné. Le calque commun et le
+chiffre partagent le délai d’impact. Le moteur, les plafonds et le ciblage
+des sorts suivent leurs contrats existants.
+
 ## Pilote de campagne Difficile
 
 `campaign-difficulty.js` dérive les deux variantes depuis le catalogue. `engine/unit-rules.js` partage l’autorisation du rang adverse entre classement des actions et invocation. Le moteur conserve le choix dans le combat et `ui/storage.js` le valide à la reprise. Les vues consomment le même contrat. [Pilote](CAMPAGNE_DIFFICILE_PILOTE.md).

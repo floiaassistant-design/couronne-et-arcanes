@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Protections peintes — 5 décembre 2026
+
+- Coque de lumière partagée par Sanctuaire, le Mur des Serments et la Bénédiction du refuge. Elle suit les gains de bouclier ou de barrière calculés en jeu.
+
 ## Tir spectral de la Banshee — 5 décembre 2026
 
 - Projectile spectral de la Banshee des Voiles et éclat de contact à l’arrivée.
