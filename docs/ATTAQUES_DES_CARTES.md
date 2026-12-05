@@ -18,9 +18,18 @@ et les interceptions en diagonale. Le défilement, les nombres, le journal
 et les effets de bouclier restent disponibles. ×2, Passer et mouvement réduit
 réutilisent les commandes du lecteur.
 
+## Tirs du Hibou et du Canon
+
+Le Hibou du Crépuscule projette une plume. Le Canon des Terres Rouges tire un
+boulet et une bouffée de poudre apparaît près de sa carte. Les deux
+projectiles réutilisent la trajectoire du tir physique et son éclat de contact.
+Ils arrivent à 420 ms sur la cible calculée pour chacun des deux camps.
+Le [reçu v01](approvals/tirs-physiques-v01.json) identifie les deux nouveaux
+calques WebP utilisés sur le web et embarqués dans le jeu hors ligne.
+
 ## Sources et distributions
 
-Le [reçu v01](approvals/attaques-des-cartes-v01.json) identifie les quatre
+Le [reçu des attaques de base](approvals/attaques-des-cartes-v01.json) identifie les quatre
 origines, leurs prompts et leurs empreintes. Les WebP transparents sont
 enregistrés dans `assets/combat-effects/unit-attacks-v01/` et référencés dans
 `styles/battle/card-attacks.css`. Le builder vérifie ces quatre exports

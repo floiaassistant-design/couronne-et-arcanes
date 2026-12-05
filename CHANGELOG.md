@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Tirs du Hibou et du Canon — 5 décembre 2026
+
+- Plume du Hibou du Crépuscule, boulet du Canon des Terres Rouges et poudre au départ du Canon. Les deux tirs partagent l’éclat de contact des tirs physiques.
+
 ## Entaille partagée — 5 décembre 2026
 
 - Le Capitaine de l’Aube, le Paladin solaire et la Lame nocturne reprennent l’entaille courte du Milicien et son éclat de contact. La Riposte du Paladin reprend aussi cette entaille.

@@ -41,6 +41,9 @@ du geste, l’impact reçu et le nombre de dégâts.
 Le [lot d’estoc](GESTES_ESTOC.md) réutilise ce trajet depuis la carte source et
 l’impact peint commun. Le calque est partagé. La feuille de style adapte sa
 teinte et le lecteur accentue l’élan sur l’indicateur de Charge du moteur.
+Le [tir physique](ATTAQUES_DES_CARTES.md#tirs-du-hibou-et-du-canon) conserve
+la trajectoire et l’impact communs. Le lecteur choisit le calque de projectile
+par carte et place la poudre du Canon sur la source visible.
 
 ## Pilote de campagne Difficile
 

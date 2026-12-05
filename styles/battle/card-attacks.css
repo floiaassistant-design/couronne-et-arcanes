@@ -18,6 +18,15 @@
   aspect-ratio: 2;
   background-image: url("../../assets/combat-effects/unit-attacks-v01/magic.webp");
 }
+.combat-card-attack-feather {
+  background-image: url("../../assets/combat-effects/physical-shots-v01/feather.webp");
+}
+.combat-card-attack-cannonball {
+  background-image: url("../../assets/combat-effects/physical-shots-v01/cannonball.webp");
+}
+.combat-card-attack-dust.is-shot-smoke {
+  filter: saturate(.58);
+}
 .combat-card-attack-impact {
   background-image: url("../../assets/combat-effects/unit-attacks-v01/impact.webp");
 }
