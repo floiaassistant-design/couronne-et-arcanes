@@ -15,16 +15,20 @@ pour afficher l’écu au bon endroit, y compris entre deux lignes.
 Chaque geste s’oriente de la carte attaquante vers sa cible. Il atteint son
 point de contact à 420 ms, en même temps que l’impact et le nombre de dégâts.
 Pendant une interception, l’écu s’ouvre sur le gardien avant le coup. Le
-mouvement réduit et la lecture accélérée suivent le lecteur commun.
+gardien reçoit l’impact du geste qui le touche. Ainsi, un Porte-égide qui
+intercepte le poing du Golem reçoit des éclats de roche. Une flèche interceptée
+conserve son impact habituel. Le mouvement réduit et la lecture accélérée
+suivent le lecteur commun.
 
 ## Ressources et vérification
 
-Les [gestes offensifs](approvals/frappes-des-gardiens-v01.json) et [l’écu et ses
-impacts](approvals/gestes-de-garde-v01.json) ont leurs propres reçus. La feuille
+Les [gestes offensifs](approvals/frappes-des-gardiens-v01.json) ainsi que
+[l’écu et les trois matières](approvals/gestes-de-garde-v01.json) ont leurs
+propres reçus. La feuille
 `styles/battle/guardian-gestures.css` utilise ces sept calques sur le web et le
 constructeur embarque les mêmes WebP, vérifiés par empreinte, dans `JOUER.html`.
 
 Le test navigateur vérifie les départs et les contacts pour les deux camps,
-la Garde interligne du Porte-égide, les interceptions du Golem et de la
-Sentinelle et les coups reçus sans interception. Ce lot est proposé à la
+la Garde interligne du Porte-égide contre deux attaques différentes et les
+tirs reçus par le Golem et la Sentinelle. Ce lot est proposé à la
 revue visuelle. [Tableau d’animations](https://app.notion.com/p/42c6633072a8814fbe1bedd2f2fb949d)
