@@ -23,6 +23,9 @@ Le [lot des gardiens](GESTES_DE_GARDE.md) propose trois gestes offensifs et
 un écu de Garde commun. Les gestes ont été validés visuellement et la revue
 vérifie l’association des impacts aux attaques pendant une interception.
 
+Le [lot d’estoc](GESTES_ESTOC.md) réutilise un mouvement droit et le même éclat
+de contact pour trois cartes. Il est proposé à la revue visuelle.
+
 ## Interface d’Astravelle
 
 La V4 avec les décors dédiés est intégrée et publiée. Le bilan de la [PR 112](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/112)

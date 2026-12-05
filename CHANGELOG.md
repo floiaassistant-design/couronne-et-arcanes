@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Estocs — 4 décembre 2026
+
+- Le Lancier des Remparts, le Chevalier du Zénith et le Foreur de fer partagent un estoc droit et un impact au contact. La Charge du Lancier donne un élan plus marqué.
+
 ## Lot de Garde — 4 décembre 2026
 
 - Écu lumineux lors des interceptions du Golem runique, de la Sentinelle prismatique et du Porte-égide.

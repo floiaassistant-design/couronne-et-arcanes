@@ -7,10 +7,12 @@ const SPELL_THEMES=Object.freeze({
  skill_cleric_light:'aube',skill_cleric_bless:'aube',seal_silence:'ombre',rune_trap:'forge'
 });
 const ANIMATED_GUARDS=new Set(['golem','sentinel','shield']);
+const THRUST_COLORS=Object.freeze({lancer:'aube',aetherknight:'ether',drill:'forge'});
 const CONTACT_STRIKES=Object.freeze({
  fist:{impact:'stone',lead:168,reach:26,lift:-10,arc:-.21,size:1.32},
  edge:{impact:'crystal',lead:212,reach:22,lift:14,arc:.57,size:1.41},
- bash:{impact:'steel',lead:118,reach:29,lift:0,arc:-.12,size:1.06}
+ bash:{impact:'steel',lead:118,reach:29,lift:0,arc:-.12,size:1.06},
+ thrust:{lead:144,reach:26,lift:0,arc:0,size:1.34}
 });
 const MELEE_GESTURES=Object.freeze({
  militia:'sword',wolf:'claw',smith:'dust',golem:'fist',sentinel:'edge',shield:'bash'
@@ -81,7 +83,7 @@ export function createCombatEffects(layer,speed,animations){
    {scale:1,opacity:.8,offset:.66},{scale:1.08,opacity:0}
   ],{delay:COMBAT_IMPACT_MS-160,duration:280,fill:'both',easing:'ease-out'});
  }
- function contactStrike(source,target,gesture,{dx,dy,distance}){
+ function contactStrike(source,target,gesture,{dx,dy,distance,charged,thrustColor}){
   const {impact,lead,reach,lift,arc,size}=CONTACT_STRIKES[gesture];
   const origin=center(source),ux=dx/distance,uy=dy/distance;
   const start=source.getBoundingClientRect().width*.23;
@@ -90,12 +92,15 @@ export function createCombatEffects(layer,speed,animations){
   const direction=dx<0?-1:1,axis=Math.atan2(uy*direction,ux*direction);
   const pose=turn=>`translate(-50%, -50%) rotate(${axis+turn*direction}rad) scaleX(${direction})`;
   const onset=COMBAT_IMPACT_MS-lead,duration=660;
-  const step=Math.min(reach,distance*.36);
+  const chargedThrust=gesture==='thrust'&&charged;
+  const step=chargedThrust?Math.min(reach+10,distance*.46):Math.min(reach,distance*.36);
   animate(source,[
    {translate:'0 0'},{translate:shift(-step*.38,lift*.35),offset:onset/duration},
    {translate:shift(step),offset:COMBAT_IMPACT_MS/duration},{translate:'0 0'}
   ],{duration,easing:'ease-in-out'});
   const strike=attackSprite(gesture,source,origin.x+ux*start,origin.y+uy*start,size);
+  if(thrustColor)strike.classList.add('thrust-'+thrustColor);
+  if(chargedThrust)strike.classList.add('is-charge');
   const sweep=lead+96;
   animate(strike,[
    {translate:shift(-10,lift),transform:pose(arc),scale:.7,opacity:0},
@@ -105,9 +110,9 @@ export function createCombatEffects(layer,speed,animations){
   ],{delay:onset,duration:sweep,fill:'both',easing:'linear'});
   if(impact)materialImpact(target,impact);
  }
- function meleeGesture(source,target,gesture,{dx,dy,distance,charged}){
+ function meleeGesture(source,target,gesture,{dx,dy,distance,charged,thrustColor}){
   if(CONTACT_STRIKES[gesture]){
-   contactStrike(source,target,gesture,{dx,dy,distance});
+   contactStrike(source,target,gesture,{dx,dy,distance,charged,thrustColor});
    return;
   }
   const leap=gesture==='claw'&&charged;
@@ -141,14 +146,15 @@ export function createCombatEffects(layer,speed,animations){
  function cardAttack(source,target,kind,{sourceId,charged,guardedBy,ranged,magic}){
   const a=center(source),b=center(target);
   if(!b)return;
-  const gesture=!ranged&&!magic?MELEE_GESTURES[sourceId]:null;
+  const thrustColor=THRUST_COLORS[sourceId];
+  const gesture=!ranged&&!magic?(thrustColor?'thrust':MELEE_GESTURES[sourceId]):null;
   attackImpact(target,gesture?1.02:1.55);
   if(ANIMATED_GUARDS.has(guardedBy))guardInterception(source,target);
   if(!a)return;
   const dx=b.x-a.x,dy=b.y-a.y,distance=Math.hypot(dx,dy);
   if(distance<2)return;
   if(gesture){
-   meleeGesture(source,target,gesture,{dx,dy,distance,charged});
+   meleeGesture(source,target,gesture,{dx,dy,distance,charged,thrustColor});
    return;
   }
   const direction=Math.atan2(dy,dx);

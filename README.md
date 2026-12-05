@@ -78,6 +78,9 @@ et désactivation des animations restent disponibles. Le résultat réel est
 sauvegardé avant les effets ; une interruption ne rejoue aucune attaque.
 [Contrat et vérifications](docs/CIBLAGE_EFFETS_COMBAT_2026_10_23.md).
 
+L’[estoc partagé](docs/GESTES_ESTOC.md) équipe le Lancier des Remparts, le
+Chevalier du Zénith et le Foreur de fer.
+
 La **Lame de feu** sert de pilote pour les effets peints. Le croissant, sa
 traînée, l’impact et les braises se succèdent dans les deux camps. Le
 [parcours du laboratoire](docs/LAME_DE_FEU_PILOTE.md) permet de l’essayer.

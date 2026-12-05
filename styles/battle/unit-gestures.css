@@ -8,3 +8,19 @@
 .combat-card-attack-dust {
   background-image: url("../../assets/combat-effects/unit-gestures-v01/dust.webp");
 }
+.combat-card-attack-thrust {
+  background-image: url("../../assets/combat-effects/estoc-v01/thrust.webp");
+  filter: var(--thrust-tint) brightness(var(--thrust-brightness, 1));
+}
+.thrust-aube {
+  --thrust-tint: sepia(0.65) saturate(2) drop-shadow(0 0 2px #e5be6b);
+}
+.thrust-ether {
+  --thrust-tint: sepia(0.8) saturate(2.6) hue-rotate(163deg) drop-shadow(0 0 2px #64bfff);
+}
+.thrust-forge {
+  --thrust-tint: sepia(0.78) saturate(2.4) hue-rotate(345deg) drop-shadow(0 0 2px #e8945c);
+}
+.combat-card-attack-thrust.is-charge {
+  --thrust-brightness: 1.24;
+}
