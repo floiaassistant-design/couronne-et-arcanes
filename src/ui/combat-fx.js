@@ -1,5 +1,10 @@
 import {COMBAT_IMPACT_MS,combatEffectProfile,createCombatEffects} from './combat-effects.js';
 const PAINTED_PROTECTION_SPELLS=new Set(['sanctuary','skill_guard_wall','skill_cleric_bless']);
+const PAINTED_HEALING_SPELLS=new Map([
+ ['healing','painted-heal'],
+ ['skill_cleric_light','painted-heal heal-concorde'],
+ ['bloodpact','painted-heal heal-pacte']
+]);
 
 // Lecteur DOM des événements publics. Le résultat est déjà calculé et sauvegardé.
 export function createCombatFx(getState){
@@ -39,7 +44,7 @@ export function createCombatFx(getState){
   return row?.querySelector('.lane-gate'+(col===0?':not(.enemy)':'.enemy'))
    ||document.querySelector('.fighter'+(side==='p'?':not(.enemy)':'.enemy'));
  }
- function crownProtectionAnchor(side){
+ function crownSupportAnchor(side){
   const actor=root()?.querySelector(`.arena-hero-slot[data-side="${side}"]`);
   const box=actor?.getBoundingClientRect();
   return box&&box.left>=0&&box.right<=layer.clientWidth?actor:anchor(null,null,side);
@@ -61,9 +66,11 @@ export function createCombatFx(getState){
   const attack=e.type==='attack',pushed=e.type==='move'&&e.knockback;
   const omen=e.type==='state'&&(e.stillOmen||e.retaliatoryOmen);
   const protection=e.type==='spell'&&PAINTED_PROTECTION_SPELLS.has(e.sourceId);
+  const healing=e.type==='spell'?PAINTED_HEALING_SPELLS.get(e.sourceId):undefined;
+  const paintedSupport=protection||!!healing;
   const illustrated=e.type==='spell'&&e.sourceId==='firebolt'&&firebolt(source,target);
   if(['attack','spell','power','move','teleport'].includes(e.type)){
-   if(!protection){source?.classList.add('fx-source');target?.classList.add('fx-target');}
+   if(!paintedSupport){source?.classList.add('fx-source');target?.classList.add('fx-target');}
    if(attack||pushed)root()?.classList.add('combat-unit-attack');
    if(attack)cardAttack(source,target,profile.kind,e);
    else if(pushed)materialImpact(source,'dust',true);
@@ -83,10 +90,11 @@ export function createCombatFx(getState){
     if(target)animate(target,[{opacity:1,filter:'grayscale(0)'},{opacity:0,filter:'grayscale(1)'}],{duration:420,fill:'forwards'});
    }else if(!step.changes.length)point('combat-fx-tag',target,({spawn:'DÉPLOIEMENT',silence:'SILENCE',poison:'POISON','trap-trigger':'PIÈGE','trap-place':'PIÈGE ARMÉ','trap-expire':'EXPIRÉ',damage:'ABSORBÉ','hero-damage':'ABSORBÉ'})[e.type]||'✦');
   }
-  if(e.type==='spell'&&!step.changes.length){if(!illustrated&&!protection)support(target,'status');point('combat-fx-tag',target,e.name);}
+  if(e.type==='spell'&&!step.changes.length){if(!illustrated&&!paintedSupport)support(target,'status');point('combat-fx-tag',target,e.name);}
   for(const c of step.changes){
    const n=c.hero?(illustrated?target:anchor(null,null,c.side)):anchor(c.lane,c.col,c.side);
-   if(!protection)n?.classList.add('fx-target');
+   const supportTarget=c.hero&&paintedSupport?crownSupportAnchor(c.side):n;
+   if(!paintedSupport)n?.classList.add('fx-target');
    if(c.hp<0){
     if(attack){
      if(n!==target&&(!c.hero||!target?.classList.contains('lane-gate')))attackImpact(n);
@@ -95,8 +103,8 @@ export function createCombatFx(getState){
      impact(n,c.shield<0?'shield':profile.kind,profile.glyph);
      if(e.type==='spell'||profile.kind==='magic')particles(n,profile);
     }
-   }else if(c.hp>0)support(n,'heal');
-   if(c.shield>0)support(protection&&c.hero?crownProtectionAnchor(c.side):n,'shield',protection);
+   }else if(c.hp>0)support(supportTarget,'heal',healing);
+   if(c.shield>0)support(supportTarget,'shield',protection?'painted-protection':undefined);
    if(c.shield<0&&(attack||c.hp>=0))impact(n,'shield','⬡');
    if(c.effects?.length){if(e.type==='spell')connect(source,n,'magic');support(n,e.variant==='spell_root'?'root':'status');point('combat-fx-tag',n,c.effects.join(' · '));}
    const value=[c.hp?(c.hp>0?'+':'−')+Math.abs(c.hp)+' PV':'',c.shield?(c.shield>0?'+':'−')+Math.abs(c.shield)+' ⬡':''].filter(Boolean).join(' · ');

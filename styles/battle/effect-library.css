@@ -12,12 +12,15 @@
 .combat-fx-aura {position:absolute;display:grid;place-items:center;width:90px;height:100px;border-radius:50%;transform:translate(-50%,-50%);font:38px system-ui;animation:combat-aura var(--number-duration) ease-out var(--impact-delay) both;box-shadow:inset 0 0 20px var(--fx-color),0 0 20px var(--fx-color);color:var(--fx-color)}
 .combat-fx-aura.heal {color:#9bf3bb;box-shadow:inset 0 0 20px #78e8ae}
 .combat-fx-aura.shield,.combat-fx-impact.shield {border:3px solid #a4ddff;border-radius:35% 35% 50% 50%;color:#c2edff}
-.combat-fx-aura.painted-protection {
+.combat-fx-aura:is(.painted-protection,.painted-heal) {
   height: auto;
   aspect-ratio: 1;
-  background: center / contain no-repeat url("../../assets/combat-effects/protection-v01/shell.webp");
+  background: center / contain no-repeat;
   border: 0;
   box-shadow: none;
+}
+.combat-fx-aura.painted-protection {
+  background-image: url("../../assets/combat-effects/protection-v01/shell.webp");
   transform-origin: 50% 70%;
   animation-name: combat-protection;
 }
@@ -27,6 +30,18 @@
   38% {opacity:1; scale:1; clip-path:inset(0)}
   68% {opacity:.83; clip-path:inset(0)}
   to {opacity:0; scale:1.13; clip-path:inset(0)}
+}
+.combat-fx-aura.painted-heal {
+  background-image: url("../../assets/combat-effects/healing-v01/halo.webp");
+  animation-name: combat-healing;
+}
+.combat-fx-aura.heal-concorde {filter:hue-rotate(-82deg) saturate(.92)}
+.combat-fx-aura.heal-pacte {filter:hue-rotate(-148deg) saturate(.75)}
+@keyframes combat-healing {
+  from {opacity:0; scale:.66; translate:0 12px}
+  24% {opacity:.94; scale:.94; translate:0 3px}
+  58% {opacity:.86; scale:1.04; translate:0 -4px}
+  to {opacity:0; scale:1.18; translate:0 -17px}
 }
 .combat-fx-aura.status {border:2px dashed var(--fx-color)}
 .combat-fx-particle,.combat-fx-mote {position:absolute;font-size:22px;color:var(--fx-color);text-shadow:0 0 7px currentColor;transform:translate(-50%,-50%)}

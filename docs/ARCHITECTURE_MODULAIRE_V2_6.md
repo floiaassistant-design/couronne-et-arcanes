@@ -59,6 +59,11 @@ Le lecteur cible la carte ou le souverain concerné. Le calque commun et le
 chiffre partagent le délai d’impact. Le moteur, les plafonds et le ciblage
 des sorts suivent leurs contrats existants.
 
+Les [soins peints](ATTAQUES_DES_CARTES.md#soins-peints) réutilisent l’ancrage
+des protections sur les unités et le souverain. Le lecteur sélectionne le
+halo par sort et l’applique sur les gains de PV publics. Les trois teintures
+utilisent le même WebP. Les soins issus des unités conservent leur rendu commun.
+
 ## Pilote de campagne Difficile
 
 `campaign-difficulty.js` dérive les deux variantes depuis le catalogue. `engine/unit-rules.js` partage l’autorisation du rang adverse entre classement des actions et invocation. Le moteur conserve le choix dans le combat et `ui/storage.js` le valide à la reprise. Les vues consomment le même contrat. [Pilote](CAMPAGNE_DIFFICILE_PILOTE.md).

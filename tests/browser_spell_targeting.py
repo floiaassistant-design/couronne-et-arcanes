@@ -4,6 +4,7 @@ from pathlib import Path
 from playwright.async_api import async_playwright
 ROOT=Path(__file__).resolve().parents[1]
 KEY='couronnes_arcanes_bataille_v1'
+PLAYER_CROWN='.arena-hero-slot[data-side="p"],.fighter:not(.enemy)'
 SETUP=r'''({id,legacy})=>{
  battle=createBattle(profile,{id:'01',name:'Ciblage direct',enemy:'Bastion',hp:100,difficulty:1,deck:[]},71,{turnFlow:'alternating'});
  if(legacy)battle.board=Array.from({length:3},()=>Array(7).fill(null));
@@ -16,8 +17,8 @@ SETUP=r'''({id,legacy})=>{
  selectedCard=-1;persistBattle();render();
 }'''
 async def idle(page):await page.wait_for_function("!document.querySelector('.combat-playing')")
-async def assert_protection(page,targets):
- marks=page.locator('.painted-protection')
+async def assert_painted_support(page,selector,targets):
+ marks=page.locator(selector)
  assert await marks.count()==len(targets)
  assert (await page.locator('.combat-fx-number.healing').count())==len(targets)
  assert await page.locator('.combat-fx-path,.combat-fx-projectile,.combat-fx-aura.status').count()==0
@@ -32,9 +33,9 @@ async def assert_protection(page,targets):
    const style=getComputedStyle(node).backgroundImage;
    if(!visible||!style.startsWith('url("data:image/webp;base64,'))return false;
    const picture=new Image();picture.src=style.slice(5,-2);await picture.decode();
-   const shell=node.getAnimations()[0].effect.getTiming();
+   const art=node.getAnimations()[0].effect.getTiming();
    const amount=document.querySelectorAll('.combat-fx-number.healing')[i].getAnimations()[0].effect.getTiming();
-   return picture.naturalWidth===448 && shell.delay===amount.delay && shell.delay===420;
+   return picture.naturalWidth===448 && art.delay===amount.delay && art.delay===420;
   }))).every(Boolean);
  }""",targets)
 async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
@@ -113,7 +114,8 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
   await click('[data-action="spell-confirm"]')
   if not reduced:
    await page.wait_for_selector('.combat-playing')
-   if id=='skill_cleric_bless':await assert_protection(page,['[data-unit-id="900"]'])
+   if id=='healing':await assert_painted_support(page,'.painted-heal',['[data-unit-id="900"]',PLAYER_CROWN])
+   elif id=='skill_cleric_bless':await assert_painted_support(page,'.painted-protection',['[data-unit-id="900"]'])
    else:assert await page.locator('.combat-fx-aura').count()>0
    await page.evaluate("document.querySelector('[data-action=\"fx-skip\"]:not([hidden])')?.click()")
   await idle(page)
@@ -121,6 +123,34 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
   elif id=='skill_cleric_bless':assert await page.evaluate('battle.board[0][2].barrier')==expected
   else:assert await page.evaluate('battle.board[0][3].stun')==expected
   if id!='healing':assert await page.locator('.combat-statuses').count()>0
+ for id,variant,hero_gain in [('skill_cleric_light','heal-concorde',0),('bloodpact','heal-pacte',5)]:
+  await page.evaluate(SETUP,{'id':id,'legacy':legacy})
+  await page.evaluate("""()=>{
+   const row=battle.board[0],ally=row[2];
+   ally.hp=11;row[1]={...ally,uid:906,hp:12};
+   persistBattle();render();
+  }""")
+  await select_hand();await click('[data-unit-id="900"]')
+  await click('[data-action="spell-confirm"]')
+  if not reduced:
+   targets=['[data-unit-id="900"]']+([PLAYER_CROWN] if hero_gain else [])
+   await assert_painted_support(page,f'.painted-heal.{variant}',targets)
+   amounts=await page.locator('.combat-fx-number.healing').all_text_contents()
+   assert amounts==['+1 PV']+(['+5 PV'] if hero_gain else [])
+  else:assert await page.locator('.painted-heal').count()==0
+  await idle(page)
+  assert await page.evaluate('[battle.board[0][1].hp,battle.board[0][2].hp,battle.heroes.p.hp]')==[12,12,10+hero_gain]
+ await page.evaluate(SETUP,{'id':'healing','legacy':legacy})
+ await page.evaluate("""()=>{
+  const hero=battle.heroes.p;hero.hp=hero.maxhp;
+  battle.board[0][2].healingPenalty={amount:2,expiresRound:3};
+  persistBattle();render();
+ }""")
+ await select_hand();await click('[data-unit-id="900"]')
+ await click('[data-action="spell-confirm"]')
+ assert await page.locator('.painted-heal,.combat-fx-aura.status,.combat-fx-number.healing').count()==0
+ await idle(page)
+ assert await page.evaluate('battle.board[0][2].hp===8&&!battle.board[0][2].healingPenalty')
  # Coup fatal : l’aperçu doit encore montrer les vrais dégâts après retrait de la cible.
  await setup('firebolt')
  await page.evaluate("()=>{battle.board[0][3].hp=1;persistBattle();render()}")
@@ -136,7 +166,7 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
  assert await page.locator('[data-action="spell-lane"]').count()==0
  assert await page.locator('[data-action="spell-confirm"]').count()==1
  await click('[data-action="spell-confirm"]')
- if not reduced:await assert_protection(page,['.arena-hero-slot[data-side="p"],.fighter:not(.enemy)'])
+ if not reduced:await assert_painted_support(page,'.painted-protection',[PLAYER_CROWN])
  else:assert await page.locator('.painted-protection').count()==0
  await idle(page)
  assert await page.evaluate('battle.heroes.p.shield')==5
@@ -149,7 +179,7 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
  }""")
  await select_hand();await click('[data-unit-id="900"]')
  await click('[data-action="spell-confirm"]')
- if not reduced:await assert_protection(page,['[data-unit-id="906"]','[data-unit-id="900"]'])
+ if not reduced:await assert_painted_support(page,'.painted-protection',['[data-unit-id="906"]','[data-unit-id="900"]'])
  await idle(page)
  assert await page.evaluate('[1,2,4].map(col=>battle.board[0][col].barrier)')==[4,3,4]
  await page.evaluate(SETUP,{'id':'sanctuary','legacy':legacy})

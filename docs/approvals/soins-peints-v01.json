@@ -1,0 +1,31 @@
+{
+  "effectId": "spell-healing",
+  "version": "v01",
+  "status": "review",
+  "approval": {
+    "date": "2026-12-05",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "Suite du chantier des animations à présenter pour validation visuelle. Les trois halos de soin sont définis dans le tableau Notion."
+  },
+  "provenance": "PNG transparent original généré pour Couronnes & Arcanes.",
+  "rights": "Création destinée à Couronnes & Arcanes. Aucun actif tiers ajouté.",
+  "export": "Redimensionnement proportionnel à 404 px avec marge transparente jusqu’à 448 px, WebP qualité 91, alpha 100. Deux variantes de teinte par CSS.",
+  "assets": {
+    "halo": {
+      "target": "assets/combat-effects/healing-v01/halo.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 47736,
+      "sha256": "4962977de63644fc4d06b451c9c17690592de6937a22cdb582dca9b754ac4b5e",
+      "source": {
+        "name": "exec-b6e835a8-ad6e-462e-8993-abead817a69b.png",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1060358,
+        "sha256": "f573ef5a44531d25f99526205b3daa9afb41848acebbf64ae5b2a8afa02ecc8f"
+      },
+      "prompt": "A single isolated 2D VFX sprite for an original hand-painted medieval fantasy tactical card game. Restorative magic: a broken upright oval of delicate emerald and mint light, with two readable sweeping arcs of pearly green-white light and sparse luminous motes suspended just above the upper ends. The shape should feel like a soft upward pulse of healing. Transparent airy center where an existing card image remains fully readable. Glowing painted brush edges, rich jade outer wisps and mint light along the arcs, subtle rather than a solid flat illustration. The two rising arc sweeps extend 80% of the square image width and height, with clean generous alpha padding. One layer, centered, genuinely transparent background. No text, no full canvas bloom, no plus sign, scenery, character, card, symbols with letters, frame or solid background."
+    }
+  }
+}
