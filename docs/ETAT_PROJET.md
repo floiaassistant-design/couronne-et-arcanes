@@ -10,7 +10,8 @@ preuves et les limites. Une CI ou une fusion ne prouve pas la publication.
 
 La Lame de feu est intégrée et publiée dans Sites. Le
 [bilan de la PR 114](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/114)
-et le [parcours du laboratoire](LAME_DE_FEU_PILOTE.md) donnent le détail. Le croissant en miroir est proposé à la revue.
+et le [parcours du laboratoire](LAME_DE_FEU_PILOTE.md) donnent le détail.
+Le croissant en miroir est intégré sur GitHub.
 
 Les attaques peintes des cartes sont intégrées avec trois visuels de frappe
 et un impact partagé. [Effets et tests](ATTAQUES_DES_CARTES.md).
@@ -19,7 +20,8 @@ Le [premier lot de gestes](PREMIER_LOT_GESTES.md) est intégré avec une entaill
 une griffure avec bond de Charge et une frappe lourde avec lecture du recul.
 
 Le [lot des gardiens](GESTES_DE_GARDE.md) propose trois gestes offensifs et
-un écu de Garde commun. Les trois attaques ont reçu la validation visuelle.
+un écu de Garde commun. Les gestes ont été validés visuellement et la revue
+vérifie l’association des impacts aux attaques pendant une interception.
 
 Le [lot d’estoc](GESTES_ESTOC.md) réutilise un mouvement droit et le même éclat
 de contact pour trois cartes. Il est proposé à la revue visuelle.

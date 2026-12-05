@@ -262,19 +262,19 @@ async def check_laboratory_integration(browser):
  assert await page.evaluate("[localStorage.getItem('couronnes_arcanes_v1'),localStorage.getItem('couronnes_arcanes_bataille_v1')]")==snapshot
  assert not errors,errors
  await ctx.close();print('Effets + laboratoire : Milicien Divin niveau 2, vitesse, passage, sortie pendant lecture et victoire sans sauvegarde PASS')
-async def check_cross_lane_guard(browser,label,viewport,reduced=False,off=False):
+async def check_cross_lane_guard(browser,label,viewport,reduced=False,off=False,attacker='bone'):
  ctx=await browser.new_context(viewport=viewport,offline=True,reduced_motion='reduce' if reduced else 'no-preference')
  page=await ctx.new_page();errors=[];network=[]
  page.on('pageerror',lambda e:errors.append(str(e)))
  page.on('request',lambda r:network.append(r.url) if r.url.startswith(('http:','https:')) else None)
  await page.goto((ROOT/'tests/JOUER.test.html').as_uri());await page.locator('[data-action="welcome-start"]').click()
  await page.evaluate(SETUP)
- await page.evaluate("""()=>{
+ await page.evaluate("""attacker=>{
   battle.board[0][4]=null;battle.board[0][5]=null;
-  battle.board[0][10]={uid:900,id:'bone',side:'p',atk:5,hp:20,maxhp:20,armor:0,ranged:false,ability:'none',stun:0,poison:0,poisonTurns:0};
+  battle.board[0][10]={uid:900,id:attacker,side:'p',atk:5,hp:20,maxhp:20,armor:0,ranged:false,ability:'none',stun:0,poison:0,poisonTurns:0};
   battle.board[1][9]={uid:901,id:'shield',rarity:'éveillée',side:'e',atk:2,hp:13,maxhp:13,armor:2,ranged:false,ability:'armor',stun:99,poison:0,poisonTurns:0};
   persistBattle();render();
- }""")
+ }""",attacker)
  if off:await page.locator('[data-action="toggle-animations"]').click()
  await page.locator('[data-action="end-turn"]').click()
  if not reduced and not off:
@@ -288,9 +288,14 @@ async def check_cross_lane_guard(browser,label,viewport,reduced=False,off=False)
   assert 'Porte-égide' in projection['label'],projection
   assert '−3 PV' in projection['label'],projection
   assert projection['paths']==0,projection
-  await assert_painted_attack(page,'melee')
+  await assert_painted_attack(page,'fist' if attacker=='golem' else 'melee')
   assert await page.locator('.combat-card-attack-ward').count()==1
-  await assert_painted_attack(page,'steel')
+  assert await page.locator('.combat-card-attack-steel,.combat-card-attack-crystal').count()==0
+  if attacker=='golem':
+   await assert_painted_attack(page,'stone')
+   assert await page.locator('.combat-card-attack-stone').count()==1
+  else:
+   assert await page.locator('.combat-card-attack-stone').count()==0
   saved=json.loads(await page.evaluate('(k)=>localStorage.getItem(k)',KEY))
   assert saved['board'][1][9]['hp']==10 and saved['heroes']['e']['hp']==100 and 'vfx' not in saved
   await page.screenshot(path=f'/tmp/ca-guard-{label}.png')
@@ -374,7 +379,7 @@ async def check_guardian_gestures(browser):
     assert outgoing==dict(mirrored=mode=='enemy',nearSource=True,contact=420,windsUp=True,advances=True),(guardian,mode,outgoing)
    else:
     assert await page.locator(f'.combat-card-attack-{strike}').count()==0
-   if mode=='ordinary':
+   if mode in ('ordinary','interposed'):
     await assert_painted_attack(page,'ranged')
     assert await page.locator(f'.combat-card-attack-{material}').count()==0
    else:
@@ -437,6 +442,7 @@ async def main():
   for label,vp,reduce,off in [('desktop',{'width':1366,'height':900},False,False),('portrait',{'width':390,'height':844},False,False),('landscape',{'width':844,'height':390},False,False),('reduced',{'width':390,'height':844},True,False),('off',{'width':1366,'height':900},False,True)]:
    await run(b,label,vp,reduce,off)
    await check_cross_lane_guard(b,label,vp,reduce,off)
+  await check_cross_lane_guard(b,'golem-intercepte',{'width':1366,'height':900},attacker='golem')
   await check_skip_while_active(b)
   await check_effect_types(b)
   await check_first_lot(b)

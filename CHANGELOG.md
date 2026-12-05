@@ -8,7 +8,7 @@
 
 - Écu lumineux lors des interceptions du Golem runique, de la Sentinelle prismatique et du Porte-égide.
 - Attaques propres aux trois unités avec un poing runique, un balayage de cristal et une frappe au bouclier.
-- Impacts de contact en pierre, en cristal et en acier.
+- Impacts de contact en pierre, en cristal et en acier associés aux gestes offensifs, y compris pendant une interception.
 
 ## Orientation de la Lame de feu — 4 décembre 2026
 

@@ -32,8 +32,9 @@ leurs gestes de contact dans le lecteur. Les accents suivent les indicateurs
 `charged` et `knockback` déjà émis. Le recul conserve la projection de la case
 d’origine vers la destination calculée.
 Le [lot de Garde](GESTES_DE_GARDE.md) utilise `guardedBy`, issu du même choix de
-Garde ou du même test d’interposition, pour placer l’écu et ses éclats sur le
-gardien effectivement ciblé.
+Garde ou du même test d’interposition, pour placer l’écu sur le gardien
+effectivement ciblé. Le geste offensif choisit le calque d’impact et le lecteur
+l’affiche sur la cible calculée, y compris si un gardien intercepte.
 Quand un de ces gardiens attaque au contact, le lecteur part de sa carte et
 anime son geste orienté vers la cible. Une seule échéance synchronise la fin
 du geste, l’impact reçu et le nombre de dégâts.
