@@ -18,6 +18,10 @@ const MELEE_GESTURES=Object.freeze({
  militia:'sword',scoutcaptain:'sword',paladin:'sword',nightblade:'sword',
  wolf:'claw',smith:'dust',golem:'fist',sentinel:'edge',shield:'bash'
 });
+const PHYSICAL_PROJECTILES=Object.freeze({
+ owl:{part:'feather',size:1.04},
+ cannon:{part:'cannonball',size:1.15}
+});
 const GLYPHS={aube:'✧',sylve:'❧',ombre:'◈',forge:'✦',ether:'ϟ'};
 export function combatEffectProfile(step){
  const faction=SPELL_THEMES[step.sourceId]||(['aube','sylve','ombre','forge','ether'].includes(step.faction)?step.faction:'ether');
@@ -181,8 +185,18 @@ export function createCombatEffects(layer,speed,animations){
   const left=Math.max(0,grid?.left??0),right=Math.min(layer.clientWidth,grid?.right??layer.clientWidth);
   const x=Math.max(left,Math.min(right,a.x));
   const y=a.y+(b.y-a.y)*(dx?(x-a.x)/dx:0);
-  const projectile=attackSprite(kind,target,x,y,kind==='magic'?1.68:1.3);
+  const variant=kind==='ranged'?PHYSICAL_PROJECTILES[sourceId]:null;
+  const projectile=attackSprite(variant?.part||kind,target,x,y,variant?.size??(kind==='magic'?1.68:1.3));
   projectile.style.transform=`rotate(${direction}rad) translate(-50%, -50%)`;
+  if(variant?.part==='cannonball'&&a.x>=left&&a.x<=right){
+   const offset=source.getBoundingClientRect().width*.23;
+   const smoke=attackSprite('dust',source,x+dx*offset/distance,y+dy*offset/distance,.98);
+   smoke.classList.add('is-shot-smoke');
+   animate(smoke,[
+    {scale:.42,opacity:0},{scale:.62,opacity:.76,offset:.21},
+    {scale:1.02,translate:'0px -9px',opacity:0}
+   ],{duration:270,fill:'both',easing:'ease-out'});
+  }
   animate(source,[{filter:'brightness(1)'},{filter:'brightness(1.5)'},{filter:'brightness(1)'}],{duration:225});
   animate(projectile,[
    {translate:'0 0',scale:.6,opacity:0},

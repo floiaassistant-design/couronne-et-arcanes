@@ -8,6 +8,8 @@ const EFFECTS=[
   receipt:'lame-de-feu-pilote-v01',parts:['slash','trail','impact','embers']},
  {id:'unit-attacks',idField:'effectId',folder:'unit-attacks-v01',sheet:'card-attacks',
   receipt:'attaques-des-cartes-v01',parts:['melee','ranged','magic','impact']},
+ {id:'physical-shots',idField:'effectId',folder:'physical-shots-v01',sheet:'card-attacks',
+  receipt:'tirs-physiques-v01',parts:['feather','cannonball']},
  {id:'unit-gestures',idField:'effectId',folder:'unit-gestures-v01',sheet:'unit-gestures',
   receipt:'gestes-premier-lot-v01',parts:['sword','claw','dust']},
  {id:'guardian-gestures',idField:'effectId',folder:'guardian-gestures-v01',sheet:'guardian-gestures',

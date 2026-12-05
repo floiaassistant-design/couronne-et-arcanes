@@ -19,15 +19,17 @@ et un impact partagé. [Effets et tests](ATTAQUES_DES_CARTES.md).
 Le [premier lot de gestes](PREMIER_LOT_GESTES.md) est intégré avec une entaille courte,
 une griffure avec bond de Charge et une frappe lourde avec lecture du recul.
 
-Le [lot des gardiens](GESTES_DE_GARDE.md) propose trois gestes offensifs et
-un écu de Garde commun. Les gestes ont été validés visuellement et la revue
-vérifie l’association des impacts aux attaques pendant une interception.
+Le [lot des gardiens](GESTES_DE_GARDE.md) est intégré sur GitHub. Les impacts
+correspondent aux attaques, y compris pendant une interception.
 
-Le [lot d’estoc](GESTES_ESTOC.md) réutilise un mouvement droit et le même éclat
-de contact pour trois cartes. Il est proposé à la revue visuelle.
+Le [lot d’estoc](GESTES_ESTOC.md) est intégré sur GitHub avec un mouvement et
+un éclat de contact partagés entre trois cartes.
 
-L’[entaille partagée](PREMIER_LOT_GESTES.md#entaille-partagée) propose le geste
-du Milicien au Capitaine de l’Aube, au Paladin solaire et à la Lame nocturne.
+L’[entaille partagée](PREMIER_LOT_GESTES.md#entaille-partagée) est intégrée sur
+GitHub pour le Capitaine de l’Aube, le Paladin solaire et la Lame nocturne.
+
+Le [lot des tirs physiques](ATTAQUES_DES_CARTES.md#tirs-du-hibou-et-du-canon)
+propose les variantes du Hibou du Crépuscule et du Canon des Terres Rouges.
 
 ## Interface d’Astravelle
 

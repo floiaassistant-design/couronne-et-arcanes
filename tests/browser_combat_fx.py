@@ -44,6 +44,14 @@ SWORD_SCENARIO=r'''({id,riposte=false})=>{
  Object.assign(enemy,{id:riposte?id:'bone',ability:riposte?abilities[id]:'none',hp:20,maxhp:20,armor:2,stun:9});
  persistBattle();render();
 }'''
+SHOT_SCENARIO=r'''({id,enemy=false})=>{
+ const left=battle.board[0][4],right=battle.board[0][5];
+ const shooter=enemy?right:left,target=enemy?left:right;
+ Object.assign(shooter,{id,ranged:true,ability:'ranged',hp:20,maxhp:20,armor:0});
+ Object.assign(target,{id:'bone',hp:20,maxhp:20,armor:2,stun:9});
+ battle.board[0][5]=null;battle.board[0][6]=right;
+ persistBattle();render();
+}'''
 async def idle(page):await page.wait_for_function("!document.querySelector('.combat-playing')")
 async def skip_if_playing(page):
  # La lecture peut finir entre deux appels Playwright ; cliquer le contrôle
@@ -376,6 +384,37 @@ async def check_shared_sword(browser):
  await ctx.close()
  print('Entaille partagée : trois attaques, Riposte du Paladin et impact commun vérifiés hors ligne PASS')
 
+async def check_physical_projectiles(browser):
+ ctx=await browser.new_context(viewport={'width':1366,'height':900},offline=True)
+ page=await ctx.new_page();errors=[]
+ page.on('pageerror',lambda e:errors.append(str(e)))
+ await page.goto((ROOT/'tests/JOUER.test.html').as_uri())
+ await page.locator('[data-action="welcome-start"]').click()
+ for id,part in [('owl','feather'),('cannon','cannonball')]:
+  for enemy in (False,True):
+   await page.evaluate(SETUP)
+   await page.evaluate(SHOT_SCENARIO,dict(id=id,enemy=enemy))
+   await page.locator('[data-action="end-turn"]').click()
+   projectile=page.locator(f'.combat-card-attack-{part}')
+   await projectile.wait_for(state='attached')
+   await assert_painted_attack(page,part)
+   movement=await projectile.evaluate("""node=>{
+    const [a,b]=['.fx-source','.fx-target'].map(s=>document.querySelector(s).getBoundingClientRect());
+    const x=parseFloat(node.style.left),y=parseFloat(node.style.top);
+    const frames=node.getAnimations()[0].effect.getKeyframes();
+    return {start:Math.abs(x-a.x-a.width/2)<1 && Math.abs(y-a.y-a.height/2)<1,
+     dx:parseFloat(frames.at(-1).translate),duration:node.getAnimations()[0].effect.getTiming().duration};
+   }""")
+   assert movement['start'] and (movement['dx']<0)==enemy and movement['duration']==420,movement
+   assert await page.locator('.combat-card-attack-ranged').count()==0
+   assert (await page.locator('.combat-card-attack-dust.is-shot-smoke').count()==1)==(id=='cannon')
+   await skip_if_playing(page)
+   await page.wait_for_function('battle.round===2');await idle(page)
+   assert await page.locator('.combat-card-attack').count()==0
+ assert not errors,errors
+ await ctx.close()
+ print('Tirs physiques : plume et boulet, trajectoires des deux camps, poudre au départ et impact commun PASS')
+
 async def check_guardian_gestures(browser):
  ctx=await browser.new_context(viewport={'width':1366,'height':900},offline=True)
  page=await ctx.new_page();errors=[]
@@ -476,6 +515,7 @@ async def main():
   await check_effect_types(b)
   await check_first_lot(b)
   await check_shared_sword(b)
+  await check_physical_projectiles(b)
   await check_guardian_gestures(b)
   await check_thrusts(b)
   await check_firebolt_pilot(b)
