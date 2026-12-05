@@ -37,6 +37,13 @@ GUARD_SCENARIO=r'''({guardian,mode})=>{
  }
  persistBattle();render();
 }'''
+SWORD_SCENARIO=r'''({id,riposte=false})=>{
+ const player=battle.board[0][4],enemy=battle.board[0][5];
+ const abilities={scoutcaptain:'inspire',paladin:'armor',nightblade:'pierce'};
+ Object.assign(player,{id:riposte?'bone':id,ability:riposte?'none':abilities[id],hp:20,maxhp:20});
+ Object.assign(enemy,{id:riposte?id:'bone',ability:riposte?abilities[id]:'none',hp:20,maxhp:20,armor:2,stun:9});
+ persistBattle();render();
+}'''
 async def idle(page):await page.wait_for_function("!document.querySelector('.combat-playing')")
 async def skip_if_playing(page):
  # La lecture peut finir entre deux appels Playwright ; cliquer le contrôle
@@ -347,6 +354,28 @@ async def check_first_lot(browser):
  await ctx.close()
  print('Premier lot : griffure, charge réelle, frappe lourde et recul réel ou bloqué PASS')
 
+async def check_shared_sword(browser):
+ ctx=await browser.new_context(viewport={'width':1366,'height':900},offline=True)
+ page=await ctx.new_page();errors=[]
+ page.on('pageerror',lambda e:errors.append(str(e)))
+ await page.goto((ROOT/'tests/JOUER.test.html').as_uri())
+ await page.locator('[data-action="welcome-start"]').click()
+ for id,riposte in [('scoutcaptain',False),('paladin',False),('nightblade',False),('paladin',True)]:
+  await page.evaluate(SETUP)
+  await page.evaluate(SWORD_SCENARIO,dict(id=id,riposte=riposte))
+  await page.locator('[data-action="end-turn"]').click()
+  await page.locator('.combat-card-attack-sword').wait_for(state='attached')
+  await assert_painted_attack(page,'sword')
+  assert (await page.locator('.combat-action').inner_text()).startswith('Riposte')==riposte
+  assert await page.locator('.fx-source [data-unit-id],.fx-source[data-unit-id]').first.get_attribute('data-unit-id')==('901' if riposte else '900')
+  assert await page.locator('.combat-card-attack-ward,.combat-card-attack-dust,.combat-card-attack-stone,.combat-card-attack-crystal,.combat-card-attack-steel').count()==0
+  await skip_if_playing(page)
+  await page.wait_for_function('battle.round===2');await idle(page)
+  assert await page.locator('.combat-card-attack').count()==0
+ assert not errors,errors
+ await ctx.close()
+ print('Entaille partagée : trois attaques, Riposte du Paladin et impact commun vérifiés hors ligne PASS')
+
 async def check_guardian_gestures(browser):
  ctx=await browser.new_context(viewport={'width':1366,'height':900},offline=True)
  page=await ctx.new_page();errors=[]
@@ -446,6 +475,7 @@ async def main():
   await check_skip_while_active(b)
   await check_effect_types(b)
   await check_first_lot(b)
+  await check_shared_sword(b)
   await check_guardian_gestures(b)
   await check_thrusts(b)
   await check_firebolt_pilot(b)

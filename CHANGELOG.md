@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Entaille partagée — 5 décembre 2026
+
+- Le Capitaine de l’Aube, le Paladin solaire et la Lame nocturne reprennent l’entaille courte du Milicien et son éclat de contact. La Riposte du Paladin reprend aussi cette entaille.
+
 ## Estocs — 4 décembre 2026
 
 - Le Lancier des Remparts, le Chevalier du Zénith et le Foreur de fer partagent un estoc droit et un impact au contact. La Charge du Lancier donne un élan plus marqué.
