@@ -1,0 +1,46 @@
+{
+  "effectId": "painted-portals",
+  "version": "v01",
+  "status": "review",
+  "approval": {
+    "date": "2026-12-06",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "Suite du chantier des animations à présenter pour validation visuelle. Portail partagé, onde du Marcheur et rappel de l’Écho prévus dans le tableau Notion."
+  },
+  "provenance": "Deux PNG transparents originaux générés séparément pour Couronnes & Arcanes.",
+  "rights": "Créations destinées à Couronnes & Arcanes. Aucun actif tiers ajouté.",
+  "export": "Redimensionnement proportionnel à 422 px avec marge transparente jusqu’à 448 px, WebP qualité 91, alpha 100.",
+  "assets": {
+    "rift": {
+      "target": "assets/combat-effects/portals-v01/rift.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 38624,
+      "sha256": "eb0119fe45a0f05b8a9602ceb028130adcffdadaa69f9c1d10712c041ef68bfa",
+      "source": {
+        "name": "exec-b294b09e-49a2-4f37-9543-7ba1aa4fee67.png",
+        "width": 1145,
+        "height": 1374,
+        "bytes": 916793,
+        "sha256": "694897664ea7f2d9422f8bfa31e53fd94f345c84c720c9b4cde66138abcfb6f8"
+      },
+      "prompt": "Single isolated hand-painted VFX sprite for an original high-fantasy tactical card game. An upright oval of thin swirling indigo and electric blue threads, a thin radiant pale blue and violet edge, with a handful of tiny wandering cool-white stars. Looks like a brief shimmering rift into the night sky, its interior mostly transparent so a card is still legible underneath. One clean strong ring silhouette, almost straight-on, oriented vertical, readable small at 90px on a grey stone board. Restrained soft wisps, no flat filled disk, no symbols, no trademark, no scenery or borders. Entire asset surrounded by generous true transparent margins on all sides. Genuine alpha transparency, single sprite."
+    },
+    "wave": {
+      "target": "assets/combat-effects/portals-v01/wave.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 29886,
+      "sha256": "6a8efd97187db5d32b6d632e720b93393964ef7629394b5c41982286a7b0ddc3",
+      "source": {
+        "name": "exec-090280a0-81f4-4945-a0f4-99081ceca5bd.png",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 1594072,
+        "sha256": "4eca0fcbdfa36756c1870a00bbe73005ab7c7467f0917679a970f5cf9140e59e"
+      },
+      "prompt": "Single isolated hand-painted VFX sprite for an original fantasy tactical card game. A short expanding impact wave of thin blue and violet starlight with a luminous white-blue center glow, as two broken curved arcs forming a ring of magical resonance, a few escaping glints. A clear wide fanlike radial burst of visible pale blue energy, not lightning bolts, medium contrast in a slate-grey game arena at 95px, mostly transparent inside so the underlying card is readable. Single shape viewed slightly down, no text, runes, character, board, scenery, background, or other sprite. Centered with generous truly transparent margins in all directions. Genuine alpha transparency."
+    }
+  }
+}

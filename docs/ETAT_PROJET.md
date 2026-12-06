@@ -51,6 +51,9 @@ est intégré sur GitHub avec un glyphe de Silence partagé et l’entaille brum
 Les [pièges peints](ATTAQUES_DES_CARTES.md#pièges-peints) sont en revue pour
 le Piège runique et le Trappeur sylvestre.
 
+Les [portails peints](ATTAQUES_DES_CARTES.md#portails-peints) sont en revue
+pour la Faille de Transposition et le Marcheur des Portails.
+
 ## Interface d’Astravelle
 
 La V4 avec les décors dédiés est intégrée et publiée. Le bilan de la [PR 112](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/112)

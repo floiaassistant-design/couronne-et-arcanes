@@ -657,6 +657,63 @@ async def check_painted_traps(browser):
  await ctx.close()
  print('Pièges peints : case armée, reprise, déclenchement uniquement à l’entrée et dégâts synchronisés PASS')
 
+async def check_painted_portals(browser):
+ ctx=await browser.new_context(viewport={'width':1366,'height':900},offline=True)
+ page=await ctx.new_page();errors=[]
+ page.on('pageerror',lambda e:errors.append(str(e)))
+ await page.goto((ROOT/'tests/JOUER.test.html').as_uri())
+ await page.locator('[data-action="welcome-start"]').click()
+ for mode in ('spell','base','echo'):
+  await page.evaluate(SETUP)
+  await page.evaluate("""mode=>{
+   const [start,arrival]=battle.board;
+   arrival[4]=null;battle.traps=[];
+   if(mode==='spell'){
+    start[5]=null;battle.heroes.p.hand=[{id:'transposition',wait:0}];
+   }else{
+    Object.assign(start[4],{id:'portal_walker',ability:'portal',rarity:mode==='echo'?'divine':'rare',
+     hp:7,maxhp:7,atk:4,ranged:true,movementRoot:1});
+    Object.assign(start[5],{hp:20,maxhp:20,armor:0,atk:9,stun:9});
+    if(mode==='base')arrival[5]={...start[5],uid:902,atk:1};
+   }
+   persistBattle();render();
+  }""",mode)
+  if mode=='spell':
+   await page.locator('.hand [data-action="select-card"]').click()
+   await target_spell(page,1)
+  else:await page.locator('[data-action="end-turn"]').click()
+  arrived=page.locator('.combat-card-attack-portal-rift.portal-arrival')
+  await arrived.wait_for(state='attached')
+  assert await page.locator('.portal-departure').count()==1
+  assert await page.locator('.combat-fx-projectile,.combat-fx-path').count()==0
+  assert await arrived.evaluate("""async el=>{
+   const tile=document.querySelector('.battle-cell[data-lane="1"][data-col="4"]').getBoundingClientRect();
+   const picture=new Image();picture.src=getComputedStyle(el).backgroundImage.slice(5,-2);await picture.decode();
+   return picture.naturalWidth===448 && Math.abs(tile.y+tile.height/2-parseFloat(el.style.top))<1
+    && el.getAnimations()[0].effect.getTiming().delay===225;
+  }""")
+  if mode=='echo':
+   await page.locator('.portal-echo').wait_for(state='attached')
+   assert 'Écho de portail' in await page.locator('.combat-action').inner_text()
+  if mode!='spell':
+   wave=page.locator('.combat-card-attack-portal-wave')
+   await wave.wait_for(state='attached')
+   assert await page.locator('.portal-echo').count()==(1 if mode=='echo' else 0)
+   assert await page.locator('.combat-fx-number.damage').text_content()=='−4 PV'
+   assert await wave.evaluate("""(el,lane)=>{
+    const target=document.querySelector(`.battle-cell[data-lane="${lane}"][data-col="5"] .board-card`).getBoundingClientRect();
+    const number=document.querySelector('.combat-fx-number.damage');
+    return Math.abs(target.y+target.height/2-parseFloat(el.style.top))<1
+     && el.getAnimations()[0].effect.getTiming().delay===420
+     && number.getAnimations()[0].effect.getTiming().delay===420;
+   }""",0 if mode=='echo' else 1)
+  await idle(page);await page.reload()
+  assert await page.evaluate('battle.board[0][4]===null&&battle.board[1][4].uid===900')
+  assert await page.locator('.combat-fx-layer').count()==0
+ assert not errors,errors
+ await ctx.close()
+ print('Portails : sort et capacité sur les vraies cases, Écho conditionnel, onde à l’impact et reprise PASS')
+
 async def check_guardian_gestures(browser):
  ctx=await browser.new_context(viewport={'width':1366,'height':900},offline=True)
  page=await ctx.new_page();errors=[]
@@ -762,6 +819,7 @@ async def main():
   await check_spectral_shot(b)
   await check_silence_glyph(b)
   await check_painted_traps(b)
+  await check_painted_portals(b)
   await check_guardian_gestures(b)
   await check_thrusts(b)
   await check_firebolt_pilot(b)
