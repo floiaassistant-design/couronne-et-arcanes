@@ -66,7 +66,7 @@ export function createCombatFx(getState){
  function animateStep(step){
   clean();layer=document.createElement('div');layer.className='combat-fx-layer';layer.setAttribute('aria-hidden','true');document.body.appendChild(layer);
   const e=step,side=e.side==='e'?'e':'p',profile=combatEffectProfile(e);layer.dataset.side=side;layer.dataset.faction=profile.faction;
-  const {center,point,connect,animate,impact,support,particles,firebolt,cardAttack,attackImpact,materialImpact,immobilization,abilityMark}=createCombatEffects(layer,speed,animations);
+  const {center,point,connect,animate,impact,support,particles,firebolt,cardAttack,attackImpact,materialImpact,immobilization,trapEffect,abilityMark}=createCombatEffects(layer,speed,animations);
   layer.style.setProperty('--impact-delay',COMBAT_IMPACT_MS/speed+'ms');layer.style.setProperty('--impact-duration',500/speed+'ms');layer.style.setProperty('--number-duration',580/speed+'ms');
   const source=anchor(e.fromLane??e.lane,e.from??e.col,side),target=e.type==='hero-damage'?anchor(null,null,side):anchor(e.lane,e.to??e.col,side);
   const attack=e.type==='attack',pushed=e.type==='move'&&e.knockback;
@@ -76,7 +76,8 @@ export function createCombatFx(getState){
   const binding=e.type==='spell'?IMMOBILIZATION_SPELLS.get(e.sourceId):undefined;
   const paintedSupport=protection||!!healing;
   const muting=e.type==='silence'||(e.type==='spell'&&e.sourceId==='seal_silence');
-  const paintedStep=paintedSupport||!!binding||muting;
+  const trap=e.trapKind;
+  const paintedStep=paintedSupport||!!binding||muting||trap||e.sourceId==='rune_trap';
   const illustrated=e.type==='spell'&&e.sourceId==='firebolt'&&firebolt(source,target);
   if(binding==='frost')materialImpact(target,'frosthit');
   if(['attack','spell','power','move','teleport'].includes(e.type)){
@@ -89,6 +90,8 @@ export function createCombatFx(getState){
     const a=center(source),b=center(target);
     if(a&&b)animate(source,[{translate:'0px 0px'},{translate:`${b.x-a.x}px ${b.y-a.y}px`}],{duration:420,fill:'forwards',easing:'ease-in-out'});
    }
+  }else if(trap){
+   trapEffect(cell(e.lane,e.col),trap,e.type!=='trap-place');
   }else if(e.type==='state'&&e.harassTargets){
    for(const col of e.harassTargets)abilityMark(anchor(e.lane,col,side),'harass');
   }else if(omen){
@@ -108,20 +111,20 @@ export function createCombatFx(getState){
    if(c.hp<0){
     if(attack){
      if(n!==target&&(!c.hero||!target?.classList.contains('lane-gate')))attackImpact(n);
-    }else if(!illustrated&&!binding){
+    }else if(!illustrated&&!binding&&!trap){
      if(e.type==='spell')connect(source,n,profile.kind);
      impact(n,c.shield<0?'shield':profile.kind,profile.glyph);
      if(e.type==='spell'||profile.kind==='magic')particles(n,profile);
     }
    }else if(c.hp>0)support(supportTarget,'heal',healing);
    if(c.shield>0)support(supportTarget,'shield',protection?'painted-protection':undefined);
-   if(c.shield<0&&(attack||c.hp>=0))impact(n,'shield','⬡');
+   if(c.shield<0&&(attack||trap||c.hp>=0))impact(n,'shield','⬡');
    if(c.effects?.length){
     if(binding){
      if(c.immobilized)immobilization(n,binding);
     }else if(muting){
      if(c.silenced)abilityMark(n,'mute');
-    }else{
+    }else if(!trap){
      if(e.type==='spell')connect(source,n,'magic');
      support(n,'status');
     }

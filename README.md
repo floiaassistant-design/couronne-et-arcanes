@@ -103,6 +103,10 @@ Le [Sceau du Mutisme et l’Inquisiteur des Brumes](docs/ATTAQUES_DES_CARTES.md#
 partagent un glyphe qui se referme sur l’unité réduite au silence. L’Inquisiteur
 a aussi sa propre entaille de brume au contact.
 
+Le [Piège runique et le Trappeur sylvestre](docs/ATTAQUES_DES_CARTES.md#pièges-peints)
+marquent la case armée. L’anneau éclate ou les brindilles se referment quand
+une unité déclenche le piège.
+
 La **Lame de feu** sert de pilote pour les effets peints. Le croissant, sa
 traînée, l’impact et les braises se succèdent dans les deux camps. Le
 [parcours du laboratoire](docs/LAME_DE_FEU_PILOTE.md) permet de l’essayer.

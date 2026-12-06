@@ -46,7 +46,10 @@ Les [soins peints](ATTAQUES_DES_CARTES.md#soins-peints) sont intégrés sur GitH
 Les [entraves peintes](ATTAQUES_DES_CARTES.md#entraves-peintes) sont intégrées sur GitHub pour les trois sorts d’immobilisation.
 
 Le [lot Mutisme](ATTAQUES_DES_CARTES.md#sceau-du-mutisme-et-inquisiteur)
-propose un glyphe de Silence partagé et l’entaille brumeuse de l’Inquisiteur.
+est intégré sur GitHub avec un glyphe de Silence partagé et l’entaille brumeuse de l’Inquisiteur.
+
+Les [pièges peints](ATTAQUES_DES_CARTES.md#pièges-peints) sont en revue pour
+le Piège runique et le Trappeur sylvestre.
 
 ## Interface d’Astravelle
 

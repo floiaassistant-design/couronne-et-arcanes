@@ -54,14 +54,21 @@ function describe(e,before,after,changes) {
   teleport:`${source} change de ligne`,silence:'Capacité réduite au silence',
   'trap-place':'Piège posé','trap-trigger':'Piège déclenché','trap-expire':'Piège expiré',state:'Soutiens et effets de fin d’action'};
  const protection=e.armor>0?` · armure : ${e.armor}`:'';
- return (titles[e.type]||'Effet de combat')+line+(changes.length?' — '+changes.map(changeText).join(' · '):'')+protection;
+ const title=e.type==='damage'&&e.trapKind?titles['trap-trigger']:titles[e.type];
+ return (title||'Effet de combat')+line+(changes.length?' — '+changes.map(changeText).join(' · '):'')+protection;
 }
 const damageType=type=>type==='damage'||type==='hero-damage';
 export function buildCombatSteps(events,before,after) {
  const steps=[];let current=before;
  for(let i=0;i<events.length;i++){
-  const event=events[i];if(!event.frame)continue;
+  let event=events[i];if(!event.frame)continue;
   let frame=event.frame,armor=event.armor||0;
+  const next=events[i+1];
+  if(event.type==='damage'&&next?.type==='trap-trigger'&&next.trapKind&&next.frame&&
+   event.lane===next.lane&&event.col===next.col){
+   // Le déclenchement et ses dégâts immédiats partagent une image. Les réactions distinctes gardent leur étape.
+   event={...event,side:next.side,trapKind:next.trapKind};frame=next.frame;i++;
+  }
   if(event.type==='spell-resolved')continue;
   if(event.type==='spell'){
    const end=events.findIndex((e,n)=>n>i&&e.type==='spell-resolved');

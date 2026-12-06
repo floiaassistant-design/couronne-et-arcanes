@@ -598,6 +598,65 @@ async def check_silence_glyph(browser):
  await ctx.close()
  print('Mutisme : sort, deux cibles éveillées, recharge, Silence et entaille distincte PASS')
 
+async def check_painted_traps(browser):
+ ctx=await browser.new_context(viewport={'width':1366,'height':900},offline=True)
+ page=await ctx.new_page();errors=[]
+ page.on('pageerror',lambda e:errors.append(str(e)))
+ await page.goto((ROOT/'tests/JOUER.test.html').as_uri())
+ await page.locator('[data-action="welcome-start"]').click()
+ tile=page.locator('.battle-cell[data-lane="0"][data-col="5"]')
+ for kind,damage in [('rune',3),('snare',1)]:
+  await page.evaluate(SETUP)
+  await page.evaluate("""kind=>{
+   const row=battle.board[0];row[5]=null;battle.traps=[];
+   if(kind==='rune'){row[4]=null;battle.heroes.p.hand=[{id:'rune_trap',wait:0}];}
+   else Object.assign(row[4],{id:'sylvan_trapper',ability:'trapper',movementRoot:1});
+   persistBattle();render();
+  }""",kind)
+  if kind=='rune':
+   await page.locator('.hand [data-action="select-card"]').click()
+   await target_spell(page,0)
+  else:await page.locator('[data-action="end-turn"]').click()
+  armed=page.locator(f'.combat-card-attack-trap-{kind}')
+  await armed.wait_for(state='attached')
+  assert await armed.evaluate("""el=>{
+   const box=document.querySelector('.battle-cell[data-lane="0"][data-col="5"]').getBoundingClientRect();
+   return Math.abs(parseFloat(el.style.left)-box.x-box.width/2)<1
+    && Math.abs(parseFloat(el.style.top)-box.y-box.height/2)<1;
+  }""")
+  if kind=='snare':await page.wait_for_function('battle.round===2')
+  await idle(page);await page.reload()
+  badge=tile.locator(f'.terrain-trap-{kind}')
+  assert await badge.evaluate("""async el=>{
+   const url=getComputedStyle(el,'::before').backgroundImage;
+   if(!url.startsWith('url("data:image/webp;base64,'))return false;
+   const picture=new Image();picture.src=url.slice(5,-2);await picture.decode();
+   return picture.naturalWidth===448 && el.textContent.includes('ALLIÉ');
+  }""")
+  await page.evaluate("""()=>{
+   const row=battle.board[0];
+   if(row[4])row[4].movementRoot=1;
+   row[6]={uid:901,id:'militia',side:'e',hp:12,maxhp:12,atk:1,armor:0,ranged:false,ability:'none',stun:0,poison:0,poisonTurns:0};
+   persistBattle();render();
+  }""")
+  await page.locator('[data-action="end-turn"]').click()
+  burst=page.locator('.combat-card-attack-trap-'+('burst' if kind=='rune' else 'snare'))
+  await burst.wait_for(state='attached')
+  assert 'Piège déclenché' in await page.locator('.combat-action').inner_text()
+  assert await page.locator('.combat-fx-number.damage').text_content()==f'−{damage} PV'
+  assert await burst.evaluate("""el=>{
+   const sprite=el.getAnimations()[0].effect.getTiming();
+   const number=document.querySelector('.combat-fx-number.damage').getAnimations()[0].effect.getTiming();
+   return sprite.delay===number.delay&&number.delay===420;
+  }""")
+  await idle(page)
+  assert await page.evaluate('battle.traps.length')==0
+  assert await page.evaluate('battle.board[0].find(u=>u?.uid===901).hp')==12-damage
+  assert await tile.locator('.terrain-trap').count()==0
+ assert not errors,errors
+ await ctx.close()
+ print('Pièges peints : case armée, reprise, déclenchement uniquement à l’entrée et dégâts synchronisés PASS')
+
 async def check_guardian_gestures(browser):
  ctx=await browser.new_context(viewport={'width':1366,'height':900},offline=True)
  page=await ctx.new_page();errors=[]
@@ -702,6 +761,7 @@ async def main():
   await check_star_omens(b)
   await check_spectral_shot(b)
   await check_silence_glyph(b)
+  await check_painted_traps(b)
   await check_guardian_gestures(b)
   await check_thrusts(b)
   await check_firebolt_pilot(b)

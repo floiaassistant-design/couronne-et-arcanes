@@ -15,7 +15,7 @@ const CONTACT_STRIKES=Object.freeze({
  thrust:{lead:144,reach:26,lift:0,arc:0,size:1.34}
 });
 const MELEE_GESTURES=Object.freeze({
- militia:'sword',scoutcaptain:'sword',paladin:'sword',nightblade:'sword',mist_inquisitor:'mistblade',
+ militia:'sword',scoutcaptain:'sword',paladin:'sword',nightblade:'sword',mist_inquisitor:'mistblade',sylvan_trapper:'sword',
  wolf:'claw',smith:'dust',golem:'fist',sentinel:'edge',shield:'bash'
 });
 const RANGED_PROJECTILES=Object.freeze({
@@ -92,6 +92,26 @@ export function createCombatEffects(layer,speed,animations){
    {scale:.97,translate:'0 0',opacity:.9,offset:.65},
    {scale:1.05,translate:'0 -3px',opacity:0}
   ],{delay:COMBAT_IMPACT_MS,duration:485,fill:'both',easing:'ease-out'});
+ }
+ function trapEffect(tile,kind,triggered){
+  const at=center(tile);
+  if(!at)return;
+  const snare=kind==='snare';
+  const part=triggered&&!snare?'burst':kind;
+  const mark=attackSprite('trap-'+part,tile,at.x,at.y,triggered?1.4:1.04);
+  const frames=triggered?[
+   {scale:snare?1.1:.51,opacity:0},
+   {scale:snare ? .73 : .97,opacity:1,offset:.21},
+   {scale:snare ? .66 : 1.24,opacity:.8,offset:.51},
+   {scale:snare ? .63 : 1.39,opacity:0}
+  ]:[
+   {scale:.56,opacity:0},
+   {scale:1.04,opacity:1,offset:.38},
+   {scale:.92,opacity:.94}
+  ];
+  if(triggered)animate(tile.querySelector('.terrain-trap'),[{opacity:1},{opacity:0}],
+   {delay:COMBAT_IMPACT_MS,duration:100,fill:'forwards'});
+  animate(mark,frames,{delay:triggered?COMBAT_IMPACT_MS:0,duration:triggered?400:480,fill:'both',easing:'ease-out'});
  }
  function guardInterception(source,target){
   const a=center(source),b=center(target);
@@ -309,5 +329,5 @@ export function createCombatEffects(layer,speed,animations){
    animate(p,[{translate:'0px 0px',opacity:0},{opacity:1,offset:.2},{translate:`${Math.cos(a)*36}px ${Math.sin(a)*30}px`,opacity:0}],{duration:460,delay:420,fill:'both'});
   }
  }
- return {center,point,connect,animate,impact,support,particles,firebolt,cardAttack,attackImpact,materialImpact,immobilization,abilityMark};
+ return {center,point,connect,animate,impact,support,particles,firebolt,cardAttack,attackImpact,materialImpact,immobilization,trapEffect,abilityMark};
 }
