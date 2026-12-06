@@ -58,3 +58,10 @@
 .combat-card-attack-frosthit {
   background-image: url("../../assets/combat-effects/immobilization-v01/frosthit.webp");
 }
+.combat-card-attack-mute {
+  background-image: url("../../assets/combat-effects/silence-v01/mute.webp");
+  filter: brightness(1.55) saturate(1.2) drop-shadow(0 0 3px #be91eb88);
+}
+.combat-card-attack-mistblade {
+  background-image: url("../../assets/combat-effects/silence-v01/mistblade.webp");
+}

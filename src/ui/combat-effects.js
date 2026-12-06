@@ -15,7 +15,7 @@ const CONTACT_STRIKES=Object.freeze({
  thrust:{lead:144,reach:26,lift:0,arc:0,size:1.34}
 });
 const MELEE_GESTURES=Object.freeze({
- militia:'sword',scoutcaptain:'sword',paladin:'sword',nightblade:'sword',
+ militia:'sword',scoutcaptain:'sword',paladin:'sword',nightblade:'sword',mist_inquisitor:'mistblade',
  wolf:'claw',smith:'dust',golem:'fist',sentinel:'edge',shield:'bash'
 });
 const RANGED_PROJECTILES=Object.freeze({
@@ -107,7 +107,17 @@ export function createCombatEffects(layer,speed,animations){
  function abilityMark(target,part){
   const hit=center(target);
   if(!hit)return;
-  const mark=attackSprite(part,target,hit.x,hit.y,part==='harass'?1.66:1.26);
+  const size=part==='mute'?2.15:part==='harass'?1.66:1.26;
+  const mark=attackSprite(part,target,hit.x,hit.y,size);
+  if(part==='mute'){
+   animate(mark,[
+    {scale:1.34,rotate:'-42deg',opacity:0},
+    {scale:1.05,rotate:'-14deg',opacity:.93,offset:.29},
+    {scale:.82,rotate:'0deg',opacity:1,offset:.59},
+    {scale:.78,rotate:'0deg',opacity:0}
+   ],{delay:COMBAT_IMPACT_MS-110,duration:510,fill:'both',easing:'ease-out'});
+   return;
+  }
   animate(mark,[
    {scale:.58,opacity:0},{scale:.92,opacity:.94,offset:.29},
    {scale:1.04,opacity:.85,offset:.67},{scale:1.14,opacity:0}
@@ -161,17 +171,18 @@ export function createCombatEffects(layer,speed,animations){
    materialImpact(target,gesture);
    return;
   }
+  const sword=gesture==='sword'||gesture==='mistblade';
   const b=center(target),approach=target.getBoundingClientRect().width*.22;
-  const slash=attackSprite(gesture,target,b.x-dx*approach/distance,b.y-dy*approach/distance,gesture==='sword'?1.06:1.11);
+  const slash=attackSprite(gesture,target,b.x-dx*approach/distance,b.y-dy*approach/distance,sword?1.06:1.11);
   if(leap)slash.classList.add('is-charge');
   slash.style.transform=`rotate(${Math.atan2(dy,dx)}rad) translate(-50%, -50%)`;
-  const lead=gesture==='sword'?40:50;
+  const lead=sword?40:50;
   animate(slash,[
    {translate:shift(-approach*.48),scale:.67,opacity:0},
    {translate:'0 0',scale:leap?1.14:.94,opacity:1,offset:.26},
    {translate:shift(approach*.56),scale:leap?1.22:1.04,opacity:.86,offset:.49},
    {translate:shift(approach*.76),scale:1.1,opacity:0}
-  ],{delay:COMBAT_IMPACT_MS-lead,duration:gesture==='sword'?146:178,fill:'both',easing:'ease-out'});
+  ],{delay:COMBAT_IMPACT_MS-lead,duration:sword?146:178,fill:'both',easing:'ease-out'});
  }
  function cardAttack(source,target,kind,{sourceId,charged,guardedBy,ranged,magic}){
   const a=center(source),b=center(target);

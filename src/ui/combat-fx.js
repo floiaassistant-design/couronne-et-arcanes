@@ -75,11 +75,12 @@ export function createCombatFx(getState){
   const healing=e.type==='spell'?PAINTED_HEALING_SPELLS.get(e.sourceId):undefined;
   const binding=e.type==='spell'?IMMOBILIZATION_SPELLS.get(e.sourceId):undefined;
   const paintedSupport=protection||!!healing;
-  const paintedSpell=paintedSupport||!!binding;
+  const muting=e.type==='silence'||(e.type==='spell'&&e.sourceId==='seal_silence');
+  const paintedStep=paintedSupport||!!binding||muting;
   const illustrated=e.type==='spell'&&e.sourceId==='firebolt'&&firebolt(source,target);
   if(binding==='frost')materialImpact(target,'frosthit');
   if(['attack','spell','power','move','teleport'].includes(e.type)){
-   if(!paintedSpell){source?.classList.add('fx-source');target?.classList.add('fx-target');}
+   if(!paintedStep){source?.classList.add('fx-source');target?.classList.add('fx-target');}
    if(attack||pushed)root()?.classList.add('combat-unit-attack');
    if(attack)cardAttack(source,target,profile.kind,e);
    else if(pushed)materialImpact(source,'dust',true);
@@ -92,18 +93,18 @@ export function createCombatFx(getState){
    for(const col of e.harassTargets)abilityMark(anchor(e.lane,col,side),'harass');
   }else if(omen){
    abilityMark(target,'omen');
-  }else{
+  }else if(!muting){
    target?.classList.add('fx-target');
    if(e.type==='death'){
     point('combat-fx-impact defeated',target,'✕');
     if(target)animate(target,[{opacity:1,filter:'grayscale(0)'},{opacity:0,filter:'grayscale(1)'}],{duration:420,fill:'forwards'});
    }else if(!step.changes.length)point('combat-fx-tag',target,({spawn:'DÉPLOIEMENT',silence:'SILENCE',poison:'POISON','trap-trigger':'PIÈGE','trap-place':'PIÈGE ARMÉ','trap-expire':'EXPIRÉ',damage:'ABSORBÉ','hero-damage':'ABSORBÉ'})[e.type]||'✦');
   }
-  if(e.type==='spell'&&!step.changes.length){if(!illustrated&&!paintedSpell)support(target,'status');point('combat-fx-tag',target,e.name);}
+  if(e.type==='spell'&&!step.changes.length){if(!illustrated&&!paintedStep)support(target,'status');point('combat-fx-tag',target,e.name);}
   for(const c of step.changes){
    const n=c.hero?(illustrated?target:anchor(null,null,c.side)):anchor(c.lane,c.col,c.side);
    const supportTarget=c.hero&&paintedSupport?crownSupportAnchor(c.side):n;
-   if(!paintedSpell)n?.classList.add('fx-target');
+   if(!paintedStep)n?.classList.add('fx-target');
    if(c.hp<0){
     if(attack){
      if(n!==target&&(!c.hero||!target?.classList.contains('lane-gate')))attackImpact(n);
@@ -118,6 +119,8 @@ export function createCombatFx(getState){
    if(c.effects?.length){
     if(binding){
      if(c.immobilized)immobilization(n,binding);
+    }else if(muting){
+     if(c.silenced)abilityMark(n,'mute');
     }else{
      if(e.type==='spell')connect(source,n,'magic');
      support(n,'status');

@@ -69,6 +69,12 @@ sélectionnées par sort. `combat-steps.js` expose la hausse d’immobilisation
 observée entre les deux instantanés. Le lecteur ancre le calque sur l’unité
 concernée et distingue cette application de l’éclat de contact du Gel astral.
 
+Le [glyphe de mutisme](ATTAQUES_DES_CARTES.md#sceau-du-mutisme-et-inquisiteur)
+se place sur chaque unité dont le Silence est appliqué. Le lecteur regroupe
+l’événement du Sceau avec la résolution du sort et lit séparément les
+événements de l’Inquisiteur. Son entaille réutilise la cadence de frappe
+et l’impact des épées courtes.
+
 ## Pilote de campagne Difficile
 
 `campaign-difficulty.js` dérive les deux variantes depuis le catalogue. `engine/unit-rules.js` partage l’autorisation du rang adverse entre classement des actions et invocation. Le moteur conserve le choix dans le combat et `ui/storage.js` le valide à la reprise. Les vues consomment le même contrat. [Pilote](CAMPAGNE_DIFFICILE_PILOTE.md).
