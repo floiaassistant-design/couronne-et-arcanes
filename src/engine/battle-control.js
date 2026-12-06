@@ -98,7 +98,7 @@ export function placeTrap(b,side,plan,kind='rune',emit=()=>{},note=()=>{},parame
  if(!b.traps)b.traps=[];
  const trap={owner:side,lane:plan.lane,col:plan.col,kind,damage:parameters?.damage??(kind==='snare'?1:3),stun:parameters?.stun??(kind==='snare'?1:0),expiresRound:b.round+(parameters?.resolutions??3)-1};
  if(parameters?.poison&&source){trap.poison={...parameters.poison};trap.sourceUid=source.uid;}
- b.traps.push(trap);emit(b,{type:'trap-place',side,lane:trap.lane,col:trap.col});
+ b.traps.push(trap);emit(b,{type:'trap-place',side,lane:trap.lane,col:trap.col,trapKind:trap.kind});
  note(b,`Piège ${kind==='snare'?'sylvestre':'runique'} ${side==='p'?'allié':'adverse'} armé : ligne ${trap.lane+1}, case ${trap.col}.`);
  return true;
 }
@@ -110,7 +110,7 @@ export function triggerTrap(b,u,lane,col,hit,emit=()=>{},note=()=>{}){
  const damage=hit(b,u,trap.damage,trap.owner);
  if(u.hp>0&&trap.stun)u.stun=Math.max(u.stun||0,trap.stun);
  if(u.hp>0&&trap.poison)applyUnitPoison(u,{...trap.poison,sourceBound:true},{uid:trap.sourceUid,side:trap.owner},b.round+1);
- emit(b,{type:'trap-trigger',side:trap.owner,lane,col,damage});
+ emit(b,{type:'trap-trigger',side:trap.owner,lane,col,damage,trapKind:trap.kind});
  note(b,`Piège déclenché sur ${CARDS[u.id]?.name} : ${damage} dégât(s)${trap.stun?' et immobilisation':''}.`);
  return true;
 }

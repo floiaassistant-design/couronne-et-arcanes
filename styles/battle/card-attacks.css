@@ -65,3 +65,30 @@
 .combat-card-attack-mistblade {
   background-image: url("../../assets/combat-effects/silence-v01/mistblade.webp");
 }
+.terrain-trap-rune,
+.combat-card-attack-trap-rune {
+  --trap-art: url("../../assets/combat-effects/traps-v01/rune.webp");
+}
+.terrain-trap-snare,
+.combat-card-attack-trap-snare {
+  --trap-art: url("../../assets/combat-effects/traps-v01/snare.webp");
+}
+.combat-card-attack-trap-burst {
+  --trap-art: url("../../assets/combat-effects/traps-v01/burst.webp");
+}
+.combat-card-attack-trap-rune,
+.combat-card-attack-trap-snare,
+.combat-card-attack-trap-burst {
+  background-image: var(--trap-art);
+}
+.terrain-trap::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: min(105%, 76px);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  background: var(--trap-art, none) center / contain no-repeat;
+  filter: drop-shadow(0 1px 3px #162134a0);
+}

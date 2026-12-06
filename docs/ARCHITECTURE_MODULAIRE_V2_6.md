@@ -75,6 +75,12 @@ l’événement du Sceau avec la résolution du sort et lit séparément les
 événements de l’Inquisiteur. Son entaille réutilise la cadence de frappe
 et l’impact des épées courtes.
 
+Les [pièges peints](ATTAQUES_DES_CARTES.md#pièges-peints) utilisent le type
+`trapKind` des événements temporaires de pose et de déclenchement.
+`combat-steps.js` associe le déclenchement aux dégâts immédiatement précédents
+sur la même case. `battle-view.js` dessine le repère à partir de `battle.traps`,
+y compris à la reprise. Le format de sauvegarde reste celui des pièges existants.
+
 ## Pilote de campagne Difficile
 
 `campaign-difficulty.js` dérive les deux variantes depuis le catalogue. `engine/unit-rules.js` partage l’autorisation du rang adverse entre classement des actions et invocation. Le moteur conserve le choix dans le combat et `ui/storage.js` le valide à la reprise. Les vues consomment le même contrat. [Pilote](CAMPAGNE_DIFFICILE_PILOTE.md).

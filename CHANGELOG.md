@@ -1,5 +1,10 @@
 # Journal des changements
 
+## Pièges peints — 6 décembre 2026
+
+- Un anneau runique et une boucle de brindilles signalent les pièges armés. Ils s’animent sur la case du déclenchement.
+- Le Trappeur sylvestre réutilise l’entaille courte au contact.
+
 ## Sceau du Mutisme et Inquisiteur — 6 décembre 2026
 
 - Glyphe commun à l’application du Silence et entaille de brume de l’Inquisiteur des Brumes.

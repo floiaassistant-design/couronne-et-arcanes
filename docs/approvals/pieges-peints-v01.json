@@ -1,0 +1,61 @@
+{
+  "effectId": "board-traps",
+  "version": "v01",
+  "status": "review",
+  "approval": {
+    "date": "2026-12-06",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "Suite du chantier des animations à présenter pour validation visuelle. Piège runique et Trappeur sylvestre prévus dans le tableau Notion."
+  },
+  "provenance": "Trois PNG transparents originaux générés séparément pour Couronnes & Arcanes.",
+  "rights": "Créations destinées à Couronnes & Arcanes. Aucun actif tiers ajouté.",
+  "export": "Redimensionnement proportionnel à 422 px avec marge transparente jusqu’à 448 px, WebP qualité 91, alpha 100.",
+  "assets": {
+    "rune": {
+      "target": "assets/combat-effects/traps-v01/rune.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 20536,
+      "sha256": "47eafba59dd8f66957ddced266bd30d393c6c62ce96a5c7310fe9c185e0fbbf8",
+      "source": {
+        "name": "exec-e0e2dcb4-4ce5-4cc3-b00a-41ab3325b80e.png",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 1385890,
+        "sha256": "3061856532e960d92858b1aa4733369bc44be532e536750acc640c4befa2933e"
+      },
+      "prompt": "One original isolated hand-painted 2D VFX marker for a medieval fantasy tactical card game: an amber-orange runic snare diagram on empty transparent canvas, a flattened circular band in gentle isometric perspective, floating at ground level. One clean golden outer ring with a few small abstract strokes and two brighter overlapping arcs, thin filigree readable when reduced to 50 pixels. Warm copper and bright honey highlights, airy transparent interior, one compact layer and ample transparent padding. No ground or platform, no circle in the sky, no lettering or real-language signs, no character, card, rectangular frame or scene. Genuinely transparent."
+    },
+    "snare": {
+      "target": "assets/combat-effects/traps-v01/snare.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 19450,
+      "sha256": "212ee51a33fce1a75d9f81e8a9988f5f39bd2e9006cb96e405587c5dee061251",
+      "source": {
+        "name": "exec-b73ba7cd-1d75-4804-87a0-7c41c522390a.png",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 1399704,
+        "sha256": "85d6924f525f66eedc65254ffafe0977995f3dd5de3541aeec8d2d3385e0d82d"
+      },
+      "prompt": "One original isolated hand-painted 2D game VFX marker for a medieval fantasy tactical card game: a fragile little loop of crossed hazel twigs and taut olive-green vine, a few forest leaves, a low oval from a slight top-down angle. Distinct from a metallic trap. One clear outline readable at small scale, luminous moss edges and subtle warm wood, open transparent center. Hollow low organic trap that lies over a battle-grid square. Centered with generous alpha padding. No large roots, no character, animal, bait, floor, black background, lettering, scenery or game card. Genuinely transparent background."
+    },
+    "burst": {
+      "target": "assets/combat-effects/traps-v01/burst.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 7328,
+      "sha256": "a3fa49f8252d268d782fc361631045c0e8776c7186fc19da54a7cc4f722acc41",
+      "source": {
+        "name": "exec-9f162089-0df0-42a5-910e-654b72074bb3.png",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 820363,
+        "sha256": "41c0aba5feebf60819c7f5a2f0ed083a8d37acb77981b08a1748e81c0fe51518"
+      },
+      "prompt": "One original isolated hand-painted 2D game VFX layer for a medieval fantasy tactical card game, a small ground-level discharge of amber fire sparks flying upward from a tiny copper epicenter, a few angular luminous golden-orange shards, some curved fine sparks, extremely compact, utterly clear at 50-100 pixels. Slightly flattened oval under the sparks so it reads on a ground tile, clear transparent padding, no large flame, no beam across canvas, no room or ground, no card, text, frame or solid background. One sprite with genuine alpha transparency."
+    }
+  }
+}
