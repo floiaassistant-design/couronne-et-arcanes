@@ -2,7 +2,7 @@
 
 ## Repères d’effets sur le plateau — 6 décembre 2026
 
-- Des symboles à côté des cartes remplacent les bandeaux d’état. La fiche de la carte donne les détails, y compris les effets regroupés.
+- La barrière se lit dans le cadre, le ralliement dans le chiffre d’attaque et les autres états sur le portrait. La fiche de la carte conserve les noms et durées.
 
 ## Portails peints — 6 décembre 2026
 

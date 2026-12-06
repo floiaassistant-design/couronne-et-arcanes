@@ -53,10 +53,10 @@ Le plateau, les cartes et le moteur sont communs. Les nouveaux combats utilisent
 les tours alternés : poser jusqu’à deux cartes, valider, puis regarder ses unités
 agir et l’IA jouer. Les anciens combats actifs incompatibles demandent une relance sans perte du profil.
 
-À droite des cartes posées, un symbole et un chiffre indiquent les effets
-actifs comme la barrière, le poison ou le ralliement. Le repère « +N »
-signale les effets supplémentaires. Survolez la carte, placez-y le focus
-ou touchez-la pour lire les noms et durées dans sa fiche.
+La barrière illumine le cadre de la carte et sa gemme indique sa valeur.
+Le ralliement dore le chiffre d’attaque. Les autres effets apparaissent en
+runes sur le portrait. Survolez la carte, placez-y le focus ou touchez-la
+pour lire les noms et durées dans sa fiche.
 
 ## Ciblage direct et effets
 

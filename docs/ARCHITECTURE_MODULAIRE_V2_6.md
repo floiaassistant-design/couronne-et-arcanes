@@ -17,8 +17,10 @@ des empreintes et du reçu du lot de chaque image.
 
 `ui/unit-status.js` expose les états actifs du moteur dans le même modèle
 pour les repères, le nom accessible de l’unité et la fiche détaillée.
-Le plateau affiche au plus trois repères, dont un compteur si des effets sont
-regroupés. La lecture par survol, focus ou toucher réutilise la fiche de la carte.
+Le plateau éclaire le cadre et affiche la valeur de barrière, teinte l’attaque
+pendant le ralliement et affiche jusqu’à deux runes pour les autres états.
+Le compteur indique les runes regroupées. La lecture par survol, focus ou
+toucher réutilise la fiche de la carte.
 
 ## Animations peintes du combat
 

@@ -23,15 +23,18 @@ async def run(browser,label,viewport):
       battle.heroes.p.hand=[{id:'cleric',wait:3},{id:'militia',wait:0}];persistBattle();render();
     }''')
     panel=page.locator('#hand-card-inspection');unit=page.locator('.board-card[data-card-id="militia"]')
-    assert await unit.locator('.combat-statuses > span').count()==3
-    assert await unit.locator('.combat-statuses .status-more').inner_text()=='+2'
+    assert await unit.locator('.card-ward b').inner_text()=='2'
+    assert await unit.locator('.card-runes [data-effect]').count()==2
     assert 'Entrave : déplacement bloqué' in await unit.get_attribute('aria-label')
     assert await unit.evaluate('''card=>{
-      const c=card.getBoundingClientRect(), rail=card.querySelector('.combat-statuses');
-      const r=rail.getBoundingClientRect(), other=card.closest('.battle-cell').nextElementSibling;
-      const next=other?.querySelector('.board-card')?.getBoundingClientRect();
-      return r.left>=c.right && r.top>=c.top && r.bottom<=c.bottom &&
-        (!next || r.right<next.left) && getComputedStyle(rail).pointerEvents==='none';
+      const c=card.getBoundingClientRect(), effects=card.querySelector('.combat-statuses');
+      const ward=effects.querySelector('.card-ward b').getBoundingClientRect();
+      const runes=effects.querySelector('.card-runes').getBoundingClientRect();
+      const attack=card.querySelector('.stat.atk b');
+      return [ward,runes].every(r=>r.left>=c.left && r.right<=c.right && r.top>=c.top && r.bottom<=c.bottom)
+        && card.classList.contains('rallied-card')
+        && getComputedStyle(attack).color==='rgb(255, 241, 177)'
+        && getComputedStyle(effects).pointerEvents==='none';
     }''')
     model=await page.evaluate('JSON.stringify({battle,selectedCard})')
     dock=await page.locator('.combat-hand-dock').bounding_box()

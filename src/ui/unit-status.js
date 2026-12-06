@@ -20,10 +20,11 @@ export function unitStatuses(u,round){
  ].filter(Boolean);
 }
 
-export function unitStatusBadges(statuses){
- if(!statuses.length)return '';
- const visible=statuses.length>3?statuses.slice(0,2):statuses;
- const badges=visible.map(({id,icon,value})=>`<span data-effect="${id}"><span class="status-symbol">${esc(icon)}</span>${value==null?'':esc(value)}</span>`).join('');
- const overflow=visible.length<statuses.length?`<span class="status-more">+${statuses.length-visible.length}</span>`:'';
- return `<span class="combat-statuses" aria-hidden="true">${badges}${overflow}</span>`;
+export function unitStatusMarks(statuses){
+ const ward=statuses.find(s=>s.id==='barrier');
+ const runes=statuses.filter(s=>s.id!=='barrier'&&s.id!=='rally');
+ if(!ward&&!runes.length)return '';
+ const marks=runes.slice(0,2).map(({id,icon,value})=>`<span data-effect="${id}"><span class="status-symbol">${esc(icon)}</span>${value==null?'':esc(value)}</span>`).join('');
+ const more=runes.length>2?`<span class="status-more">+${runes.length-2}</span>`:'';
+ return `<span class="combat-statuses" aria-hidden="true">${ward?`<span class="card-ward" data-effect="barrier"><b>${esc(ward.value)}</b></span>`:''}${marks?`<span class="card-runes">${marks}${more}</span>`:''}</span>`;
 }
