@@ -24,6 +24,8 @@ const EFFECTS=[
   receipt:'mutisme-peint-v01',parts:['mute','mistblade']},
  {id:'board-traps',idField:'effectId',folder:'traps-v01',sheet:'card-attacks',
   receipt:'pieges-peints-v01',parts:['rune','snare','burst']},
+ {id:'painted-portals',idField:'effectId',folder:'portals-v01',sheet:'card-attacks',
+  receipt:'portails-peints-v01',parts:['rift','wave']},
  {id:'unit-gestures',idField:'effectId',folder:'unit-gestures-v01',sheet:'unit-gestures',
   receipt:'gestes-premier-lot-v01',parts:['sword','claw','dust']},
  {id:'guardian-gestures',idField:'effectId',folder:'guardian-gestures-v01',sheet:'guardian-gestures',

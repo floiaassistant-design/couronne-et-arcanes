@@ -66,7 +66,7 @@ export function createCombatFx(getState){
  function animateStep(step){
   clean();layer=document.createElement('div');layer.className='combat-fx-layer';layer.setAttribute('aria-hidden','true');document.body.appendChild(layer);
   const e=step,side=e.side==='e'?'e':'p',profile=combatEffectProfile(e);layer.dataset.side=side;layer.dataset.faction=profile.faction;
-  const {center,point,connect,animate,impact,support,particles,firebolt,cardAttack,attackImpact,materialImpact,immobilization,trapEffect,abilityMark}=createCombatEffects(layer,speed,animations);
+  const {center,point,connect,animate,impact,support,particles,firebolt,cardAttack,attackImpact,materialImpact,immobilization,trapEffect,abilityMark,portalRift,teleport}=createCombatEffects(layer,speed,animations);
   layer.style.setProperty('--impact-delay',COMBAT_IMPACT_MS/speed+'ms');layer.style.setProperty('--impact-duration',500/speed+'ms');layer.style.setProperty('--number-duration',580/speed+'ms');
   const source=anchor(e.fromLane??e.lane,e.from??e.col,side),target=e.type==='hero-damage'?anchor(null,null,side):anchor(e.lane,e.to??e.col,side);
   const attack=e.type==='attack',pushed=e.type==='move'&&e.knockback;
@@ -77,21 +77,29 @@ export function createCombatFx(getState){
   const paintedSupport=protection||!!healing;
   const muting=e.type==='silence'||(e.type==='spell'&&e.sourceId==='seal_silence');
   const trap=e.trapKind;
-  const paintedStep=paintedSupport||!!binding||muting||trap||e.sourceId==='rune_trap';
+  const portalAttack=attack&&e.sourceId==='portal_walker';
+  const paintedStep=paintedSupport||!!binding||muting||trap||portalAttack||e.sourceId==='rune_trap'||e.sourceId==='transposition';
   const illustrated=e.type==='spell'&&e.sourceId==='firebolt'&&firebolt(source,target);
   if(binding==='frost')materialImpact(target,'frosthit');
-  if(['attack','spell','power','move','teleport'].includes(e.type)){
+  if(e.type==='teleport'){
+   teleport(source,target);
+  }else if(['attack','spell','power','move'].includes(e.type)){
    if(!paintedStep){source?.classList.add('fx-source');target?.classList.add('fx-target');}
    if(attack||pushed)root()?.classList.add('combat-unit-attack');
-   if(attack)cardAttack(source,target,profile.kind,e);
+   if(attack){
+    if(e.portalEchoOrigin)portalRift(cell(e.portalEchoOrigin.lane,e.portalEchoOrigin.col),'echo');
+    cardAttack(source,target,profile.kind,e);
+   }
    else if(pushed)materialImpact(source,'dust',true);
    else if(e.type!=='spell')connect(source,target,profile.kind);
-   if((e.type==='move'||e.type==='teleport')&&source?.classList.contains('board-card')){
+   if(e.type==='move'&&source?.classList.contains('board-card')){
     const a=center(source),b=center(target);
     if(a&&b)animate(source,[{translate:'0px 0px'},{translate:`${b.x-a.x}px ${b.y-a.y}px`}],{duration:420,fill:'forwards',easing:'ease-in-out'});
    }
   }else if(trap){
    trapEffect(cell(e.lane,e.col),trap,e.type!=='trap-place');
+  }else if(e.type==='state'&&e.portalEchoOrigin){
+   portalRift(cell(e.portalEchoOrigin.lane,e.portalEchoOrigin.col),'echo');
   }else if(e.type==='state'&&e.harassTargets){
    for(const col of e.harassTargets)abilityMark(anchor(e.lane,col,side),'harass');
   }else if(omen){

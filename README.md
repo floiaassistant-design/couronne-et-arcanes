@@ -107,6 +107,10 @@ Le [Piège runique et le Trappeur sylvestre](docs/ATTAQUES_DES_CARTES.md#pièges
 marquent la case armée. L’anneau éclate ou les brindilles se referment quand
 une unité déclenche le piège.
 
+La [Faille de Transposition et le Marcheur des Portails](docs/ATTAQUES_DES_CARTES.md#portails-peints)
+montrent le départ et l’arrivée d’une téléportation. Le Marcheur déclenche
+une onde sur l’unité touchée et signale l’origine d’un Écho actif.
+
 La **Lame de feu** sert de pilote pour les effets peints. Le croissant, sa
 traînée, l’impact et les braises se succèdent dans les deux camps. Le
 [parcours du laboratoire](docs/LAME_DE_FEU_PILOTE.md) permet de l’essayer.

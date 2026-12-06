@@ -81,6 +81,13 @@ Les [pièges peints](ATTAQUES_DES_CARTES.md#pièges-peints) utilisent le type
 sur la même case. `battle-view.js` dessine le repère à partir de `battle.traps`,
 y compris à la reprise. Le format de sauvegarde reste celui des pièges existants.
 
+Les [portails peints](ATTAQUES_DES_CARTES.md#portails-peints) réutilisent
+les coordonnées de l’événement de téléportation. Le lecteur masque la carte
+pendant le changement de case. Les événements de création et de frappe de
+l’Écho transportent l’origine temporaire `portalEchoOrigin`, utilisée par le
+lecteur et sans effet sur la sauvegarde. L’onde porte la cadence d’impact
+des attaques des deux camps.
+
 ## Pilote de campagne Difficile
 
 `campaign-difficulty.js` dérive les deux variantes depuis le catalogue. `engine/unit-rules.js` partage l’autorisation du rang adverse entre classement des actions et invocation. Le moteur conserve le choix dans le combat et `ui/storage.js` le valide à la reprise. Les vues consomment le même contrat. [Pilote](CAMPAGNE_DIFFICILE_PILOTE.md).
