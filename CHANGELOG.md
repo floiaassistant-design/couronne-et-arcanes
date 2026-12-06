@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Entraves peintes — 5 décembre 2026
+
+- Calque végétal pour Prison de lierre et Racines du Monde. Gel astral affiche un éclat au contact et des cristaux si l’immobilisation est appliquée.
+
 ## Soins peints — 5 décembre 2026
 
 - Halo animé pour Souffle vital, Lumière de concorde et Pacte vital sur les unités ou la couronne qui récupèrent réellement des PV.

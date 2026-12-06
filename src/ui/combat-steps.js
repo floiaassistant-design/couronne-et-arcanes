@@ -22,7 +22,9 @@ export function frameChanges(before,after) {
   const u=at(after,lane,col),prev=old.get(u?.uid);if(!u||!prev)continue;
   const hp=u.hp-prev.hp,barrier=(u.barrier||0)-(prev.barrier||0);
   const effects=unitEffectChanges(prev,u);
-  if(hp||barrier||effects.length)changes.push({lane,col,side:u.side,name:unitName(u),hp,shield:barrier,...(effects.length?{effects}:{} )});
+  const immobilized=u.stun>(prev.stun||0);
+  if(hp||barrier||effects.length)changes.push({lane,col,side:u.side,name:unitName(u),hp,shield:barrier,
+   ...(effects.length?{effects}:{}),...(immobilized?{immobilized:true}:{})});
  }
  for(const side of ['p','e']){
   const hp=after.heroes[side].hp-before.heroes[side].hp,shield=after.heroes[side].shield-before.heroes[side].shield;

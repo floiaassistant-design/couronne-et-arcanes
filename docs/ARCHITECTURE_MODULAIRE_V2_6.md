@@ -64,6 +64,11 @@ des protections sur les unités et le souverain. Le lecteur sélectionne le
 halo par sort et l’applique sur les gains de PV publics. Les trois teintures
 utilisent le même WebP. Les soins issus des unités conservent leur rendu commun.
 
+Les [entraves peintes](ATTAQUES_DES_CARTES.md#entraves-peintes) sont
+sélectionnées par sort. `combat-steps.js` expose la hausse d’immobilisation
+observée entre les deux instantanés. Le lecteur ancre le calque sur l’unité
+concernée et distingue cette application de l’éclat de contact du Gel astral.
+
 ## Pilote de campagne Difficile
 
 `campaign-difficulty.js` dérive les deux variantes depuis le catalogue. `engine/unit-rules.js` partage l’autorisation du rang adverse entre classement des actions et invocation. Le moteur conserve le choix dans le combat et `ui/storage.js` le valide à la reprise. Les vues consomment le même contrat. [Pilote](CAMPAGNE_DIFFICILE_PILOTE.md).

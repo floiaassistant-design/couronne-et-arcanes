@@ -11,7 +11,7 @@ SETUP=r'''({id,legacy})=>{
  const u=(uid,side,extra={})=>({uid,id:'militia',side,atk:3,hp:8,maxhp:12,armor:1,barrier:1,ranged:false,ability:'',stun:0,poison:0,poisonTurns:0,...extra});
  battle.board[0][2]=u(900,'p');battle.board[0][3]=u(901,'e');battle.board[0][4]=u(902,'e');
  battle.board[1][3]=u(903,'e');battle.board[1][4]=u(904,'e');battle.board[1][2]=u(905,'p');
- battle.heroClass=id.startsWith('skill_cleric')?'clerc':'gardien';
+ battle.heroClass=id.startsWith('skill_cleric')?'clerc':id.startsWith('skill_arc')?'arcaniste':'gardien';
  battle.heroes.p.hand=[{id,wait:0},{id:'militia',wait:0}];battle.heroes.p.cardsPlayed=0;
  battle.heroes.p.hp=10;battle.heroes.p.shield=0;battle.heroes.e.hand=[];battle.heroes.e.deck=[];battle.heroes.e.discard=[];
  selectedCard=-1;persistBattle();render();
@@ -38,6 +38,19 @@ async def assert_painted_support(page,selector,targets):
    return picture.naturalWidth===448 && art.delay===amount.delay && art.delay===420;
   }))).every(Boolean);
  }""",targets)
+async def assert_immobilization(page,selector,vertical,delay=420):
+ art=page.locator(selector)
+ assert await art.count()==1
+ assert await page.locator('.combat-fx-path,.combat-fx-projectile,.combat-fx-aura.status').count()==0
+ assert await art.evaluate("""async (node,{vertical,delay})=>{
+  const box=document.querySelector('[data-unit-id="901"]').getBoundingClientRect();
+  const style=getComputedStyle(node).backgroundImage;
+  if(!style.startsWith('url("data:image/webp;base64,'))return false;
+  const picture=new Image();picture.src=style.slice(5,-2);await picture.decode();
+  return picture.naturalWidth===448 && Math.abs(parseFloat(node.style.left)-box.x-box.width/2)<1
+   && Math.abs(parseFloat(node.style.top)-box.y-box.height*(.5+vertical))<1
+   && node.getAnimations()[0].effect.getTiming().delay===delay;
+ }""",{'vertical':vertical,'delay':delay})
 async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
  ctx=await browser.new_context(viewport=vp,has_touch=touch,is_mobile=touch,offline=True,reduced_motion='reduce' if reduced else 'no-preference')
  page=await ctx.new_page();errors=[];network=[]
@@ -116,7 +129,7 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
    await page.wait_for_selector('.combat-playing')
    if id=='healing':await assert_painted_support(page,'.painted-heal',['[data-unit-id="900"]',PLAYER_CROWN])
    elif id=='skill_cleric_bless':await assert_painted_support(page,'.painted-protection',['[data-unit-id="900"]'])
-   else:assert await page.locator('.combat-fx-aura').count()>0
+   else:await assert_immobilization(page,'.combat-card-attack-tangle.is-ivy',.26)
    await page.evaluate("document.querySelector('[data-action=\"fx-skip\"]:not([hidden])')?.click()")
   await idle(page)
   if id=='healing':assert await page.evaluate('battle.board[0][2].hp')==expected
@@ -151,6 +164,28 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
  assert await page.locator('.painted-heal,.combat-fx-aura.status,.combat-fx-number.healing').count()==0
  await idle(page)
  assert await page.evaluate('battle.board[0][2].hp===8&&!battle.board[0][2].healingPenalty')
+ for id,initial_stun,initial_hp,applied in [
+  ('vines',0,8,True),('vines',2,8,False),('skill_arc_freeze',0,8,True),
+  ('skill_arc_freeze',2,8,False),('skill_arc_freeze',0,1,False)
+ ]:
+  await page.evaluate(SETUP,{'id':id,'legacy':legacy})
+  await page.evaluate("""([stun,hp])=>{
+   Object.assign(battle.board[0][3],{stun,hp,armor:0,barrier:0});persistBattle();render();
+  }""",[initial_stun,initial_hp])
+  await select_hand();await click('[data-unit-id="901"]')
+  await click('[data-action="spell-confirm"]')
+  frost=id=='skill_arc_freeze'
+  if not reduced:
+   if frost:await assert_immobilization(page,'.combat-card-attack-frosthit',.05)
+   if applied:
+    selector='.combat-card-attack-frost' if frost else '.combat-card-attack-tangle:not(.is-ivy)'
+    await assert_immobilization(page,selector,.39)
+   else:assert await page.locator('.combat-card-attack-tangle,.combat-card-attack-frost').count()==0
+   await page.evaluate("document.querySelector('[data-action=\"fx-skip\"]:not([hidden])')?.click()")
+  else:assert await page.locator('.combat-card-attack').count()==0
+  await idle(page)
+  result=await page.evaluate('battle.board[0][3]&&[battle.board[0][3].hp,battle.board[0][3].stun]')
+  assert result==(None if initial_hp==1 else [initial_hp-int(frost),2]),(id,initial_stun,result)
  # Coup fatal : l’aperçu doit encore montrer les vrais dégâts après retrait de la cible.
  await setup('firebolt')
  await page.evaluate("()=>{battle.board[0][3].hp=1;persistBattle();render()}")
