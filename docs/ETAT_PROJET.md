@@ -48,11 +48,15 @@ Les [entraves peintes](ATTAQUES_DES_CARTES.md#entraves-peintes) sont intégrées
 Le [lot Mutisme](ATTAQUES_DES_CARTES.md#sceau-du-mutisme-et-inquisiteur)
 est intégré sur GitHub avec un glyphe de Silence partagé et l’entaille brumeuse de l’Inquisiteur.
 
-Les [pièges peints](ATTAQUES_DES_CARTES.md#pièges-peints) sont en revue pour
-le Piège runique et le Trappeur sylvestre.
+Les [pièges peints](ATTAQUES_DES_CARTES.md#pièges-peints) sont intégrés et
+publiés pour le Piège runique et le Trappeur sylvestre. Le [bilan de la PR 128](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/128)
+identifie le commit et la version du site.
 
-Les [portails peints](ATTAQUES_DES_CARTES.md#portails-peints) sont en revue
-pour la Faille de Transposition et le Marcheur des Portails.
+Les [portails peints](ATTAQUES_DES_CARTES.md#portails-peints) sont intégrés
+sur GitHub pour la Faille de Transposition et le Marcheur des Portails.
+
+Les [renforts peints](ATTAQUES_DES_CARTES.md#renforts-peints) sont en revue
+pour Cri des anciens et Ralliement royal.
 
 ## Interface d’Astravelle
 

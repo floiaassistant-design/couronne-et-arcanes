@@ -223,6 +223,47 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
  assert await page.locator('.painted-protection,.combat-fx-aura.status').count()==0
  await idle(page)
  assert await page.evaluate('battle.heroes.p.shield')==15
+ for id,expected_marks,boost in [('warcry',2,2),('skill_guard_rally',1,0)]:
+  await page.evaluate(SETUP,{'id':id,'legacy':legacy})
+  await page.evaluate("""()=>{
+   const row=battle.board[0];
+   row[1]={...row[2],uid:906,rallyUntil:battle.round};
+   persistBattle();render();
+  }""")
+  await select_hand();await click('[data-unit-id="900"]')
+  await click('[data-action="spell-confirm"]')
+  marks=page.locator('.painted-rally')
+  if not reduced:
+   assert await marks.count()==expected_marks
+   tags=await page.locator('.combat-fx-tag').all_text_contents()
+   assert tags==(['+2 ATQ','+2 ATQ'] if boost else ['prolongé','+1 ATQ'])
+   assert await marks.evaluate_all("""async(nodes,{royal,delay})=>{
+    const ids=royal?[900]:[906,900];
+    return (await Promise.all(nodes.map(async(n,i)=>{
+     const card=document.querySelector('[data-unit-id="'+ids[i]+'"]').getBoundingClientRect();
+     const style=getComputedStyle(n),picture=new Image();
+     picture.src=style.backgroundImage.slice(5,-2);await picture.decode();
+     return picture.naturalWidth===448 && Math.abs(parseFloat(n.style.left)-card.x-card.width/2)<1
+      && style.animationDelay===delay && n.classList.contains('rally-royal')===royal;
+    }))).every(Boolean);
+   }""",{'royal':not boost,'delay':'0.42s'})
+   assert await page.locator('.combat-fx-path,.combat-fx-aura.status').count()==0
+  else:assert await marks.count()==0
+  await page.evaluate("document.querySelector('[data-action=\"fx-skip\"]:not([hidden])')?.click()")
+  await idle(page);await page.reload()
+  assert await page.evaluate('[1,2].map(col=>battle.board[0][col].atk)')==[3+boost,3+boost]
+  assert await page.evaluate('battle.board[1][2].atk')==3
+  assert await page.evaluate('battle.board[0][3].atk')==3
+  if not boost:
+   assert await page.evaluate('[1,2].map(col=>battle.board[0][col].rallyUntil)')==[2,2]
+   await page.evaluate("""()=>{
+    battle.heroes.p.hand=[{id:'skill_guard_rally',wait:0}];persistBattle();render();
+   }""")
+   await select_hand();await click('[data-unit-id="900"]')
+   await click('[data-action="spell-confirm"]')
+   assert await marks.count()==0
+   await idle(page)
+   assert await page.evaluate('[1,2].map(col=>battle.board[0][col].rallyUntil)')==[2,2]
  # Annulation au clavier puis validation réelle du tour et IA automatique.
  await setup('firebolt');await page.keyboard.press('Escape')
  assert await page.locator('.spell-targeting').count()==0

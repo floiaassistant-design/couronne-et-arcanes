@@ -88,6 +88,12 @@ l’Écho transportent l’origine temporaire `portalEchoOrigin`, utilisée par 
 lecteur et sans effet sur la sauvegarde. L’onde porte la cadence d’impact
 des attaques des deux camps.
 
+Les [renforts peints](ATTAQUES_DES_CARTES.md#renforts-peints) lisent les
+variations d’attaque et de Ralliement dans les instantanés publics.
+L’événement de sort indique le tour courant pour distinguer l’arrivée
+du bonus d’une prolongation. Le lecteur réutilise le rendu ancré des
+protections et des soins, avec deux teintes du même WebP.
+
 ## Pilote de campagne Difficile
 
 `campaign-difficulty.js` dérive les deux variantes depuis le catalogue. `engine/unit-rules.js` partage l’autorisation du rang adverse entre classement des actions et invocation. Le moteur conserve le choix dans le combat et `ui/storage.js` le valide à la reprise. Les vues consomment le même contrat. [Pilote](CAMPAGNE_DIFFICILE_PILOTE.md).

@@ -5,27 +5,28 @@ const unitName=u=>CARDS[u?.id]?.name||'Unité';
 const crown=side=>side==='p'?'Votre couronne':'Couronne adverse';
 const at=(frame,lane,col)=>frame.board[lane]?.[col];
 const units=frame=>frame.board.flat().filter(Boolean);
-export function unitEffectChanges(prev,u){
+export function unitEffectChanges(prev,u,round){
  const effects=[];
  if(u.atk!==prev.atk)effects.push(`${u.atk>prev.atk?'+':''}${u.atk-prev.atk} ATQ`);
  if(u.stun!==prev.stun)effects.push(u.stun>0?`Immobilisation ${u.stun}`:'Immobilisation terminée');
  if(u.poisonTurns!==prev.poisonTurns)effects.push(u.poisonTurns>0?`Poison ${u.poisonTurns}`:'Poison terminé');
  if(u.silenceUntil!==prev.silenceUntil)effects.push(Number.isFinite(u.silenceUntil)?'Silence':'Silence terminé');
- if(u.rallyUntil!==prev.rallyUntil)effects.push('Ralliement +1 ATQ');
+ if(u.rallyUntil!==prev.rallyUntil)effects.push(prev.rallyUntil>=round?'Ralliement prolongé':'Ralliement +1 ATQ');
  return effects;
 }
 
 
-export function frameChanges(before,after) {
+export function frameChanges(before,after,round) {
  const old=new Map(units(before).map(u=>[u.uid,u])),changes=[];
  for(let lane=0;lane<after.board.length;lane++)for(let col=1;col<after.board[lane].length-1;col++){
   const u=at(after,lane,col),prev=old.get(u?.uid);if(!u||!prev)continue;
   const hp=u.hp-prev.hp,barrier=(u.barrier||0)-(prev.barrier||0);
-  const effects=unitEffectChanges(prev,u);
+  const effects=unitEffectChanges(prev,u,round);
+  const attackRaised=u.atk>prev.atk||(u.rallyUntil>=round&&!(prev.rallyUntil>=round));
   const immobilized=u.stun>(prev.stun||0);
   const silenced=Number.isFinite(u.silenceUntil)&&u.silenceUntil!==prev.silenceUntil;
   if(hp||barrier||effects.length)changes.push({lane,col,side:u.side,name:unitName(u),hp,shield:barrier,
-   ...(effects.length?{effects}:{}),...(immobilized?{immobilized:true}:{}),...(silenced?{silenced:true}:{})});
+   ...(effects.length?{effects}:{}),...(attackRaised?{attackRaised:true}:{}),...(immobilized?{immobilized:true}:{}),...(silenced?{silenced:true}:{})});
  }
  for(const side of ['p','e']){
   const hp=after.heroes[side].hp-before.heroes[side].hp,shield=after.heroes[side].shield-before.heroes[side].shield;
@@ -86,7 +87,7 @@ export function buildCombatSteps(events,before,after) {
   if(['attack','spell','power'].includes(event.type))while(damageType(events[i+1]?.type)){
    const damage=events[++i];frame=damage.frame;armor+=damage.armor||0;
   }
-  const changes=frameChanges(current,frame),e={...event,armor};
+  const changes=frameChanges(current,frame,event.round),e={...event,armor};
   const source=at(current,e.fromLane??e.lane,e.from);
   e.faction=CARDS[e.cardId||source?.id]?.faction;
   e.sourceId=e.cardId||source?.id;

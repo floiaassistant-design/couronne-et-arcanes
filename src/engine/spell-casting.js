@@ -14,7 +14,7 @@ export function castSpell(b,side,id,lane,{emit,hit,damageHero,sweepDead,checkOut
  const plan=spellTargetOptions(b,side,c).options.find(o=>o.lane===lane&&!o.error);
  const plannedCol=plan?.affected.length?b.board[lane].findIndex(u=>u?.uid===plan.affected[0]):plan?.cells[0]?.col;
  const visualTo=plannedCol>=1?plannedCol:plan?.heroes?.length?crownColumn(b,plan.heroes[0]):null;
- emit(b,{type:'spell',cardId:id,name:c.name,side,lane,from:crownColumn(b,side),to:visualTo??(supportSpell?(allied>=1?allied:crownColumn(b,side)):(foe?foe.i:crownColumn(b,enemy))),variant:c.ability,icon:c.icon});
+ emit(b,{type:'spell',cardId:id,name:c.name,side,lane,round:b.round,from:crownColumn(b,side),to:visualTo??(supportSpell?(allied>=1?allied:crownColumn(b,side)):(foe?foe.i:crownColumn(b,enemy))),variant:c.ability,icon:c.icon});
  if(c.ability==='spell_bolt'){
   if(foe)hit(b,foe.u,4,side);else damageHero(b,enemy,2);
  }else if(c.ability==='spell_heal'){
