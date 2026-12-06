@@ -19,22 +19,28 @@ async def run(browser,label,viewport):
       battle.heroes.p.hand=[{id:'militia',wait:0}];playPlayerCard(battle,0,0);endPlayerTurn(battle);
       battle.heroes.p.hand=[{id:'shield',wait:0}];playPlayerCard(battle,0,0);
       const u=battle.board[0][2];Object.assign(u,{hp:2,barrier:2,rallyUntil:battle.round,poison:1,poisonTurns:1,movementRoot:1});
-      battle.board[3][10]={...u,id:'archer',uid:999,side:'e',atk:5,hp:2,maxhp:6,rallyUntil:0};
+      battle.board[3][10]={...u,id:'archer',uid:999,side:'e',atk:2,hp:8,maxhp:8,rallyUntil:0};
       battle.heroes.p.hand=[{id:'cleric',wait:3},{id:'militia',wait:0}];persistBattle();render();
     }''')
     panel=page.locator('#hand-card-inspection');unit=page.locator('.board-card[data-card-id="militia"]')
-    assert await unit.locator('.card-ward b').inner_text()=='2'
+    assert await unit.locator('.card-ward').count()==0
     assert await unit.locator('.card-runes [data-effect]').count()==2
     assert 'Entrave : déplacement bloqué' in await unit.get_attribute('aria-label')
     assert await unit.evaluate('''card=>{
       const c=card.getBoundingClientRect(), effects=card.querySelector('.combat-statuses');
-      const ward=effects.querySelector('.card-ward b').getBoundingClientRect();
-      const runes=effects.querySelector('.card-runes').getBoundingClientRect();
-      const attack=card.querySelector('.stat.atk b');
-      return [ward,runes].every(r=>r.left>=c.left && r.right<=c.right && r.top>=c.top && r.bottom<=c.bottom)
-        && card.classList.contains('rallied-card')
-        && getComputedStyle(attack).color==='rgb(255, 241, 177)'
+      const r=effects.querySelector('.card-runes').getBoundingClientRect();
+      const boosted=stat=>getComputedStyle(card.querySelector('.stat.'+stat+' b')).color==='rgb(22, 102, 63)';
+      return r.left>=c.left && r.right<=c.right && r.top>=c.top && r.bottom<=c.bottom
+        && card.hasAttribute('data-attack-bonus') && !card.hasAttribute('data-health-bonus')
+        && boosted('atk') && !boosted('hp')
+        && getComputedStyle(card,'::before').boxShadow!=='none'
         && getComputedStyle(effects).pointerEvents==='none';
+    }''')
+    enemy=page.locator('.board-card[data-unit-id="999"]')
+    assert await enemy.evaluate('''card=>{
+      const boosted=stat=>getComputedStyle(card.querySelector('.stat.'+stat+' b')).color==='rgb(22, 102, 63)';
+      return !card.hasAttribute('data-attack-bonus') && card.hasAttribute('data-health-bonus')
+        && !boosted('atk') && boosted('hp') && card.querySelector('.stat.hp b').textContent==='8';
     }''')
     model=await page.evaluate('JSON.stringify({battle,selectedCard})')
     dock=await page.locator('.combat-hand-dock').bounding_box()
@@ -72,7 +78,7 @@ async def run(browser,label,viewport):
     await page.wait_for_function("!document.querySelector('.combat-playing')")
     enemy=page.locator('.board-card[data-unit-id="999"]')
     await enemy.hover();assert 'Unité adverse' in await panel.inner_text()
-    assert 'ATQ 5 / PV 2/6' in await panel.inner_text();await contained(page,panel)
+    assert 'ATQ 2 / PV 8/8' in await panel.inner_text();await contained(page,panel)
     await page.screenshot(path=f'/tmp/ca-card-preview-{label}-enemy.png',full_page=False)
     before=await page.evaluate('JSON.stringify({battle,selectedCard})')
     await enemy.tap();assert await panel.is_visible()

@@ -52,26 +52,14 @@
   z-index: 3;
   pointer-events: none;
 }
-.card-ward {
+.combat-screen .board-card.protected-card::before {
+  content: "";
   position: absolute;
   inset: 1px;
+  z-index: 2;
   border-radius: 5px;
   box-shadow: inset 0 0 0 1px #b1e7ffad, inset 0 0 7px #49bafa73, 0 0 5px #85d9ff7d;
-}
-.card-ward b {
-  position: absolute;
-  right: -1px;
-  bottom: 24%;
-  display: grid;
-  place-items: center;
-  min-width: 13px;
-  height: 15px;
-  padding: 0 2px;
-  clip-path: polygon(50% 0, 100% 24%, 100% 70%, 50% 100%, 0 70%, 0 24%);
-  background: linear-gradient(140deg, #ddf8ff, #87dafa 42%, #3987b5);
-  color: #0a233a;
-  font: 700 10px/1 Georgia, serif;
-  font-variant-numeric: tabular-nums;
+  pointer-events: none;
 }
 .card-runes {
   position: absolute;

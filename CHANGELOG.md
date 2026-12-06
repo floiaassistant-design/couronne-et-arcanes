@@ -2,7 +2,7 @@
 
 ## Repères d’effets sur le plateau — 6 décembre 2026
 
-- La barrière se lit dans le cadre, le ralliement dans le chiffre d’attaque et les autres états sur le portrait. La fiche de la carte conserve les noms et durées.
+- Les hausses d’attaque et de vie se lisent par la couleur des chiffres. Le cadre signale la barrière, dont la valeur reste dans la fiche.
 
 ## Portails peints — 6 décembre 2026
 
