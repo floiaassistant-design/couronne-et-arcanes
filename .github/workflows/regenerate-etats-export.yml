@@ -1,0 +1,31 @@
+# Génération ponctuelle sur la branche des états du plateau.
+name: Générer JOUER pour le lot des états du plateau
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review]
+permissions:
+  contents: read
+jobs:
+  regenerer:
+    if: ${{ github.event.pull_request.base.ref == 'main' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'feat/etats-plateau-compacts' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Générer et vérifier l’export
+        run: |
+          npm run build
+          printf '%s  JOUER.html\n' 'c24b063ee45b8e3a102af1d747e92428a5f2bcfc8ac904d1f616b0ff325620c6' | sha256sum --check
+          git diff --exit-code -- . ':!JOUER.html'
+      - name: Pousser l’export sur la branche des états du plateau
+        run: |
+          git add -- JOUER.html
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Assembler JOUER pour le lot des états du plateau'
+          git push origin HEAD:refs/heads/feat/etats-plateau-compacts

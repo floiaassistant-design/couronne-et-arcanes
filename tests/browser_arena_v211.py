@@ -65,7 +65,7 @@ async def run(browser,label,viewport):
         await page.locator('.hand [data-action="select-card"]').first.click()
         await target_spell(page,0)
         await page.wait_for_function("!document.querySelector('.combat-playing')")
-        assert await page.locator('.silence-badge').count()==1
+        assert await page.locator('.combat-statuses [data-effect="silence"]').count()==1
         await page.locator('.hand [data-action="select-card"]').first.click()
         await target_spell(page,0)
         await page.wait_for_function("!document.querySelector('.combat-playing')")

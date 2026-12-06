@@ -166,11 +166,6 @@
   overflow: hidden;
 }
 
-.arena-lofi .silence-badge {
-  font-size: 9px;
-  border-radius: 0;
-  padding: 2px;
-}
 .arena-lofi .terrain-trap {
   bottom: 3px;
   font-size: 8px;

@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Repères d’effets sur le plateau — 6 décembre 2026
+
+- Des symboles à côté des cartes remplacent les bandeaux d’état. La fiche de la carte donne les détails, y compris les effets regroupés.
+
 ## Portails peints — 6 décembre 2026
 
 - Portail peint sur les deux cases d’une téléportation, avec fermeture à l’arrivée.

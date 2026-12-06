@@ -22,7 +22,6 @@
 .card-combat-mode .arena-legend .legend-ally,.card-combat-mode .arena-legend .legend-enemy{color:#eaddc5}
 .card-combat-mode .unit-on-board{justify-content:center}
 
-.card-combat-mode .unit-on-board .silence-badge{z-index:4}
 /* 82 px en coordonnées d'image : marge verticale entre les quatre rangées.
    Le redimensionnement et le défilement restent ceux du plateau peint. */
 .card-combat-mode .arena-painted .unit-on-board .board-card{
@@ -33,7 +32,6 @@
 .card-combat-mode .arena-painted .board-card-order{font-size:6px}
 .card-combat-mode .arena-painted .board-card-stats{font-size:11px;left:3px;right:3px}
 .card-combat-mode .arena-painted .board-card-stats b{font-size:14px}
-.card-combat-mode .arena-painted .unit-on-board .silence-badge{top:0;right:-2px;font-size:9px}
 @media(prefers-reduced-motion:reduce){.card-combat-mode .board-card,.card-combat-mode .board-card-art{animation:none!important;transition:none!important}}
 
 /* Contrat de présentation : une scène plein écran, HUD en haut, main sur la

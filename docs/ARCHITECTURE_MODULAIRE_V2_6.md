@@ -13,6 +13,13 @@ vue publié par `app.js`. L’export incorpore les mêmes octets après vérific
 des empreintes et du reçu du lot de chaque image.
 
 
+## Repères des effets sur le plateau
+
+`ui/unit-status.js` expose les états actifs du moteur dans le même modèle
+pour les repères, le nom accessible de l’unité et la fiche détaillée.
+Le plateau affiche au plus trois repères, dont un compteur si des effets sont
+regroupés. La lecture par survol, focus ou toucher réutilise la fiche de la carte.
+
 ## Animations peintes du combat
 
 `ui/combat-effects.js` dessine les quatre couches de la Lame de feu.
