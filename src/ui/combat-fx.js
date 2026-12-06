@@ -125,7 +125,7 @@ export function createCombatFx(getState){
      if(e.type==='spell')connect(source,n,'magic');
      support(n,'status');
     }
-    point('combat-fx-tag',n,c.effects.join(' · '));
+    if(!muting||!c.silenced)point('combat-fx-tag',n,c.effects.join(' · '));
    }
    const value=[c.hp?(c.hp>0?'+':'−')+Math.abs(c.hp)+' PV':'',c.shield?(c.shield>0?'+':'−')+Math.abs(c.shield)+' ⬡':''].filter(Boolean).join(' · ');
    if(value)point('combat-fx-number '+(c.hp>0||c.shield>0?'healing':'damage')+(attack?' card-attack-number':''),n,value);
