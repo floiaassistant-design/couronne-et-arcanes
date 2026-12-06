@@ -1,5 +1,10 @@
 # Journal des changements
 
+## Portails peints — 6 décembre 2026
+
+- Portail peint sur les deux cases d’une téléportation, avec fermeture à l’arrivée.
+- Onde de frappe du Marcheur des Portails et rappel de l’origine lorsque son Écho frappe.
+
 ## Pièges peints — 6 décembre 2026
 
 - Un anneau runique et une boucle de brindilles signalent les pièges armés. Ils s’animent sur la case du déclenchement.

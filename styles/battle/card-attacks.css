@@ -92,3 +92,12 @@
   background: var(--trap-art, none) center / contain no-repeat;
   filter: drop-shadow(0 1px 3px #162134a0);
 }
+
+.combat-card-attack-portal-rift {
+  background-image: url("../../assets/combat-effects/portals-v01/rift.webp");
+  filter: drop-shadow(0 0 7px #9ca5fc90);
+}
+.combat-card-attack-portal-wave {
+  background-image: url("../../assets/combat-effects/portals-v01/wave.webp");
+  filter: drop-shadow(0 0 4px #aee4ff92);
+}

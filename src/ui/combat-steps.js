@@ -40,6 +40,7 @@ function describe(e,before,after,changes) {
  const source=unitName(at(before,e.fromLane??e.lane,e.from)),target=at(before,e.lane,e.to??e.col);
  const targetName=target?unitName(target):(e.to===0?crown('p'):crown('e'));
  const line=Number.isInteger(e.lane)?` · ligne ${e.lane+1}`:'';
+ if(e.type==='state'&&e.portalEchoOrigin)return `Écho de portail sur la ligne ${e.portalEchoOrigin.lane+1}`;
  if(e.type==='state'&&e.harassTargets){
   const names=e.harassTargets.map(col=>unitName(at(after,e.lane,col)));
   return `Harcèlement sur ${names.join(' et ')}${line}`;

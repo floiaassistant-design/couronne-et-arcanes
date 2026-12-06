@@ -116,6 +116,20 @@ suivent sur la même case. Les chiffres indiquent les dégâts et protections
 calculés par le moteur. Le [reçu v01](approvals/pieges-peints-v01.json) identifie
 les trois calques partagés par le web et l’export hors ligne.
 
+## Portails peints
+
+La Faille de Transposition et le Marcheur utilisent le même portail. Le
+portail de départ s’ouvre sur la case quittée. La carte disparaît puis
+réapparaît à la même colonne sur sa nouvelle ligne. Le second portail se
+referme à l’arrivée. Un piège rencontré ensuite se résout sur cette case.
+
+Les attaques du Marcheur produisent une onde sur la cible touchée, avec
+le chiffre au même instant. Son Écho apparaît sur la case d’origine
+lorsqu’il se forme ou sert à frapper. Les rangs sans Écho partagent le
+portail et l’onde. En mouvement réduit, le plateau affiche directement
+l’état résultant. Le [reçu v01](approvals/portails-peints-v01.json)
+identifie les deux calques du web et de l’export hors ligne.
+
 ## Sources et distributions
 
 Le [reçu des attaques de base](approvals/attaques-des-cartes-v01.json) identifie les quatre

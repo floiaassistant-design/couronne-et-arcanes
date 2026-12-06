@@ -6,7 +6,7 @@ export function rememberPortalEcho(b,unit,{fromLane,toLane,col},emit){
  const ability=versionUnitAbilities(unit)?.portalEcho;
  if(!ability||unit.hp<=0)return;
  unit.portalEcho={lane:fromLane,col,expiresRound:b.round+ability.expiresAfter};
- emit(b,{type:'state',side:unit.side,lane:toLane,col});
+ emit(b,{type:'state',side:unit.side,lane:toLane,col,portalEchoOrigin:{lane:fromLane,col}});
 }
 
 export function findPortalEchoTarget(b,lane,unit){

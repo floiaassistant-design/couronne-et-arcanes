@@ -289,6 +289,7 @@ function resolveAttacks(b,sideFilter,wakeStrikes){
  // All intents are collected before damage; the round is effectively simultaneous.
  for(const intent of intents){const {u,lane,target,atk,ability,charged}=intent;
   let performed=atk>0;
+  const echoOrigin=target.echo&&atk>0?u.portalEcho:null;
   if(target.echo){
    if(u.hp<=0||target.target.hp<=0||b.board[target.lane][target.col]!==target.target)continue;
    if(atk>0)delete u.portalEcho;
@@ -302,6 +303,7 @@ function resolveAttacks(b,sideFilter,wakeStrikes){
   fx(b,{type:'attack',side:u.side,lane:targetLane,...(targetLane!==lane?{fromLane:lane}:{}),
    from:intent.col,to:targetColForFx,ranged:!!u.ranged||!!target.echo,
    magic:!!target.echo||['splash','poison'].includes(ability),damage:atk,charged,icon:CARDS[u.id]?.icon||'⚔',
+   ...(echoOrigin?{portalEchoOrigin:{lane:echoOrigin.lane,col:echoOrigin.col}}:{}),
    ...(guardian&&atk>0?{guardedBy:guardian.id}:{})});
   if(charged)note(b,`Charge de ${CARDS[u.id]?.name||'la créature'} : +${unitChargeAmount(u)} attaque sur la ligne ${lane+1}.`);
   if(target.type==='hero'){

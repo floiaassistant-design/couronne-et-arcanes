@@ -113,6 +113,46 @@ export function createCombatEffects(layer,speed,animations){
    {delay:COMBAT_IMPACT_MS,duration:100,fill:'forwards'});
   animate(mark,frames,{delay:triggered?COMBAT_IMPACT_MS:0,duration:triggered?400:480,fill:'both',easing:'ease-out'});
  }
+ function portalRift(anchor,phase){
+  const at=center(anchor);
+  if(!at)return;
+  const sprite=attackSprite('portal-rift',anchor,at.x,at.y,phase==='echo'?1.18:1.55);
+  sprite.classList.add('portal-'+phase);
+  const frames=[
+   {scale:.34,rotate:'-11deg',opacity:0},
+   {scale:1.06,rotate:'0deg',opacity:phase==='echo' ? .72 : 1,offset:.34},
+   {scale:.94,rotate:'8deg',opacity:.88,offset:.63},
+   {scale:.19,rotate:'22deg',opacity:0}
+  ];
+  animate(sprite,frames,{delay:phase==='arrival'?225:0,duration:phase==='arrival'?375:400,fill:'both',easing:'ease-in-out'});
+ }
+ function teleport(source,target){
+  const a=center(source),b=center(target);
+  if(!a||!b)return;
+  portalRift(source,'departure');
+  portalRift(target,'arrival');
+  if(!source.classList.contains('board-card'))return;
+  const arrival=`${b.x-a.x}px ${b.y-a.y}px`;
+  animate(source,[
+   {translate:'0px 0px',opacity:1,offset:0},
+   {translate:'0px 0px',opacity:1,offset:.21},
+   {translate:'0px 0px',opacity:0,offset:.43},
+   {translate:arrival,opacity:0,offset:.49},
+   {translate:arrival,opacity:1,offset:.84},
+   {translate:arrival,opacity:1,offset:1}
+  ],{duration:570,fill:'forwards'});
+ }
+ function portalWave(target){
+  const at=center(target);
+  if(!at)return;
+  const wave=attackSprite('portal-wave',target,at.x,at.y,1.66);
+  animate(wave,[
+   {scale:.35,opacity:0},
+   {scale:.89,opacity:1,offset:.2},
+   {scale:1.2,opacity:.8,offset:.48},
+   {scale:1.47,opacity:0}
+  ],{delay:COMBAT_IMPACT_MS,duration:350,fill:'both',easing:'ease-out'});
+ }
  function guardInterception(source,target){
   const a=center(source),b=center(target);
   if(!a||!b)return;
@@ -209,9 +249,10 @@ export function createCombatEffects(layer,speed,animations){
   if(!b)return;
   const thrustColor=THRUST_COLORS[sourceId];
   const gesture=!ranged&&!magic?(thrustColor?'thrust':MELEE_GESTURES[sourceId]):null;
-  attackImpact(target,gesture?1.02:1.55);
+  if(sourceId==='portal_walker')portalWave(target);
+  else attackImpact(target,gesture?1.02:1.55);
   if(ANIMATED_GUARDS.has(guardedBy))guardInterception(source,target);
-  if(!a)return;
+  if(!a||sourceId==='portal_walker')return;
   const dx=b.x-a.x,dy=b.y-a.y,distance=Math.hypot(dx,dy);
   if(distance<2)return;
   if(gesture){
@@ -329,5 +370,5 @@ export function createCombatEffects(layer,speed,animations){
    animate(p,[{translate:'0px 0px',opacity:0},{opacity:1,offset:.2},{translate:`${Math.cos(a)*36}px ${Math.sin(a)*30}px`,opacity:0}],{duration:460,delay:420,fill:'both'});
   }
  }
- return {center,point,connect,animate,impact,support,particles,firebolt,cardAttack,attackImpact,materialImpact,immobilization,trapEffect,abilityMark};
+ return {center,point,connect,animate,impact,support,particles,firebolt,cardAttack,attackImpact,materialImpact,immobilization,trapEffect,abilityMark,portalRift,teleport};
 }
