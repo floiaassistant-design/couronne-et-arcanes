@@ -99,6 +99,10 @@ Les [sorts d’immobilisation](docs/ATTAQUES_DES_CARTES.md#entraves-peintes)
 font apparaître du lierre, des racines ou des cristaux sur la cible entravée.
 Gel astral signale aussi son contact par un éclat de givre.
 
+Le [Sceau du Mutisme et l’Inquisiteur des Brumes](docs/ATTAQUES_DES_CARTES.md#sceau-du-mutisme-et-inquisiteur)
+partagent un glyphe qui se referme sur l’unité réduite au silence. L’Inquisiteur
+a aussi sa propre entaille de brume au contact.
+
 La **Lame de feu** sert de pilote pour les effets peints. Le croissant, sa
 traînée, l’impact et les braises se succèdent dans les deux camps. Le
 [parcours du laboratoire](docs/LAME_DE_FEU_PILOTE.md) permet de l’essayer.

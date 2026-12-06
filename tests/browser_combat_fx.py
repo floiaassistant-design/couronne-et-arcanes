@@ -541,6 +541,63 @@ async def check_spectral_shot(browser):
  await ctx.close()
  print('Banshee : tir spectral des deux camps, Cri, Hurlement, malus fort, recharge, Silence et coup fatal PASS')
 
+async def check_silence_glyph(browser):
+ ctx=await browser.new_context(viewport={'width':1366,'height':900},offline=True)
+ page=await ctx.new_page();errors=[]
+ page.on('pageerror',lambda e:errors.append(str(e)))
+ await page.goto((ROOT/'tests/JOUER.test.html').as_uri())
+ await page.locator('[data-action="welcome-start"]').click()
+ for mode,targets in [('spell',[901]),('native',[901]),('awakened',[901,902]),('cooldown',[]),('muted',[])]:
+  await page.evaluate(SETUP)
+  await page.evaluate("""mode=>{
+   const row=battle.board[0],source=row[4],target=row[5];
+   Object.assign(target,{id:'lich',ability:'splash',hp:20,maxhp:20,stun:9});
+   row[6]={...target,uid:902,id:'plague',ability:'poison'};
+   if(mode==='spell')battle.heroes.p.hand=[{id:'seal_silence',wait:0}];
+   else Object.assign(source,{id:'mist_inquisitor',ability:'silence',rarity:mode==='awakened'?'éveillée':'rare'});
+   if(mode==='cooldown')source.controlReadyRound=4;
+   if(mode==='muted')source.silenceUntil=1;
+   persistBattle();render();
+   window.muteObserver?.disconnect();
+   window.muteTargets=[];
+   window.muteObserver=new MutationObserver(records=>{
+    for(const record of records)for(const n of record.addedNodes){
+     if(!(n instanceof HTMLElement)||!n.matches('.combat-card-attack-mute'))continue;
+     const anchor=Array.from(document.querySelectorAll('.board-card[data-unit-id]')).find(el=>{
+      const box=el.getBoundingClientRect();
+      return Math.abs(parseFloat(n.style.left)-box.x-box.width/2)<1
+       && Math.abs(parseFloat(n.style.top)-box.y-box.height/2)<1;
+     });
+     window.muteTargets.push(Number(anchor?.dataset.unitId));
+    }
+   });
+   window.muteObserver.observe(document.body,{subtree:true,childList:true});
+  }""",mode)
+  if mode=='spell':
+   await page.locator('.hand [data-action="select-card"]').click()
+   await target_spell(page,0,901)
+  else:await page.locator('[data-action="end-turn"]').click()
+  if targets:
+   mark=page.locator('.combat-card-attack-mute')
+   await mark.wait_for(state='attached')
+   assert await page.locator('.combat-fx-path,.combat-fx-aura.status').count()==0
+   assert await mark.evaluate("""async el=>{
+    const style=getComputedStyle(el).backgroundImage;
+    if(!style.startsWith('url("data:image/webp;base64,'))return false;
+    const picture=new Image();picture.src=style.slice(5,-2);await picture.decode();
+    const frames=el.getAnimations()[0].effect.getKeyframes();
+    return picture.naturalWidth===448 && parseFloat(frames[0].scale)>parseFloat(frames.at(-1).scale);
+   }""")
+  if mode!='spell':
+   await page.locator('.combat-card-attack-mistblade').wait_for(state='attached')
+   await assert_painted_attack(page,'mistblade')
+  assert await page.evaluate('window.muteTargets')==targets,mode
+  await skip_if_playing(page);await idle(page)
+  assert await page.locator('.combat-card-attack-mute,.combat-card-attack-mistblade').count()==0
+ assert not errors,errors
+ await ctx.close()
+ print('Mutisme : sort, deux cibles éveillées, recharge, Silence et entaille distincte PASS')
+
 async def check_guardian_gestures(browser):
  ctx=await browser.new_context(viewport={'width':1366,'height':900},offline=True)
  page=await ctx.new_page();errors=[]
@@ -644,6 +701,7 @@ async def main():
   await check_physical_projectiles(b)
   await check_star_omens(b)
   await check_spectral_shot(b)
+  await check_silence_glyph(b)
   await check_guardian_gestures(b)
   await check_thrusts(b)
   await check_firebolt_pilot(b)

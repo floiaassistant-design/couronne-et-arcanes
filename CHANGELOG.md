@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Sceau du Mutisme et Inquisiteur — 6 décembre 2026
+
+- Glyphe commun à l’application du Silence et entaille de brume de l’Inquisiteur des Brumes.
+
 ## Entraves peintes — 5 décembre 2026
 
 - Calque végétal pour Prison de lierre et Racines du Monde. Gel astral affiche un éclat au contact et des cristaux si l’immobilisation est appliquée.

@@ -1,4 +1,4 @@
-# État du projet — reprise du 5 décembre 2026
+# État du projet — reprise du 6 décembre 2026
 
 GitHub est la source officielle. À chaque reprise, lire [main](https://github.com/floiaassistant-design/couronne-et-arcanes/tree/main),
 [les PR ouvertes](https://github.com/floiaassistant-design/couronne-et-arcanes/pulls) et
@@ -43,8 +43,10 @@ Les [protections peintes](ATTAQUES_DES_CARTES.md#protections-peintes) sont inté
 
 Les [soins peints](ATTAQUES_DES_CARTES.md#soins-peints) sont intégrés sur GitHub avec un halo commun pour Souffle vital, Lumière de concorde et Pacte vital.
 
-Les [entraves peintes](ATTAQUES_DES_CARTES.md#entraves-peintes) proposent du
-lierre, des racines et du givre pour les sorts d’immobilisation.
+Les [entraves peintes](ATTAQUES_DES_CARTES.md#entraves-peintes) sont intégrées sur GitHub pour les trois sorts d’immobilisation.
+
+Le [lot Mutisme](ATTAQUES_DES_CARTES.md#sceau-du-mutisme-et-inquisiteur)
+propose un glyphe de Silence partagé et l’entaille brumeuse de l’Inquisiteur.
 
 ## Interface d’Astravelle
 

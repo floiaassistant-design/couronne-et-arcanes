@@ -90,6 +90,18 @@ Le [reçu v01](approvals/entraves-peintes-v01.json) identifie les trois calques.
 Le parcours navigateur vérifie la cible, la synchronisation, le mouvement
 réduit et le Gel astral sur une cible vaincue ou déjà immobilisée.
 
+## Sceau du Mutisme et Inquisiteur
+
+Un glyphe de brume se ferme sur l’unité qui reçoit un Silence du Sceau du
+Mutisme ou de l’Inquisiteur des Brumes. Il suit les cibles calculées par
+le moteur, y compris les deux cibles possibles de l’Inquisiteur Éveillé.
+L’Inquisiteur utilise une entaille brumeuse au contact. Cette frappe et son
+éclat d’impact jouent aussi pendant la recharge de son Silence.
+
+Le [reçu v01](approvals/mutisme-peint-v01.json) identifie les deux calques.
+Le parcours navigateur vérifie la cible du Sceau, la version Éveillée,
+la recharge et le Silence appliqué à l’Inquisiteur lui-même.
+
 ## Sources et distributions
 
 Le [reçu des attaques de base](approvals/attaques-des-cartes-v01.json) identifie les quatre

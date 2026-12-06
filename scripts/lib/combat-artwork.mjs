@@ -20,6 +20,8 @@ const EFFECTS=[
   receipt:'soins-peints-v01',parts:['halo']},
  {id:'spell-immobilization',idField:'effectId',folder:'immobilization-v01',sheet:'card-attacks',
   receipt:'entraves-peintes-v01',parts:['tangle','frost','frosthit']},
+ {id:'silence-mist',idField:'effectId',folder:'silence-v01',sheet:'card-attacks',
+  receipt:'mutisme-peint-v01',parts:['mute','mistblade']},
  {id:'unit-gestures',idField:'effectId',folder:'unit-gestures-v01',sheet:'unit-gestures',
   receipt:'gestes-premier-lot-v01',parts:['sword','claw','dust']},
  {id:'guardian-gestures',idField:'effectId',folder:'guardian-gestures-v01',sheet:'guardian-gestures',

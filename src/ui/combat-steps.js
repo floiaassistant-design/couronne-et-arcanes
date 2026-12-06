@@ -23,8 +23,9 @@ export function frameChanges(before,after) {
   const hp=u.hp-prev.hp,barrier=(u.barrier||0)-(prev.barrier||0);
   const effects=unitEffectChanges(prev,u);
   const immobilized=u.stun>(prev.stun||0);
+  const silenced=Number.isFinite(u.silenceUntil)&&u.silenceUntil!==prev.silenceUntil;
   if(hp||barrier||effects.length)changes.push({lane,col,side:u.side,name:unitName(u),hp,shield:barrier,
-   ...(effects.length?{effects}:{}),...(immobilized?{immobilized:true}:{})});
+   ...(effects.length?{effects}:{}),...(immobilized?{immobilized:true}:{}),...(silenced?{silenced:true}:{})});
  }
  for(const side of ['p','e']){
   const hp=after.heroes[side].hp-before.heroes[side].hp,shield=after.heroes[side].shield-before.heroes[side].shield;
@@ -64,7 +65,10 @@ export function buildCombatSteps(events,before,after) {
   if(event.type==='spell-resolved')continue;
   if(event.type==='spell'){
    const end=events.findIndex((e,n)=>n>i&&e.type==='spell-resolved');
-   if(end>=0&&!events.slice(i+1,end).some(e=>['teleport','trap-place','trap-trigger','death','silence'].includes(e.type))){
+   // Le glyphe du Sceau se joue pendant le sort lui-même ; les Silences des unités restent distincts.
+   const separates=e=>['teleport','trap-place','trap-trigger','death'].includes(e.type)||
+    (e.type==='silence'&&event.cardId!=='seal_silence');
+   if(end>=0&&!events.slice(i+1,end).some(separates)){
     for(let n=i+1;n<=end;n++)armor+=events[n].armor||0;
     frame=events[end].frame;i=end;
    }

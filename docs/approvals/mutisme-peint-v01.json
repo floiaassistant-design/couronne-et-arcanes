@@ -1,0 +1,46 @@
+{
+  "effectId": "silence-mist",
+  "version": "v01",
+  "status": "review",
+  "approval": {
+    "date": "2026-12-06",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "Suite du chantier des animations à présenter pour validation visuelle. Glyphe partagé par le Sceau du Mutisme et l’Inquisiteur des Brumes, dont l’entaille, prévus dans le tableau Notion."
+  },
+  "provenance": "Deux PNG transparents originaux générés séparément pour Couronnes & Arcanes.",
+  "rights": "Créations destinées à Couronnes & Arcanes. Aucun actif tiers ajouté.",
+  "export": "Redimensionnement proportionnel à 422 px avec marge transparente jusqu’à 448 px, WebP qualité 91, alpha 100.",
+  "assets": {
+    "mute": {
+      "target": "assets/combat-effects/silence-v01/mute.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 19208,
+      "sha256": "2a13d17e4c65480ec471fb956a0b665cb847adc7efd3fde065d17d57239451d0",
+      "source": {
+        "name": "exec-ccb6a493-1cf2-44d3-9901-48e337ee6e54.png",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 1290825,
+        "sha256": "21813c45680ad3e44bc70b692d47cecfe164b44fcd6287f895c0af0fa4679eae"
+      },
+      "prompt": "One isolated original 2D game VFX layer for a hand-painted medieval fantasy tactical card game. A closing spell seal for the suppression of magic: a thin broken circle of dusty purple-black smoke with small desaturated plum highlights and three distinct curved segments curling inward like a closing iris. Dark-violet contours with a few bright fine lavender edges, compact and readable at 75 pixels, vapor dissipating into transparent alpha near the edges. Keep the whole inner area almost fully transparent so the card art under it stays clear. It should read as spell suppression, no blue star, no silver blade, no thick solid emblem, no text, letters, familiar real-life icons, characters, scenery or background. Centered with generous transparent padding on all sides. Genuine transparency."
+    },
+    "mistblade": {
+      "target": "assets/combat-effects/silence-v01/mistblade.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 23614,
+      "sha256": "38b584f3f144ac364a8aa6c8c35e4e29012cb65142c97eef2ce2f66ba4a2cf51",
+      "source": {
+        "name": "exec-06b50bd8-5853-414a-925a-3dc3c99f55f3.png",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 570378,
+        "sha256": "a107bb0ebf61212dd1d7fb549ab29217971cada74c26767e05ca281bdd2cc3e0"
+      },
+      "prompt": "One isolated hand-painted 2D game VFX sprite for a medieval fantasy tactical card game. A swift short curved sword cut made of iron-grey lavender light and trailing black-violet mist. C-shaped crescent with slim bright cutting edge on the RIGHT, the sharp curved edge bows out to the RIGHT, the hazy tail and few smoke wisps taper to the LEFT. Readable shape in a 70 pixel square, light steel violet edge against a slate game board, a single swift low-key elegant melee swing. Compact centered square composition with clear fully transparent margins, true alpha. No actual weapon, background, character, card, text, frame, parallel swipes, full-canvas glow or surrounding scene."
+    }
+  }
+}
