@@ -3620,26 +3620,14 @@ body:has(.combat-screen) #view {
   z-index: 3;
   pointer-events: none;
 }
-.card-ward {
+.combat-screen .board-card.protected-card::before {
+  content: "";
   position: absolute;
   inset: 1px;
+  z-index: 2;
   border-radius: 5px;
   box-shadow: inset 0 0 0 1px #b1e7ffad, inset 0 0 7px #49bafa73, 0 0 5px #85d9ff7d;
-}
-.card-ward b {
-  position: absolute;
-  right: -1px;
-  bottom: 24%;
-  display: grid;
-  place-items: center;
-  min-width: 13px;
-  height: 15px;
-  padding: 0 2px;
-  clip-path: polygon(50% 0, 100% 24%, 100% 70%, 50% 100%, 0 70%, 0 24%);
-  background: linear-gradient(140deg, #ddf8ff, #87dafa 42%, #3987b5);
-  color: #0a233a;
-  font: 700 10px/1 Georgia, serif;
-  font-variant-numeric: tabular-nums;
+  pointer-events: none;
 }
 .card-runes {
   position: absolute;
@@ -4004,9 +3992,11 @@ body:has(.combat-screen) #view {
 .card-combat-mode .board-card-name{position:absolute;z-index:1;left:3px;right:3px;bottom:25px;font:10px/1.1 Arial;text-align:center;text-shadow:0 1px 3px #000}
 .card-combat-mode .board-card-stats{position:absolute;bottom:8px;left:5px;right:5px;z-index:1;display:flex;justify-content:space-between;font:12px Arial;color:#f3d797}
 .card-combat-mode .board-card-stats b{font-size:14px}.card-combat-mode .board-card-stats>span+span{color:#bbf5d2}
-.card-combat-mode .board-card.rallied-card :is(.stat.atk,.board-card-stats>span:first-child) b{
- color:#fff1b1!important;text-shadow:0 0 1px #3d230e,0 1px 2px #442400,0 0 4px #f7a628!important;
+.card-combat-mode .board-card[data-attack-bonus] :is(.stat.atk,.board-card-stats>span:first-child) b,
+.card-combat-mode .board-card[data-health-bonus] :is(.stat.hp,.board-card-stats>span:nth-child(2)) b{
+ color:var(--board-stat-bonus,#9ef6b0)!important;
 }
+.card-combat-mode .board-card.generated-board{--board-stat-bonus:#16663f}
 .board-camp-seal{width:7px;height:7px;flex:none;overflow:visible;color:#8ac7df;filter:drop-shadow(0 1px 1px #0004)}
 .camp-seal-body{fill:currentColor;stroke:#0a1c29a8;stroke-width:1;stroke-linejoin:round}
 .board-camp-seal[data-camp="e"]{color:#e99b9f}
@@ -9300,11 +9290,11 @@ function unitStatuses(u,round){
  const silence=silenced({round},u)?u.silenceUntil-round+1:0;
  const rally=u.rallyUntil>=round?u.rallyUntil-round+1:0;
  return [
-  u.barrier>0&&{id:'barrier',icon:'⬡',value:u.barrier,label:`Barrière ${u.barrier}`},
+  u.barrier>0&&{id:'barrier',label:`Barrière ${u.barrier}`},
   u.stun>0&&{id:'stun',icon:'❄',value:u.stun,label:`Immobilisation ${u.stun}`},
   silence&&{id:'silence',icon:'⊘',value:silence,label:`Silence : capacités déclenchées suspendues, ${turns(silence)}`},
   u.poisonTurns>0&&{id:'poison',icon:'☠',value:u.poisonTurns,label:`Poison ${turns(u.poisonTurns)}`},
-  rally&&{id:'rally',icon:'⚑',value:rally,label:`Ralliement +1 ATQ, ${turns(rally)}`},
+  rally&&{id:'rally',label:`Ralliement +1 ATQ, ${turns(rally)}`},
   u.attackPenalty&&{id:'penalty',icon:'↓',value:u.attackPenalty.amount,label:`Harcèlement −${u.attackPenalty.amount} ATQ · Attaques restantes ${u.attackPenalty.remaining}`},
   u.regeneration&&{id:'regeneration',icon:'✚',value:u.regeneration.amount,label:`Régénération : ${u.regeneration.amount} PV au prochain tour · Effets restants ${u.regeneration.remaining}`},
   u.movementRoot&&{id:'root',icon:'⌁',label:'Entrave : déplacement bloqué'},
@@ -9313,12 +9303,11 @@ function unitStatuses(u,round){
 }
 
 function unitStatusMarks(statuses){
- const ward=statuses.find(s=>s.id==='barrier');
- const runes=statuses.filter(s=>s.id!=='barrier'&&s.id!=='rally');
- if(!ward&&!runes.length)return '';
+ const runes=statuses.filter(s=>s.icon);
+ if(!runes.length)return '';
  const marks=runes.slice(0,2).map(({id,icon,value})=>`<span data-effect="${id}"><span class="status-symbol">${esc(icon)}</span>${value==null?'':esc(value)}</span>`).join('');
  const more=runes.length>2?`<span class="status-more">+${runes.length-2}</span>`:'';
- return `<span class="combat-statuses" aria-hidden="true">${ward?`<span class="card-ward" data-effect="barrier"><b>${esc(ward.value)}</b></span>`:''}${marks?`<span class="card-runes">${marks}${more}</span>`:''}</span>`;
+ return `<span class="combat-statuses" aria-hidden="true"><span class="card-runes">${marks}${more}</span></span>`;
 }
 
 Object.assign(__exports,{unitStatuses,unitStatusMarks});
@@ -10633,9 +10622,9 @@ function campSeal(side){
 }
 function boardCard(u,attack=undefined,targeting=null,round=0,concordeActive=false){
  if(attack===undefined)attack=attackAfterPenalty(u,u.atk,round);
- const statuses=unitStatuses(u,round),rallied=statuses.some(s=>s.id==='rally');
+ const statuses=unitStatuses(u,round);
  const c=cardPresentation(u,{unit:u,stats:{atk:attack,hp:u.hp,maxhp:u.maxhp}}).card,v=visualFor(c,{cards:true});
- return `<button type="button" class="board-card ${targeting?(targeting.valid?'spell-eligible':'spell-forbidden'):''} ${rallied?'rallied-card':''} ${targeting?.affected?'spell-affected':''} ${cardTemplateFor(c)?'generated-board':''}" data-unit-id="${esc(u.uid)}" data-rarity="${esc(c.rarity)}" ${targeting?`data-action="${targeting.valid?'spell-target':'spell-invalid'}" data-lane="${targeting.lane}" aria-disabled="${!targeting.valid}"`: ''} aria-controls="hand-card-inspection" aria-expanded="false" data-card-id="${u.id}" data-side="${u.side}" aria-label="${u.side==='e'?'Unité adverse':'Votre unité'}, ${esc(c.name)} : attaque ${attack}, vie ${u.hp} sur ${u.maxhp}${concordeActive?', Concorde active : +1 ATQ incluse':''}${targeting?(targeting.valid?', Cible autorisée':', Cible interdite'):''}${statuses.length?', '+esc(statuses.map(s=>s.label).join(' · ')):''}">
+ return `<button type="button" class="board-card ${targeting?(targeting.valid?'spell-eligible':'spell-forbidden'):''} ${u.barrier>0?'protected-card':''} ${targeting?.affected?'spell-affected':''} ${cardTemplateFor(c)?'generated-board':''}" data-unit-id="${esc(u.uid)}" data-rarity="${esc(c.rarity)}" ${targeting?`data-action="${targeting.valid?'spell-target':'spell-invalid'}" data-lane="${targeting.lane}" aria-disabled="${!targeting.valid}"`: ''} aria-controls="hand-card-inspection" aria-expanded="false" data-card-id="${u.id}" data-side="${u.side}" ${attack>c.attack?'data-attack-bonus':''} ${u.hp>c.hp?'data-health-bonus':''} aria-label="${u.side==='e'?'Unité adverse':'Votre unité'}, ${esc(c.name)} : attaque ${attack}, vie ${u.hp} sur ${u.maxhp}${concordeActive?', Concorde active : +1 ATQ incluse':''}${targeting?(targeting.valid?', Cible autorisée':', Cible interdite'):''}${statuses.length?', '+esc(statuses.map(s=>s.label).join(' · ')):''}">
  ${cardTemplateFor(c)?generatedCardFace(c,{stats:{atk:attack,hp:u.hp},delay:0,kind:'deployed',board:true,concordeActive,esc}):` <img class="board-card-art" src="${artSrc(v.art)}" alt="" draggable="false"><span class="board-card-order">${esc(FACTIONS[c.faction].short)}</span>
  <span class="board-card-name">${esc(c.name)}</span><span class="board-card-stats"><span>⚔ <b>${attack}</b></span><span>♥ <b>${u.hp}</b></span></span>`}
 
