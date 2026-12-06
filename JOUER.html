@@ -1737,21 +1737,6 @@ main {
   background: #3d211c;
   color: #ffd1b6;
 }
-.silence-badge {
-  position: absolute;
-  top: 22px;
-  left: 3px;
-  right: 3px;
-  z-index: 5;
-  background: #291d42;
-  color: #ede0ff;
-  border: 1px solid #baa0e3;
-  border-radius: 4px;
-  padding: 3px;
-  font-size: 10px;
-  text-align: center;
-}
-
 .control-tip,
 .teleport-preview {
   font-size: 12px;
@@ -2216,11 +2201,6 @@ body.animations-off .hand-card .cooldown-stamp {
   overflow: hidden;
 }
 
-.arena-lofi .silence-badge {
-  font-size: 9px;
-  border-radius: 0;
-  padding: 2px;
-}
 .arena-lofi .terrain-trap {
   bottom: 3px;
   font-size: 8px;
@@ -2847,11 +2827,6 @@ body:has(.combat-screen) #view {
 }
 .arena-lofi .unit-on-board[data-rarity="légendaire"] {
   --unit-rarity: #ffd46b;
-}
-
-.arena-lofi .silence-badge {
-  top: 61px;
-  z-index: 8;
 }
 
 .arena-legend {
@@ -3581,7 +3556,6 @@ body:has(.combat-screen) #view {
 .combat-screen .battle-cell.spell-zone {outline:3px dashed #90eed4;outline-offset:-4px;cursor:crosshair;background:#65d9b330}
 .combat-screen .fighter.spell-hero-affected {outline:3px solid #ffe09c;outline-offset:2px}
 /* Les indications décoratives ne doivent pas intercepter le clic d'une carte. */
-.combat-screen .silence-badge {pointer-events:none}
 /* En paysage bas, garder des cartes assez grandes : aperçu entre main et actions. */
 @media(max-height:540px) and (min-width:650px){
  .combat-screen .combat-readout:has(.spell-targeting) {right:125px;flex-wrap:nowrap}
@@ -3641,8 +3615,42 @@ body:has(.combat-screen) #view {
 .combat-fx-particle,.combat-fx-mote {position:absolute;font-size:22px;color:var(--fx-color);text-shadow:0 0 7px currentColor;transform:translate(-50%,-50%)}
 .combat-fx-mote {color:#b4ffca}
 .combat-screen .board-card.protected-card {box-shadow:0 0 0 2px #a4dfff,0 0 12px #9cceff88}
-.combat-statuses {position:absolute;left:50%;bottom:100%;transform:translateX(-50%);display:flex;flex-direction:column;gap:2px;z-index:8;pointer-events:none;min-width:max-content}
-.combat-statuses>span {font:10px/1.2 system-ui;background:#122c3ff0;color:#e4f7ff;border:1px solid #93c6df;border-radius:4px;padding:2px 4px;white-space:nowrap;text-shadow:none}
+.combat-statuses {
+  position: absolute;
+  left: calc(100% + 4px);
+  top: 50%;
+  z-index: 3;
+  display: grid;
+  gap: 2px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.combat-statuses > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-width: 17px;
+  height: 16px;
+  padding: 0 2px;
+  border: 1px solid #aeb8c299;
+  border-radius: 4px;
+  background: #101d2cec;
+  color: #e5e9f2;
+  font: 700 10px/1 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-shadow: none;
+}
+.combat-statuses .status-symbol {font-size: 10px}
+.combat-statuses [data-effect="barrier"],
+.combat-statuses [data-effect="stun"] {border-color: #90badab3; color: #bee9ff}
+.combat-statuses [data-effect="silence"],
+.combat-statuses [data-effect="penalty"] {border-color: #b6a0d8b3; color: #ebdcff}
+.combat-statuses [data-effect="poison"],
+.combat-statuses [data-effect="regeneration"],
+.combat-statuses [data-effect="root"] {border-color: #9ebf94b3; color: #cdf6bc}
+.combat-statuses [data-effect="rally"],
+.combat-statuses [data-effect="fury"] {border-color: #d3b479b3; color: #ffe4a3}
 @keyframes combat-aura {from{opacity:0;scale:.65}40%{opacity:.95;scale:1.05}to{opacity:0;scale:1.2}}
 @media(prefers-reduced-motion:reduce){.combat-fx-aura {animation:none}}
 
@@ -3996,7 +4004,6 @@ body:has(.combat-screen) #view {
 .card-combat-mode .arena-legend .legend-ally,.card-combat-mode .arena-legend .legend-enemy{color:#eaddc5}
 .card-combat-mode .unit-on-board{justify-content:center}
 
-.card-combat-mode .unit-on-board .silence-badge{z-index:4}
 /* 82 px en coordonnées d'image : marge verticale entre les quatre rangées.
    Le redimensionnement et le défilement restent ceux du plateau peint. */
 .card-combat-mode .arena-painted .unit-on-board .board-card{
@@ -4007,7 +4014,6 @@ body:has(.combat-screen) #view {
 .card-combat-mode .arena-painted .board-card-order{font-size:6px}
 .card-combat-mode .arena-painted .board-card-stats{font-size:11px;left:3px;right:3px}
 .card-combat-mode .arena-painted .board-card-stats b{font-size:14px}
-.card-combat-mode .arena-painted .unit-on-board .silence-badge{top:0;right:-2px;font-size:9px}
 @media(prefers-reduced-motion:reduce){.card-combat-mode .board-card,.card-combat-mode .board-card-art{animation:none!important;transition:none!important}}
 
 /* Contrat de présentation : une scène plein écran, HUD en haut, main sur la
@@ -5233,6 +5239,7 @@ const {attackAfterPenalty}=__load("src/engine/unit-effects.js");
 const {activeStrikeState}=__load("src/engine/unit-strike-modifiers.js");
 const {activeFlightWake}=__load("src/engine/unit-flight-support.js");
 const {activeHealingPenalty}=__load("src/engine/unit-healing.js");
+const {unitStatuses}=__load("src/ui/unit-status.js");
 const {generatedCardFace}=__load("src/ui/generated-card.js");
 const {concordeDetails}=__load("src/ui/concorde.js");
 const {visualFor,artSrc,cardTemplateFor}=__load("src/visuals.js");
@@ -5284,7 +5291,7 @@ function boardInspectionData(battle,uid){
   const u=battle.board[lane][col];if(!u||String(u.uid)!==String(uid))continue;
   const concord=formationBonus(battle,lane,u),rallied=u.rallyUntil>=battle.round?1:0;
   const abilities=versionUnitAbilities(u),armor=u.armor??abilities?.armor?.amount;
-  const statuses=[concord?'Concorde +1 ATQ':'',rallied?'Ralliement +1 ATQ':'',armor?'Armure '+armor:'',u.barrier?'Barrière '+u.barrier:'',u.poisonTurns?'Poison '+u.poisonTurns+' tour(s)':'',u.stun?'Immobilisation '+u.stun:'',silenced(battle,u)?'Silence : capacités déclenchées suspendues':''].filter(Boolean);
+  const statuses=[concord?'Concorde +1 ATQ':'',armor?'Armure '+armor:'',...unitStatuses(u,battle.round).map(s=>s.label)].filter(Boolean);
   if(u.devourAttack)statuses.push(`Dévoration : +${u.devourAttack} ATQ`);
   if(u.killHasteRound===battle.round)statuses.push('Célérité temporaire ce tour');
   if(u.firstHitReductionUsed)statuses.push('Réduction du premier coup consommée');
@@ -5292,8 +5299,6 @@ function boardInspectionData(battle,uid){
   if(u.lastRiposteRound===battle.round)statuses.push('Riposte utilisée ce tour');
   if(u.lastGuardWardRound===battle.round)statuses.push('Cœur runique utilisé ce tour');
   if(u.lastStandUsed)statuses.push('Dernier Rempart consommé');
-  if(u.attackPenalty)statuses.push(`Harcèlement : −${u.attackPenalty.amount} ATQ, ${u.attackPenalty.remaining} attaque restante`);
-  if(u.regeneration)statuses.push(`Régénération : ${u.regeneration.amount} PV au prochain tour, ${u.regeneration.remaining} effet restant`);
   if(u.stillOmen)statuses.push(`Étoile immobile : présage ${u.stillOmen.amount}, fin du tour ${u.stillOmen.dueRound} sans déplacement`);
   if(u.spectralRetreatReadyRound>battle.round)statuses.push(`Repli spectral disponible au tour ${u.spectralRetreatReadyRound}`);
   if(u.stillOmenReadyRound>battle.round)statuses.push(`Prochain présage au tour ${u.stillOmenReadyRound}`);
@@ -9274,6 +9279,51 @@ function fuseEvolutionCopies(profile,id,battle=null){
 Object.assign(__exports,{previewEvolutionFusion,fuseEvolutionCopies});
 
 },
+"src/ui/unit-status.js":function(__exports,__load){
+// Repères du plateau et fiche lisent les mêmes états, avec leurs valeurs réelles.
+const {silenced}=__load("src/engine/battle-control.js");
+const {esc}=__load("src/ui/markup.js");
+const turns=n=>`${n} tour${n===1?'':'s'}`;
+
+function unitStatuses(u,round){
+ const silence=silenced({round},u)?u.silenceUntil-round+1:0;
+ const rally=u.rallyUntil>=round?u.rallyUntil-round+1:0;
+ return [
+  u.barrier>0&&{id:'barrier',icon:'⬡',value:u.barrier,label:`Barrière ${u.barrier}`},
+  u.stun>0&&{id:'stun',icon:'❄',value:u.stun,label:`Immobilisation ${u.stun}`},
+  silence&&{id:'silence',icon:'⊘',value:silence,label:`Silence : capacités déclenchées suspendues, ${turns(silence)}`},
+  u.poisonTurns>0&&{id:'poison',icon:'☠',value:u.poisonTurns,label:`Poison ${turns(u.poisonTurns)}`},
+  rally&&{id:'rally',icon:'⚑',value:rally,label:`Ralliement +1 ATQ, ${turns(rally)}`},
+  u.attackPenalty&&{id:'penalty',icon:'↓',value:u.attackPenalty.amount,label:`Harcèlement −${u.attackPenalty.amount} ATQ · Attaques restantes ${u.attackPenalty.remaining}`},
+  u.regeneration&&{id:'regeneration',icon:'✚',value:u.regeneration.amount,label:`Régénération : ${u.regeneration.amount} PV au prochain tour · Effets restants ${u.regeneration.remaining}`},
+  u.movementRoot&&{id:'root',icon:'⌁',label:'Entrave : déplacement bloqué'},
+  u.fury&&{id:'fury',icon:'✦',value:u.fury,label:`Fureur +${u.fury}`}
+ ].filter(Boolean);
+}
+
+function unitStatusBadges(statuses){
+ if(!statuses.length)return '';
+ const visible=statuses.length>3?statuses.slice(0,2):statuses;
+ const badges=visible.map(({id,icon,value})=>`<span data-effect="${id}"><span class="status-symbol">${esc(icon)}</span>${value==null?'':esc(value)}</span>`).join('');
+ const overflow=visible.length<statuses.length?`<span class="status-more">+${statuses.length-visible.length}</span>`:'';
+ return `<span class="combat-statuses" aria-hidden="true">${badges}${overflow}</span>`;
+}
+
+Object.assign(__exports,{unitStatuses,unitStatusBadges});
+
+},
+"src/ui/markup.js":function(__exports,__load){
+// Primitives HTML partagées : fonctions pures, sans DOM, moteur ou stockage.
+function esc(s) {
+  return String(s).replace(
+    /[&<>"']/g,
+    (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' })[ch]
+  );
+}
+
+Object.assign(__exports,{esc});
+
+},
 "src/ui/generated-card.js":function(__exports,__load){
 // Carte dessinée complète : zones normalisées, valeurs fournies par les vues.
 const {cardTemplateFor,cardTemplateSrc}=__load("src/visuals.js");
@@ -9669,18 +9719,6 @@ function createSpellController(getContext,{refresh,launch,closeInspection}){
 }
 
 Object.assign(__exports,{createSpellController});
-
-},
-"src/ui/markup.js":function(__exports,__load){
-// Primitives HTML partagées : fonctions pures, sans DOM, moteur ou stockage.
-function esc(s) {
-  return String(s).replace(
-    /[&<>"']/g,
-    (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' })[ch]
-  );
-}
-
-Object.assign(__exports,{esc});
 
 },
 "src/ui/views.js":function(__exports,__load){
@@ -10346,7 +10384,7 @@ function createBattleView(getState, { btn, cardUI, esc }) {
     const targeting=selection?spellCardState(selection,u.uid):null;
     const attack = u ? attackAfterPenalty(u,u.atk + concord + rallied,battle.round) : 0;
     const card=cardPresentation(u,{unit:u,stats:{atk:attack,hp:u.hp,maxhp:u.maxhp}}).card;
-    return `<div class="unit-on-board ${u.side === 'e' ? 'enemy' : 'ally'} ${silent ? 'silenced' : ''}" data-actor-id="${u.uid}" data-facing="${u.side === 'p' ? 'right' : 'left'}" data-animation-state="idle" data-owner="${u.side}" data-rarity="${esc(card.rarity)}" style="--tone:${FACTIONS[card.faction].tone}" data-unit-summary="${u.side === 'p' ? 'Votre unité' : 'Unité adverse'} · ${esc(FACTIONS[card.faction].name)} · ${esc(card.rarity)} · ${esc(card.name)} · ${esc(card.description)} · Attaque ${attack}${concord ? ' (dont +1 Concorde)' : ''}${rallied ? ' (dont +1 Ralliement)' : ''} · PV ${u.hp}/${u.maxhp}${u.barrier ? ' · Barrière ' + u.barrier : ''}${silent ? ' · Silence : ' + remaining + ' résolution(s)' : ''}">${silent ? `<div class="silence-badge" role="status">⊘ Silence ${remaining}</div>` : ''}${boardCard(u, attack, selection?{...targeting,lane}:null,battle.round,!!concord)}</div>`;
+    return `<div class="unit-on-board ${u.side === 'e' ? 'enemy' : 'ally'} ${silent ? 'silenced' : ''}" data-actor-id="${u.uid}" data-facing="${u.side === 'p' ? 'right' : 'left'}" data-animation-state="idle" data-owner="${u.side}" data-rarity="${esc(card.rarity)}" style="--tone:${FACTIONS[card.faction].tone}" data-unit-summary="${u.side === 'p' ? 'Votre unité' : 'Unité adverse'} · ${esc(FACTIONS[card.faction].name)} · ${esc(card.rarity)} · ${esc(card.name)} · ${esc(card.description)} · Attaque ${attack}${concord ? ' (dont +1 Concorde)' : ''}${rallied ? ' (dont +1 Ralliement)' : ''} · PV ${u.hp}/${u.maxhp}${u.barrier ? ' · Barrière ' + u.barrier : ''}${silent ? ' · Silence : ' + remaining + ' résolution(s)' : ''}">${boardCard(u, attack, selection?{...targeting,lane}:null,battle.round,!!concord)}</div>`;
   }
 
   function battleCell(u, lane, col, visualLane = null) {
@@ -10569,7 +10607,7 @@ Object.assign(__exports,{unitEffectChanges,frameChanges,buildCombatSteps});
 },
 "src/ui/card-arena.js":function(__exports,__load){
 const {cardPresentation}=__load("src/ui/card-presentation.js");
-const {unitStatusBadges}=__load("src/ui/unit-status.js");
+const {unitStatusBadges,unitStatuses}=__load("src/ui/unit-status.js");
 const {attackAfterPenalty}=__load("src/engine/unit-effects.js");
 const {esc}=__load("src/ui/markup.js");
 const {generatedCardFace}=__load("src/ui/generated-card.js");
@@ -10583,28 +10621,16 @@ function campSeal(side){
 }
 function boardCard(u,attack=undefined,targeting=null,round=0,concordeActive=false){
  if(attack===undefined)attack=attackAfterPenalty(u,u.atk,round);
+ const statuses=unitStatuses(u,round);
  const c=cardPresentation(u,{unit:u,stats:{atk:attack,hp:u.hp,maxhp:u.maxhp}}).card,v=visualFor(c,{cards:true});
- return `<button type="button" class="board-card ${targeting?(targeting.valid?'spell-eligible':'spell-forbidden'):''} ${u.barrier>0?'protected-card':''} ${targeting?.affected?'spell-affected':''} ${cardTemplateFor(c)?'generated-board':''}" data-unit-id="${esc(u.uid)}" data-rarity="${esc(c.rarity)}" ${targeting?`data-action="${targeting.valid?'spell-target':'spell-invalid'}" data-lane="${targeting.lane}" aria-disabled="${!targeting.valid}"`: ''} aria-controls="hand-card-inspection" aria-expanded="false" data-card-id="${u.id}" data-side="${u.side}" aria-label="${u.side==='e'?'Unité adverse':'Votre unité'}, ${esc(c.name)} : attaque ${attack}, vie ${u.hp} sur ${u.maxhp}${concordeActive?', Concorde active : +1 ATQ incluse':''}${targeting?(targeting.valid?', Cible autorisée':', Cible interdite'):''}">
+ return `<button type="button" class="board-card ${targeting?(targeting.valid?'spell-eligible':'spell-forbidden'):''} ${u.barrier>0?'protected-card':''} ${targeting?.affected?'spell-affected':''} ${cardTemplateFor(c)?'generated-board':''}" data-unit-id="${esc(u.uid)}" data-rarity="${esc(c.rarity)}" ${targeting?`data-action="${targeting.valid?'spell-target':'spell-invalid'}" data-lane="${targeting.lane}" aria-disabled="${!targeting.valid}"`: ''} aria-controls="hand-card-inspection" aria-expanded="false" data-card-id="${u.id}" data-side="${u.side}" aria-label="${u.side==='e'?'Unité adverse':'Votre unité'}, ${esc(c.name)} : attaque ${attack}, vie ${u.hp} sur ${u.maxhp}${concordeActive?', Concorde active : +1 ATQ incluse':''}${targeting?(targeting.valid?', Cible autorisée':', Cible interdite'):''}${statuses.length?', '+esc(statuses.map(s=>s.label).join(' · ')):''}">
  ${cardTemplateFor(c)?generatedCardFace(c,{stats:{atk:attack,hp:u.hp},delay:0,kind:'deployed',board:true,concordeActive,esc}):` <img class="board-card-art" src="${artSrc(v.art)}" alt="" draggable="false"><span class="board-card-order">${esc(FACTIONS[c.faction].short)}</span>
  <span class="board-card-name">${esc(c.name)}</span><span class="board-card-stats"><span>⚔ <b>${attack}</b></span><span>♥ <b>${u.hp}</b></span></span>`}
 
- ${campSeal(u.side)}${unitStatusBadges(u,round)}</button>`;
+ ${campSeal(u.side)}${unitStatusBadges(statuses)}</button>`;
 }
 
 Object.assign(__exports,{campSeal,boardCard});
-
-},
-"src/ui/unit-status.js":function(__exports,__load){
-// Indications persistantes des états réels ; aucune durée inventée.
-function unitStatusBadges(u,round){
- const labels=[u.barrier>0?`⬡ ${u.barrier} protection`:'',u.stun>0?`❄ ${u.stun} immobilisation`:'',
-  u.poisonTurns>0?`☠ ${u.poisonTurns} poison`:'',u.rallyUntil>=round?`⚑ ${u.rallyUntil-round+1} ralliement`:'',
-  u.attackPenalty?`Harcèlement −${u.attackPenalty.amount}`:'',u.regeneration?`Régénération ${u.regeneration.amount}`:'',
-  u.movementRoot?'Entrave : déplacement':'',u.fury?`Fureur +${u.fury}`:''];
- return labels.some(Boolean)?`<span class="combat-statuses" aria-label="Effets actifs">${labels.filter(Boolean).map(s=>`<span>${s}</span>`).join('')}</span>`:'';
-}
-
-Object.assign(__exports,{unitStatusBadges});
 
 },
 "src/ui/arena-art.js":function(__exports,__load){
