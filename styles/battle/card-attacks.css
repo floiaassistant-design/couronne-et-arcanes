@@ -101,3 +101,33 @@
   background-image: url("../../assets/combat-effects/portals-v01/wave.webp");
   filter: drop-shadow(0 0 4px #aee4ff92);
 }
+.painted-storm-rune {
+  aspect-ratio: 1.65;
+  max-width: min(112px, 13vw);
+  background-size: 100% 100%;
+  filter: hue-rotate(174deg) saturate(.72) brightness(1.34) drop-shadow(0 0 5px #93cdffb0);
+}
+.painted-storm-rune.storm-obsidian {
+  filter: hue-rotate(235deg) saturate(.84) brightness(1.16) drop-shadow(0 0 5px #ad69ffd0);
+}
+.painted-storm-bolt {
+  --lightning-core: #e9faff;
+  --lightning-glow: #5dafff;
+  position: absolute;
+  height: 34px;
+  margin-top: -17px;
+  opacity: 0;
+  transform-origin: 0 center;
+  filter: drop-shadow(0 0 3px var(--lightning-glow)) drop-shadow(0 0 6px var(--lightning-glow));
+}
+.painted-storm-bolt.storm-obsidian {
+  --lightning-core: #f0caff;
+  --lightning-glow: #7342de;
+}
+.painted-storm-bolt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--lightning-glow), var(--lightning-core) 25% 80%, white);
+  clip-path: polygon(0 50%, 17% 31%, 29% 56%, 47% 25%, 62% 65%, 76% 34%, 86% 54%, 100% 50%, 86% 66%, 76% 47%, 63% 78%, 46% 38%, 28% 69%, 17% 42%);
+}

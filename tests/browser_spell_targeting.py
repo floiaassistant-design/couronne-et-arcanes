@@ -110,17 +110,39 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
  saved=await page.evaluate('(k)=>localStorage.getItem(k)',KEY)
  await page.reload();assert await page.evaluate('(k)=>localStorage.getItem(k)',KEY)==saved
  assert await page.locator('.spell-targeting,.combat-fx-layer').count()==0
- # Zone : toucher une carte de la ligne affecte toute cette ligne, aucune autre.
- await setup('storm');await click('[data-unit-id="904"]')
- assert await page.locator('.spell-affected').count()==2
- assert await page.evaluate('battle.board[1][3].hp')==8
- await click('[data-action="spell-confirm"]')
- assert await page.evaluate('[battle.board[0][3].hp,battle.board[1][3].hp,battle.board[1][4].hp]')==[8,7,7]
- if not reduced:
-  await page.wait_for_selector('.combat-playing')
-  assert await page.locator('.combat-fx-number.damage').count()==2
-  await page.evaluate("document.querySelector('[data-action=\"fx-skip\"]:not([hidden])')?.click()")
- await idle(page)
+ # Deux orages partagent le ciblage de ligne et l'ordre réel des impacts.
+ for id in ['storm','arcflare']:
+  obsidian=id=='arcflare'
+  await page.evaluate(SETUP,{'id':id,'legacy':legacy})
+  if obsidian:
+   await page.evaluate('''()=>{
+    Object.assign(battle.board[1][3],{hp:1,barrier:0});
+    battle.board[1][4].barrier=5;persistBattle();render();
+   }''')
+  await select_hand();await click('[data-unit-id="904"]')
+  assert await page.locator('.spell-affected').count()==2
+  assert await page.evaluate('battle.board[1][3].hp')==(1 if obsidian else 8)
+  await click('[data-action="spell-confirm"]')
+  result=await page.evaluate('[battle.board[0][3].hp,battle.board[1][3]?.hp??null,battle.board[1][4].hp,battle.board[1][4].barrier]')
+  assert result==([8,None,8,3] if obsidian else [8,7,7,0]),result
+  if not reduced:
+   await page.wait_for_selector('.combat-playing')
+   rune=page.locator('.painted-storm-rune');bolts=page.locator('.painted-storm-bolt')
+   assert await rune.count()==2 and await bolts.count()==2
+   assert await page.locator('.combat-fx-path,.combat-fx-projectile').count()==0
+   assert await page.locator('.combat-fx-number').all_text_contents()==(['−1 PV','−2 ⬡'] if obsidian else ['−1 PV · −1 ⬡','−1 PV · −1 ⬡'])
+   assert await rune.evaluate_all('''(nodes,obsidian)=>nodes.every((node,i)=>{
+    const box=document.querySelector('[data-unit-id="'+(903+i)+'"]').getBoundingClientRect();
+    return node.classList.contains('storm-obsidian')===obsidian
+     && Math.abs(parseFloat(node.style.left)-box.x-box.width/2)<1
+     && Math.abs(parseFloat(node.style.top)-box.y-box.height*.93)<1
+     && getComputedStyle(node).backgroundImage.startsWith('url("data:image/webp;base64,');
+   })''',obsidian)
+   assert await bolts.evaluate_all('''nodes=>nodes.map(node=>node.getAnimations()[0].effect.getTiming().delay)''')==[240,330]
+   await page.evaluate("document.querySelector('[data-action=\"fx-skip\"]:not([hidden])')?.click()")
+  else:assert await page.locator('.painted-storm-rune,.painted-storm-bolt').count()==0
+  await idle(page)
+  assert await page.locator('.painted-storm-rune,.painted-storm-bolt').count()==0
  # Soin, protection et immobilisation : états réels persistants.
  for id,uid,expected in [('healing',900,10),('skill_cleric_bless',900,5),('entangle',901,2)]:
   await setup(id);await click(f'[data-unit-id="{uid}"]');assert await page.locator('.spell-prediction').inner_text()
@@ -305,10 +327,26 @@ async def failure_fallback(browser):
  assert await page.locator('.combat-fx-layer').count()==0
  assert not errors,errors
  await page.close();print('Repli après erreur du lecteur : résultat conservé, verrou libéré, aucun doublon PASS',flush=True)
+async def enemy_storm(browser):
+ page=await browser.new_page(viewport={'width':1366,'height':900},offline=True)
+ await page.goto((ROOT/'tests/JOUER.test.html').as_uri());await page.locator('[data-action="welcome-start"]').click()
+ await page.evaluate(SETUP,{'id':'storm','legacy':False})
+ await page.evaluate('''()=>{
+  battle.board[0][1]={...battle.board[0][2],uid:906};
+  battle.heroes.e.hand=[{id:'arcflare',wait:0}];
+  battle.phase='enemy';persistBattle();
+ }''')
+ await page.reload()
+ layer=page.locator('.combat-fx-layer[data-side="e"]')
+ await layer.locator('.painted-storm-rune.storm-obsidian').first.wait_for(state='attached')
+ assert await layer.locator('.painted-storm-rune.storm-obsidian').count()==2
+ assert await layer.locator('.painted-storm-bolt').count()==2
+ assert await page.evaluate('[battle.board[0][1].hp,battle.board[0][2].hp,battle.board[1][2].hp]')==[7,7,8]
+ await page.close();print('Orage adverse : variante violette sur les deux alliés réellement touchés PASS',flush=True)
 async def main():
  async with async_playwright() as p:
   b=await p.chromium.launch(headless=True,args=['--no-sandbox'])
   for label,vp,touch,reduced,legacy in [('desktop',{'width':1366,'height':900},False,False,False),('portrait',{'width':390,'height':844},True,False,False),('landscape',{'width':844,'height':390},True,False,False),('legacy',{'width':1000,'height':800},False,True,True),('reduced',{'width':390,'height':844},True,True,False)]:
    await run(b,label,vp,touch,reduced,legacy)
-  await failure_fallback(b);await b.close()
+  await failure_fallback(b);await enemy_storm(b);await b.close()
 if __name__=='__main__':asyncio.run(main())
