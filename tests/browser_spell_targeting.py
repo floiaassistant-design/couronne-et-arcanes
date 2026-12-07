@@ -135,7 +135,15 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
   if id=='healing':assert await page.evaluate('battle.board[0][2].hp')==expected
   elif id=='skill_cleric_bless':assert await page.evaluate('battle.board[0][2].barrier')==expected
   else:assert await page.evaluate('battle.board[0][3].stun')==expected
-  if id!='healing':assert await page.locator('.combat-statuses').count()>0
+  if id=='skill_cleric_bless':
+   protected=page.locator('[data-unit-id="900"]')
+   assert await protected.locator('.card-ward').count()==0
+   assert await protected.evaluate("card=>card.classList.contains('protected-card') && getComputedStyle(card,'::before').boxShadow!=='none'")
+   assert f'Barrière {expected}' in await protected.get_attribute('aria-label')
+  elif id=='entangle':
+   immobilized=page.locator('[data-unit-id="901"]')
+   assert await immobilized.locator('.combat-statuses [data-effect="stun"]').text_content()==f'❄{expected}'
+   assert f'Immobilisation {expected}' in await immobilized.get_attribute('aria-label')
  for id,variant,hero_gain in [('skill_cleric_light','heal-concorde',0),('bloodpact','heal-pacte',5)]:
   await page.evaluate(SETUP,{'id':id,'legacy':legacy})
   await page.evaluate("""()=>{

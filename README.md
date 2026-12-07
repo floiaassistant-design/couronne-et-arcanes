@@ -53,6 +53,11 @@ Le plateau, les cartes et le moteur sont communs. Les nouveaux combats utilisent
 les tours alternés : poser jusqu’à deux cartes, valider, puis regarder ses unités
 agir et l’IA jouer. Les anciens combats actifs incompatibles demandent une relance sans perte du profil.
 
+Les chiffres d’attaque ou de vie passent au vert lorsqu’ils dépassent
+les valeurs de base de la carte à son rang. La barrière éclaire le cadre.
+Survolez la carte, placez-y le focus ou touchez-la pour lire les valeurs
+et durées des effets dans sa fiche.
+
 ## Ciblage direct et effets
 
 Sélectionner un sort, cliquer une carte autorisée, lire l’aperçu puis **Lancer le

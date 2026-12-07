@@ -1,4 +1,4 @@
-# État du projet — reprise du 6 décembre 2026
+# État du projet — reprise du 7 décembre 2026
 
 GitHub est la source officielle. À chaque reprise, lire [main](https://github.com/floiaassistant-design/couronne-et-arcanes/tree/main),
 [les PR ouvertes](https://github.com/floiaassistant-design/couronne-et-arcanes/pulls) et
@@ -55,8 +55,13 @@ identifie le commit et la version du site.
 Les [portails peints](ATTAQUES_DES_CARTES.md#portails-peints) sont intégrés
 sur GitHub pour la Faille de Transposition et le Marcheur des Portails.
 
-Les [renforts peints](ATTAQUES_DES_CARTES.md#renforts-peints) sont en revue
-pour Cri des anciens et Ralliement royal.
+Les [renforts peints](ATTAQUES_DES_CARTES.md#renforts-peints) sont intégrés
+sur GitHub pour Cri des anciens et Ralliement royal.
+
+Sur les cartes du plateau, l’attaque et les PV passent au vert au-dessus de
+la valeur de base du rang affiché. La barrière apparaît par un liseré bleu
+et sa valeur figure dans la fiche de la carte. Le [bilan des repères](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/131)
+indique la révision contrôlée et son statut de publication.
 
 ## Interface d’Astravelle
 

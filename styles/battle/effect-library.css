@@ -57,8 +57,38 @@
 .combat-fx-aura.status {border:2px dashed var(--fx-color)}
 .combat-fx-particle,.combat-fx-mote {position:absolute;font-size:22px;color:var(--fx-color);text-shadow:0 0 7px currentColor;transform:translate(-50%,-50%)}
 .combat-fx-mote {color:#b4ffca}
-.combat-screen .board-card.protected-card {box-shadow:0 0 0 2px #a4dfff,0 0 12px #9cceff88}
-.combat-statuses {position:absolute;left:50%;bottom:100%;transform:translateX(-50%);display:flex;flex-direction:column;gap:2px;z-index:8;pointer-events:none;min-width:max-content}
-.combat-statuses>span {font:10px/1.2 system-ui;background:#122c3ff0;color:#e4f7ff;border:1px solid #93c6df;border-radius:4px;padding:2px 4px;white-space:nowrap;text-shadow:none}
+.combat-statuses {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.combat-screen .board-card.protected-card::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: 2;
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 1px #b1e7ffad, inset 0 0 7px #49bafa73, 0 0 5px #85d9ff7d;
+  pointer-events: none;
+}
+.card-runes {
+  position: absolute;
+  top: 28%;
+  left: 3px;
+  display: grid;
+  gap: 1px;
+  color: #ffedc3;
+  font: 700 10px/1.1 Georgia, serif;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 2px #09111d, 0 0 3px #09111d, 0 0 5px #09111d;
+}
+.card-runes .status-symbol {margin-right: 1px}
+.card-runes [data-effect="stun"] {color: #c6f2ff}
+.card-runes [data-effect="silence"],
+.card-runes [data-effect="penalty"] {color: #efdcff}
+.card-runes [data-effect="poison"],
+.card-runes [data-effect="regeneration"],
+.card-runes [data-effect="root"] {color: #d7ffb8}
 @keyframes combat-aura {from{opacity:0;scale:.65}40%{opacity:.95;scale:1.05}to{opacity:0;scale:1.2}}
 @media(prefers-reduced-motion:reduce){.combat-fx-aura {animation:none}}

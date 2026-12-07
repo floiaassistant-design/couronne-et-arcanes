@@ -121,7 +121,8 @@ async def run(browser,label,viewport):
       battle.board[0][4]=__unit('lich','e',90,'splash');render();
     }''')
     await play(page,'seal_silence',0)
-    assert await page.locator('.silence-badge').inner_text()=='⊘ Silence 2'
+    assert await page.locator('.combat-statuses [data-effect="silence"]').text_content()=='⊘2'
+    assert 'Silence : capacités déclenchées suspendues, 2 tours' in await page.locator('.board-card[data-unit-id="90"]').get_attribute('aria-label')
     assert await page.evaluate('battle.board[0][4].silenceUntil')==2
     # Une carte de classe demeure utilisable sur la créature réduite au silence.
     await page.evaluate('()=>{battle.board[1][2]=__unit("wolf","p",91,"haste");battle.board[1][2].silenceUntil=2;render()}')
@@ -144,7 +145,7 @@ async def run(browser,label,viewport):
     page=await make_page(browser,viewport,saved,errors)
     assert await page.evaluate('battle.traps[0].owner')=='p'
     assert await page.evaluate('battle.traps[0].expiresRound')==3
-    assert await page.locator('.silence-badge').count()==2
+    assert await page.locator('.combat-statuses [data-effect="silence"]').count()==2
     await page.evaluate('''()=>{
       battle.board[2][2]=null;
       battle.board[2][4]={uid:92,id:'militia',side:'e',atk:1,hp:10,maxhp:10,armor:0,ranged:false,ability:'',stun:0,poison:0,poisonTurns:0};
@@ -162,7 +163,7 @@ async def run(browser,label,viewport):
     await page.locator('[data-action="end-turn"]').click()
     await page.wait_for_function("()=>battle.phase!=='enemy'")
     await page.wait_for_function("!document.querySelector('.combat-playing')")
-    assert await page.locator('.silence-badge').count()==0
+    assert await page.locator('.combat-statuses [data-effect="silence"]').count()==0
     assert await page.locator('.battle-grid .lane-row').count()==3
     # Chargement d'un combat historique sans aucune propriété V2.9.
     legacy=await page.evaluate('''()=>{

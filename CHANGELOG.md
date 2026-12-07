@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Repères d’effets sur le plateau — 6 décembre 2026
+
+- Les hausses d’attaque et de vie se lisent par la couleur des chiffres. Le cadre signale la barrière, dont la valeur reste dans la fiche.
+
 ## Renforts peints — 6 décembre 2026
 
 - Une onde monte sur les cartes qui gagnent de l’attaque avec Cri des anciens ou Ralliement royal. Une prolongation du Ralliement est indiquée dans le déroulé du sort.

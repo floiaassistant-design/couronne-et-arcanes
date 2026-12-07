@@ -25,11 +25,6 @@
   --unit-rarity: #ffd46b;
 }
 
-.arena-lofi .silence-badge {
-  top: 61px;
-  z-index: 8;
-}
-
 .arena-legend {
   display: flex;
   gap: 8px;

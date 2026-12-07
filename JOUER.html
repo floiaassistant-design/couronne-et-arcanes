@@ -1737,21 +1737,6 @@ main {
   background: #3d211c;
   color: #ffd1b6;
 }
-.silence-badge {
-  position: absolute;
-  top: 22px;
-  left: 3px;
-  right: 3px;
-  z-index: 5;
-  background: #291d42;
-  color: #ede0ff;
-  border: 1px solid #baa0e3;
-  border-radius: 4px;
-  padding: 3px;
-  font-size: 10px;
-  text-align: center;
-}
-
 .control-tip,
 .teleport-preview {
   font-size: 12px;
@@ -2216,11 +2201,6 @@ body.animations-off .hand-card .cooldown-stamp {
   overflow: hidden;
 }
 
-.arena-lofi .silence-badge {
-  font-size: 9px;
-  border-radius: 0;
-  padding: 2px;
-}
 .arena-lofi .terrain-trap {
   bottom: 3px;
   font-size: 8px;
@@ -2847,11 +2827,6 @@ body:has(.combat-screen) #view {
 }
 .arena-lofi .unit-on-board[data-rarity="légendaire"] {
   --unit-rarity: #ffd46b;
-}
-
-.arena-lofi .silence-badge {
-  top: 61px;
-  z-index: 8;
 }
 
 .arena-legend {
@@ -3581,7 +3556,6 @@ body:has(.combat-screen) #view {
 .combat-screen .battle-cell.spell-zone {outline:3px dashed #90eed4;outline-offset:-4px;cursor:crosshair;background:#65d9b330}
 .combat-screen .fighter.spell-hero-affected {outline:3px solid #ffe09c;outline-offset:2px}
 /* Les indications décoratives ne doivent pas intercepter le clic d'une carte. */
-.combat-screen .silence-badge {pointer-events:none}
 /* En paysage bas, garder des cartes assez grandes : aperçu entre main et actions. */
 @media(max-height:540px) and (min-width:650px){
  .combat-screen .combat-readout:has(.spell-targeting) {right:125px;flex-wrap:nowrap}
@@ -3651,9 +3625,39 @@ body:has(.combat-screen) #view {
 .combat-fx-aura.status {border:2px dashed var(--fx-color)}
 .combat-fx-particle,.combat-fx-mote {position:absolute;font-size:22px;color:var(--fx-color);text-shadow:0 0 7px currentColor;transform:translate(-50%,-50%)}
 .combat-fx-mote {color:#b4ffca}
-.combat-screen .board-card.protected-card {box-shadow:0 0 0 2px #a4dfff,0 0 12px #9cceff88}
-.combat-statuses {position:absolute;left:50%;bottom:100%;transform:translateX(-50%);display:flex;flex-direction:column;gap:2px;z-index:8;pointer-events:none;min-width:max-content}
-.combat-statuses>span {font:10px/1.2 system-ui;background:#122c3ff0;color:#e4f7ff;border:1px solid #93c6df;border-radius:4px;padding:2px 4px;white-space:nowrap;text-shadow:none}
+.combat-statuses {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.combat-screen .board-card.protected-card::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: 2;
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 1px #b1e7ffad, inset 0 0 7px #49bafa73, 0 0 5px #85d9ff7d;
+  pointer-events: none;
+}
+.card-runes {
+  position: absolute;
+  top: 28%;
+  left: 3px;
+  display: grid;
+  gap: 1px;
+  color: #ffedc3;
+  font: 700 10px/1.1 Georgia, serif;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 2px #09111d, 0 0 3px #09111d, 0 0 5px #09111d;
+}
+.card-runes .status-symbol {margin-right: 1px}
+.card-runes [data-effect="stun"] {color: #c6f2ff}
+.card-runes [data-effect="silence"],
+.card-runes [data-effect="penalty"] {color: #efdcff}
+.card-runes [data-effect="poison"],
+.card-runes [data-effect="regeneration"],
+.card-runes [data-effect="root"] {color: #d7ffb8}
 @keyframes combat-aura {from{opacity:0;scale:.65}40%{opacity:.95;scale:1.05}to{opacity:0;scale:1.2}}
 @media(prefers-reduced-motion:reduce){.combat-fx-aura {animation:none}}
 
@@ -3999,6 +4003,11 @@ body:has(.combat-screen) #view {
 .card-combat-mode .board-card-name{position:absolute;z-index:1;left:3px;right:3px;bottom:25px;font:10px/1.1 Arial;text-align:center;text-shadow:0 1px 3px #000}
 .card-combat-mode .board-card-stats{position:absolute;bottom:8px;left:5px;right:5px;z-index:1;display:flex;justify-content:space-between;font:12px Arial;color:#f3d797}
 .card-combat-mode .board-card-stats b{font-size:14px}.card-combat-mode .board-card-stats>span+span{color:#bbf5d2}
+.card-combat-mode .board-card[data-attack-bonus] :is(.stat.atk,.board-card-stats>span:first-child) b,
+.card-combat-mode .board-card[data-health-bonus] :is(.stat.hp,.board-card-stats>span:nth-child(2)) b{
+ color:var(--board-stat-bonus,#9ef6b0)!important;
+}
+.card-combat-mode .board-card.generated-board{--board-stat-bonus:#16663f}
 .board-camp-seal{width:7px;height:7px;flex:none;overflow:visible;color:#8ac7df;filter:drop-shadow(0 1px 1px #0004)}
 .camp-seal-body{fill:currentColor;stroke:#0a1c29a8;stroke-width:1;stroke-linejoin:round}
 .board-camp-seal[data-camp="e"]{color:#e99b9f}
@@ -4007,7 +4016,6 @@ body:has(.combat-screen) #view {
 .card-combat-mode .arena-legend .legend-ally,.card-combat-mode .arena-legend .legend-enemy{color:#eaddc5}
 .card-combat-mode .unit-on-board{justify-content:center}
 
-.card-combat-mode .unit-on-board .silence-badge{z-index:4}
 /* 82 px en coordonnées d'image : marge verticale entre les quatre rangées.
    Le redimensionnement et le défilement restent ceux du plateau peint. */
 .card-combat-mode .arena-painted .unit-on-board .board-card{
@@ -4018,7 +4026,6 @@ body:has(.combat-screen) #view {
 .card-combat-mode .arena-painted .board-card-order{font-size:6px}
 .card-combat-mode .arena-painted .board-card-stats{font-size:11px;left:3px;right:3px}
 .card-combat-mode .arena-painted .board-card-stats b{font-size:14px}
-.card-combat-mode .arena-painted .unit-on-board .silence-badge{top:0;right:-2px;font-size:9px}
 @media(prefers-reduced-motion:reduce){.card-combat-mode .board-card,.card-combat-mode .board-card-art{animation:none!important;transition:none!important}}
 
 /* Contrat de présentation : une scène plein écran, HUD en haut, main sur la
@@ -5244,6 +5251,7 @@ const {attackAfterPenalty}=__load("src/engine/unit-effects.js");
 const {activeStrikeState}=__load("src/engine/unit-strike-modifiers.js");
 const {activeFlightWake}=__load("src/engine/unit-flight-support.js");
 const {activeHealingPenalty}=__load("src/engine/unit-healing.js");
+const {unitStatuses}=__load("src/ui/unit-status.js");
 const {generatedCardFace}=__load("src/ui/generated-card.js");
 const {concordeDetails}=__load("src/ui/concorde.js");
 const {visualFor,artSrc,cardTemplateFor}=__load("src/visuals.js");
@@ -5295,7 +5303,7 @@ function boardInspectionData(battle,uid){
   const u=battle.board[lane][col];if(!u||String(u.uid)!==String(uid))continue;
   const concord=formationBonus(battle,lane,u),rallied=u.rallyUntil>=battle.round?1:0;
   const abilities=versionUnitAbilities(u),armor=u.armor??abilities?.armor?.amount;
-  const statuses=[concord?'Concorde +1 ATQ':'',rallied?'Ralliement +1 ATQ':'',armor?'Armure '+armor:'',u.barrier?'Barrière '+u.barrier:'',u.poisonTurns?'Poison '+u.poisonTurns+' tour(s)':'',u.stun?'Immobilisation '+u.stun:'',silenced(battle,u)?'Silence : capacités déclenchées suspendues':''].filter(Boolean);
+  const statuses=[concord?'Concorde +1 ATQ':'',armor?'Armure '+armor:'',...unitStatuses(u,battle.round).map(s=>s.label)].filter(Boolean);
   if(u.devourAttack)statuses.push(`Dévoration : +${u.devourAttack} ATQ`);
   if(u.killHasteRound===battle.round)statuses.push('Célérité temporaire ce tour');
   if(u.firstHitReductionUsed)statuses.push('Réduction du premier coup consommée');
@@ -5303,8 +5311,6 @@ function boardInspectionData(battle,uid){
   if(u.lastRiposteRound===battle.round)statuses.push('Riposte utilisée ce tour');
   if(u.lastGuardWardRound===battle.round)statuses.push('Cœur runique utilisé ce tour');
   if(u.lastStandUsed)statuses.push('Dernier Rempart consommé');
-  if(u.attackPenalty)statuses.push(`Harcèlement : −${u.attackPenalty.amount} ATQ, ${u.attackPenalty.remaining} attaque restante`);
-  if(u.regeneration)statuses.push(`Régénération : ${u.regeneration.amount} PV au prochain tour, ${u.regeneration.remaining} effet restant`);
   if(u.stillOmen)statuses.push(`Étoile immobile : présage ${u.stillOmen.amount}, fin du tour ${u.stillOmen.dueRound} sans déplacement`);
   if(u.spectralRetreatReadyRound>battle.round)statuses.push(`Repli spectral disponible au tour ${u.spectralRetreatReadyRound}`);
   if(u.stillOmenReadyRound>battle.round)statuses.push(`Prochain présage au tour ${u.stillOmenReadyRound}`);
@@ -9285,6 +9291,51 @@ function fuseEvolutionCopies(profile,id,battle=null){
 Object.assign(__exports,{previewEvolutionFusion,fuseEvolutionCopies});
 
 },
+"src/ui/unit-status.js":function(__exports,__load){
+// Repères du plateau et fiche lisent les mêmes états, avec leurs valeurs réelles.
+const {silenced}=__load("src/engine/battle-control.js");
+const {esc}=__load("src/ui/markup.js");
+const turns=n=>`${n} tour${n===1?'':'s'}`;
+
+function unitStatuses(u,round){
+ const silence=silenced({round},u)?u.silenceUntil-round+1:0;
+ const rally=u.rallyUntil>=round?u.rallyUntil-round+1:0;
+ return [
+  u.barrier>0&&{id:'barrier',label:`Barrière ${u.barrier}`},
+  u.stun>0&&{id:'stun',icon:'❄',value:u.stun,label:`Immobilisation ${u.stun}`},
+  silence&&{id:'silence',icon:'⊘',value:silence,label:`Silence : capacités déclenchées suspendues, ${turns(silence)}`},
+  u.poisonTurns>0&&{id:'poison',icon:'☠',value:u.poisonTurns,label:`Poison ${turns(u.poisonTurns)}`},
+  rally&&{id:'rally',label:`Ralliement +1 ATQ, ${turns(rally)}`},
+  u.attackPenalty&&{id:'penalty',icon:'↓',value:u.attackPenalty.amount,label:`Harcèlement −${u.attackPenalty.amount} ATQ · Attaques restantes ${u.attackPenalty.remaining}`},
+  u.regeneration&&{id:'regeneration',icon:'✚',value:u.regeneration.amount,label:`Régénération : ${u.regeneration.amount} PV au prochain tour · Effets restants ${u.regeneration.remaining}`},
+  u.movementRoot&&{id:'root',icon:'⌁',label:'Entrave : déplacement bloqué'},
+  u.fury&&{id:'fury',icon:'✦',value:u.fury,label:`Fureur +${u.fury}`}
+ ].filter(Boolean);
+}
+
+function unitStatusMarks(statuses){
+ const runes=statuses.filter(s=>s.icon);
+ if(!runes.length)return '';
+ const marks=runes.slice(0,2).map(({id,icon,value})=>`<span data-effect="${id}"><span class="status-symbol">${esc(icon)}</span>${value==null?'':esc(value)}</span>`).join('');
+ const more=runes.length>2?`<span class="status-more">+${runes.length-2}</span>`:'';
+ return `<span class="combat-statuses" aria-hidden="true"><span class="card-runes">${marks}${more}</span></span>`;
+}
+
+Object.assign(__exports,{unitStatuses,unitStatusMarks});
+
+},
+"src/ui/markup.js":function(__exports,__load){
+// Primitives HTML partagées : fonctions pures, sans DOM, moteur ou stockage.
+function esc(s) {
+  return String(s).replace(
+    /[&<>"']/g,
+    (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' })[ch]
+  );
+}
+
+Object.assign(__exports,{esc});
+
+},
 "src/ui/generated-card.js":function(__exports,__load){
 // Carte dessinée complète : zones normalisées, valeurs fournies par les vues.
 const {cardTemplateFor,cardTemplateSrc}=__load("src/visuals.js");
@@ -9680,18 +9731,6 @@ function createSpellController(getContext,{refresh,launch,closeInspection}){
 }
 
 Object.assign(__exports,{createSpellController});
-
-},
-"src/ui/markup.js":function(__exports,__load){
-// Primitives HTML partagées : fonctions pures, sans DOM, moteur ou stockage.
-function esc(s) {
-  return String(s).replace(
-    /[&<>"']/g,
-    (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' })[ch]
-  );
-}
-
-Object.assign(__exports,{esc});
 
 },
 "src/ui/views.js":function(__exports,__load){
@@ -10357,7 +10396,7 @@ function createBattleView(getState, { btn, cardUI, esc }) {
     const targeting=selection?spellCardState(selection,u.uid):null;
     const attack = u ? attackAfterPenalty(u,u.atk + concord + rallied,battle.round) : 0;
     const card=cardPresentation(u,{unit:u,stats:{atk:attack,hp:u.hp,maxhp:u.maxhp}}).card;
-    return `<div class="unit-on-board ${u.side === 'e' ? 'enemy' : 'ally'} ${silent ? 'silenced' : ''}" data-actor-id="${u.uid}" data-facing="${u.side === 'p' ? 'right' : 'left'}" data-animation-state="idle" data-owner="${u.side}" data-rarity="${esc(card.rarity)}" style="--tone:${FACTIONS[card.faction].tone}" data-unit-summary="${u.side === 'p' ? 'Votre unité' : 'Unité adverse'} · ${esc(FACTIONS[card.faction].name)} · ${esc(card.rarity)} · ${esc(card.name)} · ${esc(card.description)} · Attaque ${attack}${concord ? ' (dont +1 Concorde)' : ''}${rallied ? ' (dont +1 Ralliement)' : ''} · PV ${u.hp}/${u.maxhp}${u.barrier ? ' · Barrière ' + u.barrier : ''}${silent ? ' · Silence : ' + remaining + ' résolution(s)' : ''}">${silent ? `<div class="silence-badge" role="status">⊘ Silence ${remaining}</div>` : ''}${boardCard(u, attack, selection?{...targeting,lane}:null,battle.round,!!concord)}</div>`;
+    return `<div class="unit-on-board ${u.side === 'e' ? 'enemy' : 'ally'} ${silent ? 'silenced' : ''}" data-actor-id="${u.uid}" data-facing="${u.side === 'p' ? 'right' : 'left'}" data-animation-state="idle" data-owner="${u.side}" data-rarity="${esc(card.rarity)}" style="--tone:${FACTIONS[card.faction].tone}" data-unit-summary="${u.side === 'p' ? 'Votre unité' : 'Unité adverse'} · ${esc(FACTIONS[card.faction].name)} · ${esc(card.rarity)} · ${esc(card.name)} · ${esc(card.description)} · Attaque ${attack}${concord ? ' (dont +1 Concorde)' : ''}${rallied ? ' (dont +1 Ralliement)' : ''} · PV ${u.hp}/${u.maxhp}${u.barrier ? ' · Barrière ' + u.barrier : ''}${silent ? ' · Silence : ' + remaining + ' résolution(s)' : ''}">${boardCard(u, attack, selection?{...targeting,lane}:null,battle.round,!!concord)}</div>`;
   }
 
   function battleCell(u, lane, col, visualLane = null) {
@@ -10581,7 +10620,7 @@ Object.assign(__exports,{unitEffectChanges,frameChanges,buildCombatSteps});
 },
 "src/ui/card-arena.js":function(__exports,__load){
 const {cardPresentation}=__load("src/ui/card-presentation.js");
-const {unitStatusBadges}=__load("src/ui/unit-status.js");
+const {unitStatusMarks,unitStatuses}=__load("src/ui/unit-status.js");
 const {attackAfterPenalty}=__load("src/engine/unit-effects.js");
 const {esc}=__load("src/ui/markup.js");
 const {generatedCardFace}=__load("src/ui/generated-card.js");
@@ -10595,28 +10634,16 @@ function campSeal(side){
 }
 function boardCard(u,attack=undefined,targeting=null,round=0,concordeActive=false){
  if(attack===undefined)attack=attackAfterPenalty(u,u.atk,round);
+ const statuses=unitStatuses(u,round);
  const c=cardPresentation(u,{unit:u,stats:{atk:attack,hp:u.hp,maxhp:u.maxhp}}).card,v=visualFor(c,{cards:true});
- return `<button type="button" class="board-card ${targeting?(targeting.valid?'spell-eligible':'spell-forbidden'):''} ${u.barrier>0?'protected-card':''} ${targeting?.affected?'spell-affected':''} ${cardTemplateFor(c)?'generated-board':''}" data-unit-id="${esc(u.uid)}" data-rarity="${esc(c.rarity)}" ${targeting?`data-action="${targeting.valid?'spell-target':'spell-invalid'}" data-lane="${targeting.lane}" aria-disabled="${!targeting.valid}"`: ''} aria-controls="hand-card-inspection" aria-expanded="false" data-card-id="${u.id}" data-side="${u.side}" aria-label="${u.side==='e'?'Unité adverse':'Votre unité'}, ${esc(c.name)} : attaque ${attack}, vie ${u.hp} sur ${u.maxhp}${concordeActive?', Concorde active : +1 ATQ incluse':''}${targeting?(targeting.valid?', Cible autorisée':', Cible interdite'):''}">
+ return `<button type="button" class="board-card ${targeting?(targeting.valid?'spell-eligible':'spell-forbidden'):''} ${u.barrier>0?'protected-card':''} ${targeting?.affected?'spell-affected':''} ${cardTemplateFor(c)?'generated-board':''}" data-unit-id="${esc(u.uid)}" data-rarity="${esc(c.rarity)}" ${targeting?`data-action="${targeting.valid?'spell-target':'spell-invalid'}" data-lane="${targeting.lane}" aria-disabled="${!targeting.valid}"`: ''} aria-controls="hand-card-inspection" aria-expanded="false" data-card-id="${u.id}" data-side="${u.side}" ${attack>c.attack?'data-attack-bonus':''} ${u.hp>c.hp?'data-health-bonus':''} aria-label="${u.side==='e'?'Unité adverse':'Votre unité'}, ${esc(c.name)} : attaque ${attack}, vie ${u.hp} sur ${u.maxhp}${concordeActive?', Concorde active : +1 ATQ incluse':''}${targeting?(targeting.valid?', Cible autorisée':', Cible interdite'):''}${statuses.length?', '+esc(statuses.map(s=>s.label).join(' · ')):''}">
  ${cardTemplateFor(c)?generatedCardFace(c,{stats:{atk:attack,hp:u.hp},delay:0,kind:'deployed',board:true,concordeActive,esc}):` <img class="board-card-art" src="${artSrc(v.art)}" alt="" draggable="false"><span class="board-card-order">${esc(FACTIONS[c.faction].short)}</span>
  <span class="board-card-name">${esc(c.name)}</span><span class="board-card-stats"><span>⚔ <b>${attack}</b></span><span>♥ <b>${u.hp}</b></span></span>`}
 
- ${campSeal(u.side)}${unitStatusBadges(u,round)}</button>`;
+ ${campSeal(u.side)}${unitStatusMarks(statuses)}</button>`;
 }
 
 Object.assign(__exports,{campSeal,boardCard});
-
-},
-"src/ui/unit-status.js":function(__exports,__load){
-// Indications persistantes des états réels ; aucune durée inventée.
-function unitStatusBadges(u,round){
- const labels=[u.barrier>0?`⬡ ${u.barrier} protection`:'',u.stun>0?`❄ ${u.stun} immobilisation`:'',
-  u.poisonTurns>0?`☠ ${u.poisonTurns} poison`:'',u.rallyUntil>=round?`⚑ ${u.rallyUntil-round+1} ralliement`:'',
-  u.attackPenalty?`Harcèlement −${u.attackPenalty.amount}`:'',u.regeneration?`Régénération ${u.regeneration.amount}`:'',
-  u.movementRoot?'Entrave : déplacement':'',u.fury?`Fureur +${u.fury}`:''];
- return labels.some(Boolean)?`<span class="combat-statuses" aria-label="Effets actifs">${labels.filter(Boolean).map(s=>`<span>${s}</span>`).join('')}</span>`:'';
-}
-
-Object.assign(__exports,{unitStatusBadges});
 
 },
 "src/ui/arena-art.js":function(__exports,__load){

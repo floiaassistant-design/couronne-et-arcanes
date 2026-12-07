@@ -15,6 +15,7 @@ import {attackAfterPenalty} from '../engine/unit-effects.js';
 import {activeStrikeState} from '../engine/unit-strike-modifiers.js';
 import {activeFlightWake} from '../engine/unit-flight-support.js';
 import {activeHealingPenalty} from '../engine/unit-healing.js';
+import {unitStatuses} from './unit-status.js';
 import {generatedCardFace} from './generated-card.js';
 import {concordeDetails} from './concorde.js';
 import {visualFor,artSrc,cardTemplateFor} from '../visuals.js';
@@ -67,7 +68,7 @@ export function boardInspectionData(battle,uid){
   const u=battle.board[lane][col];if(!u||String(u.uid)!==String(uid))continue;
   const concord=formationBonus(battle,lane,u),rallied=u.rallyUntil>=battle.round?1:0;
   const abilities=versionUnitAbilities(u),armor=u.armor??abilities?.armor?.amount;
-  const statuses=[concord?'Concorde +1 ATQ':'',rallied?'Ralliement +1 ATQ':'',armor?'Armure '+armor:'',u.barrier?'Barrière '+u.barrier:'',u.poisonTurns?'Poison '+u.poisonTurns+' tour(s)':'',u.stun?'Immobilisation '+u.stun:'',silenced(battle,u)?'Silence : capacités déclenchées suspendues':''].filter(Boolean);
+  const statuses=[concord?'Concorde +1 ATQ':'',armor?'Armure '+armor:'',...unitStatuses(u,battle.round).map(s=>s.label)].filter(Boolean);
   if(u.devourAttack)statuses.push(`Dévoration : +${u.devourAttack} ATQ`);
   if(u.killHasteRound===battle.round)statuses.push('Célérité temporaire ce tour');
   if(u.firstHitReductionUsed)statuses.push('Réduction du premier coup consommée');
@@ -75,8 +76,6 @@ export function boardInspectionData(battle,uid){
   if(u.lastRiposteRound===battle.round)statuses.push('Riposte utilisée ce tour');
   if(u.lastGuardWardRound===battle.round)statuses.push('Cœur runique utilisé ce tour');
   if(u.lastStandUsed)statuses.push('Dernier Rempart consommé');
-  if(u.attackPenalty)statuses.push(`Harcèlement : −${u.attackPenalty.amount} ATQ, ${u.attackPenalty.remaining} attaque restante`);
-  if(u.regeneration)statuses.push(`Régénération : ${u.regeneration.amount} PV au prochain tour, ${u.regeneration.remaining} effet restant`);
   if(u.stillOmen)statuses.push(`Étoile immobile : présage ${u.stillOmen.amount}, fin du tour ${u.stillOmen.dueRound} sans déplacement`);
   if(u.spectralRetreatReadyRound>battle.round)statuses.push(`Repli spectral disponible au tour ${u.spectralRetreatReadyRound}`);
   if(u.stillOmenReadyRound>battle.round)statuses.push(`Prochain présage au tour ${u.stillOmenReadyRound}`);
