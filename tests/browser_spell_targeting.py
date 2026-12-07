@@ -237,16 +237,26 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
    assert await marks.count()==expected_marks
    tags=await page.locator('.combat-fx-tag').all_text_contents()
    assert tags==(['+2 ATQ','+2 ATQ'] if boost else ['prolongé','+1 ATQ'])
-   assert await marks.evaluate_all("""async(nodes,{royal,delay})=>{
+   # Capturer les styles vivants avant le décodage asynchrone de l'image :
+   # le lecteur peut avoir nettoyé le calque lorsque le décodage se termine.
+   measured=await marks.evaluate_all("""async(nodes,royal)=>{
     const ids=royal?[900]:[906,900];
-    return (await Promise.all(nodes.map(async(n,i)=>{
+    const snapshots=nodes.map((n,i)=>{
      const card=document.querySelector('[data-unit-id="'+ids[i]+'"]').getBoundingClientRect();
-     const style=getComputedStyle(n),picture=new Image();
-     picture.src=style.backgroundImage.slice(5,-2);await picture.decode();
-     return picture.naturalWidth===448 && Math.abs(parseFloat(n.style.left)-card.x-card.width/2)<1
-      && style.animationDelay===delay && n.classList.contains('rally-royal')===royal;
-    }))).every(Boolean);
-   }""",{'royal':not boost,'delay':'0.42s'})
+     const style=getComputedStyle(n);
+     return {id:ids[i],background:style.backgroundImage,delay:style.animationDelay,
+      dx:parseFloat(n.style.left)-card.x-card.width/2,
+      dy:parseFloat(n.style.top)-card.y-card.height/2,royal:n.classList.contains('rally-royal')};
+    });
+    return Promise.all(snapshots.map(async({background,...snapshot})=>{
+     const embedded=background.startsWith('url("data:image/webp;base64,');
+     const picture=new Image();picture.src=background.slice(5,-2);await picture.decode();
+     return {...snapshot,embedded,width:picture.naturalWidth};
+    }));
+   }""",not boost)
+   assert len(measured)==expected_marks,measured
+   assert all(m['embedded'] and m['width']==448 and abs(m['dx'])<1 and abs(m['dy'])<1
+              and m['delay']=='0.42s' and m['royal']==(not boost) for m in measured),measured
    assert await page.locator('.combat-fx-path,.combat-fx-aura.status').count()==0
   else:assert await marks.count()==0
   await page.evaluate("document.querySelector('[data-action=\"fx-skip\"]:not([hidden])')?.click()")
