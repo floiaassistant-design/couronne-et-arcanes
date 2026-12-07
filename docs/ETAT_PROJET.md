@@ -64,7 +64,7 @@ et sa valeur figure dans la fiche de la carte. Le [bilan des repères](https://g
 indique la révision contrôlée et son statut de publication.
 
 Le [lot d’orage](ATTAQUES_DES_CARTES.md#orage-runique-et-éclairs-dobsidienne)
-présente une animation partagée pour Orage runique et Éclairs d’Obsidienne.
+propose une foudre peinte et deux impacts originaux pour Orage runique et Éclairs d’Obsidienne.
 
 ## Interface d’Astravelle
 

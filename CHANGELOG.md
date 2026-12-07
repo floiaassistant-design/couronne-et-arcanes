@@ -2,7 +2,7 @@
 
 ## Orages runiques — 7 décembre 2026
 
-- Orage runique et Éclairs d’Obsidienne dessinent des runes sous les cibles réellement touchées et relient les impacts par un éclair bleu ou violet.
+- Orage runique et Éclairs d’Obsidienne relient les cibles touchées par un éclair peint. Les impacts montrent des runes bleues ou des éclats d’obsidienne violets.
 
 ## Repères d’effets sur le plateau — 6 décembre 2026
 

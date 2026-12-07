@@ -118,19 +118,20 @@ export function createCombatEffects(layer,speed,animations){
   let previous;
   targets.forEach((target,index)=>{
    const at=center(target),height=target.getBoundingClientRect().height;
-   const rune=attackSprite('trap-rune',target,at.x,at.y+height*.43,1.8);
-   rune.classList.add('painted-storm-rune');
-   if(obsidian)rune.classList.add('storm-obsidian');
-   animate(rune,[
-    {scale:.62,opacity:0},{scale:.92,opacity:.65,offset:.35},
-    {scale:1.04,opacity:.95,offset:.55},{scale:1.18,opacity:0}
-   ],{delay:120,duration:545,fill:'both',easing:'ease-out'});
+   const impact=attackSprite('storm-impact',target,at.x,at.y+height*.43,1.8);
+   if(obsidian)impact.classList.add('storm-obsidian');
+   animate(impact,[
+    {scale:.54,opacity:0},{scale:1,opacity:1,offset:.15},
+    {scale:1.06,opacity:.75,offset:.5},{scale:1.17,opacity:0}
+   ],{delay:COMBAT_IMPACT_MS-45,duration:300,fill:'both'});
 
    const from=previous??{x:at.x-height*.36,y:at.y-height*1.07};
    const dx=at.x-from.x,dy=at.y-from.y;
    const bolt=element('painted-storm-bolt'+(obsidian?' storm-obsidian':''));
    bolt.style.left=from.x+'px';bolt.style.top=from.y+'px';
-   bolt.style.width=Math.hypot(dx,dy)+'px';bolt.style.rotate=Math.atan2(dy,dx)+'rad';
+   const length=Math.hypot(dx,dy);
+   bolt.style.width=length+'px';bolt.style.height=Math.max(18,Math.min(50,length/3))+'px';
+   bolt.style.rotate=Math.atan2(dy,dx)+'rad';
    const duration=pace+140,arrival=pace/duration;
    animate(bolt,[
     {clipPath:'inset(0 100% 0 0)',opacity:.78},

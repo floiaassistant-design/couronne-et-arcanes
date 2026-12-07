@@ -1,0 +1,29 @@
+name: Régénérer l’export des orages peints
+on:
+  push:
+    branches: [feat/orages-runiques]
+permissions:
+  contents: read
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Générer et vérifier l’export autonome
+        run: |
+          npm run build
+          printf '%s  JOUER.html\n' '1308b224f3176193e052d4a97ce0cb7b4251457181b47f83b012c329c8ae778e' | sha256sum --check
+          git diff --exit-code -- . ':!JOUER.html'
+      - name: Enregistrer l’export sur la branche de revue
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- JOUER.html
+          git commit -m 'Régénérer JOUER.html avec les orages peints'
+          git push origin HEAD:refs/heads/feat/orages-runiques

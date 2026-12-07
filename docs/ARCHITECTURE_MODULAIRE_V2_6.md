@@ -109,8 +109,8 @@ protections et des soins, avec deux teintes du même WebP.
 
 Les [sorts d’orage](ATTAQUES_DES_CARTES.md#orage-runique-et-éclairs-dobsidienne)
 reprennent les coordonnées des événements de dégâts publics, dans leur ordre
-d’émission, au sein de l’étape de sort. `combat-effects.js` anime le calque
-runique déjà embarqué et le contour de la foudre. Le journal et les nombres
+d’émission, au sein de l’étape de sort. `combat-effects.js` oriente le calque
+de la foudre et ancre chaque impact peint au pied de sa cible. Le journal et les nombres
 continuent de lire les variations réelles des PV et des barrières.
 
 ## Pilote de campagne Difficile

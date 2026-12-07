@@ -142,14 +142,14 @@ commun aux deux teintes dans le web et l’export hors ligne.
 
 ## Orage runique et Éclairs d’Obsidienne
 
-L’anneau peint du Piège runique réapparaît brièvement au pied de chaque unité
-touchée. Le premier éclair descend sur la première cible, puis se propage
-le long de la ligne dans l’ordre des impacts du moteur. L’Orage est bleu
-clair et les Éclairs d’Obsidienne violets. Les dégâts et la protection absorbée
-s’affichent au temps d’impact commun, y compris si une unité tombe.
+Le premier éclair peint descend sur la première cible, puis se propage le
+long de la ligne dans l’ordre des impacts du moteur. Un éclat runique bleu
+se forme au pied des cibles de l’Orage. Les Éclairs d’Obsidienne projettent
+des fragments sombres traversés par la foudre violette. Les dégâts et la
+protection absorbée s’affichent au même instant, y compris si une unité tombe.
 
-L’anneau réutilise le [calque du Piège runique](approvals/pieges-peints-v01.json).
-Le contour de la foudre est animé en CSS à partir des coordonnées des cartes.
+Le [reçu v01](approvals/orages-peints-v01.json) identifie les trois calques
+WebP. Le même éclair reçoit une teinte violette pour les Éclairs d’Obsidienne.
 Le lecteur cadre les cibles lorsque leur écart tient dans le plateau visible.
 En mouvement réduit, le plateau affiche le résultat immédiatement.
 

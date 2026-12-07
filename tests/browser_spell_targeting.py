@@ -127,22 +127,32 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
   assert result==([8,None,8,3] if obsidian else [8,7,7,0]),result
   if not reduced:
    await page.wait_for_selector('.combat-playing')
-   rune=page.locator('.painted-storm-rune');bolts=page.locator('.painted-storm-bolt')
-   assert await rune.count()==2 and await bolts.count()==2
+   impacts=page.locator('.combat-card-attack-storm-impact');bolts=page.locator('.painted-storm-bolt')
+   assert await impacts.count()==2 and await bolts.count()==2
    assert await page.locator('.combat-fx-path,.combat-fx-projectile').count()==0
    assert await page.locator('.combat-fx-number').all_text_contents()==(['−1 PV','−2 ⬡'] if obsidian else ['−1 PV · −1 ⬡','−1 PV · −1 ⬡'])
-   assert await rune.evaluate_all('''(nodes,obsidian)=>nodes.every((node,i)=>{
+   assets=await impacts.evaluate_all('''(nodes,obsidian)=>nodes.map((node,i)=>{
     const box=document.querySelector('[data-unit-id="'+(903+i)+'"]').getBoundingClientRect();
-    return node.classList.contains('storm-obsidian')===obsidian
-     && Math.abs(parseFloat(node.style.left)-box.x-box.width/2)<1
-     && Math.abs(parseFloat(node.style.top)-box.y-box.height*.93)<1
-     && getComputedStyle(node).backgroundImage.startsWith('url("data:image/webp;base64,');
+    const delay=node.getAnimations()[0].effect.getTiming().delay;
+    const aligned=Math.abs(parseFloat(node.style.left)-box.x-box.width/2)<1
+     && Math.abs(parseFloat(node.style.top)-box.y-box.height*.93)<1;
+    return {image:getComputedStyle(node).backgroundImage,delay,aligned,variant:node.classList.contains('storm-obsidian')===obsidian};
    })''',obsidian)
-   assert await bolts.evaluate_all('''nodes=>nodes.map(node=>node.getAnimations()[0].effect.getTiming().delay)''')==[240,330]
+   shots=await bolts.evaluate_all('''nodes=>nodes.map(node=>({
+    image:getComputedStyle(node).backgroundImage,delay:node.getAnimations()[0].effect.getTiming().delay
+   }))''')
+   assert all(asset['delay']==375 and asset['aligned'] and asset['variant'] for asset in assets)
+   assert [shot['delay'] for shot in shots]==[240,330]
+   assert all(asset['image'].startswith('url("data:image/webp;base64,') for asset in assets+shots)
+   dimensions=await page.evaluate('''async assets=>Promise.all(assets.map(async asset=>{
+    const image=new Image();image.src=asset.image.slice(5,-2);await image.decode();
+    return [image.naturalWidth,image.naturalHeight];
+   }))''',[assets[0],shots[0]])
+   assert dimensions==[[576,384 if obsidian else 288],[672,224]],dimensions
    await page.evaluate("document.querySelector('[data-action=\"fx-skip\"]:not([hidden])')?.click()")
-  else:assert await page.locator('.painted-storm-rune,.painted-storm-bolt').count()==0
+  else:assert await page.locator('.combat-card-attack-storm-impact,.painted-storm-bolt').count()==0
   await idle(page)
-  assert await page.locator('.painted-storm-rune,.painted-storm-bolt').count()==0
+  assert await page.locator('.combat-card-attack-storm-impact,.painted-storm-bolt').count()==0
  # Soin, protection et immobilisation : états réels persistants.
  for id,uid,expected in [('healing',900,10),('skill_cleric_bless',900,5),('entangle',901,2)]:
   await setup(id);await click(f'[data-unit-id="{uid}"]');assert await page.locator('.spell-prediction').inner_text()
@@ -338,8 +348,8 @@ async def enemy_storm(browser):
  }''')
  await page.reload()
  layer=page.locator('.combat-fx-layer[data-side="e"]')
- await layer.locator('.painted-storm-rune.storm-obsidian').first.wait_for(state='attached')
- assert await layer.locator('.painted-storm-rune.storm-obsidian').count()==2
+ await layer.locator('.combat-card-attack-storm-impact.storm-obsidian').first.wait_for(state='attached')
+ assert await layer.locator('.combat-card-attack-storm-impact.storm-obsidian').count()==2
  assert await layer.locator('.painted-storm-bolt').count()==2
  assert await page.evaluate('[battle.board[0][1].hp,battle.board[0][2].hp,battle.board[1][2].hp]')==[7,7,8]
  await page.close();print('Orage adverse : variante violette sur les deux alliés réellement touchés PASS',flush=True)
