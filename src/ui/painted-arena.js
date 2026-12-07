@@ -79,39 +79,41 @@ export function paintedFootPoint(el){
   y:box.top+Number(el.dataset.footY)*box.height/PAINTED_ARENA.height,el};
 }
 
+export function fitPaintedArena(grid=document.querySelector('.arena-painted')){
+ if(!grid)return;
+ const canvas=grid.querySelector('.arena-painted-canvas'),frame=grid.querySelector('.arena-painted-frame');
+ // Le plan des pistes tient entre le HUD et la main, même avec quatre lignes.
+ // Une seule transformation pour le décor, les cases et les points des VFX.
+ const stage=grid.closest('.combat-stage'),dock=stage.querySelector('.combat-hand-dock');
+ const hud=stage.querySelector('.battle-hud'),caption=stage.querySelector('.arena-caption');
+ const box=grid.getBoundingClientRect();
+ const first=PAINTED_ARENA.rows[0],last=PAINTED_ARENA.rows.at(-1);
+ const readout=stage.querySelector('.combat-readout');
+ const top=Math.max(hud.getBoundingClientRect().bottom,caption.getBoundingClientRect().bottom,readout?.getBoundingClientRect().bottom||0)-box.top+12;
+ const bottom=dock.getBoundingClientRect().top-box.top-14;
+ // Sur grand écran, cadrer aussi les deux héros. Sur petit écran, préserver
+ // la taille des cases et garder les socles accessibles par défilement.
+ const heroMargin=Math.min(PAINTED_ARENA.heroes.p.x,PAINTED_ARENA.width-PAINTED_ARENA.heroes.e.x)-80;
+ let scale=Math.min(Math.max(grid.clientWidth/PAINTED_ARENA.width,grid.clientHeight/PAINTED_ARENA.height),Math.max(120,bottom-top)/(last-first));
+ if(grid.clientWidth>=960&&frame.querySelector('[data-enemy-hero]')){
+  scale=Math.min(scale,grid.clientWidth/(PAINTED_ARENA.width-2*heroMargin));
+ }
+ const width=PAINTED_ARENA.width*scale,height=PAINTED_ARENA.height*scale;
+ const offset=Math.min(bottom-last*scale,Math.max(top-first*scale,(grid.clientHeight-height)/2));
+ const trim=Math.min(Math.max(0,(width-grid.clientWidth)/2),heroMargin*scale);
+ canvas.style.width=Math.max(width-2*trim,grid.clientWidth)+'px';canvas.style.height=grid.clientHeight+'px';canvas.style.marginTop='0px';
+ frame.style.left=(Math.max(0,(grid.clientWidth-width)/2)-trim)+'px';frame.style.top=offset+'px';
+ frame.style.transform=`scale(${scale})`;
+}
+
 let observer;
 export function mountPaintedArena(){
  observer?.disconnect();observer=null;
  const grid=document.querySelector('.arena-painted');if(!grid)return;
- const canvas=grid.querySelector('.arena-painted-canvas'),frame=grid.querySelector('.arena-painted-frame');
- const fit=()=>{
-   // Le plan des pistes tient entre le HUD et la main, même avec quatre lignes.
-   // Une seule transformation pour le décor, les cases et les points des VFX.
-   const stage=grid.closest('.combat-stage'),dock=stage.querySelector('.combat-hand-dock');
-   const hud=stage.querySelector('.battle-hud'),caption=stage.querySelector('.arena-caption');
-   const box=grid.getBoundingClientRect();
-   const first=PAINTED_ARENA.rows[0],last=PAINTED_ARENA.rows.at(-1);
-   const readout=stage.querySelector('.combat-readout');
-   const top=Math.max(hud.getBoundingClientRect().bottom,caption.getBoundingClientRect().bottom,readout?.getBoundingClientRect().bottom||0)-box.top+12;
-   const bottom=dock.getBoundingClientRect().top-box.top-14;
-   // Sur grand écran, cadrer aussi les deux héros. Sur petit écran, préserver
-   // la taille des cases et garder les socles accessibles par défilement.
-   const heroMargin=Math.min(PAINTED_ARENA.heroes.p.x,PAINTED_ARENA.width-PAINTED_ARENA.heroes.e.x)-80;
-   let scale=Math.min(Math.max(grid.clientWidth/PAINTED_ARENA.width,grid.clientHeight/PAINTED_ARENA.height),Math.max(120,bottom-top)/(last-first));
-   if(grid.clientWidth>=960&&frame.querySelector('[data-enemy-hero]')){
-    scale=Math.min(scale,grid.clientWidth/(PAINTED_ARENA.width-2*heroMargin));
-   }
-   const width=PAINTED_ARENA.width*scale,height=PAINTED_ARENA.height*scale;
-   const offset=Math.min(bottom-last*scale,Math.max(top-first*scale,(grid.clientHeight-height)/2));
-   const trim=Math.min(Math.max(0,(width-grid.clientWidth)/2),heroMargin*scale);
-   canvas.style.width=Math.max(width-2*trim,grid.clientWidth)+'px';canvas.style.height=grid.clientHeight+'px';canvas.style.marginTop='0px';
-   frame.style.left=(Math.max(0,(grid.clientWidth-width)/2)-trim)+'px';frame.style.top=offset+'px';
-   frame.style.transform=`scale(${scale})`;
-
- };
+ const fit=()=>fitPaintedArena(grid);
  fit();observer=new ResizeObserver(fit);observer.observe(grid);
  // Le DOM du combat est remonté à chaque action. La respiration suit la même horloge.
- for(const hero of frame.querySelectorAll('.arena-hero-actor')){
+ for(const hero of grid.querySelectorAll('.arena-hero-actor')){
   for(const animation of hero.getAnimations?.()??[])animation.startTime=0;
  }
 }

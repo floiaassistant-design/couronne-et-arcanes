@@ -231,6 +231,61 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
  assert await page.locator('.painted-protection,.combat-fx-aura.status').count()==0
  await idle(page)
  assert await page.evaluate('battle.heroes.p.shield')==15
+ for id,expected_marks,boost in [('warcry',2,2),('skill_guard_rally',1,0)]:
+  await page.evaluate(SETUP,{'id':id,'legacy':legacy})
+  await page.evaluate("""()=>{
+   const row=battle.board[0];
+   row[1]={...row[2],uid:906,rallyUntil:battle.round};
+   persistBattle();render();
+  }""")
+  if label=='landscape' and not boost:
+   # Forcer un bandeau de lecture plus haut pour exposer le déplacement de l’arène.
+   await page.add_style_tag(content='.combat-playing .combat-action {max-width:110px;line-height:50px}')
+  await select_hand();await click('[data-unit-id="900"]')
+  await click('[data-action="spell-confirm"]')
+  marks=page.locator('.painted-rally')
+  if not reduced:
+   assert await marks.count()==expected_marks
+   tags=await page.locator('.combat-fx-tag').all_text_contents()
+   assert tags==(['+2 ATQ','+2 ATQ'] if boost else ['prolongé','+1 ATQ'])
+   # Capturer les styles vivants avant le décodage asynchrone de l'image :
+   # le lecteur peut avoir nettoyé le calque lorsque le décodage se termine.
+   measured=await marks.evaluate_all("""async(nodes,royal)=>{
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+    const ids=royal?[900]:[906,900];
+    const snapshots=nodes.map((n,i)=>{
+     const card=document.querySelector('[data-unit-id="'+ids[i]+'"]').getBoundingClientRect();
+     const style=getComputedStyle(n);
+     return {id:ids[i],background:style.backgroundImage,delay:style.animationDelay,
+      dx:parseFloat(n.style.left)-card.x-card.width/2,
+      dy:parseFloat(n.style.top)-card.y-card.height/2,royal:n.classList.contains('rally-royal')};
+    });
+    return Promise.all(snapshots.map(async({background,...snapshot})=>{
+     const embedded=background.startsWith('url("data:image/webp;base64,');
+     const picture=new Image();picture.src=background.slice(5,-2);await picture.decode();
+     return {...snapshot,embedded,width:picture.naturalWidth};
+    }));
+   }""",not boost)
+   assert len(measured)==expected_marks,measured
+   assert all(m['embedded'] and m['width']==448 and abs(m['dx'])<1 and abs(m['dy'])<1
+              and m['delay']=='0.42s' and m['royal']==(not boost) for m in measured),measured
+   assert await page.locator('.combat-fx-path,.combat-fx-aura.status').count()==0
+  else:assert await marks.count()==0
+  await page.evaluate("document.querySelector('[data-action=\"fx-skip\"]:not([hidden])')?.click()")
+  await idle(page);await page.reload()
+  assert await page.evaluate('[1,2].map(col=>battle.board[0][col].atk)')==[3+boost,3+boost]
+  assert await page.evaluate('battle.board[1][2].atk')==3
+  assert await page.evaluate('battle.board[0][3].atk')==3
+  if not boost:
+   assert await page.evaluate('[1,2].map(col=>battle.board[0][col].rallyUntil)')==[2,2]
+   await page.evaluate("""()=>{
+    battle.heroes.p.hand=[{id:'skill_guard_rally',wait:0}];persistBattle();render();
+   }""")
+   await select_hand();await click('[data-unit-id="900"]')
+   await click('[data-action="spell-confirm"]')
+   assert await marks.count()==0
+   await idle(page)
+   assert await page.evaluate('[1,2].map(col=>battle.board[0][col].rallyUntil)')==[2,2]
  # Annulation au clavier puis validation réelle du tour et IA automatique.
  await setup('firebolt');await page.keyboard.press('Escape')
  assert await page.locator('.spell-targeting').count()==0

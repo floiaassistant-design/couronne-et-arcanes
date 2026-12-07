@@ -26,6 +26,8 @@ const EFFECTS=[
   receipt:'pieges-peints-v01',parts:['rune','snare','burst']},
  {id:'painted-portals',idField:'effectId',folder:'portals-v01',sheet:'card-attacks',
   receipt:'portails-peints-v01',parts:['rift','wave']},
+ {id:'painted-rally',idField:'effectId',folder:'rally-v01',sheet:'effect-library',
+  receipt:'ralliements-peints-v01',parts:['surge']},
  {id:'unit-gestures',idField:'effectId',folder:'unit-gestures-v01',sheet:'unit-gestures',
   receipt:'gestes-premier-lot-v01',parts:['sword','claw','dust']},
  {id:'guardian-gestures',idField:'effectId',folder:'guardian-gestures-v01',sheet:'guardian-gestures',

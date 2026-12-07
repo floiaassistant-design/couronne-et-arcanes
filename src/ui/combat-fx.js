@@ -1,9 +1,15 @@
 import {COMBAT_IMPACT_MS,combatEffectProfile,createCombatEffects} from './combat-effects.js';
+import {fitPaintedArena} from './painted-arena.js';
 const PAINTED_PROTECTION_SPELLS=new Set(['sanctuary','skill_guard_wall','skill_cleric_bless']);
 const PAINTED_HEALING_SPELLS=new Map([
  ['healing','painted-heal'],
  ['skill_cleric_light','painted-heal heal-concorde'],
  ['bloodpact','painted-heal heal-pacte']
+]);
+
+const PAINTED_RALLY_SPELLS=new Map([
+ ['warcry','painted-rally'],
+ ['skill_guard_rally','painted-rally rally-royal']
 ]);
 
 const IMMOBILIZATION_SPELLS=new Map([
@@ -73,12 +79,13 @@ export function createCombatFx(getState){
   const omen=e.type==='state'&&(e.stillOmen||e.retaliatoryOmen);
   const protection=e.type==='spell'&&PAINTED_PROTECTION_SPELLS.has(e.sourceId);
   const healing=e.type==='spell'?PAINTED_HEALING_SPELLS.get(e.sourceId):undefined;
+  const rally=e.type==='spell'?PAINTED_RALLY_SPELLS.get(e.sourceId):undefined;
   const binding=e.type==='spell'?IMMOBILIZATION_SPELLS.get(e.sourceId):undefined;
   const paintedSupport=protection||!!healing;
   const muting=e.type==='silence'||(e.type==='spell'&&e.sourceId==='seal_silence');
   const trap=e.trapKind;
   const portalAttack=attack&&e.sourceId==='portal_walker';
-  const paintedStep=paintedSupport||!!binding||muting||trap||portalAttack||e.sourceId==='rune_trap'||e.sourceId==='transposition';
+  const paintedStep=paintedSupport||!!rally||!!binding||muting||trap||portalAttack||e.sourceId==='rune_trap'||e.sourceId==='transposition';
   const illustrated=e.type==='spell'&&e.sourceId==='firebolt'&&firebolt(source,target);
   if(binding==='frost')materialImpact(target,'frosthit');
   if(e.type==='teleport'){
@@ -128,7 +135,9 @@ export function createCombatFx(getState){
    if(c.shield>0)support(supportTarget,'shield',protection?'painted-protection':undefined);
    if(c.shield<0&&(attack||trap||c.hp>=0))impact(n,'shield','⬡');
    if(c.effects?.length){
-    if(binding){
+    if(rally){
+     if(c.attackRaised)support(n,'reinforce',rally);
+    }else if(binding){
      if(c.immobilized)immobilization(n,binding);
     }else if(muting){
      if(c.silenced)abilityMark(n,'mute');
@@ -136,7 +145,10 @@ export function createCombatFx(getState){
      if(e.type==='spell')connect(source,n,'magic');
      support(n,'status');
     }
-    if(!muting||!c.silenced)point('combat-fx-tag',n,c.effects.join(' · '));
+    if(!muting||!c.silenced){
+     const label=c.effects.join(' · ');
+     point('combat-fx-tag',n,rally?label.replace(/^Ralliement /,''):label);
+    }
    }
    const value=[c.hp?(c.hp>0?'+':'−')+Math.abs(c.hp)+' PV':'',c.shield?(c.shield>0?'+':'−')+Math.abs(c.shield)+' ⬡':''].filter(Boolean).join(' · ');
    if(value)point('combat-fx-number '+(c.hp>0||c.shield>0?'healing':'damage')+(attack?' card-attack-number':''),n,value);
@@ -164,7 +176,13 @@ export function createCombatFx(getState){
    const step=steps[cursor++];
    // Invoquer avant le halo ; conserver les autres cartes jusqu'à leur impact.
    if(step.type==='spawn'){onFrame?.(step.frame);lock(true);}
-   try{revealAction(step);readout(`${phase} · ${cursor}/${steps.length}`,step.label);animateStep(step);}
+   try{
+    readout(`${phase} · ${cursor}/${steps.length}`,step.label);
+    // Le texte peut agrandir le bandeau en paysage et déplacer les cartes.
+    fitPaintedArena();
+    revealAction(step);
+    animateStep(step);
+   }
    catch{finish?.();return;} // Un effet indisponible ne doit jamais bloquer le résultat réel.
    const duration=step.changes.length?1000:step.type==='attack'||step.type==='spell'?850:step.type==='death'?550:step.type==='state'?450:620;
    timer=setTimeout(()=>{
