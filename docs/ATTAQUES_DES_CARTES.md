@@ -130,6 +130,16 @@ portail et l’onde. En mouvement réduit, le plateau affiche directement
 l’état résultant. Le [reçu v01](approvals/portails-peints-v01.json)
 identifie les deux calques du web et de l’export hors ligne.
 
+## Renforts peints
+
+Une onde monte le long des alliés dont l’attaque augmente. Elle est dorée
+pour Cri des anciens et bleue pour Ralliement royal. Le texte du gain suit
+le même délai que l’onde. Si Ralliement royal prolonge un bonus déjà actif
+sur une carte, le déroulé annonce « Ralliement prolongé » pour cette carte.
+
+Le [reçu v01](approvals/ralliements-peints-v01.json) identifie le calque
+commun aux deux teintes dans le web et l’export hors ligne.
+
 ## Sources et distributions
 
 Le [reçu des attaques de base](approvals/attaques-des-cartes-v01.json) identifie les quatre

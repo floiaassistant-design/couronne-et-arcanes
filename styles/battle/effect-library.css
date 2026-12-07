@@ -12,7 +12,7 @@
 .combat-fx-aura {position:absolute;display:grid;place-items:center;width:90px;height:100px;border-radius:50%;transform:translate(-50%,-50%);font:38px system-ui;animation:combat-aura var(--number-duration) ease-out var(--impact-delay) both;box-shadow:inset 0 0 20px var(--fx-color),0 0 20px var(--fx-color);color:var(--fx-color)}
 .combat-fx-aura.heal {color:#9bf3bb;box-shadow:inset 0 0 20px #78e8ae}
 .combat-fx-aura.shield,.combat-fx-impact.shield {border:3px solid #a4ddff;border-radius:35% 35% 50% 50%;color:#c2edff}
-.combat-fx-aura:is(.painted-protection,.painted-heal) {
+.combat-fx-aura:is(.painted-protection,.painted-heal,.painted-rally) {
   height: auto;
   aspect-ratio: 1;
   background: center / contain no-repeat;
@@ -42,6 +42,17 @@
   24% {opacity:.94; scale:.94; translate:0 3px}
   58% {opacity:.86; scale:1.04; translate:0 -4px}
   to {opacity:0; scale:1.18; translate:0 -17px}
+}
+.combat-fx-aura.painted-rally {
+  background-image: url("../../assets/combat-effects/rally-v01/surge.webp");
+  animation-name: combat-rally;
+}
+.combat-fx-aura.rally-royal {filter:hue-rotate(160deg) saturate(.85)}
+@keyframes combat-rally {
+  from {opacity:0; scale:.76; translate:0 20px}
+  18% {opacity:.96; scale:.91; translate:0 7px}
+  45% {opacity:.9; scale:1; translate:0 -8px}
+  to {opacity:0; scale:1.04; translate:0 -31px}
 }
 .combat-fx-aura.status {border:2px dashed var(--fx-color)}
 .combat-fx-particle,.combat-fx-mote {position:absolute;font-size:22px;color:var(--fx-color);text-shadow:0 0 7px currentColor;transform:translate(-50%,-50%)}

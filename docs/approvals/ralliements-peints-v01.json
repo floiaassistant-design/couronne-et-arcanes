@@ -1,0 +1,31 @@
+{
+  "effectId": "painted-rally",
+  "version": "v01",
+  "status": "review",
+  "approval": {
+    "date": "2026-12-06",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "Suite du chantier des animations à présenter pour revue visuelle. Onde de renfort des deux sorts prévue dans le tableau Notion."
+  },
+  "provenance": "PNG transparent original généré pour Couronnes & Arcanes.",
+  "rights": "Création destinée à Couronnes & Arcanes. Aucun actif tiers ajouté.",
+  "export": "Redimensionnement proportionnel à 422 px avec marge transparente jusqu’à 448 px, WebP qualité 91, alpha 100.",
+  "assets": {
+    "surge": {
+      "target": "assets/combat-effects/rally-v01/surge.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 63420,
+      "sha256": "91d218a42b92fb39532a9ccb3383da7785dd0a29e2f06ca2310053902891b1fb",
+      "source": {
+        "name": "exec-ae41faf0-bb48-4876-ab30-73d00b028dc3.png",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1296417,
+        "sha256": "c5325ffa4d83ab55da74955b55cd54939e3dd632dbabc582d799e2117a783bdd"
+      },
+      "prompt": "One isolated hand-painted 2D game VFX sprite for an original fantasy tactical card game. An upward sweeping pulse of gold battle inspiration for individual card-sized figures, two open upward crescents and loose vertical ribbons of fine amber brush strokes, several small rising sparks. Aspect close to square, upward motion suggested, slim broad horseshoe open toward the top, brightest warm white gold at the base and tips, graceful balanced centered silhouette, hollow and transparent inside to let a trading card portrait stay readable. At 100px it should read as a rising increase in strength, no hearts, shield, weapon, glowing solid disk, text, letters, icons, UI card, background or other sprites. A little warm painterly textured glow whose edges fade into genuine transparent alpha. Entire asset isolated on fully transparent background, generous padding."
+    }
+  }
+}
