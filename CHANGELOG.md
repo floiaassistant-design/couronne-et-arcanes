@@ -3,6 +3,7 @@
 ## Renforts peints — 6 décembre 2026
 
 - Une onde monte sur les cartes qui gagnent de l’attaque avec Cri des anciens ou Ralliement royal. Une prolongation du Ralliement est indiquée dans le déroulé du sort.
+- Le calage des effets suit les cartes lorsque le bandeau d’action prend plus de place en paysage.
 
 ## Portails peints — 6 décembre 2026
 

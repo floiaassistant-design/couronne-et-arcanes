@@ -1,4 +1,5 @@
 import {COMBAT_IMPACT_MS,combatEffectProfile,createCombatEffects} from './combat-effects.js';
+import {fitPaintedArena} from './painted-arena.js';
 const PAINTED_PROTECTION_SPELLS=new Set(['sanctuary','skill_guard_wall','skill_cleric_bless']);
 const PAINTED_HEALING_SPELLS=new Map([
  ['healing','painted-heal'],
@@ -175,7 +176,13 @@ export function createCombatFx(getState){
    const step=steps[cursor++];
    // Invoquer avant le halo ; conserver les autres cartes jusqu'à leur impact.
    if(step.type==='spawn'){onFrame?.(step.frame);lock(true);}
-   try{revealAction(step);readout(`${phase} · ${cursor}/${steps.length}`,step.label);animateStep(step);}
+   try{
+    readout(`${phase} · ${cursor}/${steps.length}`,step.label);
+    // Le texte peut agrandir le bandeau en paysage et déplacer les cartes.
+    fitPaintedArena();
+    revealAction(step);
+    animateStep(step);
+   }
    catch{finish?.();return;} // Un effet indisponible ne doit jamais bloquer le résultat réel.
    const duration=step.changes.length?1000:step.type==='attack'||step.type==='spell'?850:step.type==='death'?550:step.type==='state'?450:620;
    timer=setTimeout(()=>{

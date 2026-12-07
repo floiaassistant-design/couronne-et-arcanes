@@ -21,6 +21,10 @@ d’impact avec les chiffres. Le séquenceur garde la vitesse et le nettoyage
 communs. Le web charge la feuille `styles/battle/firebolt.css` et le builder
 valide et embarque ses WebP. [Contrat du pilote](LAME_DE_FEU_PILOTE.md).
 
+Le lecteur actualise le bandeau, puis ajuste l’arène peinte avant de mesurer
+les ancres. Un texte qui prend deux lignes en paysage peut déplacer les cartes.
+Le montage, le redimensionnement et le lecteur réutilisent `fitPaintedArena`.
+
 Pour les étapes d’attaque, les mêmes primitives positionnent l’arc de mêlée,
 les projectiles et l’impact sur les ancres de l’événement. Les protections et
 dégâts restent lus dans les changements publics. `scripts/lib/combat-artwork.mjs`

@@ -230,6 +230,9 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
    row[1]={...row[2],uid:906,rallyUntil:battle.round};
    persistBattle();render();
   }""")
+  if label=='landscape' and not boost:
+   # Forcer un bandeau de lecture plus haut pour exposer le déplacement de l’arène.
+   await page.add_style_tag(content='.combat-playing .combat-action {max-width:110px;line-height:50px}')
   await select_hand();await click('[data-unit-id="900"]')
   await click('[data-action="spell-confirm"]')
   marks=page.locator('.painted-rally')
@@ -240,6 +243,7 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
    # Capturer les styles vivants avant le décodage asynchrone de l'image :
    # le lecteur peut avoir nettoyé le calque lorsque le décodage se termine.
    measured=await marks.evaluate_all("""async(nodes,royal)=>{
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
     const ids=royal?[900]:[906,900];
     const snapshots=nodes.map((n,i)=>{
      const card=document.querySelector('[data-unit-id="'+ids[i]+'"]').getBoundingClientRect();
