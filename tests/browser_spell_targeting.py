@@ -11,7 +11,7 @@ SETUP=r'''({id,legacy})=>{
  const u=(uid,side,extra={})=>({uid,id:'militia',side,atk:3,hp:8,maxhp:12,armor:1,barrier:1,ranged:false,ability:'',stun:0,poison:0,poisonTurns:0,...extra});
  battle.board[0][2]=u(900,'p');battle.board[0][3]=u(901,'e');battle.board[0][4]=u(902,'e');
  battle.board[1][3]=u(903,'e');battle.board[1][4]=u(904,'e');battle.board[1][2]=u(905,'p');
- battle.heroClass=id.startsWith('skill_cleric')?'clerc':id.startsWith('skill_arc')?'arcaniste':'gardien';
+ battle.heroClass=id.startsWith('skill_cleric')?'clerc':id.startsWith('skill_arc')?'arcaniste':id.startsWith('skill_ranger')?'rodeur':'gardien';
  battle.heroes.p.hand=[{id,wait:0},{id:'militia',wait:0}];battle.heroes.p.cardsPlayed=0;
  battle.heroes.p.hp=10;battle.heroes.p.shield=0;battle.heroes.e.hand=[];battle.heroes.e.deck=[];battle.heroes.e.discard=[];
  selectedCard=-1;persistBattle();render();
@@ -51,6 +51,29 @@ async def assert_immobilization(page,selector,vertical,delay=420):
    && Math.abs(parseFloat(node.style.top)-box.y-box.height*(.5+vertical))<1
    && node.getAnimations()[0].effect.getTiming().delay===delay;
  }""",{'vertical':vertical,'delay':delay})
+async def assert_painted_shot(page,part,target,direction=1):
+ shot=page.locator(f'.combat-card-attack-{part}')
+ assert await shot.count()==1
+ assert await page.locator('.combat-fx-path,.combat-fx-projectile').count()==0
+ result=await shot.evaluate("""async (node,{part,target})=>{
+  const mark=document.querySelector('.impact-'+part);
+  const box=document.querySelector(target).getBoundingClientRect();
+  const flight=node.getAnimations()[0].effect;
+  const [dx,dy=0]=flight.getKeyframes().at(-1).translate.split(' ').map(parseFloat);
+  const at=(node,axis)=>parseFloat(node.style[axis]);
+  const placed=Math.abs(at(mark,'left')-box.x-box.width/2)<1 && Math.abs(at(mark,'top')-box.y-box.height/2)<1;
+  const arrived=Math.abs(at(node,'left')+dx-at(mark,'left'))<1 && Math.abs(at(node,'top')+dy-at(mark,'top'))<1;
+  const impact=mark.getAnimations()[0].effect.getTiming().delay;
+  const amount=document.querySelector('.combat-fx-number.damage').getAnimations()[0].effect.getTiming().delay;
+  const style=getComputedStyle(node).backgroundImage;
+  const timing=flight.getTiming().duration;
+  const embedded=style.startsWith('url("data:image/webp;base64,');
+  const image=new Image();image.src=style.slice(5,-2);await image.decode();
+  return {placed,arrived,direction:Math.sign(dx),timing,impact,amount,embedded,
+   width:image.naturalWidth,height:image.naturalHeight};
+ }""",{'part':part,'target':target})
+ assert result==dict(placed=True,arrived=True,direction=direction,timing=420,impact=420,amount=420,
+                     embedded=True,width=672,height=224),result
 async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
  ctx=await browser.new_context(viewport=vp,has_touch=touch,is_mobile=touch,offline=True,reduced_motion='reduce' if reduced else 'no-preference')
  page=await ctx.new_page();errors=[];network=[]
@@ -110,6 +133,26 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
  saved=await page.evaluate('(k)=>localStorage.getItem(k)',KEY)
  await page.reload();assert await page.evaluate('(k)=>localStorage.getItem(k)',KEY)==saved
  assert await page.locator('.spell-targeting,.combat-fx-layer').count()==0
+ # Les tirs peints suivent la cible déclarée et les chiffres calculés par le moteur.
+ for id,part,hp in [('sundawn','crown-ray',6),('skill_ranger_pierce','piercing-arrow',4)]:
+  await page.evaluate(SETUP,{'id':id,'legacy':legacy})
+  if id=='skill_ranger_pierce':await page.evaluate('battle.board[0][3].armor=7')
+  await select_hand();await click('[data-unit-id="901"]');await click('[data-action="spell-confirm"]')
+  assert await page.evaluate('[battle.board[0][3].hp,battle.board[0][3].barrier,battle.board[0][4].hp]')==[hp,0,8]
+  if not reduced:await assert_painted_shot(page,part,'[data-unit-id="901"]')
+  else:assert await page.locator('.combat-fx-layer').count()==0
+  await page.evaluate("document.querySelector('[data-action=\"fx-skip\"]:not([hidden])')?.click()")
+  await idle(page);assert await page.locator('.combat-fx-layer').count()==0
+ # Sans ennemi, le Rayon rejoint la couronne de la ligne même si elle absorbe tout.
+ await page.evaluate(SETUP,{'id':'sundawn','legacy':legacy})
+ await page.evaluate("()=>{battle.board[0][3]=null;battle.board[0][4]=null;battle.heroes.e.shield=2;persistBattle();render()}")
+ await select_hand();await click('.spell-lanes [data-action="spell-lane"][data-lane="0"]')
+ await click('[data-action="spell-confirm"]')
+ assert await page.evaluate('[battle.heroes.e.hp,battle.heroes.e.shield]')==[100,0]
+ if not reduced:await assert_painted_shot(page,'crown-ray','.lane-row:has([data-lane="0"]) .lane-gate.enemy')
+ else:assert await page.locator('.combat-fx-layer').count()==0
+ await page.evaluate("document.querySelector('[data-action=\"fx-skip\"]:not([hidden])')?.click()")
+ await idle(page)
  # Zone : toucher une carte de la ligne affecte toute cette ligne, aucune autre.
  await setup('storm');await click('[data-unit-id="904"]')
  assert await page.locator('.spell-affected').count()==2

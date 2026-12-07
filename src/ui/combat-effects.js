@@ -23,6 +23,10 @@ const RANGED_PROJECTILES=Object.freeze({
  owl:{part:'feather',size:1.04},
  cannon:{part:'cannonball',size:1.15}
 });
+const DIRECT_SPELL_PROJECTILES=Object.freeze({
+ sundawn:{part:'crown-ray',size:1.9,impactSize:1.42},
+ skill_ranger_pierce:{part:'piercing-arrow',size:1.55,impactSize:1.12}
+});
 const STAR_SHOT_CARDS=new Set(['mystic','seer']);
 const GLYPHS={aube:'✧',sylve:'❧',ombre:'◈',forge:'✦',ether:'ϟ'};
 export function combatEffectProfile(step){
@@ -54,10 +58,12 @@ export function createCombatEffects(layer,speed,animations){
   sprite.style.left=x+'px';sprite.style.top=y+'px';sprite.style.width=size+'px';
   return sprite;
  }
- function attackImpact(target,sizeFactor=1.55){
+ function attackImpact(target,sizeFactor=1.55,appearance){
   const hit=center(target);
   if(!hit)return;
-  animate(attackSprite('impact',target,hit.x,hit.y,sizeFactor),[
+  const mark=attackSprite('impact',target,hit.x,hit.y,sizeFactor);
+  if(appearance)mark.classList.add('impact-'+appearance);
+  animate(mark,[
    {scale:.44,opacity:0},{scale:.74,opacity:1,offset:.12},
    {scale:.94,opacity:.8,offset:.37},{scale:1.18,opacity:0}
   ],{delay:COMBAT_IMPACT_MS,duration:280,fill:'both',easing:'ease-out'});
@@ -277,17 +283,21 @@ export function createCombatEffects(layer,speed,animations){
    ],{delay:240,duration:290,fill:'both',easing:'ease-out'});
    return;
   }
+  const variant=kind==='ranged'?RANGED_PROJECTILES[sourceId]:null;
+  const star=kind==='magic'&&ranged&&STAR_SHOT_CARDS.has(sourceId);
+  launchShot(source,target,a,b,star?'starshot':variant?.part||kind,variant?.size??(kind==='magic'?1.68:1.3));
+ }
+ function launchShot(source,target,a,b,part,size,atTip=false){
+  const dx=b.x-a.x,dy=b.y-a.y,distance=Math.hypot(dx,dy);
+  if(distance<2)return;
   // Une source hors du cadre défilant arrive à l’écran par le bord de l’arène.
   const grid=target.closest('.battle-grid')?.getBoundingClientRect();
   const left=Math.max(0,grid?.left??0),right=Math.min(layer.clientWidth,grid?.right??layer.clientWidth);
   const x=Math.max(left,Math.min(right,a.x));
   const y=a.y+(b.y-a.y)*(dx?(x-a.x)/dx:0);
-  const variant=kind==='ranged'?RANGED_PROJECTILES[sourceId]:null;
-  const star=kind==='magic'&&ranged&&STAR_SHOT_CARDS.has(sourceId);
-  const part=star?'starshot':variant?.part||kind;
-  const projectile=attackSprite(part,target,x,y,variant?.size??(kind==='magic'?1.68:1.3));
-  projectile.style.transform=`rotate(${direction}rad) translate(-50%, -50%)`;
-  if(variant?.part==='cannonball'&&a.x>=left&&a.x<=right){
+  const projectile=attackSprite(part,target,x,y,size);
+  projectile.style.transform=`rotate(${Math.atan2(dy,dx)}rad) translate(${atTip?-95:-50}%, -50%)`;
+  if(part==='cannonball'&&a.x>=left&&a.x<=right){
    const offset=source.getBoundingClientRect().width*.23;
    const smoke=attackSprite('dust',source,x+dx*offset/distance,y+dy*offset/distance,.98);
    smoke.classList.add('is-shot-smoke');
@@ -303,6 +313,15 @@ export function createCombatEffects(layer,speed,animations){
    {scale:1,opacity:1,offset:.92},
    {translate:`${b.x-x}px ${b.y-y}px`,scale:.85,opacity:0}
   ],{duration:COMBAT_IMPACT_MS,fill:'both',easing:'ease-in'});
+ }
+ function directSpell(source,target,id){
+  const variant=DIRECT_SPELL_PROJECTILES[id];
+  if(!variant)return false;
+  const origin=center(source),hit=center(target);
+  if(!origin||!hit)return false;
+  launchShot(source,target,origin,hit,variant.part,variant.size,true);
+  attackImpact(target,variant.impactSize,variant.part);
+  return true;
  }
  function firebolt(source,target){
   const origin=center(source),hit=center(target);
@@ -370,5 +389,5 @@ export function createCombatEffects(layer,speed,animations){
    animate(p,[{translate:'0px 0px',opacity:0},{opacity:1,offset:.2},{translate:`${Math.cos(a)*36}px ${Math.sin(a)*30}px`,opacity:0}],{duration:460,delay:420,fill:'both'});
   }
  }
- return {center,point,connect,animate,impact,support,particles,firebolt,cardAttack,attackImpact,materialImpact,immobilization,trapEffect,abilityMark,portalRift,teleport};
+ return {center,point,connect,animate,impact,support,particles,firebolt,directSpell,cardAttack,attackImpact,materialImpact,immobilization,trapEffect,abilityMark,portalRift,teleport};
 }

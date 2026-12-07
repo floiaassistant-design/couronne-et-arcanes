@@ -18,6 +18,14 @@
   aspect-ratio: 2;
   background-image: url("../../assets/combat-effects/unit-attacks-v01/magic.webp");
 }
+.combat-card-attack-crown-ray {
+  aspect-ratio: 3;
+  background-image: url("../../assets/combat-effects/direct-spells-v01/crown-ray.webp");
+}
+.combat-card-attack-piercing-arrow {
+  aspect-ratio: 3;
+  background-image: url("../../assets/combat-effects/direct-spells-v01/piercing-arrow.webp");
+}
 .combat-card-attack-feather {
   background-image: url("../../assets/combat-effects/physical-shots-v01/feather.webp");
 }
@@ -41,6 +49,14 @@
 }
 .combat-card-attack-impact {
   background-image: url("../../assets/combat-effects/unit-attacks-v01/impact.webp");
+}
+.combat-card-attack-impact.impact-crown-ray {
+  filter: sepia(1) saturate(2.4) brightness(1.2);
+}
+.combat-card-attack-impact.impact-piercing-arrow {
+  aspect-ratio: 1.65;
+  background-size: 100% 100%;
+  filter: sepia(1) saturate(1.35) hue-rotate(119deg);
 }
 .combat-fx-number.card-attack-number {
   margin-top: -12px;

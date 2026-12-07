@@ -1,0 +1,29 @@
+name: Régénérer l’export des tirs peints
+on:
+  push:
+    branches: [feat/tirs-de-sort-peints]
+permissions:
+  contents: read
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Générer et vérifier l’export autonome
+        run: |
+          npm run build
+          printf '%s  JOUER.html\n' 'bcb6ec85444ac19f2d1b310fa883b825a9a93c4df1b21c0115b9d0d4d66a30f9' | sha256sum --check
+          git diff --exit-code -- . ':!JOUER.html'
+      - name: Enregistrer l’export sur la branche de revue
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- JOUER.html
+          git commit -m 'Régénérer JOUER.html avec les tirs de sorts peints'
+          git push origin HEAD:refs/heads/feat/tirs-de-sort-peints

@@ -30,6 +30,9 @@ d’impact avec les chiffres. Le séquenceur garde la vitesse et le nettoyage
 communs. Le web charge la feuille `styles/battle/firebolt.css` et le builder
 valide et embarque ses WebP. [Contrat du pilote](LAME_DE_FEU_PILOTE.md).
 
+Le Rayon des Couronnes et la Flèche de rupture réutilisent le lanceur des tirs
+d’unités. `ui/combat-fx.js` transmet la source et la cible de l’événement du sort.
+
 Le lecteur actualise le bandeau, puis ajuste l’arène peinte avant de mesurer
 les ancres. Un texte qui prend deux lignes en paysage peut déplacer les cartes.
 Le montage, le redimensionnement et le lecteur réutilisent `fitPaintedArena`.

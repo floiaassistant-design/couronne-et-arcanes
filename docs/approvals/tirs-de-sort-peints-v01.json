@@ -1,0 +1,50 @@
+{
+  "effectId": "direct-spell-shot",
+  "version": "v01",
+  "status": "review",
+  "approval": {
+    "date": "2026-12-07",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "Demande du 7 décembre de poursuivre la réalisation des attaques ou sorts restants. Images proposées à la revue visuelle."
+  },
+  "provenance": "Deux PNG RGBA originaux générés pour Couronnes & Arcanes le 7 décembre 2026.",
+  "rights": "Création destinée à Couronnes & Arcanes. Aucun actif tiers incorporé.",
+  "export": "Redimensionnement proportionnel Lanczos sans recadrage avec ImageMagick. WebP qualité 91, alpha 100, méthode 6.",
+  "assets": {
+    "crown-ray": {
+      "target": "assets/combat-effects/direct-spells-v01/crown-ray.webp",
+      "width": 672,
+      "height": 224,
+      "bytes": 54512,
+      "sha256": "14aaa7a9d3757363f44155c94b9aab06bb95bf7d5570acdb5c17d09b4ef5beeb",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "e1cd448c59326cfbf192eb59d5845c19de3bfec1",
+        "path": "effets-combat/tirs-de-sort-v01/sources/crown-ray.png",
+        "width": 2172,
+        "height": 724,
+        "bytes": 2024006,
+        "sha256": "6aa30d87f6d568cac16cbe61ba21698bcb8e6199159e3e5d530501eee87796c9",
+        "prompt": "Create exactly one original painted 2D game VFX sprite for Couronnes & Arcanes, a premium hand-painted medieval fantasy tactics game. This is the travelling projectile for the spell Rayon des Couronnes. Isolated horizontal tapered lance of concentrated golden sunlight traveling LEFT TO RIGHT. A luminous ivory-gold sharp leading tip at right, bright narrow core, several refined amber threads curving back toward the left, faint warm gold motes, luminous warm rim and quickly fading tapered gold wake. Strong energetic single gesture, rich deliberate digital brushwork, strong silhouette legible as a 90 pixel gameplay sprite against a blue grey stone board. Compact height; horizontally long (target content width-to-height about 3.4:1), centered vertically, clean empty transparent margin all around. Real transparent background (alpha), no scene, no ground, no card, no interface, no wording, no emblem, no sun disk, no border, no shadow plane. The bright tip points strictly to the right. Entire sprite fits in image, deliver one single projectile."
+      }
+    },
+    "piercing-arrow": {
+      "target": "assets/combat-effects/direct-spells-v01/piercing-arrow.webp",
+      "width": 672,
+      "height": 224,
+      "bytes": 21892,
+      "sha256": "1ff76a17c0178d6e947e0c341fce0187036133320509cc95b03142c430e6a747",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "e1cd448c59326cfbf192eb59d5845c19de3bfec1",
+        "path": "effets-combat/tirs-de-sort-v01/sources/piercing-arrow.png",
+        "width": 2172,
+        "height": 724,
+        "bytes": 519172,
+        "sha256": "6de5934ace90ceff7d3ff6614773e835e97012e102317f6958b1cc5e114112d1",
+        "prompt": "Create exactly one original hand-painted 2D VFX projectile sprite for Couronnes & Arcanes, a premium painterly medieval fantasy tactics card game. This is the travelling Flèche de rupture spell, isolated LEFT-TO-RIGHT armor-piercing arrow. Distinct spear-shaped cold steel bodkin arrowhead at RIGHT, slender dark ash shaft, muted green fletching at LEFT. Two crisp icy-teal streaks sweep back beside the point and a small handful of jade flecks follow the fletching. Keep the steel head and the wood recognizable, no broad magical glow hiding the arrow. Brisk directional gesture, hand-painted layered edge lighting, visual contrast designed for 90 pixel sprite over grey blue stone. Strong single silhouette, horizontally long (target content width-to-height about 4:1), centered vertically with clean empty transparent margin all around. Real alpha background, no scene, ground, target, card, interface, wording, borders, emblem, framing, or second sprite. Arrowhead points strictly to the right, entire asset inside image."
+      }
+    }
+  }
+}

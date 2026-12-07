@@ -10,6 +10,8 @@ const EFFECTS=[
   receipt:'attaques-des-cartes-v01',parts:['melee','ranged','magic','impact']},
  {id:'physical-shots',idField:'effectId',folder:'physical-shots-v01',sheet:'card-attacks',
   receipt:'tirs-physiques-v01',parts:['feather','cannonball']},
+ {id:'direct-spell-shot',idField:'effectId',folder:'direct-spells-v01',sheet:'card-attacks',
+  receipt:'tirs-de-sort-peints-v01',parts:['crown-ray','piercing-arrow']},
  {id:'star-omens',idField:'effectId',folder:'star-omens-v01',sheet:'card-attacks',
   receipt:'tirs-et-presages-v01',parts:['starshot','omen']},
  {id:'spectral-harassment',idField:'effectId',folder:'spectral-v01',sheet:'card-attacks',
