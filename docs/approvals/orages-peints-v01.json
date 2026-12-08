@@ -1,0 +1,72 @@
+{
+  "effectId": "painted-storm",
+  "version": "v01",
+  "status": "review",
+  "approval": {
+    "date": "2026-12-07",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "Suite du 7 décembre après présentation des trois nouveaux visuels. Accord pour avancer avec une image originale intégrée proprement dans le jeu."
+  },
+  "provenance": "Trois PNG RGBA originaux générés pour Couronnes & Arcanes le 7 décembre 2026.",
+  "rights": "Création destinée à Couronnes & Arcanes. Aucun actif tiers incorporé.",
+  "export": "Redimensionnement proportionnel Lanczos sans recadrage avec ImageMagick. WebP qualité 91, alpha 100, méthode 6.",
+  "assets": {
+    "bolt": {
+      "target": "assets/combat-effects/storm-v01/bolt.webp",
+      "width": 672,
+      "height": 224,
+      "bytes": 35854,
+      "sha256": "1f0b5b22b07944741550369722b4f0d7e746676449f8978ba72e2a2132e58a18",
+      "source": {
+        "name": "exec-aedd2c49-12e8-4750-9b9c-c48e2db26c74.png",
+        "path": "sources/bolt.png",
+        "width": 2172,
+        "height": 724,
+        "bytes": 805684,
+        "sha256": "2a29a03c6ab8f2908a9e36c05264ed5865fad6a6be11f8c3f0bfe7452a544792"
+      },
+      "prompt": "Create one single original isolated VFX sprite for Couronnes & Arcanes, a premium hand-painted 2D medieval high fantasy tactical card game. This sprite is the horizontal chaining lightning for Orage runique, and must have a TRUE transparent alpha background. Widescreen, extremely horizontal composition. A compact, continuous electrical discharge from left to right with a decisive angular silhouette, a hot pale ice-blue core, cobalt-blue brush-textured glow, and a few irregular forked arcs springing out of the main stroke and dying into sparsely scattered sharp sparks. Shape it like organic painted game lightning, with different-width branching segments and subtle brush grain on the outer glow, full of energy, immediately readable as lightning at card scale. The main bolt should start and end near the same horizontal axis, without a projectile tip, with generous completely transparent margins on all sides. Color direction luminous electric blue and icy highlights, visually compatible with painted spell and impact effects in a gold-and-stone fantasy arena. One asset, no second object, ground circle, background, checkerboard, card, border, letters, labels, logo, or mock-up. Crisp, controlled luminous shapes with believable translucent blue bloom and dark-free alpha edges.",
+      "workshopExport": "exports/bolt.webp"
+    },
+    "rune-impact": {
+      "target": "assets/combat-effects/storm-v01/rune-impact.webp",
+      "width": 576,
+      "height": 288,
+      "bytes": 69088,
+      "sha256": "80f3a4a9e6d1b471be64259ed76f264a82aad8381fc7380f14b271061937fdb8",
+      "source": {
+        "name": "exec-ae4e3562-412f-4f93-93b8-d006e7468d50.png",
+        "path": "sources/rune-impact.png",
+        "width": 1774,
+        "height": 887,
+        "bytes": 1659613,
+        "sha256": "c4f5a32ef2ac45f95e4a52adc5d245f150baf474f1938fcc13638ba7e2481961"
+      },
+      "prompt": "Create ONE original transparent alpha VFX sprite for Couronnes & Arcanes, a hand-painted premium 2D fantasy card game. Orage runique at the precise instant blue lightning strikes the stone arena: a dramatic foreshortened broken blue runic shockwave, seen looking slightly down at the arena floor, with an asymmetrical sharp electrical splash at its center, spiky ice-blue/cobalt arcs that shoot from the ground, tiny lit sparks, and fragments of broken abstract rune marks along a flattened oval. Aim for a strong, compact silhouette and a small near-white blue contact peak, with impressionistic electric texture at its edges. The footprint is wide and low, with no solid opaque ground under it, so most of the real tile and the card's printed stats can remain readable behind it. Original painterly fantasy spell effects, no clean geometric vector look. Generous transparent padding, only one compact blue effect, no scene, no card, no shadows on a surface, no backdrop, no checkered pixels, no frames, lettering, numerals, labels or logo. Output a single game-ready effect with genuine transparent alpha.",
+      "workshopExport": "exports/rune-impact.webp"
+    },
+    "obsidian-impact": {
+      "target": "assets/combat-effects/storm-v01/obsidian-impact.webp",
+      "width": 576,
+      "height": 384,
+      "bytes": 32536,
+      "sha256": "d867c38105992b089fd62965f1fb64ecfd6c969aa64afbf4679c773d35d29c1d",
+      "source": {
+        "name": "exec-c6055893-6584-43b5-a94b-d1ba845d2ee9.png",
+        "path": "sources/obsidian-impact.png",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 1350090,
+        "sha256": "47b1c3688c211a55f01cded69306e6e4fa1424d519f8663fecd1a3c22ff1a2c5"
+      },
+      "prompt": "Create ONE original hand-painted transparent-alpha 2D fantasy game VFX sprite for Couronnes & Arcanes, the impact of Éclairs d’Obsidienne. A low compact explosion on a fantasy arena tile, seen from above at a three-quarter angle. A few dark glossy obsidian shards erupt in asymmetrical silhouette, their edges lit purple from within. A luminous lavender-violet discharge arcs between them and scatters small magenta sparks across a flattened footprint, with one controlled ivory-lilac contact flash. The effect is dark-magic lightning, sharp crystal silhouettes and painterly volumetric glow, with an open silhouette that reads at tiny card-game size. The silhouette is compact and deliberately low so it can play under a card's attack and health text. Keep the stones confined to the strike, individually distinct, with lighter faceted purple-blue rims rather than a black mass. Soft alpha falloff and generous clear transparent padding on every side. One effect without any environment, opaque surface, checkerboard, character, card, text, frame or logo.",
+      "workshopExport": "exports/obsidian-impact.webp"
+    }
+  },
+  "workshop": {
+    "repository": "floiaassistant-design/couronne-et-arcanes-art",
+    "commit": "4495e0116cad144e6b808ba8f2abfa69e2e79060",
+    "path": "effets-combat/orages-v01"
+  }
+}

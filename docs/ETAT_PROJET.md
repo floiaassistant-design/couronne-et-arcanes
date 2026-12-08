@@ -63,6 +63,9 @@ la valeur de base du rang affiché. La barrière apparaît par un liseré bleu
 et sa valeur figure dans la fiche de la carte. Le [bilan des repères](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/131)
 indique la révision contrôlée et son statut de publication.
 
+Le [lot d’orage](ATTAQUES_DES_CARTES.md#orage-runique-et-éclairs-dobsidienne)
+propose une foudre peinte et deux impacts originaux pour Orage runique et Éclairs d’Obsidienne.
+
 ## Interface d’Astravelle
 
 La V4 avec les décors dédiés est intégrée et publiée. Le bilan de la [PR 112](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/112)

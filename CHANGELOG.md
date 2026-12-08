@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Orages runiques — 7 décembre 2026
+
+- Orage runique et Éclairs d’Obsidienne relient les cibles touchées par un éclair peint. Les impacts montrent des runes bleues ou des éclats d’obsidienne violets.
+
 ## Repères d’effets sur le plateau — 6 décembre 2026
 
 - Les hausses d’attaque et de vie se lisent par la couleur des chiffres. Le cadre signale la barrière, dont la valeur reste dans la fiche.

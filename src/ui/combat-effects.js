@@ -113,6 +113,34 @@ export function createCombatEffects(layer,speed,animations){
    {delay:COMBAT_IMPACT_MS,duration:100,fill:'forwards'});
   animate(mark,frames,{delay:triggered?COMBAT_IMPACT_MS:0,duration:triggered?400:480,fill:'both',easing:'ease-out'});
  }
+ function paintedStorm(targets,obsidian){
+  const pace=180/targets.length;
+  let previous;
+  targets.forEach((target,index)=>{
+   const at=center(target),height=target.getBoundingClientRect().height;
+   const impact=attackSprite('storm-impact',target,at.x,at.y+height*.43,1.8);
+   if(obsidian)impact.classList.add('storm-obsidian');
+   animate(impact,[
+    {scale:.54,opacity:0},{scale:1,opacity:1,offset:.15},
+    {scale:1.06,opacity:.75,offset:.5},{scale:1.17,opacity:0}
+   ],{delay:COMBAT_IMPACT_MS-45,duration:300,fill:'both'});
+
+   const from=previous??{x:at.x-height*.36,y:at.y-height*1.07};
+   const dx=at.x-from.x,dy=at.y-from.y;
+   const bolt=element('painted-storm-bolt'+(obsidian?' storm-obsidian':''));
+   bolt.style.left=from.x+'px';bolt.style.top=from.y+'px';
+   const length=Math.hypot(dx,dy);
+   bolt.style.width=length+'px';bolt.style.height=Math.max(18,Math.min(50,length/3))+'px';
+   bolt.style.rotate=Math.atan2(dy,dx)+'rad';
+   const duration=pace+140,arrival=pace/duration;
+   animate(bolt,[
+    {clipPath:'inset(0 100% 0 0)',opacity:.78},
+    {clipPath:'inset(0)',opacity:1,offset:arrival},
+    {clipPath:'inset(0)',opacity:0}
+   ],{delay:COMBAT_IMPACT_MS-180+index*pace,duration,fill:'both',easing:'linear'});
+   previous=at;
+  });
+ }
  function portalRift(anchor,phase){
   const at=center(anchor);
   if(!at)return;
@@ -370,5 +398,5 @@ export function createCombatEffects(layer,speed,animations){
    animate(p,[{translate:'0px 0px',opacity:0},{opacity:1,offset:.2},{translate:`${Math.cos(a)*36}px ${Math.sin(a)*30}px`,opacity:0}],{duration:460,delay:420,fill:'both'});
   }
  }
- return {center,point,connect,animate,impact,support,particles,firebolt,cardAttack,attackImpact,materialImpact,immobilization,trapEffect,abilityMark,portalRift,teleport};
+ return {center,point,connect,animate,impact,support,particles,firebolt,cardAttack,attackImpact,materialImpact,immobilization,trapEffect,paintedStorm,abilityMark,portalRift,teleport};
 }

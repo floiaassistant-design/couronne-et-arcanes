@@ -119,6 +119,9 @@ une onde sur l’unité touchée et signale l’origine d’un Écho actif.
 Le [Cri des anciens et le Ralliement royal](docs/ATTAQUES_DES_CARTES.md#renforts-peints)
 font remonter une onde dorée ou bleue sur les alliés qui gagnent de l’attaque.
 
+L’[Orage runique et les Éclairs d’Obsidienne](docs/ATTAQUES_DES_CARTES.md#orage-runique-et-éclairs-dobsidienne)
+relient par la foudre les cartes touchées dans la ligne ciblée.
+
 La **Lame de feu** sert de pilote pour les effets peints. Le croissant, sa
 traînée, l’impact et les braises se succèdent dans les deux camps. Le
 [parcours du laboratoire](docs/LAME_DE_FEU_PILOTE.md) permet de l’essayer.

@@ -140,6 +140,19 @@ sur une carte, le déroulé annonce « Ralliement prolongé » pour cette carte.
 Le [reçu v01](approvals/ralliements-peints-v01.json) identifie le calque
 commun aux deux teintes dans le web et l’export hors ligne.
 
+## Orage runique et Éclairs d’Obsidienne
+
+Le premier éclair peint descend sur la première cible, puis se propage le
+long de la ligne dans l’ordre des impacts du moteur. Un éclat runique bleu
+se forme au pied des cibles de l’Orage. Les Éclairs d’Obsidienne projettent
+des fragments sombres traversés par la foudre violette. Les dégâts et la
+protection absorbée s’affichent au même instant, y compris si une unité tombe.
+
+Le [reçu v01](approvals/orages-peints-v01.json) identifie les trois calques
+WebP. Le même éclair reçoit une teinte violette pour les Éclairs d’Obsidienne.
+Le lecteur cadre les cibles lorsque leur écart tient dans le plateau visible.
+En mouvement réduit, le plateau affiche le résultat immédiatement.
+
 ## Sources et distributions
 
 Le [reçu des attaques de base](approvals/attaques-des-cartes-v01.json) identifie les quatre
