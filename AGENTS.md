@@ -26,14 +26,16 @@
   modifications communes et expliciter les dépendances entre branches.
 - Préserver les contributions utiles lors des conflits ; ne jamais forcer main
   ni écraser le travail d'autrui. Relire main avant intégration.
-- **Toute PR exige un accord explicite et spécifique du propriétaire avant
-  fusion**, y compris documentation et correctifs. « Continue », un accord de
-  développement ou l'accord sur une autre PR ne suffisent pas. Aucun auto-merge,
-  bot ou workflow de fusion, ni publication d'une branche non fusionnée.
+- Le propriétaire autorise la poursuite du travail et la fusion manuelle des PR
+  après vérification du diff, des dépendances et des contrôles. Présenter un
+  aperçu pour les changements visuels. Poursuivre en l’absence de réserve.
+  Une demande de correction suspend le lot concerné jusqu’à vérification.
+- La publication suit le processus Sites des versions intégrées. Les workflows
+  de CI exécutent leurs contrôles et les fusions restent manuelles.
 - Avant proposition : relire le diff complet, documents et fichiers générés
   inclus, vérifier le commit exact, les CI, conflits et interactions. Présenter
   résultat, lien de PR, contrôles observés et limites.
-- Après accord seulement : revérifier cible, contenu approuvé, tête, CI et main.
+- Avant la fusion : revérifier cible, contenu, tête, CI, main et réserves.
   Tester tout nouvel assemblage de conflit ; actualiser main entre les fusions.
 - Après fusion : confirmer commit et contenu de main, export et identité d'arbre
   si une CI antérieure est réutilisée. Enregistrer dans la PR un bilan daté des
@@ -228,8 +230,8 @@
   fonds embarqués et reçus lors d'une réorganisation.
 - Avant création/import graphique, consulter atelier et validation de la version
   exacte : source, prompt, provenance, droits, dimensions, poids, reçu, SHA-256.
-  Commencer une nouvelle direction par un pilote approuvé ; les anciens lots et
-  validations ne valent pas autorisation d'une nouvelle image.
+  Présenter un pilote pour une nouvelle direction et traiter les réserves du
+  propriétaire avant l’intégration.
 - Import distinct de la fusion atelier : PR du jeu, mapping explicite dans
   `visuals.js`, registre `assets/artwork.json`, clés/cadres individuels et reçus.
   Aucun actif implicite par famille ni synchronisation automatique.

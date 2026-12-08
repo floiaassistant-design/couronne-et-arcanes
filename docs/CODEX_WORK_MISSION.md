@@ -42,9 +42,9 @@ aucun ancien lot ni lecteur d'effets n'est restauré implicitement.
   Au retour d'une session, revérifier les états GitHub avant de lire un ancien bilan. Terminer
   les tâches indépendantes de la CI puis laisser un point de reprise si elle
   tourne encore, sans surveillance active ni relance redondante.
-- Chaque PR, documentation comprise, attend l'accord explicite et spécifique
-  du propriétaire avant fusion. Aucun auto-merge. Après accord, revérifier
-  main/contenu/CI et consigner le bilan après fusion dans la PR.
+- Présenter les aperçus des changements visuels au propriétaire et traiter ses
+  demandes de correction. Fusionner manuellement les PR dont le contenu, le
+  dernier `main` et les contrôles ont été vérifiés. Consigner le bilan dans la PR.
 - Sites reçoit seulement la distribution du main intégré et vérifié. Consulter
   l'automatisation existante, préserver l'audience et confirmer le résultat
   terminal ; ne jamais déduire la publication de la fusion.
