@@ -3815,6 +3815,10 @@ body:has(.combat-screen) #view {
 .painted-storm-bolt.storm-obsidian {
   filter: hue-rotate(65deg) saturate(1.12);
 }
+.painted-storm-bolt.storm-chain,
+.combat-card-attack-storm-impact.storm-chain {
+  filter: hue-rotate(-32deg) saturate(1.2);
+}
 
 </style>
 <style>
@@ -10612,7 +10616,7 @@ function buildCombatSteps(events,before,after) {
    if(end>=0&&!results.some(separates)){
     for(const result of results)armor+=result.armor||0;
     armor+=events[end].armor||0;
-    if(event.variant==='spell_storm'){
+    if(event.variant==='spell_storm'||event.variant==='spell_arc_chain'){
      const spellHits=results.filter(result=>result.type==='damage'&&result.side!==event.side&&result.lane===event.lane)
       .map(({lane,col})=>({lane,col}));
      event={...event,spellHits};
@@ -10965,7 +10969,7 @@ Object.assign(__exports,{LAB_RANKS,LAB_SIDES,freshLab,labRarity,labLevel,labRank
 
 },
 "src/ui/combat-fx.js":function(__exports,__load){
-const {COMBAT_IMPACT_MS,combatEffectProfile,createCombatEffects}=__load("src/ui/combat-effects.js");
+const {ARC_CHAIN_JUMP_MS,COMBAT_IMPACT_MS,combatEffectProfile,createCombatEffects}=__load("src/ui/combat-effects.js");
 const {fitPaintedArena}=__load("src/ui/painted-arena.js");
 const PAINTED_PROTECTION_SPELLS=new Set(['sanctuary','skill_guard_wall','skill_cleric_bless']);
 const PAINTED_HEALING_SPELLS=new Map([
@@ -11050,6 +11054,7 @@ function createCombatFx(getState){
   const healing=e.type==='spell'?PAINTED_HEALING_SPELLS.get(e.sourceId):undefined;
   const rally=e.type==='spell'?PAINTED_RALLY_SPELLS.get(e.sourceId):undefined;
   const storm=e.spellHits;
+  const firstChainHit=e.sourceId==='skill_arc_chain'&&storm?.length>1?storm[0]:null;
   const binding=e.type==='spell'?IMMOBILIZATION_SPELLS.get(e.sourceId):undefined;
   const paintedSupport=protection||!!healing;
   const muting=e.type==='silence'||(e.type==='spell'&&e.sourceId==='seal_silence');
@@ -11057,7 +11062,7 @@ function createCombatFx(getState){
   const portalAttack=attack&&e.sourceId==='portal_walker';
   const paintedStep=paintedSupport||rally||binding||storm||muting||trap||portalAttack||e.sourceId==='rune_trap'||e.sourceId==='transposition';
   const illustrated=e.type==='spell'&&e.sourceId==='firebolt'&&firebolt(source,target);
-  if(storm?.length)paintedStorm(storm.map(({lane,col})=>anchor(lane,col,side)).filter(Boolean),e.sourceId==='arcflare');
+  if(storm?.length)paintedStorm(storm.map(({lane,col})=>anchor(lane,col,side)).filter(Boolean),e.sourceId,source);
   if(binding==='frost')materialImpact(target,'frosthit');
   if(e.type==='teleport'){
    teleport(source,target);
@@ -11093,6 +11098,8 @@ function createCombatFx(getState){
   for(const c of step.changes){
    const n=c.hero?(illustrated?target:anchor(null,null,c.side)):anchor(c.lane,c.col,c.side);
    const supportTarget=c.hero&&paintedSupport?crownSupportAnchor(c.side):n;
+   const earlyHit=firstChainHit&&firstChainHit.lane===c.lane&&firstChainHit.col===c.col;
+   const delay=earlyHit?COMBAT_IMPACT_MS-ARC_CHAIN_JUMP_MS:COMBAT_IMPACT_MS;
    if(!paintedStep)n?.classList.add('fx-target');
    if(c.hp<0){
     if(attack){
@@ -11104,7 +11111,7 @@ function createCombatFx(getState){
     }
    }else if(c.hp>0)support(supportTarget,'heal',healing);
    if(c.shield>0)support(supportTarget,'shield',protection?'painted-protection':undefined);
-   if(c.shield<0&&(attack||trap||c.hp>=0))impact(n,'shield','⬡');
+   if(c.shield<0&&(attack||trap||c.hp>=0))impact(n,'shield','⬡',delay);
    if(c.effects?.length){
     if(rally){
      if(c.attackRaised)support(n,'reinforce',rally);
@@ -11122,7 +11129,10 @@ function createCombatFx(getState){
     }
    }
    const value=[c.hp?(c.hp>0?'+':'−')+Math.abs(c.hp)+' PV':'',c.shield?(c.shield>0?'+':'−')+Math.abs(c.shield)+' ⬡':''].filter(Boolean).join(' · ');
-   if(value)point('combat-fx-number '+(c.hp>0||c.shield>0?'healing':'damage')+(attack?' card-attack-number':''),n,value);
+   if(value){
+    const number=point('combat-fx-number '+(c.hp>0||c.shield>0?'healing':'damage')+(attack?' card-attack-number':''),n,value);
+    if(earlyHit)number?.style.setProperty('--impact-delay',`${delay/speed}ms`);
+   }
   }
  }
  function readout(phase,label){
@@ -11171,6 +11181,7 @@ Object.assign(__exports,{createCombatFx});
 "src/ui/combat-effects.js":function(__exports,__load){
 // Bibliothèque procédurale bornée : seulement des éléments temporaires, aucun moteur.
 const COMBAT_IMPACT_MS = 420;
+const ARC_CHAIN_JUMP_MS = 90;
 
 const SPELL_THEMES=Object.freeze({
  firebolt:'forge',sundawn:'aube',bloodpact:'ombre',arcflare:'ombre',entangle:'sylve',vines:'sylve',
@@ -11215,9 +11226,10 @@ function createCombatEffects(layer,speed,animations){
   animate(source,[{filter:'brightness(1)'},{filter:'brightness(1.6)'},{filter:'brightness(1)'}],{duration:260});
   animate(projectile,[{translate:'0px 0px',opacity:0},{translate:'0px 0px',opacity:1,offset:.18},{translate:`${dx}px ${dy}px`,opacity:1}],{duration:420,fill:'forwards',easing:'ease-in'});
  }
- function impact(target,kind,glyph){
-  point('combat-fx-impact '+kind,target,glyph);
-  animate(target,[{translate:'0px 0px',filter:'brightness(1)'},{translate:'4px 0px',filter:'brightness(1.8)'},{translate:'-3px 0px'},{translate:'0px 0px',filter:'brightness(1)'}],{duration:280,delay:COMBAT_IMPACT_MS,easing:'ease-out'});
+ function impact(target,kind,glyph,delay=COMBAT_IMPACT_MS){
+  const mark=point('combat-fx-impact '+kind,target,glyph);
+  if(delay!==COMBAT_IMPACT_MS)mark?.style.setProperty('--impact-delay',`${delay/speed}ms`);
+  animate(target,[{translate:'0px 0px',filter:'brightness(1)'},{translate:'4px 0px',filter:'brightness(1.8)'},{translate:'-3px 0px'},{translate:'0px 0px',filter:'brightness(1)'}],{duration:280,delay,easing:'ease-out'});
  }
  function attackSprite(part,target,x,y,sizeFactor){
   const size=Math.max(70,Math.min(142,target.getBoundingClientRect().width*sizeFactor));
@@ -11284,21 +11296,26 @@ function createCombatEffects(layer,speed,animations){
    {delay:COMBAT_IMPACT_MS,duration:100,fill:'forwards'});
   animate(mark,frames,{delay:triggered?COMBAT_IMPACT_MS:0,duration:triggered?400:480,fill:'both',easing:'ease-out'});
  }
- function paintedStorm(targets,obsidian){
-  const pace=180/targets.length;
+ function paintedStorm(targets,spell,source){
+  const chain=spell==='skill_arc_chain';
+  const variant=chain?'storm-chain':spell==='arcflare'?'storm-obsidian':null;
+  const pace=chain?ARC_CHAIN_JUMP_MS:180/targets.length;
+  const start=COMBAT_IMPACT_MS-pace*targets.length;
   let previous;
   targets.forEach((target,index)=>{
    const at=center(target),height=target.getBoundingClientRect().height;
    const impact=attackSprite('storm-impact',target,at.x,at.y+height*.43,1.8);
-   if(obsidian)impact.classList.add('storm-obsidian');
+   if(variant)impact.classList.add(variant);
    animate(impact,[
     {scale:.54,opacity:0},{scale:1,opacity:1,offset:.15},
     {scale:1.06,opacity:.75,offset:.5},{scale:1.17,opacity:0}
-   ],{delay:COMBAT_IMPACT_MS-45,duration:300,fill:'both'});
+   ],{delay:chain?start+(index+1)*pace:COMBAT_IMPACT_MS-45,duration:300,fill:'both'});
 
-   const from=previous??{x:at.x-height*.36,y:at.y-height*1.07};
+   const origin=chain&&!previous?center(source):null;
+   const from=previous??(origin?visibleLineStart(target,origin,at):{x:at.x-height*.36,y:at.y-height*1.07});
    const dx=at.x-from.x,dy=at.y-from.y;
-   const bolt=element('painted-storm-bolt'+(obsidian?' storm-obsidian':''));
+   const bolt=element('painted-storm-bolt');
+   if(variant)bolt.classList.add(variant);
    bolt.style.left=from.x+'px';bolt.style.top=from.y+'px';
    const length=Math.hypot(dx,dy);
    bolt.style.width=length+'px';bolt.style.height=Math.max(18,Math.min(50,length/3))+'px';
@@ -11308,7 +11325,7 @@ function createCombatEffects(layer,speed,animations){
     {clipPath:'inset(0 100% 0 0)',opacity:.78},
     {clipPath:'inset(0)',opacity:1,offset:arrival},
     {clipPath:'inset(0)',opacity:0}
-   ],{delay:COMBAT_IMPACT_MS-180+index*pace,duration,fill:'both',easing:'linear'});
+   ],{delay:start+index*pace,duration,fill:'both',easing:'linear'});
    previous=at;
   });
  }
@@ -11476,11 +11493,7 @@ function createCombatEffects(layer,speed,animations){
    ],{delay:240,duration:290,fill:'both',easing:'ease-out'});
    return;
   }
-  // Une source hors du cadre défilant arrive à l’écran par le bord de l’arène.
-  const grid=target.closest('.battle-grid')?.getBoundingClientRect();
-  const left=Math.max(0,grid?.left??0),right=Math.min(layer.clientWidth,grid?.right??layer.clientWidth);
-  const x=Math.max(left,Math.min(right,a.x));
-  const y=a.y+(b.y-a.y)*(dx?(x-a.x)/dx:0);
+  const {x,y,left,right}=visibleLineStart(target,a,b);
   const variant=kind==='ranged'?RANGED_PROJECTILES[sourceId]:null;
   const star=kind==='magic'&&ranged&&STAR_SHOT_CARDS.has(sourceId);
   const part=star?'starshot':variant?.part||kind;
@@ -11502,6 +11515,14 @@ function createCombatEffects(layer,speed,animations){
    {scale:1,opacity:1,offset:.92},
    {translate:`${b.x-x}px ${b.y-y}px`,scale:.85,opacity:0}
   ],{duration:COMBAT_IMPACT_MS,fill:'both',easing:'ease-in'});
+ }
+ function visibleLineStart(target,a,b){
+  // Une source hors du cadre défilant arrive à l’écran par le bord de l’arène.
+  const grid=target.closest('.battle-grid')?.getBoundingClientRect();
+  const left=Math.max(0,grid?.left??0),right=Math.min(layer.clientWidth,grid?.right??layer.clientWidth);
+  const x=Math.max(left,Math.min(right,a.x)),dx=b.x-a.x;
+  const y=a.y+(b.y-a.y)*(dx?(x-a.x)/dx:0);
+  return {x,y,left,right};
  }
  function firebolt(source,target){
   const origin=center(source),hit=center(target);
@@ -11572,7 +11593,7 @@ function createCombatEffects(layer,speed,animations){
  return {center,point,connect,animate,impact,support,particles,firebolt,cardAttack,attackImpact,materialImpact,immobilization,trapEffect,paintedStorm,abilityMark,portalRift,teleport};
 }
 
-Object.assign(__exports,{COMBAT_IMPACT_MS,combatEffectProfile,createCombatEffects});
+Object.assign(__exports,{COMBAT_IMPACT_MS,ARC_CHAIN_JUMP_MS,combatEffectProfile,createCombatEffects});
 
 },
 "src/ui/card-inspection.js":function(__exports,__load){
