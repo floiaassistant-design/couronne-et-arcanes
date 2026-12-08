@@ -23,10 +23,6 @@ const RANGED_PROJECTILES=Object.freeze({
  owl:{part:'feather',size:1.04},
  cannon:{part:'cannonball',size:1.15}
 });
-const DIRECT_SPELL_PROJECTILES=Object.freeze({
- sundawn:{part:'crown-ray',size:1.9,impactSize:1.42},
- skill_ranger_pierce:{part:'piercing-arrow',size:1.55,impactSize:1.12}
-});
 const STAR_SHOT_CARDS=new Set(['mystic','seer']);
 const GLYPHS={aube:'✧',sylve:'❧',ombre:'◈',forge:'✦',ether:'ϟ'};
 export function combatEffectProfile(step){
@@ -287,14 +283,18 @@ export function createCombatEffects(layer,speed,animations){
   const star=kind==='magic'&&ranged&&STAR_SHOT_CARDS.has(sourceId);
   launchShot(source,target,a,b,star?'starshot':variant?.part||kind,variant?.size??(kind==='magic'?1.68:1.3));
  }
- function launchShot(source,target,a,b,part,size,atTip=false){
-  const dx=b.x-a.x,dy=b.y-a.y,distance=Math.hypot(dx,dy);
-  if(distance<2)return;
+ function visibleLineStart(target,a,b){
   // Une source hors du cadre défilant arrive à l’écran par le bord de l’arène.
   const grid=target.closest('.battle-grid')?.getBoundingClientRect();
   const left=Math.max(0,grid?.left??0),right=Math.min(layer.clientWidth,grid?.right??layer.clientWidth);
-  const x=Math.max(left,Math.min(right,a.x));
+  const x=Math.max(left,Math.min(right,a.x)),dx=b.x-a.x;
   const y=a.y+(b.y-a.y)*(dx?(x-a.x)/dx:0);
+  return {x,y,left,right};
+ }
+ function launchShot(source,target,a,b,part,size,atTip=false){
+  const dx=b.x-a.x,dy=b.y-a.y,distance=Math.hypot(dx,dy);
+  if(distance<2)return;
+  const {x,y,left,right}=visibleLineStart(target,a,b);
   const projectile=attackSprite(part,target,x,y,size);
   projectile.style.transform=`rotate(${Math.atan2(dy,dx)}rad) translate(${atTip?-95:-50}%, -50%)`;
   if(part==='cannonball'&&a.x>=left&&a.x<=right){
@@ -314,13 +314,32 @@ export function createCombatEffects(layer,speed,animations){
    {translate:`${b.x-x}px ${b.y-y}px`,scale:.85,opacity:0}
   ],{duration:COMBAT_IMPACT_MS,fill:'both',easing:'ease-in'});
  }
+ function crownBeam(source,target,origin,hit){
+  const {x,y}=visibleLineStart(target,origin,hit);
+  const dx=hit.x-x,dy=hit.y-y,length=Math.hypot(dx,dy);
+  if(length<2)return;
+  const beam=element('combat-crown-beam');
+  beam.style.left=x+'px';beam.style.top=y+'px';beam.style.width=length+'px';
+  beam.style.rotate=Math.atan2(dy,dx)+'rad';
+  animate(source,[{filter:'brightness(1)'},{filter:'brightness(1.65)'},{filter:'brightness(1)'}],{duration:270});
+  animate(beam,[
+   {clipPath:'inset(0 100% 0 0)',opacity:0,scale:'1 .44'},
+   {clipPath:'inset(0)',opacity:1,scale:'1 .92',offset:.27},
+   {clipPath:'inset(0)',opacity:1,scale:'1 1.17',offset:COMBAT_IMPACT_MS/640},
+   {clipPath:'inset(0)',opacity:0,scale:'1 .42'}
+  ],{duration:640,fill:'both',easing:'linear'});
+ }
  function directSpell(source,target,id){
-  const variant=DIRECT_SPELL_PROJECTILES[id];
-  if(!variant)return false;
+  if(id!=='sundawn'&&id!=='skill_ranger_pierce')return false;
   const origin=center(source),hit=center(target);
   if(!origin||!hit)return false;
-  launchShot(source,target,origin,hit,variant.part,variant.size,true);
-  attackImpact(target,variant.impactSize,variant.part);
+  if(id==='sundawn'){
+   crownBeam(source,target,origin,hit);
+   attackImpact(target,1.42,'crown-beam');
+  }else{
+   launchShot(source,target,origin,hit,'piercing-arrow',1.55,true);
+   attackImpact(target,1.12,'piercing-arrow');
+  }
   return true;
  }
  function firebolt(source,target){

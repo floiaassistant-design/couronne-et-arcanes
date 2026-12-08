@@ -1,8 +1,8 @@
 # Journal des changements
 
-## Projectiles des sorts — 7 décembre 2026
+## Rayon des Couronnes et Flèche de rupture — 8 décembre 2026
 
-- Le Rayon des Couronnes devient un trait doré. La Flèche de rupture montre une pointe d’acier et un empennage vert. Le contact se joue avec les dégâts effectivement affichés.
+- Le Rayon des Couronnes ouvre un faisceau doré continu jusqu’à sa cible. La Flèche de rupture montre une pointe d’acier et un empennage vert. L’éclat de contact accompagne les dégâts affichés.
 
 ## Repères d’effets sur le plateau — 6 décembre 2026
 

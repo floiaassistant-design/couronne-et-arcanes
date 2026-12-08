@@ -143,9 +143,9 @@ commun aux deux teintes dans le web et l’export hors ligne.
 ## Sources et distributions
 
 Le [Rayon des Couronnes et la Flèche de rupture](TIRS_DE_SORTS_PEINTS.md)
-réutilisent la trajectoire des attaques à distance avec deux projectiles peints.
-Le rayon doré touche la couronne si la ligne est libre. La flèche d’acier
-vise la première unité ennemie et son impact souligne la perforation.
+montrent deux effets peints. Le faisceau doré relie le lanceur à la cible,
+jusqu’à la couronne si la ligne est libre. La flèche d’acier vise la première
+unité ennemie et son impact souligne la perforation.
 
 Le [reçu des attaques de base](approvals/attaques-des-cartes-v01.json) identifie les quatre
 origines, leurs prompts et leurs empreintes. Les WebP transparents sont

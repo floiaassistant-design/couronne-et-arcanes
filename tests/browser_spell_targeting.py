@@ -51,29 +51,35 @@ async def assert_immobilization(page,selector,vertical,delay=420):
    && Math.abs(parseFloat(node.style.top)-box.y-box.height*(.5+vertical))<1
    && node.getAnimations()[0].effect.getTiming().delay===delay;
  }""",{'vertical':vertical,'delay':delay})
-async def assert_painted_shot(page,part,target,direction=1):
- shot=page.locator(f'.combat-card-attack-{part}')
+async def assert_painted_cast(page,part,target):
+ beam=part=='crown-beam'
+ shot=page.locator('.combat-crown-beam' if beam else f'.combat-card-attack-{part}')
  assert await shot.count()==1
  assert await page.locator('.combat-fx-path,.combat-fx-projectile').count()==0
- result=await shot.evaluate("""async (node,{part,target})=>{
+ if beam:assert await page.locator('.combat-card-attack:not(.combat-card-attack-impact)').count()==0
+ result=await shot.evaluate("""async (node,{part,target,beam})=>{
   const mark=document.querySelector('.impact-'+part);
   const box=document.querySelector(target).getBoundingClientRect();
-  const flight=node.getAnimations()[0].effect;
-  const [dx,dy=0]=flight.getKeyframes().at(-1).translate.split(' ').map(parseFloat);
+  const effect=node.getAnimations()[0].effect;
+  const frames=effect.getKeyframes();
   const at=(node,axis)=>parseFloat(node.style[axis]);
+  const timing=effect.getTiming().duration;
+  const angle=parseFloat(node.style.rotate);
+  const width=at(node,'width');
+  const [dx,dy=0]=beam?[width*Math.cos(angle),width*Math.sin(angle)]:frames.at(-1).translate.split(' ').map(parseFloat);
   const placed=Math.abs(at(mark,'left')-box.x-box.width/2)<1 && Math.abs(at(mark,'top')-box.y-box.height/2)<1;
   const arrived=Math.abs(at(node,'left')+dx-at(mark,'left'))<1 && Math.abs(at(node,'top')+dy-at(mark,'top'))<1;
   const impact=mark.getAnimations()[0].effect.getTiming().delay;
   const amount=document.querySelector('.combat-fx-number.damage').getAnimations()[0].effect.getTiming().delay;
   const style=getComputedStyle(node).backgroundImage;
-  const timing=flight.getTiming().duration;
+  const beamAtImpact=!beam||frames.some(({clipPath,opacity,computedOffset})=>clipPath==='inset(0px)'&&Number(opacity)===1&&computedOffset*timing===impact);
   const embedded=style.startsWith('url("data:image/webp;base64,');
   const image=new Image();image.src=style.slice(5,-2);await image.decode();
-  return {placed,arrived,direction:Math.sign(dx),timing,impact,amount,embedded,
+  return {placed,arrived,direction:Math.sign(dx),timing,impact,amount,embedded,beamAtImpact,
    width:image.naturalWidth,height:image.naturalHeight};
- }""",{'part':part,'target':target})
- assert result==dict(placed=True,arrived=True,direction=direction,timing=420,impact=420,amount=420,
-                     embedded=True,width=672,height=224),result
+ }""",{'part':part,'target':target,'beam':beam})
+ assert result==dict(placed=True,arrived=True,direction=1,timing=640 if beam else 420,impact=420,amount=420,
+                     embedded=True,beamAtImpact=True,width=672,height=224),result
 async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
  ctx=await browser.new_context(viewport=vp,has_touch=touch,is_mobile=touch,offline=True,reduced_motion='reduce' if reduced else 'no-preference')
  page=await ctx.new_page();errors=[];network=[]
@@ -133,13 +139,13 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
  saved=await page.evaluate('(k)=>localStorage.getItem(k)',KEY)
  await page.reload();assert await page.evaluate('(k)=>localStorage.getItem(k)',KEY)==saved
  assert await page.locator('.spell-targeting,.combat-fx-layer').count()==0
- # Les tirs peints suivent la cible déclarée et les chiffres calculés par le moteur.
- for id,part,hp in [('sundawn','crown-ray',6),('skill_ranger_pierce','piercing-arrow',4)]:
+ # Le faisceau continu et le projectile suivent les cibles calculées par le moteur.
+ for id,part,hp in [('sundawn','crown-beam',6),('skill_ranger_pierce','piercing-arrow',4)]:
   await page.evaluate(SETUP,{'id':id,'legacy':legacy})
   if id=='skill_ranger_pierce':await page.evaluate('battle.board[0][3].armor=7')
   await select_hand();await click('[data-unit-id="901"]');await click('[data-action="spell-confirm"]')
   assert await page.evaluate('[battle.board[0][3].hp,battle.board[0][3].barrier,battle.board[0][4].hp]')==[hp,0,8]
-  if not reduced:await assert_painted_shot(page,part,'[data-unit-id="901"]')
+  if not reduced:await assert_painted_cast(page,part,'[data-unit-id="901"]')
   else:assert await page.locator('.combat-fx-layer').count()==0
   await page.evaluate("document.querySelector('[data-action=\"fx-skip\"]:not([hidden])')?.click()")
   await idle(page);assert await page.locator('.combat-fx-layer').count()==0
@@ -149,7 +155,7 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
  await select_hand();await click('.spell-lanes [data-action="spell-lane"][data-lane="0"]')
  await click('[data-action="spell-confirm"]')
  assert await page.evaluate('[battle.heroes.e.hp,battle.heroes.e.shield]')==[100,0]
- if not reduced:await assert_painted_shot(page,'crown-ray','.lane-row:has([data-lane="0"]) .lane-gate.enemy')
+ if not reduced:await assert_painted_cast(page,'crown-beam','.lane-row:has([data-lane="0"]) .lane-gate.enemy')
  else:assert await page.locator('.combat-fx-layer').count()==0
  await page.evaluate("document.querySelector('[data-action=\"fx-skip\"]:not([hidden])')?.click()")
  await idle(page)

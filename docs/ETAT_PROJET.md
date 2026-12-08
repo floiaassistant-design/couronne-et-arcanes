@@ -63,8 +63,9 @@ la valeur de base du rang affiché. La barrière apparaît par un liseré bleu
 et sa valeur figure dans la fiche de la carte. Le [bilan des repères](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/131)
 indique la révision contrôlée et son statut de publication.
 
-Les [tirs de sorts peints](TIRS_DE_SORTS_PEINTS.md) proposent deux projectiles
-pour le Rayon des Couronnes et la Flèche de rupture. Les images sont en revue.
+Le [Rayon des Couronnes et la Flèche de rupture](TIRS_DE_SORTS_PEINTS.md)
+proposent un faisceau solaire continu et une flèche d’acier. Le faisceau v02
+et la flèche v01 sont en revue visuelle.
 
 ## Interface d’Astravelle
 
