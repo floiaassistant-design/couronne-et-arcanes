@@ -62,7 +62,8 @@ export function createCombatFx(getState){
   return box&&box.left>=0&&box.right<=layer.clientWidth?actor:anchor(null,null,side);
  }
  function revealAction(e){
-  const grid=document.querySelector('.battle-grid'),n=anchor(e.lane,e.to??e.col,e.side),source=anchor(e.fromLane??e.lane,e.from,e.side);
+  const grid=document.querySelector('.battle-grid'),n=anchor(e.lane,e.to??e.col,e.side);
+  const source=e.sourceId==='sundawn'?null:anchor(e.fromLane??e.lane,e.from,e.side);
   if(!grid||!n||!grid.contains(n))return;
   const r=grid.getBoundingClientRect(),b=n.getBoundingClientRect(),a=source?.getBoundingClientRect();
   const left=a?Math.min(a.left,b.left):b.left,right=a?Math.max(a.right,b.right):b.right;
@@ -74,7 +75,8 @@ export function createCombatFx(getState){
   const e=step,side=e.side==='e'?'e':'p',profile=combatEffectProfile(e);layer.dataset.side=side;layer.dataset.faction=profile.faction;
   const {center,point,connect,animate,impact,support,particles,firebolt,directSpell,cardAttack,attackImpact,materialImpact,immobilization,trapEffect,abilityMark,portalRift,teleport}=createCombatEffects(layer,speed,animations);
   layer.style.setProperty('--impact-delay',COMBAT_IMPACT_MS/speed+'ms');layer.style.setProperty('--impact-duration',500/speed+'ms');layer.style.setProperty('--number-duration',580/speed+'ms');
-  const source=anchor(e.fromLane??e.lane,e.from??e.col,side),target=e.type==='hero-damage'?anchor(null,null,side):anchor(e.lane,e.to??e.col,side);
+  const source=e.sourceId==='sundawn'?null:anchor(e.fromLane??e.lane,e.from??e.col,side);
+  const target=e.type==='hero-damage'?anchor(null,null,side):anchor(e.lane,e.to??e.col,side);
   const attack=e.type==='attack',pushed=e.type==='move'&&e.knockback;
   const omen=e.type==='state'&&(e.stillOmen||e.retaliatoryOmen);
   const protection=e.type==='spell'&&PAINTED_PROTECTION_SPELLS.has(e.sourceId);

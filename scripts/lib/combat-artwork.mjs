@@ -14,6 +14,8 @@ const EFFECTS=[
   receipt:'tirs-de-sort-peints-v01',parts:['piercing-arrow']},
  {id:'crown-beam',idField:'effectId',folder:'crown-beam-v02',sheet:'card-attacks',version:'v02',
   receipt:'rayon-des-couronnes-v02',parts:['crown-beam']},
+ {id:'crown-sky',idField:'effectId',folder:'crown-sky-v03',sheet:'card-attacks',version:'v03',
+  receipt:'rayon-des-couronnes-v03',parts:['celestial-crown']},
  {id:'star-omens',idField:'effectId',folder:'star-omens-v01',sheet:'card-attacks',
   receipt:'tirs-et-presages-v01',parts:['starshot','omen']},
  {id:'spectral-harassment',idField:'effectId',folder:'spectral-v01',sheet:'card-attacks',

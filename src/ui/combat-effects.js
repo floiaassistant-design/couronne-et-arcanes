@@ -314,29 +314,39 @@ export function createCombatEffects(layer,speed,animations){
    {translate:`${b.x-x}px ${b.y-y}px`,scale:.85,opacity:0}
   ],{duration:COMBAT_IMPACT_MS,fill:'both',easing:'ease-in'});
  }
- function crownBeam(source,target,origin,hit){
-  const {x,y}=visibleLineStart(target,origin,hit);
-  const dx=hit.x-x,dy=hit.y-y,length=Math.hypot(dx,dy);
-  if(length<2)return;
+ function crownBeam(target,hit){
+  const top=target.getBoundingClientRect().top;
+  const readout=target.closest('.combat-screen')?.querySelector('.combat-readout')?.getBoundingClientRect().bottom??0;
+  const sky=Math.max(4,Math.min(top-16,Math.max(readout+6,top-166)));
+  const room=Math.max(16,top-sky);
+  const size=Math.min(130,Math.max(48,layer.clientWidth*.11),room*1.2);
+  const start=sky+size*.51;
+  const duration=640,delay=120;
+  const crown=element('combat-celestial-crown');
+  crown.style.left=hit.x+'px';crown.style.top=sky+'px';crown.style.width=size+'px';
+  animate(crown,[
+   {opacity:0,scale:.72},{opacity:1,scale:1,offset:.21},
+   {opacity:.98,scale:1.04,offset:COMBAT_IMPACT_MS/duration},{opacity:0,scale:.91}
+  ],{duration,fill:'both',easing:'ease-out'});
   const beam=element('combat-crown-beam');
-  beam.style.left=x+'px';beam.style.top=y+'px';beam.style.width=length+'px';
-  beam.style.rotate=Math.atan2(dy,dx)+'rad';
-  animate(source,[{filter:'brightness(1)'},{filter:'brightness(1.65)'},{filter:'brightness(1)'}],{duration:270});
+  beam.style.left=hit.x+'px';beam.style.top=start+'px';beam.style.width=Math.max(0,hit.y-start)+'px';
   animate(beam,[
    {clipPath:'inset(0 100% 0 0)',opacity:0,scale:'1 .44'},
-   {clipPath:'inset(0)',opacity:1,scale:'1 .92',offset:.27},
-   {clipPath:'inset(0)',opacity:1,scale:'1 1.17',offset:COMBAT_IMPACT_MS/640},
+   {clipPath:'inset(0)',opacity:1,scale:'1 .92',offset:.34},
+   {clipPath:'inset(0)',opacity:1,scale:'1 1.17',offset:(COMBAT_IMPACT_MS-delay)/(duration-delay)},
    {clipPath:'inset(0)',opacity:0,scale:'1 .42'}
-  ],{duration:640,fill:'both',easing:'linear'});
+  ],{duration:duration-delay,delay,fill:'both',easing:'linear'});
  }
  function directSpell(source,target,id){
   if(id!=='sundawn'&&id!=='skill_ranger_pierce')return false;
-  const origin=center(source),hit=center(target);
-  if(!origin||!hit)return false;
+  const hit=center(target);
+  if(!hit)return false;
   if(id==='sundawn'){
-   crownBeam(source,target,origin,hit);
+   crownBeam(target,hit);
    attackImpact(target,1.42,'crown-beam');
   }else{
+   const origin=center(source);
+   if(!origin)return false;
    launchShot(source,target,origin,hit,'piercing-arrow',1.55,true);
    attackImpact(target,1.12,'piercing-arrow');
   }

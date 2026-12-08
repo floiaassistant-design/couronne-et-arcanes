@@ -120,7 +120,7 @@ Le [Cri des anciens et le Ralliement royal](docs/ATTAQUES_DES_CARTES.md#renforts
 font remonter une onde dorée ou bleue sur les alliés qui gagnent de l’attaque.
 
 Le [Rayon des Couronnes et la Flèche de rupture](docs/TIRS_DE_SORTS_PEINTS.md)
-se distinguent par un faisceau solaire continu et une flèche d’acier.
+se distinguent par un rayon qui descend d’une couronne lumineuse et une flèche d’acier.
 
 La **Lame de feu** sert de pilote pour les effets peints. Le croissant, sa
 traînée, l’impact et les braises se succèdent dans les deux camps. Le

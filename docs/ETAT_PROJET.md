@@ -64,8 +64,8 @@ et sa valeur figure dans la fiche de la carte. Le [bilan des repères](https://g
 indique la révision contrôlée et son statut de publication.
 
 Le [Rayon des Couronnes et la Flèche de rupture](TIRS_DE_SORTS_PEINTS.md)
-proposent un faisceau solaire continu et une flèche d’acier. Le faisceau v02
-et la flèche v01 sont en revue visuelle.
+proposent un faisceau qui descend d’une couronne lumineuse et une flèche d’acier.
+Le rayon céleste v03 et la flèche v01 sont en revue visuelle.
 
 ## Interface d’Astravelle
 

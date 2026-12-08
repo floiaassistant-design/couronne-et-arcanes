@@ -20,11 +20,20 @@
 }
 .combat-crown-beam {
   position: absolute;
-  height: clamp(62px, 8vw, 106px);
+  height: clamp(46px, 9vh, 85px);
   opacity: 0;
   translate: 0 -50%;
+  rotate: 90deg;
   transform-origin: left center;
   background: url("../../assets/combat-effects/crown-beam-v02/crown-beam.webp") center / 100% 100% no-repeat;
+}
+.combat-celestial-crown {
+  position: absolute;
+  aspect-ratio: 3 / 2;
+  opacity: 0;
+  translate: -50% 0;
+  transform-origin: center 77%;
+  background: url("../../assets/combat-effects/crown-sky-v03/celestial-crown.webp") center / contain no-repeat;
 }
 .combat-card-attack-piercing-arrow {
   aspect-ratio: 3;
