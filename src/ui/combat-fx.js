@@ -1,4 +1,4 @@
-import {COMBAT_IMPACT_MS,combatEffectProfile,createCombatEffects} from './combat-effects.js';
+import {ARC_CHAIN_JUMP_MS,COMBAT_IMPACT_MS,combatEffectProfile,createCombatEffects} from './combat-effects.js';
 import {fitPaintedArena} from './painted-arena.js';
 const PAINTED_PROTECTION_SPELLS=new Set(['sanctuary','skill_guard_wall','skill_cleric_bless']);
 const PAINTED_HEALING_SPELLS=new Map([
@@ -83,6 +83,7 @@ export function createCombatFx(getState){
   const healing=e.type==='spell'?PAINTED_HEALING_SPELLS.get(e.sourceId):undefined;
   const rally=e.type==='spell'?PAINTED_RALLY_SPELLS.get(e.sourceId):undefined;
   const storm=e.spellHits;
+  const firstChainHit=e.sourceId==='skill_arc_chain'&&storm?.length>1?storm[0]:null;
   const binding=e.type==='spell'?IMMOBILIZATION_SPELLS.get(e.sourceId):undefined;
   const paintedSupport=protection||!!healing;
   const muting=e.type==='silence'||(e.type==='spell'&&e.sourceId==='seal_silence');
@@ -90,7 +91,7 @@ export function createCombatFx(getState){
   const portalAttack=attack&&e.sourceId==='portal_walker';
   const paintedStep=paintedSupport||rally||binding||storm||muting||trap||portalAttack||e.sourceId==='rune_trap'||e.sourceId==='transposition';
   const illustrated=e.type==='spell'&&e.sourceId==='firebolt'&&firebolt(source,target);
-  if(storm?.length)paintedStorm(storm.map(({lane,col})=>anchor(lane,col,side)).filter(Boolean),e.sourceId==='arcflare');
+  if(storm?.length)paintedStorm(storm.map(({lane,col})=>anchor(lane,col,side)).filter(Boolean),e.sourceId,source);
   if(binding==='frost')materialImpact(target,'frosthit');
   if(e.type==='teleport'){
    teleport(source,target);
@@ -126,6 +127,8 @@ export function createCombatFx(getState){
   for(const c of step.changes){
    const n=c.hero?(illustrated?target:anchor(null,null,c.side)):anchor(c.lane,c.col,c.side);
    const supportTarget=c.hero&&paintedSupport?crownSupportAnchor(c.side):n;
+   const earlyHit=firstChainHit&&firstChainHit.lane===c.lane&&firstChainHit.col===c.col;
+   const delay=earlyHit?COMBAT_IMPACT_MS-ARC_CHAIN_JUMP_MS:COMBAT_IMPACT_MS;
    if(!paintedStep)n?.classList.add('fx-target');
    if(c.hp<0){
     if(attack){
@@ -137,7 +140,7 @@ export function createCombatFx(getState){
     }
    }else if(c.hp>0)support(supportTarget,'heal',healing);
    if(c.shield>0)support(supportTarget,'shield',protection?'painted-protection':undefined);
-   if(c.shield<0&&(attack||trap||c.hp>=0))impact(n,'shield','⬡');
+   if(c.shield<0&&(attack||trap||c.hp>=0))impact(n,'shield','⬡',delay);
    if(c.effects?.length){
     if(rally){
      if(c.attackRaised)support(n,'reinforce',rally);
@@ -155,7 +158,10 @@ export function createCombatFx(getState){
     }
    }
    const value=[c.hp?(c.hp>0?'+':'−')+Math.abs(c.hp)+' PV':'',c.shield?(c.shield>0?'+':'−')+Math.abs(c.shield)+' ⬡':''].filter(Boolean).join(' · ');
-   if(value)point('combat-fx-number '+(c.hp>0||c.shield>0?'healing':'damage')+(attack?' card-attack-number':''),n,value);
+   if(value){
+    const number=point('combat-fx-number '+(c.hp>0||c.shield>0?'healing':'damage')+(attack?' card-attack-number':''),n,value);
+    if(earlyHit)number?.style.setProperty('--impact-delay',`${delay/speed}ms`);
+   }
   }
  }
  function readout(phase,label){

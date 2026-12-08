@@ -65,6 +65,8 @@ indique la révision contrôlée et son statut de publication.
 
 Le [lot d’orage](ATTAQUES_DES_CARTES.md#orage-runique-et-éclairs-dobsidienne)
 propose une foudre peinte et deux impacts originaux pour Orage runique et Éclairs d’Obsidienne.
+L’[Arc des éclairs](ATTAQUES_DES_CARTES.md#arc-des-éclairs) propose un rebond
+entre deux ennemis effectivement touchés.
 
 ## Interface d’Astravelle
 

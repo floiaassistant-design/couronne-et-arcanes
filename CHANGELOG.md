@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Arc des éclairs — 8 décembre 2026
+
+- Un arc turquoise relie les cibles de l’Arcaniste. Chaque nombre apparaît avec l’impact correspondant.
+
 ## Orages runiques — 7 décembre 2026
 
 - Orage runique et Éclairs d’Obsidienne relient les cibles touchées par un éclair peint. Les impacts montrent des runes bleues ou des éclats d’obsidienne violets.

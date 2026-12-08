@@ -122,3 +122,7 @@
 .painted-storm-bolt.storm-obsidian {
   filter: hue-rotate(65deg) saturate(1.12);
 }
+.painted-storm-bolt.storm-chain,
+.combat-card-attack-storm-impact.storm-chain {
+  filter: hue-rotate(-32deg) saturate(1.2);
+}

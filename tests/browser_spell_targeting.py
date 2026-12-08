@@ -153,6 +153,36 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
   else:assert await page.locator('.combat-card-attack-storm-impact,.painted-storm-bolt').count()==0
   await idle(page)
   assert await page.locator('.combat-card-attack-storm-impact,.painted-storm-bolt').count()==0
+ # L'Arc frappe deux cibles au maximum, même si la première tombe.
+ for chain in [True,False]:
+  await page.evaluate(SETUP,{'id':'skill_arc_chain','legacy':legacy})
+  await page.evaluate('''chain=>{
+   const row=battle.board[0];
+   if(chain){
+    row[5]={...row[4],uid:909};
+    Object.assign(row[3],{hp:1,armor:0,barrier:0});
+    Object.assign(row[4],{armor:0,barrier:5});
+   }else row[4]=null;
+   persistBattle();render();
+  }''',chain)
+  await select_hand();await click('[data-unit-id="901"]')
+  assert await page.locator('.spell-affected').count()==1+int(chain)
+  await click('[data-action="spell-confirm"]')
+  state=await page.evaluate('battle.board[0].slice(3,6).map(u=>u?[u.hp,u.barrier]:null)')
+  assert state==([None,[8,3],[8,1]] if chain else [[7,0],None,None]),state
+  if not reduced:
+   marks=page.locator('.combat-card-attack-storm-impact.storm-chain')
+   bolts=page.locator('.painted-storm-bolt.storm-chain')
+   numbers=page.locator('.combat-fx-number.damage')
+   assert await marks.count()==await bolts.count()==1+int(chain)
+   assert await numbers.all_text_contents()==(['−1 PV','−2 ⬡'] if chain else ['−1 PV · −1 ⬡'])
+   delay="nodes=>nodes.map(node=>node.getAnimations()[0].effect.getTiming().delay)"
+   assert await marks.evaluate_all(delay)==await numbers.evaluate_all(delay)==([330,420] if chain else [420])
+   assert await bolts.evaluate_all(delay)==([240,330] if chain else [330])
+   assert await page.locator('.combat-fx-path,.combat-fx-projectile').count()==0
+   await page.evaluate("document.querySelector('[data-action=\"fx-skip\"]:not([hidden])')?.click()")
+  else:assert await page.locator('.storm-chain').count()==0
+  await idle(page);assert await page.locator('.storm-chain').count()==0
  # Soin, protection et immobilisation : états réels persistants.
  for id,uid,expected in [('healing',900,10),('skill_cleric_bless',900,5),('entangle',901,2)]:
   await setup(id);await click(f'[data-unit-id="{uid}"]');assert await page.locator('.spell-prediction').inner_text()
