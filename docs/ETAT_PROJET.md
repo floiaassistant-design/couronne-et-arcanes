@@ -63,6 +63,10 @@ la valeur de base du rang affiché. La barrière apparaît par un liseré bleu
 et sa valeur figure dans la fiche de la carte. Le [bilan des repères](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/131)
 indique la révision contrôlée et son statut de publication.
 
+Le [Rayon des Couronnes et la Flèche de rupture](TIRS_DE_SORTS_PEINTS.md)
+proposent un faisceau qui descend d’une couronne lumineuse et une flèche d’acier.
+Le rayon céleste v03 et la flèche v01 sont en revue visuelle.
+
 Le [lot d’orage](ATTAQUES_DES_CARTES.md#orage-runique-et-éclairs-dobsidienne)
 propose une foudre peinte et deux impacts originaux pour Orage runique et Éclairs d’Obsidienne.
 L’[Arc des éclairs](ATTAQUES_DES_CARTES.md#arc-des-éclairs) propose un rebond

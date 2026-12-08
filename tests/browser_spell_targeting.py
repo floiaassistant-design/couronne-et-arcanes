@@ -11,7 +11,7 @@ SETUP=r'''({id,legacy})=>{
  const u=(uid,side,extra={})=>({uid,id:'militia',side,atk:3,hp:8,maxhp:12,armor:1,barrier:1,ranged:false,ability:'',stun:0,poison:0,poisonTurns:0,...extra});
  battle.board[0][2]=u(900,'p');battle.board[0][3]=u(901,'e');battle.board[0][4]=u(902,'e');
  battle.board[1][3]=u(903,'e');battle.board[1][4]=u(904,'e');battle.board[1][2]=u(905,'p');
- battle.heroClass=id.startsWith('skill_cleric')?'clerc':id.startsWith('skill_arc')?'arcaniste':'gardien';
+ battle.heroClass=id.startsWith('skill_cleric')?'clerc':id.startsWith('skill_arc')?'arcaniste':id.startsWith('skill_ranger')?'rodeur':'gardien';
  battle.heroes.p.hand=[{id,wait:0},{id:'militia',wait:0}];battle.heroes.p.cardsPlayed=0;
  battle.heroes.p.hp=10;battle.heroes.p.shield=0;battle.heroes.e.hand=[];battle.heroes.e.deck=[];battle.heroes.e.discard=[];
  selectedCard=-1;persistBattle();render();
@@ -51,6 +51,46 @@ async def assert_immobilization(page,selector,vertical,delay=420):
    && Math.abs(parseFloat(node.style.top)-box.y-box.height*(.5+vertical))<1
    && node.getAnimations()[0].effect.getTiming().delay===delay;
  }""",{'vertical':vertical,'delay':delay})
+async def assert_painted_cast(page,part,target):
+ beam=part=='crown-beam'
+ shot=page.locator('.combat-crown-beam' if beam else f'.combat-card-attack-{part}')
+ assert await shot.count()==1
+ assert await page.locator('.combat-fx-path,.combat-fx-projectile').count()==0
+ assert await page.locator('.combat-celestial-crown').count()==int(beam)
+ if beam:assert await page.locator('.fx-source,.combat-card-attack:not(.combat-card-attack-impact)').count()==0
+ result=await shot.evaluate("""async (node,{part,target,beam})=>{
+  const mark=document.querySelector('.impact-'+part);
+  const box=document.querySelector(target).getBoundingClientRect();
+  const effect=node.getAnimations()[0].effect;
+  const frames=effect.getKeyframes();
+  const at=(node,axis)=>parseFloat(node.style[axis]);
+  const {duration:timing,delay}=effect.getTiming();
+  const style=getComputedStyle(node);
+  const angle=parseFloat(style.rotate)*Math.PI/180;
+  const width=at(node,'width');
+  const [dx,dy=0]=beam?[width*Math.cos(angle),width*Math.sin(angle)]:frames.at(-1).translate.split(' ').map(parseFloat);
+  const placed=Math.abs(at(mark,'left')-box.x-box.width/2)<1 && Math.abs(at(mark,'top')-box.y-box.height/2)<1;
+  const arrived=Math.abs(at(node,'left')+dx-at(mark,'left'))<1 && Math.abs(at(node,'top')+dy-at(mark,'top'))<1;
+  const impact=mark.getAnimations()[0].effect.getTiming().delay;
+  const amount=document.querySelector('.combat-fx-number.damage').getAnimations()[0].effect.getTiming().delay;
+  const beamAtImpact=!beam||frames.some(({clipPath,opacity,computedOffset})=>
+   clipPath==='inset(0px)'&&Number(opacity)===1&&Math.abs(delay+computedOffset*timing-impact)<.01);
+  const asset=async background=>{
+   if(!background.startsWith('url("data:image/webp;base64,'))return null;
+   const image=new Image();image.src=background.slice(5,-2);await image.decode();
+   return [image.naturalWidth,image.naturalHeight];
+  };
+  const crown=document.querySelector('.combat-celestial-crown');
+  const skyAligned=!beam||(Math.abs(at(crown,'left')-at(node,'left'))<1&&
+   Math.abs(at(crown,'top')+at(crown,'width')*.51-at(node,'top'))<1&&at(node,'top')<box.top);
+  const crownArt=crown?getComputedStyle(crown).backgroundImage:'';
+  const crownStartsFirst=!beam||crown.getAnimations()[0].effect.getTiming().delay<delay;
+  return {placed,arrived,direction:beam?Math.abs(dx)<1&&dy>0:dx>0,timing,delay,impact,amount,
+   beamAtImpact,skyAligned,crownStartsFirst,image:await asset(style.backgroundImage),crown:await asset(crownArt)};
+ }""",{'part':part,'target':target,'beam':beam})
+ assert result==dict(placed=True,arrived=True,direction=True,timing=520 if beam else 420,delay=120 if beam else 0,
+                     impact=420,amount=420,beamAtImpact=True,skyAligned=True,crownStartsFirst=True,
+                     image=[672,224],crown=[384,256] if beam else None),result
 async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
  ctx=await browser.new_context(viewport=vp,has_touch=touch,is_mobile=touch,offline=True,reduced_motion='reduce' if reduced else 'no-preference')
  page=await ctx.new_page();errors=[];network=[]
@@ -110,6 +150,26 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
  saved=await page.evaluate('(k)=>localStorage.getItem(k)',KEY)
  await page.reload();assert await page.evaluate('(k)=>localStorage.getItem(k)',KEY)==saved
  assert await page.locator('.spell-targeting,.combat-fx-layer').count()==0
+ # Le faisceau continu et le projectile suivent les cibles calculées par le moteur.
+ for id,part,hp in [('sundawn','crown-beam',6),('skill_ranger_pierce','piercing-arrow',4)]:
+  await page.evaluate(SETUP,{'id':id,'legacy':legacy})
+  if id=='skill_ranger_pierce':await page.evaluate('battle.board[0][3].armor=7')
+  await select_hand();await click('[data-unit-id="901"]');await click('[data-action="spell-confirm"]')
+  assert await page.evaluate('[battle.board[0][3].hp,battle.board[0][3].barrier,battle.board[0][4].hp]')==[hp,0,8]
+  if not reduced:await assert_painted_cast(page,part,'[data-unit-id="901"]')
+  else:assert await page.locator('.combat-fx-layer').count()==0
+  await page.evaluate("document.querySelector('[data-action=\"fx-skip\"]:not([hidden])')?.click()")
+  await idle(page);assert await page.locator('.combat-fx-layer').count()==0
+ # Sans ennemi, le Rayon rejoint la couronne de la ligne même si elle absorbe tout.
+ await page.evaluate(SETUP,{'id':'sundawn','legacy':legacy})
+ await page.evaluate("()=>{battle.board[0][3]=null;battle.board[0][4]=null;battle.heroes.e.shield=2;persistBattle();render()}")
+ await select_hand();await click('.spell-lanes [data-action="spell-lane"][data-lane="0"]')
+ await click('[data-action="spell-confirm"]')
+ assert await page.evaluate('[battle.heroes.e.hp,battle.heroes.e.shield]')==[100,0]
+ if not reduced:await assert_painted_cast(page,'crown-beam','.lane-row:has([data-lane="0"]) .lane-gate.enemy')
+ else:assert await page.locator('.combat-fx-layer').count()==0
+ await page.evaluate("document.querySelector('[data-action=\"fx-skip\"]:not([hidden])')?.click()")
+ await idle(page)
  # Deux orages partagent le ciblage de ligne et l'ordre réel des impacts.
  for id in ['storm','arcflare']:
   obsidian=id=='arcflare'

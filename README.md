@@ -119,6 +119,9 @@ une onde sur l’unité touchée et signale l’origine d’un Écho actif.
 Le [Cri des anciens et le Ralliement royal](docs/ATTAQUES_DES_CARTES.md#renforts-peints)
 font remonter une onde dorée ou bleue sur les alliés qui gagnent de l’attaque.
 
+Le [Rayon des Couronnes et la Flèche de rupture](docs/TIRS_DE_SORTS_PEINTS.md)
+se distinguent par un rayon qui descend d’une couronne lumineuse et une flèche d’acier.
+
 L’[Orage runique et les Éclairs d’Obsidienne](docs/ATTAQUES_DES_CARTES.md#orage-runique-et-éclairs-dobsidienne)
 relient par la foudre les cartes touchées dans la ligne ciblée.
 L’[Arc des éclairs](docs/ATTAQUES_DES_CARTES.md#arc-des-éclairs) frappe le

@@ -10,6 +10,12 @@ const EFFECTS=[
   receipt:'attaques-des-cartes-v01',parts:['melee','ranged','magic','impact']},
  {id:'physical-shots',idField:'effectId',folder:'physical-shots-v01',sheet:'card-attacks',
   receipt:'tirs-physiques-v01',parts:['feather','cannonball']},
+ {id:'direct-spell-shot',idField:'effectId',folder:'direct-spells-v01',sheet:'card-attacks',
+  receipt:'tirs-de-sort-peints-v01',parts:['piercing-arrow']},
+ {id:'crown-beam',idField:'effectId',folder:'crown-beam-v02',sheet:'card-attacks',version:'v02',
+  receipt:'rayon-des-couronnes-v02',parts:['crown-beam']},
+ {id:'crown-sky',idField:'effectId',folder:'crown-sky-v03',sheet:'card-attacks',version:'v03',
+  receipt:'rayon-des-couronnes-v03',parts:['celestial-crown']},
  {id:'star-omens',idField:'effectId',folder:'star-omens-v01',sheet:'card-attacks',
   receipt:'tirs-et-presages-v01',parts:['starshot','omen']},
  {id:'spectral-harassment',idField:'effectId',folder:'spectral-v01',sheet:'card-attacks',
@@ -41,10 +47,10 @@ const EFFECTS=[
 ];
 
 export function embedCombatArtwork(root,sheets) {
- for(const {id,idField,folder,sheet:sheetName,receipt:receiptName,parts} of EFFECTS){
+ for(const {id,idField,folder,sheet:sheetName,receipt:receiptName,parts,version='v01'} of EFFECTS){
   const sheet=sheets.find(item=>item.file===`styles/battle/${sheetName}.css`);
   const receipt=JSON.parse(fs.readFileSync(path.join(root,`docs/approvals/${receiptName}.json`),'utf8'));
-  if(!sheet||receipt[idField]!==id||receipt.version!=='v01'||
+  if(!sheet||receipt[idField]!==id||receipt.version!==version||
      receipt.approval.scope!=='test en PR'||Object.keys(receipt.assets).length!==parts.length){
    throw Error('Reçu d’effet de combat invalide : '+id);
   }

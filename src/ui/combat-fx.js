@@ -64,7 +64,7 @@ export function createCombatFx(getState){
  function revealAction(e){
   const firstHit=e.spellHits?.[0],lastHit=e.spellHits?.at(-1);
   const grid=document.querySelector('.battle-grid'),n=anchor(firstHit?.lane??e.lane,firstHit?.col??e.to??e.col,e.side);
-  const source=anchor(lastHit?.lane??e.fromLane??e.lane,lastHit?.col??e.from,e.side);
+  const source=e.sourceId==='sundawn'?null:anchor(lastHit?.lane??e.fromLane??e.lane,lastHit?.col??e.from,e.side);
   if(!grid||!n||!grid.contains(n))return;
   const r=grid.getBoundingClientRect(),b=n.getBoundingClientRect(),a=source?.getBoundingClientRect();
   const left=a?Math.min(a.left,b.left):b.left,right=a?Math.max(a.right,b.right):b.right;
@@ -74,9 +74,10 @@ export function createCombatFx(getState){
  function animateStep(step){
   clean();layer=document.createElement('div');layer.className='combat-fx-layer';layer.setAttribute('aria-hidden','true');document.body.appendChild(layer);
   const e=step,side=e.side==='e'?'e':'p',profile=combatEffectProfile(e);layer.dataset.side=side;layer.dataset.faction=profile.faction;
-  const {center,point,connect,animate,impact,support,particles,firebolt,cardAttack,attackImpact,materialImpact,immobilization,trapEffect,paintedStorm,abilityMark,portalRift,teleport}=createCombatEffects(layer,speed,animations);
+  const {center,point,connect,animate,impact,support,particles,firebolt,directSpell,cardAttack,attackImpact,materialImpact,immobilization,trapEffect,paintedStorm,abilityMark,portalRift,teleport}=createCombatEffects(layer,speed,animations);
   layer.style.setProperty('--impact-delay',COMBAT_IMPACT_MS/speed+'ms');layer.style.setProperty('--impact-duration',500/speed+'ms');layer.style.setProperty('--number-duration',580/speed+'ms');
-  const source=anchor(e.fromLane??e.lane,e.from??e.col,side),target=e.type==='hero-damage'?anchor(null,null,side):anchor(e.lane,e.to??e.col,side);
+  const source=e.sourceId==='sundawn'?null:anchor(e.fromLane??e.lane,e.from??e.col,side);
+  const target=e.type==='hero-damage'?anchor(null,null,side):anchor(e.lane,e.to??e.col,side);
   const attack=e.type==='attack',pushed=e.type==='move'&&e.knockback;
   const omen=e.type==='state'&&(e.stillOmen||e.retaliatoryOmen);
   const protection=e.type==='spell'&&PAINTED_PROTECTION_SPELLS.has(e.sourceId);
@@ -90,7 +91,7 @@ export function createCombatFx(getState){
   const trap=e.trapKind;
   const portalAttack=attack&&e.sourceId==='portal_walker';
   const paintedStep=paintedSupport||rally||binding||storm||muting||trap||portalAttack||e.sourceId==='rune_trap'||e.sourceId==='transposition';
-  const illustrated=e.type==='spell'&&e.sourceId==='firebolt'&&firebolt(source,target);
+  const illustrated=e.type==='spell'&&(e.sourceId==='firebolt'?firebolt(source,target):directSpell(source,target,e.sourceId));
   if(storm?.length)paintedStorm(storm.map(({lane,col})=>anchor(lane,col,side)).filter(Boolean),e.sourceId,source);
   if(binding==='frost')materialImpact(target,'frosthit');
   if(e.type==='teleport'){
