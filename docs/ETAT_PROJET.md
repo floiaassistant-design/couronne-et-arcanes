@@ -67,6 +67,9 @@ Le [Rayon des Couronnes et la Flèche de rupture](TIRS_DE_SORTS_PEINTS.md)
 proposent un faisceau qui descend d’une couronne lumineuse et une flèche d’acier.
 Le rayon céleste v03 et la flèche v01 sont en revue visuelle.
 
+Le [lot d’orage](ATTAQUES_DES_CARTES.md#orage-runique-et-éclairs-dobsidienne)
+propose une foudre peinte et deux impacts originaux pour Orage runique et Éclairs d’Obsidienne.
+
 ## Interface d’Astravelle
 
 La V4 avec les décors dédiés est intégrée et publiée. Le bilan de la [PR 112](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/112)

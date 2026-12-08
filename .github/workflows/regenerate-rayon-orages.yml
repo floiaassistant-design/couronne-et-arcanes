@@ -1,0 +1,29 @@
+name: Régénérer l’export combiné du Rayon et des Orages
+on:
+  push:
+    branches: [feat/tirs-de-sort-peints]
+permissions:
+  contents: read
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Générer et vérifier l’export autonome
+        run: |
+          npm run build
+          printf '%s  JOUER.html\n' 'bb39d2f7e8c008f14226451307c1c46afd6e78125231f6bce2e71f343ded9372' | sha256sum --check
+          git diff --exit-code -- . ':!JOUER.html'
+      - name: Enregistrer l’export sur la branche de revue
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- JOUER.html
+          git commit -m 'Régénérer JOUER.html pour le Rayon et les Orages'
+          git push origin HEAD:refs/heads/feat/tirs-de-sort-peints

@@ -77,8 +77,15 @@ export function buildCombatSteps(events,before,after) {
    // Le glyphe du Sceau se joue pendant le sort lui-même ; les Silences des unités restent distincts.
    const separates=e=>['teleport','trap-place','trap-trigger','death'].includes(e.type)||
     (e.type==='silence'&&event.cardId!=='seal_silence');
-   if(end>=0&&!events.slice(i+1,end).some(separates)){
-    for(let n=i+1;n<=end;n++)armor+=events[n].armor||0;
+   const results=end>=0?events.slice(i+1,end):[];
+   if(end>=0&&!results.some(separates)){
+    for(const result of results)armor+=result.armor||0;
+    armor+=events[end].armor||0;
+    if(event.variant==='spell_storm'){
+     const spellHits=results.filter(result=>result.type==='damage'&&result.side!==event.side&&result.lane===event.lane)
+      .map(({lane,col})=>({lane,col}));
+     event={...event,spellHits};
+    }
     frame=events[end].frame;i=end;
    }
   }

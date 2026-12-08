@@ -130,3 +130,24 @@
   background-image: url("../../assets/combat-effects/portals-v01/wave.webp");
   filter: drop-shadow(0 0 4px #aee4ff92);
 }
+.combat-card-attack-storm-impact {
+  aspect-ratio: 2;
+  max-width: min(128px, 17vw);
+  transform: translate(-50%, -76%);
+  background-image: url("../../assets/combat-effects/storm-v01/rune-impact.webp");
+}
+.combat-card-attack-storm-impact.storm-obsidian {
+  aspect-ratio: 1.5;
+  transform: translate(-50%, -64%);
+  background-image: url("../../assets/combat-effects/storm-v01/obsidian-impact.webp");
+}
+.painted-storm-bolt {
+  position: absolute;
+  opacity: 0;
+  translate: 0 -50%;
+  transform-origin: 0 center;
+  background: url("../../assets/combat-effects/storm-v01/bolt.webp") center / 100% 100% no-repeat;
+}
+.painted-storm-bolt.storm-obsidian {
+  filter: hue-rotate(65deg) saturate(1.12);
+}
