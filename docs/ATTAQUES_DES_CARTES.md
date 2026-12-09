@@ -178,6 +178,19 @@ Le [reçu](approvals/ondes-impact-peintes-v01.json) décrit le WebP transparent
 448 × 224 et son PNG source. Le même export est embarqué dans JOUER.html.
 Le lecteur commun prend en charge la vitesse, le passage et le mouvement réduit.
 
+## Griffure du Dragon et poudre du Sapeur
+
+Le Dragon des Sept Cieux réutilise la griffure au contact avec une lueur
+turquoise. Son souffle se dessine sur les cibles touchées par l’Impact de
+zone. Le Sapeur gobelin s’avance brièvement avant l’éclat de poudre sur la
+cible principale. Les impacts secondaires reprennent l’éclat en plus petit.
+Les numéros de dégâts et de protection s’affichent au contact à 420 ms en ×1.
+Une case vide interrompt la propagation. Les reculs et les pouvoirs de
+rareté suivent leurs animations et conditions existantes.
+
+Les [deux visuels peints](approvals/dragon-sapeur-impacts-v01.json) sont
+vérifiés par empreinte et embarqués à l’identique dans JOUER.html.
+
 ## Préparation du pisteur
 
 Chaque carte piochée monte dans la main, avec une lueur ambrée sur son bord

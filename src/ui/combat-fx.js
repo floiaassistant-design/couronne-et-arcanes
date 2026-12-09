@@ -1,4 +1,4 @@
-import {ARC_CHAIN_JUMP_MS,COMBAT_IMPACT_MS,ZONE_WAVES,combatEffectProfile,createCombatEffects} from './combat-effects.js';
+import {ARC_CHAIN_JUMP_MS,COMBAT_IMPACT_MS,ZONE_IMPACTS,combatEffectProfile,createCombatEffects} from './combat-effects.js';
 import {fitPaintedArena} from './painted-arena.js';
 const PAINTED_PROTECTION_SPELLS=new Set(['sanctuary','skill_guard_wall','skill_cleric_bless']);
 const PAINTED_HEALING_SPELLS=new Map([
@@ -117,13 +117,13 @@ export function createCombatFx(getState){
   const illustrated=e.type==='spell'&&(e.sourceId==='firebolt'?firebolt(source,target):directSpell(source,target,e.sourceId));
   const splashTargets=new Set();
   for(const hit of e.splashHits||[]){
-   const wave=ZONE_WAVES[hit.sourceId],victim=anchor(hit.lane,hit.col,side);
-   if(wave&&victim&&!splashTargets.has(victim)){
+   const style=ZONE_IMPACTS[hit.sourceId],victim=anchor(hit.lane,hit.col,side);
+   if(style&&victim&&!splashTargets.has(victim)){
     splashTargets.add(victim);
-    attackImpact(victim,1.48,wave);
+    attackImpact(victim,1.48,style);
    }
   }
-  const separateSplash=ZONE_WAVES[e.splashSource];
+  const separateSplash=ZONE_IMPACTS[e.splashSource];
   if(separateSplash)attackImpact(target,1.48,separateSplash);
   if(storm?.length)paintedStorm(storm.map(({lane,col})=>anchor(lane,col,side)).filter(Boolean),e.sourceId,source);
   if(binding==='frost')materialImpact(target,'frosthit');

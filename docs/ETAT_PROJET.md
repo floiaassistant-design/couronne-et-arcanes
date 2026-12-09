@@ -1,4 +1,4 @@
-# État du projet — reprise du 7 décembre 2026
+# État du projet — reprise du 9 décembre 2026
 
 GitHub est la source officielle. À chaque reprise, lire [main](https://github.com/floiaassistant-design/couronne-et-arcanes/tree/main),
 [les PR ouvertes](https://github.com/floiaassistant-design/couronne-et-arcanes/pulls) et
@@ -8,14 +8,17 @@ preuves et les limites. Une CI ou une fusion ne prouve pas la publication.
 
 ## Animations peintes sur le plateau
 
+La [griffure du Dragon et la poudre du Sapeur](ATTAQUES_DES_CARTES.md#griffure-du-dragon-et-poudre-du-sapeur)
+sont proposées avec un impact peint sur les cibles secondaires.
+
 Le [sablier des sorts de temps](TEMPO_V2_10.md#représentation-sur-le-plateau)
 est intégré sur GitHub pour Élan des Heures et Nœud du Temps.
 
 La [pioche peinte de la Préparation du pisteur](ATTAQUES_DES_CARTES.md#préparation-du-pisteur)
 est intégrée sur GitHub avec un effet sur les cartes qui arrivent en main.
 
-Les [ondes d’impact](ATTAQUES_DES_CARTES.md#ondes-dimpact) sont proposées pour
-l’Élémentaire azuré et l’Archiliche de Minuit.
+Les [ondes d’impact](ATTAQUES_DES_CARTES.md#ondes-dimpact) de l’Élémentaire azuré
+et de l’Archiliche de Minuit sont intégrées et publiées dans Sites.
 
 La Lame de feu est intégrée et publiée dans Sites. Le
 [bilan de la PR 114](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/114)
