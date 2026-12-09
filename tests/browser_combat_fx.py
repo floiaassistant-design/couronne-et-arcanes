@@ -81,6 +81,17 @@ ZONE_SCENARIO=r'''({enemy,ward,id,gap})=>{
  row[beyond]={...target,uid:903};
  persistBattle();render();
 }'''
+FORGE_SCENARIO=r'''({id,enemy,capped})=>{
+ const row=battle.board[0],attacker=row[enemy?5:4],target=row[enemy?4:5];
+ Object.assign(attacker,{id,hp:20,maxhp:20,armor:0});
+ Object.assign(target,{id:'bone',hp:20,maxhp:20,armor:0,stun:9});
+ if(id==='engineer'){
+  battle.round=3;
+  row[enemy?6:3]={...attacker,id:'militia',uid:902,atk:capped?12:4,stun:9};
+  battle.board[1][enemy?6:3]={...row[enemy?6:3],uid:903,atk:4};
+ }
+ persistBattle();render();
+}'''
 async def idle(page):await page.wait_for_function("!document.querySelector('.combat-playing')")
 async def skip_if_playing(page):
  # La lecture peut finir entre deux appels Playwright ; cliquer le contrôle
@@ -857,6 +868,56 @@ async def check_zone_impacts(browser,label,viewport,reduced=False):
  assert not errors,errors
  await ctx.close();print(f'Impacts {label} : ondes, griffure, souffle, poudre et protections PASS',flush=True)
 
+async def check_forge_impacts(browser,viewport,reduced=False):
+ ctx=await browser.new_context(viewport=viewport,offline=True,reduced_motion='reduce' if reduced else 'no-preference')
+ page=await ctx.new_page();errors=[]
+ page.on('pageerror',lambda error:errors.append(str(error)))
+ await page.goto((ROOT/'tests/JOUER.test.html').as_uri())
+ await page.locator('[data-action="welcome-start"]').click()
+ for card,style,enemy,capped in [('colossus','ember',False,False),('engineer','steel',True,False),('engineer','steel',False,True)]:
+  await page.evaluate(SETUP)
+  await page.evaluate(FORGE_SCENARIO,dict(id=card,enemy=enemy,capped=capped))
+  await page.evaluate('''() => {
+   window.forgeRallyObserver?.disconnect();
+   window.forgeRallySeen = 0;
+   window.forgeRallyObserver = new MutationObserver(records => {
+    window.forgeRallySeen+=records.flatMap(r=>[...r.addedNodes]).filter(node=>node.classList?.contains('rally-forge')).length;
+   });
+   window.forgeRallyObserver.observe(document.body,{subtree:true,childList:true});
+  }''')
+  await page.locator('[data-action="end-turn"]').click()
+  marker=page.locator(f'.impact-forge-{style}')
+  if not reduced:
+   await marker.wait_for(state='attached')
+   assert await page.locator('.combat-card-attack-impact').count()==1
+   assert await page.locator('.combat-card-attack-dust,.combat-fx-projectile,.combat-fx-path').count()==0
+   assert await marker.evaluate('''async (impact, id) => {
+    const box=document.querySelector('[data-unit-id="'+id+'"]').getBoundingClientRect();
+    const number=document.querySelector('.combat-fx-number.damage');
+    const art=getComputedStyle(impact).backgroundImage;
+    const image=new Image();image.src=art.slice(5,-2);await image.decode();
+    const time=node=>node.getAnimations()[0].effect.getTiming().delay;
+    return Math.abs(parseFloat(impact.style.left)-box.x-box.width/2)<1
+     &&art.startsWith('url("data:image/webp;base64,')&&image.naturalWidth===448
+     &&time(impact)===420&&time(number)===420;
+   }''',900 if enemy else 901)
+   if card=='engineer' and not capped:
+    pulse=page.locator('.rally-forge')
+    await pulse.wait_for(state='attached')
+    assert await pulse.evaluate('''mark=>{
+     const box=document.querySelector('[data-unit-id="902"]').getBoundingClientRect();
+     return Math.abs(parseFloat(mark.style.left)-box.x-box.width/2)<1;
+    }''')
+    assert await page.locator('.combat-fx-tag').count()==0
+  next_round=4 if card=='engineer' else 2
+  await page.wait_for_function('round=>battle.round===round',arg=next_round);await idle(page)
+  assert await page.evaluate('window.forgeRallySeen')==int(card=='engineer' and not capped and not reduced)
+  assert await marker.count()==0
+  if card=='engineer':
+   assert await page.evaluate('col=>[battle.board[0][col].atk,battle.board[1][col].atk]',6 if enemy else 3)==[12 if capped else 5,4]
+ assert not errors,errors
+ await ctx.close();print(f'Forge {viewport["width"]} réduit={reduced} : impacts, soutien réel, plafond et nettoyage PASS',flush=True)
+
 async def check_skip_while_active(browser):
  ctx=await browser.new_context(viewport={'width':1366,'height':900},offline=True)
  page=await ctx.new_page()
@@ -880,6 +941,9 @@ async def main():
   await check_zone_impacts(b,'desktop',{'width':1366,'height':900})
   await check_zone_impacts(b,'portrait',{'width':390,'height':844})
   await check_zone_impacts(b,'reduced',{'width':390,'height':844},True)
+  await check_forge_impacts(b,{'width':1366,'height':900})
+  await check_forge_impacts(b,{'width':390,'height':844})
+  await check_forge_impacts(b,{'width':390,'height':844},True)
   await check_effect_types(b)
   await check_first_lot(b)
   await check_shared_sword(b)

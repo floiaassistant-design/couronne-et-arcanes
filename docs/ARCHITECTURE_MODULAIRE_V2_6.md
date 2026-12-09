@@ -133,6 +133,11 @@ L’événement de sort indique le tour courant pour distinguer l’arrivée
 du bonus d’une prolongation. Le lecteur réutilise le rendu ancré des
 protections et des soins, avec deux teintes du même WebP.
 
+Le soutien périodique rapporte aussi `supportSource` quand l’attaque augmente.
+Cette métadonnée temporaire et non énumérable identifie l’unité qui accorde le
+renfort. Le lecteur l’associe à la variation observée pour jouer la pulsation
+de l’Ingénieure d’acier sur l’allié concerné.
+
 Les [sorts d’orage](ATTAQUES_DES_CARTES.md#orage-runique-et-éclairs-dobsidienne)
 reprennent les coordonnées des événements de dégâts publics, dans leur ordre
 d’émission, au sein de l’étape de sort. `combat-effects.js` oriente le calque

@@ -90,6 +90,16 @@
   background-image: url("../../assets/combat-effects/dragon-sapeur-v01/sapper-powder.webp");
   filter: drop-shadow(0 0 5px #f99238a6);
 }
+.combat-card-attack-impact.impact-forge-ember {
+  aspect-ratio: 3 / 2;
+  background-image: url("../../assets/combat-effects/forge-impacts-v01/ember-impact.webp");
+  filter: drop-shadow(0 0 6px #ff703dbb);
+}
+.combat-card-attack-impact.impact-forge-steel {
+  aspect-ratio: 3 / 2;
+  background-image: url("../../assets/combat-effects/forge-impacts-v01/steel-impact.webp");
+  filter: drop-shadow(0 0 4px #a4d3ffb2);
+}
 .combat-fx-number.card-attack-number {
   margin-top: -12px;
 }

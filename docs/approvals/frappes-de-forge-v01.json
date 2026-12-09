@@ -1,0 +1,50 @@
+{
+  "effectId": "forge-impacts",
+  "version": "v01",
+  "status": "review",
+  "approval": {
+    "date": "2026-12-09",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "Poursuivre les animations du jeu. Les deux frappes de la Forge sont proposées en revue."
+  },
+  "provenance": "PNG RGBA générés pour Couronnes & Arcanes le 9 décembre 2026.",
+  "rights": "Créations destinées à Couronnes & Arcanes. Aucun actif tiers incorporé.",
+  "export": "Redimensionnement proportionnel Lanczos sans recadrage avec ImageMagick. WebP qualité 91, alpha 100, méthode 6.",
+  "assets": {
+    "ember-impact": {
+      "target": "assets/combat-effects/forge-impacts-v01/ember-impact.webp",
+      "width": 448,
+      "height": 299,
+      "bytes": 41196,
+      "sha256": "ac2263d8d2f18ad896687af205f08432b9f569a69511d44f6e4dfff726deb9bb",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "641a33741da2cf254a16b253e8246ce29be30887",
+        "path": "effets-combat/frappes-de-forge-v01/ember-impact.png",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 1842425,
+        "sha256": "3a5b92c2d677f0f56a735567e152123dcde0fb7cc85e0c9acd89753211036adc",
+        "prompt": "Use case: stylized-concept. Asset type: isolated 2D hand-painted combat VFX sprite for a medieval fantasy tactical card game. An instant of heavy contact from a hulking forged-metal giant. A squat fan of incandescent red-orange slag chips and copper embers at the foot of a chunky ivory-hot starburst, with two broad curved scoria trails and a dark rust-red rim. The asymmetric footprint reads as a vertical blow with a low outward spray, a solid visible center, crisp painterly tips and very limited smoke. Readable over a busy card at 75 pixels. Wide 3:2 canvas with generous true transparent RGBA margins. Only the ephemeral impact, without metal fist, character, weapon, ground, text, frame, background, or glowing circular sigil."
+      }
+    },
+    "steel-impact": {
+      "target": "assets/combat-effects/forge-impacts-v01/steel-impact.webp",
+      "width": 448,
+      "height": 299,
+      "bytes": 8386,
+      "sha256": "6636d3060489181d612cdd0f4f0c8fa8ed211e98e34b41ffad5ed014080d0bcb",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "641a33741da2cf254a16b253e8246ce29be30887",
+        "path": "effets-combat/frappes-de-forge-v01/steel-impact.png",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 900746,
+        "sha256": "c2f21bec534b54ef53b26d03341584b5de2e9574878408b716762fd848ef9256",
+        "prompt": "Use case: stylized-concept. Asset type: isolated 2D hand-painted combat VFX sprite for a medieval fantasy tactical card game. The small, sharp impact of a steel hammer hitting armor. A silver-white contact flare shaped like a short crossing of painted sparks with crisp, diagonal steel-blue tapered slivers, two subtle amber flecks, and a compact blue-grey metallic afterglow. The strong flat silhouette conveys a quick hard tap. Very limited tiny particles, no smoke, readable at 70 pixels on a painted card. Wide 3:2 transparent RGBA canvas with generous transparent margins. Only the ephemeral impact, without a hammer, any object, creature, environment, text, enclosing border, lightning bolts or UI."
+      }
+    }
+  }
+}

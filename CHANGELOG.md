@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Frappes de la Forge — 9 décembre 2026
+
+- Deux impacts peints distinguent les coups du Colosse de braise et de l’Ingénieure d’acier. Une pulsation marque le renfort réellement accordé par l’Ingénieure.
+
 ## Dragon des Sept Cieux et Sapeur gobelin — 9 décembre 2026
 
 - Le Dragon griffe sa cible et souffle sur les cartes touchées par son Impact de zone. Le Sapeur déclenche un éclat de poudre au contact, repris en plus petit sur les cibles secondaires.
