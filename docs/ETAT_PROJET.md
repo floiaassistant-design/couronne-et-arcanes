@@ -8,8 +8,11 @@ preuves et les limites. Une CI ou une fusion ne prouve pas la publication.
 
 ## Animations peintes sur le plateau
 
-Les [frappes de la Forge](ATTAQUES_DES_CARTES.md#frappes-de-la-forge) sont
-proposées pour le Colosse de braise et l’Ingénieure d’acier.
+Les [ondes et soins de la Sylve](ATTAQUES_DES_CARTES.md#ondes-et-soins-de-la-sylve)
+sont proposés pour la Dryade luminescente et l’Archidruide Feuillage.
+
+Les [frappes de la Forge](ATTAQUES_DES_CARTES.md#frappes-de-la-forge) du Colosse
+de braise et de l’Ingénieure d’acier sont intégrées sur GitHub.
 
 La [griffure du Dragon et la poudre du Sapeur](ATTAQUES_DES_CARTES.md#griffure-du-dragon-et-poudre-du-sapeur)
 sont intégrées sur GitHub avec un impact peint sur les cibles secondaires.

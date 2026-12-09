@@ -1,0 +1,22 @@
+name: Génération de l’export des ondes de la Sylve
+on:
+  push:
+    branches: [feat/ondes-et-soins-sylve]
+permissions:
+  contents: write
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: |
+          npm run build
+          printf '%s  JOUER.html\n' 'dcaa1723e16b5633854264ca88a7203fd943e60d0d52740786e50a595ca37a5f' | sha256sum --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- JOUER.html
+          git commit -m 'Régénérer JOUER.html pour les ondes de la Sylve'
+          git push origin HEAD:refs/heads/feat/ondes-et-soins-sylve

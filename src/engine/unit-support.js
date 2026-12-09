@@ -49,7 +49,7 @@ export function resolveUnitSupport(b,sideFilter,emit){
      if(a.purify?.poison)clearUnitPoison(t.u);
      if(a.purify?.movement)delete t.u.movementRoot;
     }
-    emit(b,{type:healed?'heal':'state',side:u.side,lane:t.lane,col:t.col});}
+    emit(b,{type:healed?'heal':'state',side:u.side,lane:t.lane,col:t.col,supportSource:healed?u.id:undefined});}
   }
   if(a.inspire&&b.round%a.inspire.period===0&&u.lastInspireRound!==b.round){
    const targets=inspireTargets(b,u,lane,a.inspire);if(targets.length)u.lastInspireRound=b.round;

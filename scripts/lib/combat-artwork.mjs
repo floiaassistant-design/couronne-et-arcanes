@@ -14,6 +14,8 @@ const EFFECTS=[
   receipt:'dragon-sapeur-impacts-v01',parts:['dragon-gust','sapper-powder']},
  {id:'forge-impacts',idField:'effectId',folder:'forge-impacts-v01',sheet:'card-attacks',
   receipt:'frappes-de-forge-v01',parts:['ember-impact','steel-impact']},
+ {id:'sylve-wave',idField:'effectId',folder:'sylve-wave-v01',sheet:'card-attacks',
+  receipt:'onde-feuillage-v01',parts:['foliage']},
  {id:'physical-shots',idField:'effectId',folder:'physical-shots-v01',sheet:'card-attacks',
   receipt:'tirs-physiques-v01',parts:['feather','cannonball']},
  {id:'direct-spell-shot',idField:'effectId',folder:'direct-spells-v01',sheet:'card-attacks',

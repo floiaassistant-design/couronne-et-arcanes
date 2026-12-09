@@ -37,6 +37,10 @@
 }
 .combat-fx-aura.heal-concorde {filter:hue-rotate(-82deg) saturate(.92)}
 .combat-fx-aura.heal-pacte {filter:hue-rotate(-148deg) saturate(.75)}
+.combat-fx-aura.heal-regeneration {
+  filter: hue-rotate(24deg) saturate(1.12);
+  animation-duration: calc(var(--number-duration) * .7);
+}
 @keyframes combat-healing {
   from {opacity:0; scale:.66; translate:0 12px}
   24% {opacity:.94; scale:.94; translate:0 3px}

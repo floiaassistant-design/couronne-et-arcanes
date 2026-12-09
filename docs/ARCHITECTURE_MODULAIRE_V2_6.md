@@ -138,6 +138,11 @@ Cette métadonnée temporaire et non énumérable identifie l’unité qui accor
 renfort. Le lecteur l’associe à la variation observée pour jouer la pulsation
 de l’Ingénieure d’acier sur l’allié concerné.
 
+Le soin périodique rapporte lui aussi `supportSource`. La régénération conserve
+le marqueur `regeneration`, déjà émis au retour effectif de PV. Pour la
+purification de l’Archidruide, `combat-steps.js` vérifie la disparition du
+poison ou de l’entrave de déplacement entre les deux instantanés du soin.
+
 Les [sorts d’orage](ATTAQUES_DES_CARTES.md#orage-runique-et-éclairs-dobsidienne)
 reprennent les coordonnées des événements de dégâts publics, dans leur ordre
 d’émission, au sein de l’étape de sort. `combat-effects.js` oriente le calque

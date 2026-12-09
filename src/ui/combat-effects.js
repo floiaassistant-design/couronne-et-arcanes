@@ -26,6 +26,7 @@ const MELEE_GESTURES=Object.freeze({
 const FORGE_IMPACTS=Object.freeze({
  colossus:{style:'forge-ember',size:2.1},engineer:{style:'forge-steel',size:1.75}
 });
+const SYLVE_IMPACTS=Object.freeze({dryad:'leaf-dryad',archdruid:'leaf-druid'});
 const SPLASH_GESTURES=Object.freeze({dragon:'claw',bomb:'dust'});
 const RANGED_PROJECTILES=Object.freeze({
  banshee:{part:'spectral',size:1.55},
@@ -93,6 +94,18 @@ export function createCombatEffects(layer,speed,animations){
    {scale:.41,opacity:0},{scale:.74,opacity:.94,offset:.12},
    {scale:.95,opacity:.74,offset:.42},{scale:pushed?1.45:1.11,opacity:0}
   ],{delay:pushed?0:COMBAT_IMPACT_MS,duration:pushed?310:230,fill:'both',easing:'ease-out'});
+ }
+ function disperseStatus(target,status){
+  const hit=center(target);
+  if(!hit)return;
+  const leaves=attackSprite('cleansing',target,hit.x,hit.y,1.52);
+  leaves.classList.add('cleansing-'+status);
+  const drift=status==='roots'?-12:12;
+  animate(leaves,[
+   {translate:'0 4px',scale:.64,opacity:0},
+   {translate:'0 -6px',scale:.96,opacity:.93,offset:.21},
+   {translate:`${drift}px -29px`,scale:1.18,opacity:0}
+  ],{delay:COMBAT_IMPACT_MS,duration:430,fill:'both',easing:'ease-out'});
  }
  function immobilization(target,kind){
   const hit=center(target);
@@ -299,12 +312,17 @@ export function createCombatEffects(layer,speed,animations){
   const normalGesture=thrustColor?'thrust':MELEE_GESTURES[sourceId];
   const gesture=ranged?null:SPLASH_GESTURES[sourceId]||(magic?null:normalGesture);
   const forged=FORGE_IMPACTS[sourceId];
-  const paintedImpact=forged?.style??(sourceId==='dragon'?undefined:ZONE_IMPACTS[sourceId]);
+  const foliage=SYLVE_IMPACTS[sourceId];
+  const paintedImpact=forged?.style??foliage??(sourceId==='dragon'?undefined:ZONE_IMPACTS[sourceId]);
   if(sourceId==='portal_walker')portalWave(target);
   else if(paintedImpact)attackImpact(target,forged?.size??1.85,paintedImpact);
   else attackImpact(target,gesture?1.02:1.55);
   if(ANIMATED_GUARDS.has(guardedBy))guardInterception(source,target);
   if(!a||sourceId==='portal_walker')return;
+  if(foliage){
+   animate(source,[{filter:'brightness(1)'},{filter:'brightness(1.42)',offset:.75},{filter:'brightness(1)'}],{duration:540});
+   return;
+  }
   const dx=b.x-a.x,dy=b.y-a.y,distance=Math.hypot(dx,dy);
   if(distance<2)return;
   if(gesture){
@@ -506,5 +524,5 @@ export function createCombatEffects(layer,speed,animations){
    animate(p,[{translate:'0px 0px',opacity:0},{opacity:1,offset:.2},{translate:`${Math.cos(a)*36}px ${Math.sin(a)*30}px`,opacity:0}],{duration:460,delay:420,fill:'both'});
   }
  }
- return {center,point,connect,animate,impact,support,particles,firebolt,directSpell,cardAttack,attackImpact,materialImpact,immobilization,trapEffect,paintedStorm,abilityMark,portalRift,teleport,hourglass,drawArrival};
+ return {center,point,connect,animate,impact,support,particles,firebolt,directSpell,cardAttack,attackImpact,materialImpact,disperseStatus,immobilization,trapEffect,paintedStorm,abilityMark,portalRift,teleport,hourglass,drawArrival};
 }

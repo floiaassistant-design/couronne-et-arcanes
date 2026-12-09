@@ -1,0 +1,33 @@
+{
+  "effectId": "sylve-wave",
+  "version": "v01",
+  "status": "review",
+  "approval": {
+    "date": "2026-12-09",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "Poursuivre les animations du jeu avec l’onde de la Dryade et de l’Archidruide."
+  },
+  "provenance": "PNG RGBA généré pour Couronnes & Arcanes le 9 décembre 2026.",
+  "rights": "Création destinée à Couronnes & Arcanes. Aucun actif tiers incorporé.",
+  "export": "Redimensionnement proportionnel Lanczos sans recadrage avec ImageMagick. WebP qualité 91, alpha 100, méthode 6.",
+  "assets": {
+    "foliage": {
+      "target": "assets/combat-effects/sylve-wave-v01/foliage.webp",
+      "width": 448,
+      "height": 299,
+      "bytes": 40106,
+      "sha256": "b82ddb11e0cd8e7d173353c26a254de41fd1c931621c642f6338a490825fdca8",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "d10ba8d168db3ef187b603d8f6abbed0454868b4",
+        "path": "effets-combat/onde-feuillage-v01/foliage.png",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 1725205,
+        "sha256": "5c141543bbfa42476470bc2ac7b2a0a813202bf76239d818ad1e71f6c3f08e49",
+        "prompt": "Use case: stylized-concept. Asset type: isolated hand-painted 2D game VFX sprite for an original medieval fantasy tactical card game. An instant of living leaf magic at the point of contact. A wide, low, asymmetric wave made of two open sweeping ribbons of soft moss green and pale gold light, with five large, sharply painted serrated leaves and a few fine flecks along the wavefront. A bright pale mint flare near the lower center, forest shadows within the leaf surfaces, airy translucent tapered ends. The silhouette reads immediately at 80 pixels over a busy playing card, and the leaves appear to burst outward in a single motion. Landscape 3:2 canvas and true RGBA transparency with visible negative space through the arc and clear edges. Only one ephemeral leafy wave, no character, tree, floor, attack arrow, weapon, landscape, text, letters, card border or opaque background."
+      }
+    }
+  }
+}
