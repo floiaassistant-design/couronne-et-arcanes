@@ -54,10 +54,12 @@ export function createCombatEffects(layer,speed,animations){
   sprite.style.left=x+'px';sprite.style.top=y+'px';sprite.style.width=size+'px';
   return sprite;
  }
- function attackImpact(target,sizeFactor=1.55){
+ function attackImpact(target,sizeFactor=1.55,appearance){
   const hit=center(target);
   if(!hit)return;
-  animate(attackSprite('impact',target,hit.x,hit.y,sizeFactor),[
+  const mark=attackSprite('impact',target,hit.x,hit.y,sizeFactor);
+  if(appearance)mark.classList.add('impact-'+appearance);
+  animate(mark,[
    {scale:.44,opacity:0},{scale:.74,opacity:1,offset:.12},
    {scale:.94,opacity:.8,offset:.37},{scale:1.18,opacity:0}
   ],{delay:COMBAT_IMPACT_MS,duration:280,fill:'both',easing:'ease-out'});
@@ -305,17 +307,25 @@ export function createCombatEffects(layer,speed,animations){
    ],{delay:240,duration:290,fill:'both',easing:'ease-out'});
    return;
   }
+  const variant=kind==='ranged'?RANGED_PROJECTILES[sourceId]:null;
+  const star=kind==='magic'&&ranged&&STAR_SHOT_CARDS.has(sourceId);
+  launchShot(source,target,a,b,star?'starshot':variant?.part||kind,variant?.size??(kind==='magic'?1.68:1.3));
+ }
+ function visibleLineStart(target,a,b){
   // Une source hors du cadre défilant arrive à l’écran par le bord de l’arène.
   const grid=target.closest('.battle-grid')?.getBoundingClientRect();
   const left=Math.max(0,grid?.left??0),right=Math.min(layer.clientWidth,grid?.right??layer.clientWidth);
-  const x=Math.max(left,Math.min(right,a.x));
+  const x=Math.max(left,Math.min(right,a.x)),dx=b.x-a.x;
   const y=a.y+(b.y-a.y)*(dx?(x-a.x)/dx:0);
-  const variant=kind==='ranged'?RANGED_PROJECTILES[sourceId]:null;
-  const star=kind==='magic'&&ranged&&STAR_SHOT_CARDS.has(sourceId);
-  const part=star?'starshot':variant?.part||kind;
-  const projectile=attackSprite(part,target,x,y,variant?.size??(kind==='magic'?1.68:1.3));
-  projectile.style.transform=`rotate(${direction}rad) translate(-50%, -50%)`;
-  if(variant?.part==='cannonball'&&a.x>=left&&a.x<=right){
+  return {x,y,left,right};
+ }
+ function launchShot(source,target,a,b,part,size,atTip=false){
+  const dx=b.x-a.x,dy=b.y-a.y,distance=Math.hypot(dx,dy);
+  if(distance<2)return;
+  const {x,y,left,right}=visibleLineStart(target,a,b);
+  const projectile=attackSprite(part,target,x,y,size);
+  projectile.style.transform=`rotate(${Math.atan2(dy,dx)}rad) translate(${atTip?-95:-50}%, -50%)`;
+  if(part==='cannonball'&&a.x>=left&&a.x<=right){
    const offset=source.getBoundingClientRect().width*.23;
    const smoke=attackSprite('dust',source,x+dx*offset/distance,y+dy*offset/distance,.98);
    smoke.classList.add('is-shot-smoke');
@@ -331,6 +341,44 @@ export function createCombatEffects(layer,speed,animations){
    {scale:1,opacity:1,offset:.92},
    {translate:`${b.x-x}px ${b.y-y}px`,scale:.85,opacity:0}
   ],{duration:COMBAT_IMPACT_MS,fill:'both',easing:'ease-in'});
+ }
+ function crownBeam(target,hit){
+  const top=target.getBoundingClientRect().top;
+  const readout=target.closest('.combat-screen')?.querySelector('.combat-readout')?.getBoundingClientRect().bottom??0;
+  const sky=Math.max(4,Math.min(top-16,Math.max(readout+6,top-166)));
+  const room=Math.max(16,top-sky);
+  const size=Math.min(130,Math.max(48,layer.clientWidth*.11),room*1.2);
+  const start=sky+size*.51;
+  const duration=640,delay=120;
+  const crown=element('combat-celestial-crown');
+  crown.style.left=hit.x+'px';crown.style.top=sky+'px';crown.style.width=size+'px';
+  animate(crown,[
+   {opacity:0,scale:.72},{opacity:1,scale:1,offset:.21},
+   {opacity:.98,scale:1.04,offset:COMBAT_IMPACT_MS/duration},{opacity:0,scale:.91}
+  ],{duration,fill:'both',easing:'ease-out'});
+  const beam=element('combat-crown-beam');
+  beam.style.left=hit.x+'px';beam.style.top=start+'px';beam.style.width=Math.max(0,hit.y-start)+'px';
+  animate(beam,[
+   {clipPath:'inset(0 100% 0 0)',opacity:0,scale:'1 .44'},
+   {clipPath:'inset(0)',opacity:1,scale:'1 .92',offset:.34},
+   {clipPath:'inset(0)',opacity:1,scale:'1 1.17',offset:(COMBAT_IMPACT_MS-delay)/(duration-delay)},
+   {clipPath:'inset(0)',opacity:0,scale:'1 .42'}
+  ],{duration:duration-delay,delay,fill:'both',easing:'linear'});
+ }
+ function directSpell(source,target,id){
+  if(id!=='sundawn'&&id!=='skill_ranger_pierce')return false;
+  const hit=center(target);
+  if(!hit)return false;
+  if(id==='sundawn'){
+   crownBeam(target,hit);
+   attackImpact(target,1.42,'crown-beam');
+  }else{
+   const origin=center(source);
+   if(!origin)return false;
+   launchShot(source,target,origin,hit,'piercing-arrow',1.55,true);
+   attackImpact(target,1.12,'piercing-arrow');
+  }
+  return true;
  }
  function firebolt(source,target){
   const origin=center(source),hit=center(target);
@@ -398,5 +446,5 @@ export function createCombatEffects(layer,speed,animations){
    animate(p,[{translate:'0px 0px',opacity:0},{opacity:1,offset:.2},{translate:`${Math.cos(a)*36}px ${Math.sin(a)*30}px`,opacity:0}],{duration:460,delay:420,fill:'both'});
   }
  }
- return {center,point,connect,animate,impact,support,particles,firebolt,cardAttack,attackImpact,materialImpact,immobilization,trapEffect,paintedStorm,abilityMark,portalRift,teleport};
+ return {center,point,connect,animate,impact,support,particles,firebolt,directSpell,cardAttack,attackImpact,materialImpact,immobilization,trapEffect,paintedStorm,abilityMark,portalRift,teleport};
 }

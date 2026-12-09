@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Rayon des Couronnes et Flèche de rupture — 8 décembre 2026
+
+- Le Rayon des Couronnes descend d’une couronne lumineuse au-dessus de la cible. La Flèche de rupture montre une pointe d’acier et un empennage vert. L’éclat de contact accompagne les dégâts affichés.
+
 ## Orages runiques — 7 décembre 2026
 
 - Orage runique et Éclairs d’Obsidienne relient les cibles touchées par un éclair peint. Les impacts montrent des runes bleues ou des éclats d’obsidienne violets.

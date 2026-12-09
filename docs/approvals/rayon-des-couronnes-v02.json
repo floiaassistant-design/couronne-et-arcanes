@@ -1,0 +1,33 @@
+{
+  "effectId": "crown-beam",
+  "version": "v02",
+  "status": "review",
+  "approval": {
+    "date": "2026-12-08",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "Correction demandée le 8 décembre. La silhouette de flèche du Rayon est remplacée par un faisceau continu proposé en revue."
+  },
+  "provenance": "PNG RGBA généré pour Couronnes & Arcanes le 8 décembre 2026.",
+  "rights": "Création destinée à Couronnes & Arcanes. Aucun actif tiers incorporé.",
+  "export": "Redimensionnement proportionnel Lanczos sans recadrage avec ImageMagick. WebP qualité 91, alpha 100, méthode 6.",
+  "assets": {
+    "crown-beam": {
+      "target": "assets/combat-effects/crown-beam-v02/crown-beam.webp",
+      "width": 672,
+      "height": 224,
+      "bytes": 32948,
+      "sha256": "01eb80e78ad761d0e59378325261a4ea3f0772193d2ed7794d70338be6e68830",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "753fc94dc0da6802bd68892045bdad672a239d97",
+        "path": "effets-combat/rayon-des-couronnes-v02/crown-beam.png",
+        "width": 2172,
+        "height": 724,
+        "bytes": 1219875,
+        "sha256": "8f7bc5353555871c27f5eec594d44e407d1c699d26531834fa6e3995eceb4e93",
+        "prompt": "Create one original painted 2D game VFX texture for Couronnes & Arcanes. It is the sustained golden Sunbeam of the spell Rayon des Couronnes, drawn as a length of energy connecting two points simultaneously. A single continuous, horizontal magical beam running straight and perfectly level from near the left edge to near the right edge, centered at exactly mid-height. The centre is a broad brilliant horizontal ribbon of ivory-gold light, surrounded by thinner parallel golden threads, shimmering irregular filaments and restrained warm halo. Maintain substantially the SAME THICKNESS from left to right with soft rounded diffused ends of equal width. There is NO directional silhouette, no point or tapered nose, no arrowhead, fletching, shaft, spear, projectile, ray gun, comet, flare at either end, feedback icon or object of any kind. The beam feels like sunlight concentrated and sustained, with strong painterly detail and contrast designed for an ice-blue stone tabletop. Wide aspect ratio about 3:1. Fill almost the entire width (leave just a few percent of fully clear space at each end), with the bright centre ribbon covering about 16–22 percent of the canvas height. True transparent background (alpha), halo softly fading to alpha zero above and below. No backdrop, words, marks, terrain or interface. The full isolated continuous beam is visible within the image."
+      }
+    }
+  }
+}

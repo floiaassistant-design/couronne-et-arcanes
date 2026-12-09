@@ -1,0 +1,33 @@
+{
+  "effectId": "crown-sky",
+  "version": "v03",
+  "status": "review",
+  "approval": {
+    "date": "2026-12-08",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "Accord pour faire tomber le Rayon du ciel, comme sur l’illustration de la carte. Couronne lumineuse et animation proposées en revue."
+  },
+  "provenance": "PNG RGBA généré pour Couronnes & Arcanes le 8 décembre 2026.",
+  "rights": "Création destinée à Couronnes & Arcanes. Aucun actif tiers incorporé.",
+  "export": "Redimensionnement proportionnel Lanczos sans recadrage avec ImageMagick. WebP qualité 91, alpha 100, méthode 6.",
+  "assets": {
+    "celestial-crown": {
+      "target": "assets/combat-effects/crown-sky-v03/celestial-crown.webp",
+      "width": 384,
+      "height": 256,
+      "bytes": 33634,
+      "sha256": "2df5e8c2e72c1b27e32f6e98ae3426768876702f28395e97cf3934be31560eba",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "a0141d92236d727b506d02bbe9f67e448136be43",
+        "path": "effets-combat/rayon-des-couronnes-v03/celestial-crown.png",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 1875047,
+        "sha256": "02506e7771405e70d02e76ee0866a4ee4f700305facf3b27f37ca74fcd398a7e",
+        "prompt": "Create a single isolated hand-painted 2D game VFX sprite for the original premium medieval fantasy tactics game Couronnes & Arcanes. It is the small celestial crown of pure sunlight that appears above the target before the Rayon des Couronnes beam descends. Match the motif of the game's card art: a thin, ancient open crown made entirely of fine flowing golden light, a shallow elliptical circlet tipped slightly toward the viewer, five branching and sharply lit flame-shaped prongs with a higher one in the center. Show the crown head-on, horizontally symmetric, graceful and recognizable as a crown at just 85 pixels wide. Strong simple outline, ivory-gold electrified inner edges, modest amber glow, a handful of delicate sun sparks, and a small bright pool of light directly below the center of the circlet where a separate beam will begin. Add a few shallow wisps of golden vapor close to the rim. Wide, compact composition centered, 3:2 canvas, silhouette occupies about 80 percent of width with comfortable padding all around. Actual transparent background with softly fading alpha. Draw only the crown VFX. Exclude a long beam, rays extending to canvas edge, backdrop, scenery, ground, solid metal, gemstones, religious symbols, letters, UI, border, vignette and stock-logo forms."
+      }
+    }
+  }
+}

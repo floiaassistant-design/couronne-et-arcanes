@@ -1,0 +1,33 @@
+{
+  "effectId": "direct-spell-shot",
+  "version": "v01",
+  "status": "review",
+  "approval": {
+    "date": "2026-12-07",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "Demande du 7 décembre de poursuivre la réalisation des attaques ou sorts restants. Flèche de rupture proposée à la revue visuelle."
+  },
+  "provenance": "PNG RGBA original de la Flèche de rupture généré pour Couronnes & Arcanes le 7 décembre 2026.",
+  "rights": "Création destinée à Couronnes & Arcanes. Aucun actif tiers incorporé.",
+  "export": "Redimensionnement proportionnel Lanczos sans recadrage avec ImageMagick. WebP qualité 91, alpha 100, méthode 6.",
+  "assets": {
+    "piercing-arrow": {
+      "target": "assets/combat-effects/direct-spells-v01/piercing-arrow.webp",
+      "width": 672,
+      "height": 224,
+      "bytes": 21892,
+      "sha256": "1ff76a17c0178d6e947e0c341fce0187036133320509cc95b03142c430e6a747",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "e1cd448c59326cfbf192eb59d5845c19de3bfec1",
+        "path": "effets-combat/tirs-de-sort-v01/sources/piercing-arrow.png",
+        "width": 2172,
+        "height": 724,
+        "bytes": 519172,
+        "sha256": "6de5934ace90ceff7d3ff6614773e835e97012e102317f6958b1cc5e114112d1",
+        "prompt": "Create exactly one original hand-painted 2D VFX projectile sprite for Couronnes & Arcanes, a premium painterly medieval fantasy tactics card game. This is the travelling Flèche de rupture spell, isolated LEFT-TO-RIGHT armor-piercing arrow. Distinct spear-shaped cold steel bodkin arrowhead at RIGHT, slender dark ash shaft, muted green fletching at LEFT. Two crisp icy-teal streaks sweep back beside the point and a small handful of jade flecks follow the fletching. Keep the steel head and the wood recognizable, no broad magical glow hiding the arrow. Brisk directional gesture, hand-painted layered edge lighting, visual contrast designed for 90 pixel sprite over grey blue stone. Strong single silhouette, horizontally long (target content width-to-height about 4:1), centered vertically with clean empty transparent margin all around. Real alpha background, no scene, ground, target, card, interface, wording, borders, emblem, framing, or second sprite. Arrowhead points strictly to the right, entire asset inside image."
+      }
+    }
+  }
+}
