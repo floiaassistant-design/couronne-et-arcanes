@@ -40,6 +40,38 @@ test('La riposte précède ses dégâts dans le flux et reste une action distinc
  const riposte=b.vfx.findIndex(e=>e.type==='attack'&&e.riposte);
  assert.ok(riposte>=0);assert.equal(b.vfx[riposte+1].type,'damage');assert.equal(b.vfx[riposte+1].side,'p');
 });
+test('La lecture identifie uniquement les cibles contiguës touchées par l’Impact de zone',()=>{
+ const b=make();
+ b.board[0][4]=unit(1,'p',{id:'elemental',ability:'splash'});
+ b.board[0][5]=unit(2,'e');
+ b.board[0][6]=unit(3,'e',{barrier:3});
+ b.board[0][8]=unit(4,'e');
+ const before=captureCombatFrame(b);
+ b.vfx=[];endPlayerTurn(b);
+ const attack=buildCombatSteps(b.vfx,before,captureCombatFrame(b)).find(e=>e.type==='attack');
+ assert.deepEqual(attack.splashHits,[{lane:0,col:6,sourceId:'elemental'}]);
+ assert.equal(b.board[0][6].barrier,1);
+ assert.equal(b.board[0][6].hp,8);
+ assert.equal(b.board[0][8].hp,8);
+ assert.equal(Object.keys(b.vfx.find(e=>e.splashSource)).includes('splashSource'),false);
+});
+test('Une étape séparée conserve l’origine de l’Impact de zone après une réaction',()=>{
+ const b=make();
+ b.board[0][4]=unit(1,'p',{id:'lich',ability:'splash'});
+ b.board[0][5]=unit(2,'e');
+ b.board[0][6]=unit(3,'e');
+ const before=captureCombatFrame(b);
+ b.vfx=[];
+ recordCombatEvent(b,{type:'attack',side:'p',lane:0,from:4,to:5,magic:true});
+ b.board[0][5].hp-=4;
+ recordCombatEvent(b,{type:'damage',side:'e',lane:0,col:5,damage:4,absorbed:0});
+ recordCombatEvent(b,{type:'state',lane:0,col:5});
+ b.board[0][6].hp-=2;
+ recordCombatEvent(b,{type:'damage',side:'e',lane:0,col:6,damage:2,absorbed:0,splashSource:'lich'});
+ const steps=buildCombatSteps(b.vfx,before,captureCombatFrame(b));
+ assert.equal(steps[0].splashHits,undefined);
+ assert.equal(steps.at(-1).splashSource,'lich');
+});
 test('Les instantanés sont indépendants, publics et préservent le contrat des anciens événements',()=>{
  const b=make();b.board[0][1]=unit(1,'p');b.vfx=[];
  recordCombatEvent(b,{type:'spawn',lane:0,col:1});const e=b.vfx[0];

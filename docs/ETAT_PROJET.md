@@ -14,6 +14,9 @@ est intégré sur GitHub pour Élan des Heures et Nœud du Temps.
 La [pioche peinte de la Préparation du pisteur](ATTAQUES_DES_CARTES.md#préparation-du-pisteur)
 est intégrée sur GitHub avec un effet sur les cartes qui arrivent en main.
 
+Les [ondes d’impact](ATTAQUES_DES_CARTES.md#ondes-dimpact) sont proposées pour
+l’Élémentaire azuré et l’Archiliche de Minuit.
+
 La Lame de feu est intégrée et publiée dans Sites. Le
 [bilan de la PR 114](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/114)
 et le [parcours du laboratoire](LAME_DE_FEU_PILOTE.md) donnent le détail.

@@ -1,0 +1,33 @@
+{
+  "effectId": "zone-wave",
+  "version": "v01",
+  "status": "review",
+  "approval": {
+    "date": "2026-12-09",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "Poursuivre les animations du jeu. Onde bleue et variante pourpre proposées pour l’Impact de zone."
+  },
+  "provenance": "PNG RGBA généré pour Couronnes & Arcanes le 9 décembre 2026.",
+  "rights": "Création destinée à Couronnes & Arcanes. Aucun actif tiers incorporé.",
+  "export": "Redimensionnement proportionnel Lanczos sans recadrage avec ImageMagick. WebP qualité 91, alpha 100, méthode 6.",
+  "assets": {
+    "wave": {
+      "target": "assets/combat-effects/zone-wave-v01/wave.webp",
+      "width": 448,
+      "height": 224,
+      "bytes": 48600,
+      "sha256": "4be6fa1baedd91b43b65b2abda8c5b872bbaebcbbb33393150f96f361c8526f2",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "f0d4208c31591a23b037fd34e49e1efde8485bab",
+        "path": "effets-combat/ondes-impact-v01/wave.png",
+        "width": 1774,
+        "height": 887,
+        "bytes": 1446273,
+        "sha256": "74ec58d1644e5c67ad0819ccacef2e08a022a712ee520530b76775287f93aab9",
+        "prompt": "Paint one original isolated 2D magical impact sprite for the medieval fantasy tactical card game Couronnes & Arcanes. It is an arcane shockwave seen in three-quarter view as a flattened ellipse at the moment it strikes, made of concentric broken arcs of deep cerulean and icy cyan that spread outward from a low intensely lit white-blue core. Hand-painted translucent vapor, small crystalline blue sparks and tapering wisps along the rim, rim brightest along a crest in front, generous negative space through the ring. Distinct asymmetry and painterly texture like an illuminated fantasy oil painting, refined and readable at 100 pixels. A low wide composition, transparent margins, isolated real alpha transparency. No text, numbers, cards, characters, landscape, moon, sigil grid, lightning bolt, lines linking points, arrows, hard borders, cloud background, floor or solid center. Just the short wide impact wave and a few airborne flecks."
+      }
+    }
+  }
+}

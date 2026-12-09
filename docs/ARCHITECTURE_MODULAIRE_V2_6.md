@@ -24,6 +24,12 @@ nécessaire. La fiche consultable donne les valeurs et durées complètes.
 
 ## Animations peintes du combat
 
+Les dégâts secondaires de l’Impact de zone gardent l’identité publique de
+l’attaquant dans les événements de présentation. Le lecteur conserve cette
+origine que les dégâts se jouent avec la frappe principale ou après une
+réaction distincte. Il positionne les ondes sur les victimes ayant perdu
+des PV ou de la protection. Les sauvegardes omettent ces données de lecture.
+
 Les sorts de temps transmettent au lecteur le camp touché et, pour la main
 du joueur, la position de la carte après consommation du sort. Cette donnée
 temporaire accompagne l'événement de résolution et reste hors des sauvegardes.

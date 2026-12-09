@@ -1,0 +1,23 @@
+name: Génération temporaire des ondes d’impact
+on:
+  push:
+    branches: [feat/ondes-impact-peintes]
+permissions:
+  contents: write
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: |
+          set -eu
+          npm run build
+          printf '%s  JOUER.html\n' '7e6b0a540546b75af6ab03f94eba81d63a757acde05c90c146069a5ca1c5e08c' | sha256sum --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- JOUER.html
+          git commit -m "Régénérer JOUER.html pour les ondes d’impact"
+          git push origin HEAD:refs/heads/feat/ondes-impact-peintes

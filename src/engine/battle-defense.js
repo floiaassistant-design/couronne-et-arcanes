@@ -12,7 +12,7 @@ import {absorbBarrier,grantAbilityBarrier} from './unit-barriers.js';
 // Préserver les imports existants des appelants.
 export * from './unit-barriers.js';
 
-export function hit(b,u,raw,bySide,ignoreArmor=false,attack=false,direct=null){
+export function hit(b,u,raw,bySide,ignoreArmor=false,attack=false,direct=null,splashSource){
  if(!u||u.hp<=0)return 0; // Une victime ne compte jamais deux fois.
  const abilities=versionUnitAbilities(u);
  const baseArmor=u.armor??abilities?.armor?.amount??0;
@@ -34,7 +34,7 @@ export function hit(b,u,raw,bySide,ignoreArmor=false,attack=false,direct=null){
  if(bySide!==u.side&&u.hp<=0)b.stats[bySide==='p'?'playerKills':'enemyKills']++;
  if(Array.isArray(b.vfx)){
   const lane=b.board.findIndex(row=>row.includes(u)),col=lane<0?-1:b.board[lane].indexOf(u);
-  recordCombatEvent(b,{type:'damage',side:u.side,lane,col,damage:Math.max(0,before-u.hp),absorbed,armor:ignoreArmor?0:Math.min(raw-1,armor)});
+  recordCombatEvent(b,{type:'damage',side:u.side,lane,col,damage:Math.max(0,before-u.hp),absorbed,armor:ignoreArmor?0:Math.min(raw-1,armor),splashSource});
  }
  if(u.hp<=0){const lane=b.board.findIndex(row=>row.includes(u));if(lane>=0)resolveUnitDeath(b,u,lane,b.board[lane].indexOf(u),recordCombatEvent);}
  if(attack&&direct?.attacker)resolveSurvivedStrike(b,u,direct.attacker,before>u.hp,silenced(b,u),recordCombatEvent);

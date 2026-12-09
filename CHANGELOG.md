@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Ondes d’impact — 9 décembre 2026
+
+- L’attaque de l’Élémentaire azuré ouvre une onde bleue. L’Archiliche de Minuit utilise une onde pourpre. Les cibles secondaires qui perdent des PV ou de la protection montrent le même impact.
+
 ## Préparation du pisteur — 9 décembre 2026
 
 - Une lueur peinte accompagne l’arrivée de chaque carte piochée par la Préparation du pisteur.

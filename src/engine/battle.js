@@ -272,7 +272,7 @@ function resolveSplash(b,u,sourceLane,sourceCol,primaryLane,primaryCol,atk,inter
  if(!p||atk<=0||sourceLane!==primaryLane||intercepted&&!p.onGuard||p.requiresAttack&&!primaryAlive)return;
  for(const {u:extra,col} of contiguousSplashTargets(b,primaryLane,sourceCol,primaryCol,u.side,p.targets||1)){
   const before=extra.hp;
-  hit(b,extra,p.amount,u.side,false,true);
+  hit(b,extra,p.amount,u.side,false,true,null,u.id);
   const damaged=before>extra.hp;
   applyStrikeFracture(b,u,extra,damaged,true,suppressed,fx);
   resolveImpactEffect(b,u,extra,primaryLane,col,damaged,suppressed,controlHooks);
