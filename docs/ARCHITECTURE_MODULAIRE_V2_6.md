@@ -30,6 +30,11 @@ temporaire accompagne l'événement de résolution et reste hors des sauvegardes
 La main adverse fournit uniquement un nombre de cartes à la vue. Le lecteur
 ancre le sablier sur la carte visible ou le compteur adverse.
 
+La Préparation du pisteur transmet au lecteur la position et le nombre des
+cartes réellement ajoutées après la résolution du sort. Ces données
+temporaires font partie de la lecture du combat. `combat-fx.js` cadre la main
+et lance l’effet de `combat-effects.js` sur les nouvelles cartes.
+
 `combat-steps.js` fournit la liste ordonnée des impacts publics de l’Arc des
 éclairs. Le lecteur réutilise les calques des Orages et rapproche chaque
 affichage de dégâts du moment où la foudre atteint sa cible.

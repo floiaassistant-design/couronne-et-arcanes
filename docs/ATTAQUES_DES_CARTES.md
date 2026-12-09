@@ -165,6 +165,15 @@ L’effet réutilise le [calque de foudre et l’onde runique](approvals/orages-
 avec une teinte turquoise. Le ciblage navigateur couvre une et deux cibles,
 un coup fatal, une barrière et une troisième unité hors de portée du rebond.
 
+## Préparation du pisteur
+
+Chaque carte piochée monte dans la main, avec une lueur ambrée sur son bord
+inférieur. Les lueurs durent 620 ms à ×1, avec 115 ms entre les deux départs.
+Une seule lueur se joue quand la main atteint son plafond avec la première carte.
+En mouvement réduit, les cartes apparaissent directement avec leur délai réel.
+Le [reçu du Pisteur](approvals/preparation-pisteur-v01.json) identifie l’image
+transparente embarquée avec les mêmes octets sur le web et hors ligne.
+
 ## Sources et distributions
 
 Le [Rayon des Couronnes et la Flèche de rupture](TIRS_DE_SORTS_PEINTS.md)

@@ -36,6 +36,8 @@ const EFFECTS=[
   receipt:'ralliements-peints-v01',parts:['surge']},
  {id:'tempo-hourglass',idField:'effectId',folder:'tempo-v01',sheet:'effect-library',
   receipt:'sablier-du-temps-v01',parts:['hourglass']},
+ {id:'ranger-draw',idField:'effectId',folder:'ranger-draw-v01',sheet:'effect-library',
+  receipt:'preparation-pisteur-v01',parts:['draw-light']},
  {id:'painted-storm',idField:'effectId',folder:'storm-v01',sheet:'card-attacks',
   receipt:'orages-peints-v01',parts:['bolt','rune-impact','obsidian-impact']},
  {id:'unit-gestures',idField:'effectId',folder:'unit-gestures-v01',sheet:'unit-gestures',
