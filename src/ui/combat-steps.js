@@ -81,6 +81,7 @@ export function buildCombatSteps(events,before,after) {
    if(end>=0&&!results.some(separates)){
     for(const result of results)armor+=result.armor||0;
     armor+=events[end].armor||0;
+    if(events[end].tempo)event={...event,tempo:events[end].tempo};
     if(event.variant==='spell_storm'||event.variant==='spell_arc_chain'){
      const spellHits=results.filter(result=>result.type==='damage'&&result.side!==event.side&&result.lane===event.lane)
       .map(({lane,col})=>({lane,col}));

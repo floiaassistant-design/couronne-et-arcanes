@@ -5,6 +5,8 @@ import {CARDS,CAMPAIGN} from '../src/data.js';
 import {freshProfile,playPlayerCard,endPlayerTurn,fuseCard,FUSION_COSTS} from '../src/engine.js';
 import {rankEnemyMoves} from '../src/ai.js';
 import {TEMPO_IDS,TEMPO_MAX_WAIT,accelerationTarget,obstructionTarget,tempoTargetError} from '../src/engine/tempo.js';
+import {captureCombatFrame} from '../src/engine/combat-events.js';
+import {buildCombatSteps} from '../src/ui/combat-steps.js';
 function battle(id='hourglass_surge'){
  const b=createBattle(freshProfile(),CAMPAIGN[0],31337);
  for(const side of ['p','e'])Object.assign(b.heroes[side],{hand:[],deck:[],discard:[],hp:100,maxhp:100});
@@ -24,6 +26,30 @@ test('Acceleration targets the slowest friendly card and respects leftmost ties'
  assert.equal(b.heroes.p.cardsPlayed,1);
  assert.equal(b.heroes.p.discard[0],'hourglass_surge');
  assert.ok(b.log.some(s=>s.includes('Dragon des Sept Cieux')));
+});
+test('Tempo animation indexes the visible hand after casting and keeps the opposing hand private',()=>{
+ const accelerated=battle();
+ accelerated.heroes.p.hand.splice(0,0,{id:'militia',wait:1});
+ accelerated.heroes.p.hand.push({id:'archer',wait:4},{id:'lich',wait:4});
+ accelerated.vfx=[];
+ const before=captureCombatFrame(accelerated);
+ assert.ok(playPlayerCard(accelerated,1,0).ok);
+ const step=buildCombatSteps(accelerated.vfx,before,captureCombatFrame(accelerated))[0];
+ assert.deepEqual(step.tempo,{side:'p',slow:false,index:1});
+ assert.equal(accelerated.heroes.p.hand[step.tempo.index].id,'archer');
+ assert.equal(accelerated.heroes.p.hand[step.tempo.index].wait,2);
+ assert.equal(Object.keys(accelerated.vfx.at(-1)).includes('tempo'),false);
+
+ const slowed=battle('time_bind');
+ slowed.heroes.e.hand=[{id:'dragon',wait:5},{id:'lich',wait:0}];
+ slowed.vfx=[];
+ const beforeSlow=captureCombatFrame(slowed);
+ assert.ok(playPlayerCard(slowed,0,0).ok);
+ const afterSlow=captureCombatFrame(slowed);
+ const slowStep=buildCombatSteps(slowed.vfx,beforeSlow,afterSlow)[0];
+ assert.deepEqual(slowStep.tempo,{side:'e',slow:true});
+ assert.equal(Object.hasOwn(afterSlow.heroes.e,'hand'),false);
+ assert.doesNotMatch(JSON.stringify(slowStep),/lich|dragon/);
 });
 test('Acceleration cannot go below zero, or consume actions without a target',()=>{
  const b=battle();b.heroes.p.hand.push({id:'archer',wait:1});
@@ -52,7 +78,10 @@ test('Enemy can use tempo on the player; saving requires no new field',()=>{
  const b=battle();b.heroes.p.hand=[{id:'militia',wait:0},{id:'dragon',wait:3}];
  b.heroes.e.hand=[{id:'time_bind',wait:0}];b.aiStyle='rituel';
  assert.ok(rankEnemyMoves(b).some(x=>x.id==='time_bind'));
+ b.vfx=[];
+ const before=captureCombatFrame(b);
  endPlayerTurn(b);
+ assert.deepEqual(buildCombatSteps(b.vfx,before,captureCombatFrame(b))[0].tempo,{side:'p',slow:true,index:0});
  assert.equal(b.heroes.p.hand.find(x=>x.id==='militia').wait,1);
  const copy=JSON.parse(JSON.stringify(b));assert.deepEqual(copy.heroes.p.hand,b.heroes.p.hand);
  assert.ok(!Object.hasOwn(copy,'tempo'));

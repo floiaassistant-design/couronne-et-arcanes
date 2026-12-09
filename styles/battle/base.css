@@ -23,6 +23,11 @@
 .fighter.enemy {
   text-align: right;
 }
+.enemy-hand-count {
+  display: inline-block;
+  margin-inline-start: .45em;
+  white-space: nowrap;
+}
 .fighter h3 {
   margin: 0 0 7px;
   font:

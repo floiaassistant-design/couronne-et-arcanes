@@ -408,6 +408,48 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
    assert await marks.count()==0
    await idle(page)
    assert await page.evaluate('[1,2].map(col=>battle.board[0][col].rallyUntil)')==[2,2]
+ for id,anchor,waits in [
+  ('hourglass_surge','.hand [data-index="1"]',[[1,2,4],[5,0]]),
+  ('time_bind','.enemy-hand-count',[[1,4,4],[5,2]])
+ ]:
+  await page.evaluate(SETUP,{'id':id,'legacy':legacy})
+  await page.evaluate("""()=>{
+   battle.heroes.p.hand.splice(1,1,{id:'militia',wait:1},{id:'archer',wait:4},{id:'lich',wait:4});
+   battle.heroes.e.hand=[{id:'dragon',wait:5},{id:'banshee',wait:0}];
+   persistBattle();render();
+  }""")
+  await select_hand();await click('[data-action="spell-confirm"]')
+  mark=page.locator('.combat-hourglass')
+  if reduced:assert await mark.count()==0
+  else:
+   assert await mark.count()==1
+   assert await page.locator('.combat-fx-tag,.combat-fx-path,.combat-fx-aura.status').count()==0
+   assert await mark.evaluate("""async (node,anchor)=>{
+    const box=document.querySelector(anchor).getBoundingClientRect();
+    const enemy=anchor==='.enemy-hand-count';
+    const center=Math.max(54,Math.min(box.y+box.height*(enemy ? .5 : .16),innerHeight-54));
+    const style=getComputedStyle(node).backgroundImage;
+    const aligned=Math.abs(parseFloat(node.style.left)-box.x-box.width/2)<1
+     && Math.abs(parseFloat(node.style.top)-center)<1;
+    const animation=node.getAnimations()[0];
+    const timing=animation.effect.getTiming().duration;
+    const frames=animation.effect.getKeyframes();
+    const slow=node.classList.contains('time-bind');
+    const turn=frames.find(frame=>frame.rotate===(slow?'-180deg':'180deg'));
+    if(!turn)return false;
+    animation.pause();
+    animation.currentTime=timing*turn.computedOffset;
+    const flipped=node.getBoundingClientRect();
+    const stayedCentered=Math.abs(flipped.x+flipped.width/2-box.x-box.width/2)<1;
+    const picture=new Image();picture.src=style.slice(5,-2);await picture.decode();
+    return aligned&&stayedCentered&&frames[0].rotate==='0deg'&&slow===enemy
+     &&turn.computedOffset===(slow?.8:.54)&&timing===(slow?790:650)
+     &&style.startsWith('url("data:image/webp;base64,')&&picture.naturalWidth===448;
+   }""",anchor)
+  await idle(page);await page.reload()
+  assert await page.evaluate("['p','e'].map(side=>battle.heroes[side].hand.map(c=>c.wait))")==waits
+  assert await page.locator('.enemy-hand-count').inner_text()=='· Main 2'
+  assert await page.locator('.hand [data-id="banshee"],.hand [data-id="dragon"]').count()==0
  # Annulation au clavier puis validation réelle du tour et IA automatique.
  await setup('firebolt');await page.keyboard.press('Escape')
  assert await page.locator('.spell-targeting').count()==0
