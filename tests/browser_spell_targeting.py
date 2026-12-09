@@ -450,6 +450,33 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
   assert await page.evaluate("['p','e'].map(side=>battle.heroes[side].hand.map(c=>c.wait))")==waits
   assert await page.locator('.enemy-hand-count').inner_text()=='· Main 2'
   assert await page.locator('.hand [data-id="banshee"],.hand [data-id="dragon"]').count()==0
+ for extra,count in [(4,2),(6,1)]:
+  await page.evaluate(SETUP,{'id':'skill_ranger_draw','legacy':legacy})
+  await page.evaluate("""extra=>{
+   battle.heroes.p.hand.splice(1,1,...Array.from({length:extra},()=>({id:'militia',wait:0})));
+   battle.heroes.p.deck=['wolf','archer'];
+   persistBattle();render();
+  }""",extra)
+  await select_hand();await click('[data-action="spell-confirm"]')
+  marks=page.locator('.combat-draw-arrival')
+  assert await marks.count()==(0 if reduced else count)
+  assert await page.locator('.combat-fx-tag,.combat-fx-path,.combat-fx-aura.status').count()==0
+  if not reduced:
+   assert await marks.evaluate_all("""async(nodes,start)=>{
+    return (await Promise.all(nodes.map(async(node,i)=>{
+     const card=document.querySelector('.hand [data-index="'+(start+i)+'"]');
+     const box=card.getBoundingClientRect();
+     const centered=Math.abs(parseFloat(node.style.left)-box.x-box.width/2)<1;
+     const timing=node.getAnimations()[0].effect.getTiming();
+     const cardTiming=card.getAnimations()[0].effect.getTiming();
+     const art=getComputedStyle(node).backgroundImage;
+     const img=new Image();img.src=art.slice(5,-2);await img.decode();
+     return centered&&box.right>0&&box.left<innerWidth&&art.startsWith('url("data:image/webp;base64,')
+      &&img.naturalWidth===448&&timing.duration===620&&timing.delay===i*115&&cardTiming.delay===timing.delay;
+    }))).every(Boolean);
+   }""",extra)
+  await idle(page);await page.reload()
+  assert await page.evaluate("(extra)=>battle.heroes.p.hand.slice(extra).map(card=>card.id)",extra)==['archer','wolf'][:count]
  # Annulation au clavier puis validation réelle du tour et IA automatique.
  await setup('firebolt');await page.keyboard.press('Escape')
  assert await page.locator('.spell-targeting').count()==0

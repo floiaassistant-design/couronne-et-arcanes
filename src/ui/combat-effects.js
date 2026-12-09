@@ -447,6 +447,25 @@ export function createCombatEffects(layer,speed,animations){
    animate(p,[{translate:`${(i-1.5)*13}px 16px`,opacity:0},{opacity:1,offset:.3},{translate:`${(i-1.5)*19}px -45px`,opacity:0}],{duration:700,delay:220+i*35,fill:'both'});
   }
  }
+ function drawArrival(target,index){
+  const light=point('combat-draw-arrival',target);
+  if(!light)return;
+  const {width,height,top}=target.getBoundingClientRect();
+  light.style.width=(width*1.35)+'px';
+  light.style.top=(top+height*.79)+'px';
+  const delay=index*115;
+  animate(light,[
+   {opacity:0,scale:.64,translate:'0 14px'},
+   {opacity:1,scale:.96,translate:'0 5px',offset:.27},
+   {opacity:.85,scale:1.04,translate:'0 0',offset:.52},
+   {opacity:0,scale:1.13,translate:'0 -14px'}
+  ],{delay,duration:620,fill:'both',easing:'ease-out'});
+  animate(target,[
+   {opacity:0,translate:'0 18px',scale:.96},
+   {opacity:1,translate:'0 -3px',scale:1,offset:.67},
+   {opacity:1,translate:'0 0',scale:1}
+  ],{delay,duration:440,fill:'both',easing:'ease-out'});
+ }
  function hourglass(target,slow){
   const mark=point('combat-hourglass'+(slow?' time-bind':''),target);
   if(!mark)return;
@@ -472,5 +491,5 @@ export function createCombatEffects(layer,speed,animations){
    animate(p,[{translate:'0px 0px',opacity:0},{opacity:1,offset:.2},{translate:`${Math.cos(a)*36}px ${Math.sin(a)*30}px`,opacity:0}],{duration:460,delay:420,fill:'both'});
   }
  }
- return {center,point,connect,animate,impact,support,particles,firebolt,directSpell,cardAttack,attackImpact,materialImpact,immobilization,trapEffect,paintedStorm,abilityMark,portalRift,teleport,hourglass};
+ return {center,point,connect,animate,impact,support,particles,firebolt,directSpell,cardAttack,attackImpact,materialImpact,immobilization,trapEffect,paintedStorm,abilityMark,portalRift,teleport,hourglass,drawArrival};
 }
