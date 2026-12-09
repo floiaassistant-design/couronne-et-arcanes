@@ -71,6 +71,16 @@
   background-size: 100% 100%;
   filter: sepia(1) saturate(1.35) hue-rotate(119deg);
 }
+.combat-card-attack-impact:is(.impact-zone-azur,.impact-zone-ombre) {
+  aspect-ratio: 2;
+  background-image: url("../../assets/combat-effects/zone-wave-v01/wave.webp");
+}
+.combat-card-attack-impact.impact-zone-azur {
+  filter: saturate(1.25) drop-shadow(0 0 7px #46c5feb3);
+}
+.combat-card-attack-impact.impact-zone-ombre {
+  filter: hue-rotate(70deg) saturate(1.35) drop-shadow(0 0 7px #b96affbe);
+}
 .combat-fx-number.card-attack-number {
   margin-top: -12px;
 }

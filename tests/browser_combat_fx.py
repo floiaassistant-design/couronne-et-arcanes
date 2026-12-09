@@ -69,6 +69,18 @@ SPECTRAL_SCENARIO=r'''({mode,enemy=false})=>{
  if(mode==='howl'||mode==='protected')battle.board[0][7]={...target,uid:902,attackPenalty:undefined};
  persistBattle();render();
 }'''
+ZONE_SCENARIO=r'''({enemy,ward})=>{
+ const row=battle.board[0], left=row[4], right=row[5];
+ const attacker=enemy?right:left, target=enemy?left:right;
+ row.fill(null);
+ const sourceCol=enemy?8:4, first=enemy?7:5, second=6, beyond=enemy?4:8;
+ Object.assign(attacker,{id:enemy?'lich':'elemental',ability:'splash',hp:20,maxhp:20,armor:0});
+ Object.assign(target,{id:'bone',hp:20,maxhp:20,armor:0,stun:9});
+ row[sourceCol]=attacker;row[first]=target;
+ row[second]={...target,uid:902,barrier:ward?3:0};
+ row[beyond]={...target,uid:903};
+ persistBattle();render();
+}'''
 async def idle(page):await page.wait_for_function("!document.querySelector('.combat-playing')")
 async def skip_if_playing(page):
  # La lecture peut finir entre deux appels Playwright ; cliquer le contrôle
@@ -791,6 +803,47 @@ async def check_thrusts(browser):
  await ctx.close()
  print('Estoc : trois variantes, image partagée, charge réelle et retour au plateau PASS')
 
+async def check_zone_waves(browser,label,viewport,reduced=False):
+ ctx=await browser.new_context(viewport=viewport,offline=True,reduced_motion='reduce' if reduced else 'no-preference')
+ page=await ctx.new_page();errors=[]
+ page.on('pageerror',lambda error:errors.append(str(error)))
+ await page.goto((ROOT/'tests/JOUER.test.html').as_uri())
+ await page.locator('[data-action="welcome-start"]').click()
+ for enemy,ward in [(False,False),(True,True)]:
+  await page.evaluate(SETUP)
+  await page.evaluate(ZONE_SCENARIO,{'enemy':enemy,'ward':ward})
+  await page.locator('[data-action="end-turn"]').click()
+  wave='ombre' if enemy else 'azur'
+  marks=page.locator(f'.impact-zone-{wave}')
+  if not reduced:
+   await marks.first.wait_for(state='attached')
+   assert await marks.count()==2
+   assert await page.locator('.combat-card-attack-impact').count()==2
+   assert await marks.evaluate_all("""async(nodes,{targetIds,enemy})=>{
+    const numbers=[...document.querySelectorAll('.combat-fx-number.damage')];
+    return (await Promise.all(targetIds.map(async id=>{
+     const box=document.querySelector('[data-unit-id="'+id+'"]').getBoundingClientRect();
+     const aligned=node=>Math.abs(parseFloat(node.style.left)-box.x-box.width/2)<1;
+     const node=nodes.find(aligned),number=numbers.find(aligned);
+     if(!node||!number)return false;
+     const delay=mark=>mark.getAnimations()[0].effect.getTiming().delay;
+     const synchronized=delay(node)===420&&delay(node)===delay(number);
+     const style=getComputedStyle(node),art=style.backgroundImage;
+     const image=new Image();image.src=art.slice(5,-2);await image.decode();
+     return art.startsWith('url("data:image/webp;base64,')&&image.naturalWidth===448
+      &&synchronized&&style.filter.includes('hue-rotate(70deg)')===enemy;
+    }))).every(Boolean);
+   }""",{'targetIds':[900 if enemy else 901,902],'enemy':enemy})
+   await skip_if_playing(page)
+  else:assert await marks.count()==0
+  await page.wait_for_function('battle.round===2');await idle(page)
+  assert await page.locator('.impact-zone-azur,.impact-zone-ombre').count()==0
+  assert await page.evaluate('battle.board[0][6].hp')==(20 if ward else 18)
+  assert await page.evaluate('battle.board[0][6].barrier')==(1 if ward else 0)
+  assert await page.evaluate('col=>battle.board[0][col].hp',4 if enemy else 8)==20
+ assert not errors,errors
+ await ctx.close();print(f'Ondes {label} : deux couleurs, impacts réels et barrière PASS',flush=True)
+
 async def check_skip_while_active(browser):
  ctx=await browser.new_context(viewport={'width':1366,'height':900},offline=True)
  page=await ctx.new_page()
@@ -811,6 +864,9 @@ async def main():
    await check_cross_lane_guard(b,label,vp,reduce,off)
   await check_cross_lane_guard(b,'golem-intercepte',{'width':1366,'height':900},attacker='golem')
   await check_skip_while_active(b)
+  await check_zone_waves(b,'desktop',{'width':1366,'height':900})
+  await check_zone_waves(b,'portrait',{'width':390,'height':844})
+  await check_zone_waves(b,'reduced',{'width':390,'height':844},True)
   await check_effect_types(b)
   await check_first_lot(b)
   await check_shared_sword(b)

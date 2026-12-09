@@ -25,6 +25,7 @@ const RANGED_PROJECTILES=Object.freeze({
  cannon:{part:'cannonball',size:1.15}
 });
 const STAR_SHOT_CARDS=new Set(['mystic','seer']);
+export const ZONE_WAVES=Object.freeze({elemental:'zone-azur',lich:'zone-ombre'});
 const GLYPHS={aube:'✧',sylve:'❧',ombre:'◈',forge:'✦',ether:'ϟ'};
 export function combatEffectProfile(step){
  const faction=SPELL_THEMES[step.sourceId]||(['aube','sylve','ombre','forge','ether'].includes(step.faction)?step.faction:'ether');
@@ -287,6 +288,7 @@ export function createCombatEffects(layer,speed,animations){
   const thrustColor=THRUST_COLORS[sourceId];
   const gesture=!ranged&&!magic?(thrustColor?'thrust':MELEE_GESTURES[sourceId]):null;
   if(sourceId==='portal_walker')portalWave(target);
+  else if(ZONE_WAVES[sourceId])attackImpact(target,1.85,ZONE_WAVES[sourceId]);
   else attackImpact(target,gesture?1.02:1.55);
   if(ANIMATED_GUARDS.has(guardedBy))guardInterception(source,target);
   if(!a||sourceId==='portal_walker')return;

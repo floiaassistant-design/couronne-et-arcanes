@@ -92,11 +92,15 @@ export function buildCombatSteps(events,before,after) {
    }
   }
 
-  // Une frappe et ses dégâts constituent une seule action lisible, y compris l'éclaboussure.
+  // Une frappe et ses dégâts constituent une seule action lisible, y compris l'Impact de zone.
+  const splashHits=[];
   if(['attack','spell','power'].includes(event.type))while(damageType(events[i+1]?.type)){
    const damage=events[++i];frame=damage.frame;armor+=damage.armor||0;
+   if(damage.splashSource&&(damage.damage||damage.absorbed))splashHits.push({lane:damage.lane,col:damage.col,sourceId:damage.splashSource});
   }
   const changes=frameChanges(current,frame,event.round),e={...event,armor};
+  if(splashHits.length)e.splashHits=splashHits;
+  if(event.splashSource&&(event.damage||event.absorbed))e.splashSource=event.splashSource;
   const source=at(current,e.fromLane??e.lane,e.from);
   e.faction=CARDS[e.cardId||source?.id]?.faction;
   e.sourceId=e.cardId||source?.id;

@@ -1,4 +1,4 @@
-import {ARC_CHAIN_JUMP_MS,COMBAT_IMPACT_MS,combatEffectProfile,createCombatEffects} from './combat-effects.js';
+import {ARC_CHAIN_JUMP_MS,COMBAT_IMPACT_MS,ZONE_WAVES,combatEffectProfile,createCombatEffects} from './combat-effects.js';
 import {fitPaintedArena} from './painted-arena.js';
 const PAINTED_PROTECTION_SPELLS=new Set(['sanctuary','skill_guard_wall','skill_cleric_bless']);
 const PAINTED_HEALING_SPELLS=new Map([
@@ -76,7 +76,7 @@ export function createCombatFx(getState){
    handCard(e.drawnHand.firstIndex+e.drawnHand.count-1)?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
    return;
   }
-  const firstHit=e.spellHits?.[0],lastHit=e.spellHits?.at(-1);
+  const firstHit=e.spellHits?.[0],lastHit=e.spellHits?.at(-1)||e.splashHits?.at(-1);
   const grid=document.querySelector('.battle-grid'),n=anchor(firstHit?.lane??e.lane,firstHit?.col??e.to??e.col,e.side);
   const source=e.sourceId==='sundawn'?null:anchor(lastHit?.lane??e.fromLane??e.lane,lastHit?.col??e.from,e.side);
   if(!grid||!n||!grid.contains(n))return;
@@ -115,6 +115,16 @@ export function createCombatFx(getState){
   const portalAttack=attack&&e.sourceId==='portal_walker';
   const paintedStep=paintedSupport||rally||binding||storm||muting||trap||portalAttack||e.sourceId==='rune_trap'||e.sourceId==='transposition';
   const illustrated=e.type==='spell'&&(e.sourceId==='firebolt'?firebolt(source,target):directSpell(source,target,e.sourceId));
+  const splashTargets=new Set();
+  for(const hit of e.splashHits||[]){
+   const wave=ZONE_WAVES[hit.sourceId],victim=anchor(hit.lane,hit.col,side);
+   if(wave&&victim&&!splashTargets.has(victim)){
+    splashTargets.add(victim);
+    attackImpact(victim,1.48,wave);
+   }
+  }
+  const separateSplash=ZONE_WAVES[e.splashSource];
+  if(separateSplash)attackImpact(target,1.48,separateSplash);
   if(storm?.length)paintedStorm(storm.map(({lane,col})=>anchor(lane,col,side)).filter(Boolean),e.sourceId,source);
   if(binding==='frost')materialImpact(target,'frosthit');
   if(e.type==='teleport'){
@@ -156,8 +166,8 @@ export function createCombatFx(getState){
    if(!paintedStep)n?.classList.add('fx-target');
    if(c.hp<0){
     if(attack){
-     if(n!==target&&(!c.hero||!target?.classList.contains('lane-gate')))attackImpact(n);
-    }else if(!illustrated&&!binding&&!trap&&!storm){
+     if(n!==target&&!splashTargets.has(n)&&(!c.hero||!target?.classList.contains('lane-gate')))attackImpact(n);
+    }else if(!illustrated&&!binding&&!trap&&!storm&&!separateSplash){
      if(e.type==='spell')connect(source,n,profile.kind);
      impact(n,c.shield<0?'shield':profile.kind,profile.glyph);
      if(e.type==='spell'||profile.kind==='magic')particles(n,profile);

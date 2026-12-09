@@ -8,6 +8,8 @@ const EFFECTS=[
   receipt:'lame-de-feu-pilote-v01',parts:['slash','trail','impact','embers']},
  {id:'unit-attacks',idField:'effectId',folder:'unit-attacks-v01',sheet:'card-attacks',
   receipt:'attaques-des-cartes-v01',parts:['melee','ranged','magic','impact']},
+ {id:'zone-wave',idField:'effectId',folder:'zone-wave-v01',sheet:'card-attacks',
+  receipt:'ondes-impact-peintes-v01',parts:['wave']},
  {id:'physical-shots',idField:'effectId',folder:'physical-shots-v01',sheet:'card-attacks',
   receipt:'tirs-physiques-v01',parts:['feather','cannonball']},
  {id:'direct-spell-shot',idField:'effectId',folder:'direct-spells-v01',sheet:'card-attacks',

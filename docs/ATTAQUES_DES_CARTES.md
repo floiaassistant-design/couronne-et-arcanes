@@ -165,6 +165,19 @@ L’effet réutilise le [calque de foudre et l’onde runique](approvals/orages-
 avec une teinte turquoise. Le ciblage navigateur couvre une et deux cibles,
 un coup fatal, une barrière et une troisième unité hors de portée du rebond.
 
+## Ondes d’impact
+
+L’Élémentaire azuré et l’Archiliche de Minuit utilisent la même onde peinte,
+respectivement bleue et pourpre. Elle s’ouvre sur le premier impact et se
+rejoue sur chaque cible secondaire dont les PV ou la protection ont baissé.
+Les cibles éloignées par une case vide ne reçoivent aucun effet. Une réaction
+intermédiaire peut séparer les deux impacts dans la lecture, tout en
+conservant leur couleur et l’apparition des nombres au même moment que l’onde.
+
+Le [reçu](approvals/ondes-impact-peintes-v01.json) décrit le WebP transparent
+448 × 224 et son PNG source. Le même export est embarqué dans JOUER.html.
+Le lecteur commun prend en charge la vitesse, le passage et le mouvement réduit.
+
 ## Préparation du pisteur
 
 Chaque carte piochée monte dans la main, avec une lueur ambrée sur son bord
