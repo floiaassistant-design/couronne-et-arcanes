@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Arc des éclairs — 8 décembre 2026
+
+- Un arc turquoise relie les cibles de l’Arcaniste. Chaque nombre apparaît avec l’impact correspondant.
+
 ## Rayon des Couronnes et Flèche de rupture — 8 décembre 2026
 
 - Le Rayon des Couronnes descend d’une couronne lumineuse au-dessus de la cible. La Flèche de rupture montre une pointe d’acier et un empennage vert. L’éclat de contact accompagne les dégâts affichés.

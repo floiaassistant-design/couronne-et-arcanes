@@ -1,5 +1,6 @@
 // Bibliothèque procédurale bornée : seulement des éléments temporaires, aucun moteur.
 export const COMBAT_IMPACT_MS = 420;
+export const ARC_CHAIN_JUMP_MS = 90;
 
 const SPELL_THEMES=Object.freeze({
  firebolt:'forge',sundawn:'aube',bloodpact:'ombre',arcflare:'ombre',entangle:'sylve',vines:'sylve',
@@ -44,9 +45,10 @@ export function createCombatEffects(layer,speed,animations){
   animate(source,[{filter:'brightness(1)'},{filter:'brightness(1.6)'},{filter:'brightness(1)'}],{duration:260});
   animate(projectile,[{translate:'0px 0px',opacity:0},{translate:'0px 0px',opacity:1,offset:.18},{translate:`${dx}px ${dy}px`,opacity:1}],{duration:420,fill:'forwards',easing:'ease-in'});
  }
- function impact(target,kind,glyph){
-  point('combat-fx-impact '+kind,target,glyph);
-  animate(target,[{translate:'0px 0px',filter:'brightness(1)'},{translate:'4px 0px',filter:'brightness(1.8)'},{translate:'-3px 0px'},{translate:'0px 0px',filter:'brightness(1)'}],{duration:280,delay:COMBAT_IMPACT_MS,easing:'ease-out'});
+ function impact(target,kind,glyph,delay=COMBAT_IMPACT_MS){
+  const mark=point('combat-fx-impact '+kind,target,glyph);
+  if(delay!==COMBAT_IMPACT_MS)mark?.style.setProperty('--impact-delay',`${delay/speed}ms`);
+  animate(target,[{translate:'0px 0px',filter:'brightness(1)'},{translate:'4px 0px',filter:'brightness(1.8)'},{translate:'-3px 0px'},{translate:'0px 0px',filter:'brightness(1)'}],{duration:280,delay,easing:'ease-out'});
  }
  function attackSprite(part,target,x,y,sizeFactor){
   const size=Math.max(70,Math.min(142,target.getBoundingClientRect().width*sizeFactor));
@@ -115,21 +117,26 @@ export function createCombatEffects(layer,speed,animations){
    {delay:COMBAT_IMPACT_MS,duration:100,fill:'forwards'});
   animate(mark,frames,{delay:triggered?COMBAT_IMPACT_MS:0,duration:triggered?400:480,fill:'both',easing:'ease-out'});
  }
- function paintedStorm(targets,obsidian){
-  const pace=180/targets.length;
+ function paintedStorm(targets,spell,source){
+  const chain=spell==='skill_arc_chain';
+  const variant=chain?'storm-chain':spell==='arcflare'?'storm-obsidian':null;
+  const pace=chain?ARC_CHAIN_JUMP_MS:180/targets.length;
+  const start=COMBAT_IMPACT_MS-pace*targets.length;
   let previous;
   targets.forEach((target,index)=>{
    const at=center(target),height=target.getBoundingClientRect().height;
    const impact=attackSprite('storm-impact',target,at.x,at.y+height*.43,1.8);
-   if(obsidian)impact.classList.add('storm-obsidian');
+   if(variant)impact.classList.add(variant);
    animate(impact,[
     {scale:.54,opacity:0},{scale:1,opacity:1,offset:.15},
     {scale:1.06,opacity:.75,offset:.5},{scale:1.17,opacity:0}
-   ],{delay:COMBAT_IMPACT_MS-45,duration:300,fill:'both'});
+   ],{delay:chain?start+(index+1)*pace:COMBAT_IMPACT_MS-45,duration:300,fill:'both'});
 
-   const from=previous??{x:at.x-height*.36,y:at.y-height*1.07};
+   const origin=chain&&!previous?center(source):null;
+   const from=previous??(origin?visibleLineStart(target,origin,at):{x:at.x-height*.36,y:at.y-height*1.07});
    const dx=at.x-from.x,dy=at.y-from.y;
-   const bolt=element('painted-storm-bolt'+(obsidian?' storm-obsidian':''));
+   const bolt=element('painted-storm-bolt');
+   if(variant)bolt.classList.add(variant);
    bolt.style.left=from.x+'px';bolt.style.top=from.y+'px';
    const length=Math.hypot(dx,dy);
    bolt.style.width=length+'px';bolt.style.height=Math.max(18,Math.min(50,length/3))+'px';
@@ -139,7 +146,7 @@ export function createCombatEffects(layer,speed,animations){
     {clipPath:'inset(0 100% 0 0)',opacity:.78},
     {clipPath:'inset(0)',opacity:1,offset:arrival},
     {clipPath:'inset(0)',opacity:0}
-   ],{delay:COMBAT_IMPACT_MS-180+index*pace,duration,fill:'both',easing:'linear'});
+   ],{delay:start+index*pace,duration,fill:'both',easing:'linear'});
    previous=at;
   });
  }

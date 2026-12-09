@@ -153,6 +153,18 @@ WebP. Le même éclair reçoit une teinte violette pour les Éclairs d’Obsidie
 Le lecteur cadre les cibles lorsque leur écart tient dans le plateau visible.
 En mouvement réduit, le plateau affiche le résultat immédiatement.
 
+## Arc des éclairs
+
+Un éclair turquoise part du côté du lanceur vers le premier ennemi touché.
+Il rebondit une seule fois si une deuxième cible est touchée. Avec deux cibles,
+le premier impact et ses chiffres arrivent à 330 ms, puis le second à 420 ms
+à vitesse ×1. Avec une cible, l’impact arrive à 420 ms. Le moteur fournit
+les cibles et les dégâts, y compris la barrière absorbée.
+
+L’effet réutilise le [calque de foudre et l’onde runique](approvals/orages-peints-v01.json)
+avec une teinte turquoise. Le ciblage navigateur couvre une et deux cibles,
+un coup fatal, une barrière et une troisième unité hors de portée du rebond.
+
 ## Sources et distributions
 
 Le [Rayon des Couronnes et la Flèche de rupture](TIRS_DE_SORTS_PEINTS.md)

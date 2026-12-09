@@ -124,6 +124,8 @@ se distinguent par un rayon qui descend d’une couronne lumineuse et une flèch
 
 L’[Orage runique et les Éclairs d’Obsidienne](docs/ATTAQUES_DES_CARTES.md#orage-runique-et-éclairs-dobsidienne)
 relient par la foudre les cartes touchées dans la ligne ciblée.
+L’[Arc des éclairs](docs/ATTAQUES_DES_CARTES.md#arc-des-éclairs) frappe le
+premier ennemi puis rebondit sur le suivant s’il est présent.
 
 La **Lame de feu** sert de pilote pour les effets peints. Le croissant, sa
 traînée, l’impact et les braises se succèdent dans les deux camps. Le

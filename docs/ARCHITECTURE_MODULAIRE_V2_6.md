@@ -24,6 +24,10 @@ nécessaire. La fiche consultable donne les valeurs et durées complètes.
 
 ## Animations peintes du combat
 
+`combat-steps.js` fournit la liste ordonnée des impacts publics de l’Arc des
+éclairs. Le lecteur réutilise les calques des Orages et rapproche chaque
+affichage de dégâts du moment où la foudre atteint sa cible.
+
 `ui/combat-effects.js` dessine les quatre couches de la Lame de feu.
 `ui/combat-fx.js` choisit cet effet pour l’événement du sort et partage son délai
 d’impact avec les chiffres. Le séquenceur garde la vitesse et le nettoyage
