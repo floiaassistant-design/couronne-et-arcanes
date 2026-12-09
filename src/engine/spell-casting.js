@@ -6,9 +6,9 @@ import {resolveClassSkill} from './class-skills.js';
 import {resolveControlSpell} from './battle-control.js';
 import {resolveTempoSpell} from './tempo.js';
 import {healUnit} from './unit-healing.js';
-export function castSpell(b,side,id,lane,{emit,hit,damageHero,sweepDead,checkOutcome,note,controlHooks}){
+export function castSpell(b,side,id,lane,{emit,hit,damageHero,sweepDead,checkOutcome,note,controlHooks,playedIndex}){
  const c=CARDS[id],enemy=side==='p'?'e':'p',foe=frontEnemy(b,side,lane);
- let drawAfter=0;
+ let drawAfter=0,tempo;
  const supportSpell=['spell_heal','spell_buff','spell_ward'].includes(c.ability);
  const allied=b.board[lane].findIndex(u=>u&&u.side===side);
  const plan=spellTargetOptions(b,side,c).options.find(o=>o.lane===lane&&!o.error);
@@ -31,11 +31,17 @@ export function castSpell(b,side,id,lane,{emit,hit,damageHero,sweepDead,checkOut
  }else if(['spell_silence','spell_teleport','spell_trap'].includes(c.ability)){
   resolveControlSpell(b,side,c,lane,controlHooks);
  }else if(['spell_hasten','spell_slow'].includes(c.ability)){
-  resolveTempoSpell(b,side,c,note);
+  const index=resolveTempoSpell(b,side,c,note);
+  if(index!==null){
+   const slow=c.ability==='spell_slow',affectedSide=slow?enemy:side;
+   tempo={side:affectedSide,slow};
+   // La main du joueur est rendue après retrait du sort lancé.
+   if(affectedSide==='p')tempo.index=side==='p'&&index>playedIndex?index-1:index;
+  }
  }else if(c.heroClass){
   drawAfter=resolveClassSkill(b,side,c,lane,hit);
  }
- emit(b,{type:'spell-resolved',side,lane});
+ emit(b,{type:'spell-resolved',side,lane,...(tempo&&{tempo})});
  note(b,`${side==='p'?'Vous lancez':'L’ennemi lance'} ${c.name} (ligne ${lane+1}).`);
  sweepDead(b);
  checkOutcome(b);

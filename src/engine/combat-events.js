@@ -11,7 +11,9 @@ export function recordCombatEvent(b,event) {
  const frame=captureCombatFrame(b);
  // Le moteur retire la carte juste après l'émission ; le lecteur la retire à la fin de l'effet.
  if(event.type==='death')frame.board[event.lane][event.col]=null;
- // Métadonnée locale non énumérable : préserver le contrat des événements historiques.
- const recorded={...event};Object.defineProperty(recorded,'frame',{value:frame});
+ // Métadonnées locales non énumérables : préserver le contrat des événements historiques.
+ const {tempo,...recorded}=event;
+ Object.defineProperty(recorded,'frame',{value:frame});
+ if(tempo)Object.defineProperty(recorded,'tempo',{value:tempo});
  b.vfx.push(recorded);
 }

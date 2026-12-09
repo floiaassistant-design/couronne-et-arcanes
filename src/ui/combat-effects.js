@@ -447,11 +447,49 @@ export function createCombatEffects(layer,speed,animations){
    animate(p,[{translate:`${(i-1.5)*13}px 16px`,opacity:0},{opacity:1,offset:.3},{translate:`${(i-1.5)*19}px -45px`,opacity:0}],{duration:700,delay:220+i*35,fill:'both'});
   }
  }
+ function drawArrival(target,index){
+  const light=point('combat-draw-arrival',target);
+  if(!light)return;
+  const {width,height,top}=target.getBoundingClientRect();
+  light.style.width=(width*1.35)+'px';
+  light.style.top=(top+height*.79)+'px';
+  const delay=index*115;
+  animate(light,[
+   {opacity:0,scale:.64,translate:'0 14px'},
+   {opacity:1,scale:.96,translate:'0 5px',offset:.27},
+   {opacity:.85,scale:1.04,translate:'0 0',offset:.52},
+   {opacity:0,scale:1.13,translate:'0 -14px'}
+  ],{delay,duration:620,fill:'both',easing:'ease-out'});
+  animate(target,[
+   {opacity:0,translate:'0 18px',scale:.96},
+   {opacity:1,translate:'0 -3px',scale:1,offset:.67},
+   {opacity:1,translate:'0 0',scale:1}
+  ],{delay,duration:440,fill:'both',easing:'ease-out'});
+ }
+ function hourglass(target,slow){
+  const mark=point('combat-hourglass'+(slow?' time-bind':''),target);
+  if(!mark)return;
+  const top=parseFloat(mark.style.top)-
+   (target.matches('[data-index]')?target.getBoundingClientRect().height*.34:0);
+  mark.style.top=Math.max(54,Math.min(top,layer.clientHeight-54))+'px';
+  animate(mark,slow?[
+   {opacity:0,scale:1.2,rotate:'0deg',translate:'0 -8px'},
+   {opacity:1,scale:1,rotate:'0deg',translate:'0 0',offset:.17,easing:'ease-in-out'},
+   {opacity:1,scale:.98,rotate:'-180deg',translate:'0 2px',offset:.8},
+   {opacity:0,scale:.7,rotate:'-180deg',translate:'0 7px'}
+  ]:[
+   {opacity:0,scale:.52,rotate:'0deg',translate:'0 15px'},
+   {opacity:1,scale:1.13,rotate:'38deg',translate:'0 0',offset:.18,easing:'ease-out'},
+   {opacity:1,scale:1,rotate:'180deg',translate:'0 -7px',offset:.54},
+   {opacity:.92,scale:1,rotate:'180deg',translate:'0 -12px',offset:.75},
+   {opacity:0,scale:.83,rotate:'180deg',translate:'0 -28px'}
+  ],{duration:slow?790:650,fill:'both'});
+ }
  function particles(target,profile){
   for(let i=0;i<4;i++){
    const p=point('combat-fx-particle',target,profile.glyph),a=i*Math.PI/2;
    animate(p,[{translate:'0px 0px',opacity:0},{opacity:1,offset:.2},{translate:`${Math.cos(a)*36}px ${Math.sin(a)*30}px`,opacity:0}],{duration:460,delay:420,fill:'both'});
   }
  }
- return {center,point,connect,animate,impact,support,particles,firebolt,directSpell,cardAttack,attackImpact,materialImpact,immobilization,trapEffect,paintedStorm,abilityMark,portalRift,teleport};
+ return {center,point,connect,animate,impact,support,particles,firebolt,directSpell,cardAttack,attackImpact,materialImpact,immobilization,trapEffect,paintedStorm,abilityMark,portalRift,teleport,hourglass,drawArrival};
 }

@@ -61,7 +61,21 @@ export function createCombatFx(getState){
   const box=actor?.getBoundingClientRect();
   return box&&box.left>=0&&box.right<=layer.clientWidth?actor:anchor(null,null,side);
  }
+ const playerHand=()=>root()?.querySelector('.combat-hand-dock .hand');
+ const handCard=index=>playerHand()?.querySelector(`[data-index="${index}"]`);
+ function tempoAnchor({side,index}){
+  if(side==='e')return root()?.querySelector('.enemy-hand-count');
+  return handCard(index)||playerHand();
+ }
  function revealAction(e){
+  if(e.tempo){
+   tempoAnchor(e.tempo)?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+   return;
+  }
+  if(e.drawnHand){
+   handCard(e.drawnHand.firstIndex+e.drawnHand.count-1)?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+   return;
+  }
   const firstHit=e.spellHits?.[0],lastHit=e.spellHits?.at(-1);
   const grid=document.querySelector('.battle-grid'),n=anchor(firstHit?.lane??e.lane,firstHit?.col??e.to??e.col,e.side);
   const source=e.sourceId==='sundawn'?null:anchor(lastHit?.lane??e.fromLane??e.lane,lastHit?.col??e.from,e.side);
@@ -74,8 +88,17 @@ export function createCombatFx(getState){
  function animateStep(step){
   clean();layer=document.createElement('div');layer.className='combat-fx-layer';layer.setAttribute('aria-hidden','true');document.body.appendChild(layer);
   const e=step,side=e.side==='e'?'e':'p',profile=combatEffectProfile(e);layer.dataset.side=side;layer.dataset.faction=profile.faction;
-  const {center,point,connect,animate,impact,support,particles,firebolt,directSpell,cardAttack,attackImpact,materialImpact,immobilization,trapEffect,paintedStorm,abilityMark,portalRift,teleport}=createCombatEffects(layer,speed,animations);
+  const {center,point,connect,animate,impact,support,particles,firebolt,directSpell,cardAttack,attackImpact,materialImpact,immobilization,trapEffect,paintedStorm,abilityMark,portalRift,teleport,hourglass,drawArrival}=createCombatEffects(layer,speed,animations);
   layer.style.setProperty('--impact-delay',COMBAT_IMPACT_MS/speed+'ms');layer.style.setProperty('--impact-duration',500/speed+'ms');layer.style.setProperty('--number-duration',580/speed+'ms');
+  if(e.tempo){
+   hourglass(tempoAnchor(e.tempo),e.tempo.slow);
+   return;
+  }
+  if(e.drawnHand){
+   const {firstIndex,count}=e.drawnHand;
+   for(let i=0;i<count;i++)drawArrival(handCard(firstIndex+i),i);
+   return;
+  }
   const source=e.sourceId==='sundawn'?null:anchor(e.fromLane??e.lane,e.from??e.col,side);
   const target=e.type==='hero-damage'?anchor(null,null,side):anchor(e.lane,e.to??e.col,side);
   const attack=e.type==='attack',pushed=e.type==='move'&&e.knockback;

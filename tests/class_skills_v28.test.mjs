@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {CAMPAIGN,CARDS,CLASS_SKILLS} from '../src/data.js';
 import {freshProfile,normalizeProfile,validateDeck,changeHeroClass,modifyDeck,learnClassSkill,createBattle,playPlayerCard,proposeDeck,heroLevel,HERO_LEVEL_THRESHOLD} from '../src/engine.js';
+import {captureCombatFrame} from '../src/engine/combat-events.js';
+import {buildCombatSteps} from '../src/ui/combat-steps.js';
 
 const ids=Object.keys(CLASS_SKILLS);
 function combat(hero,id,seed=98){
@@ -116,6 +118,20 @@ test('V2.8 ranger pierces armor and preparation draws after spell leaves hand',(
  assert.equal(focus.heroes.p.hand.length,2);
  assert.equal(focus.heroes.p.discard[0],'skill_ranger_draw');
  assert.equal(focus.heroes.p.cardsPlayed,1);
+});
+test('La Préparation anime seulement les cartes ajoutées après consommation du sort',()=>{
+ for(const [extra,count] of [[4,2],[6,1]]){
+  const b=combat('rodeur','skill_ranger_draw');
+  b.heroes.p.deck=['wolf','archer'];
+  b.heroes.p.hand.push(...Array.from({length:extra},()=>({id:'militia',wait:0})));
+  b.vfx=[];
+  const before=captureCombatFrame(b);
+  assert.ok(playPlayerCard(b,0,0).ok);
+  const [step]=buildCombatSteps(b.vfx,before,captureCombatFrame(b));
+  assert.deepEqual(step.drawnHand,{firstIndex:extra,count});
+  assert.deepEqual(b.heroes.p.hand.slice(extra).map(card=>card.id),['archer','wolf'].slice(0,count));
+  assert.equal(Object.keys(b.vfx.at(-1)).includes('drawnHand'),false);
+ }
 });
 test('V2.8 cleric light heals wounded allies and blessing shields one unit',()=>{
  const light=combat('clerc','skill_cleric_light');

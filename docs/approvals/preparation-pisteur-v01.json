@@ -1,0 +1,33 @@
+{
+  "effectId": "ranger-draw",
+  "version": "v01",
+  "status": "review",
+  "approval": {
+    "date": "2026-12-09",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "Poursuivre les animations des cartes et présenter le nouvel effet sur le plateau. Revue visuelle de la lueur v01 en cours."
+  },
+  "provenance": "PNG RGBA généré pour Couronnes & Arcanes le 9 décembre 2026.",
+  "rights": "Création destinée à Couronnes & Arcanes. Aucun actif tiers incorporé.",
+  "export": "Redimensionnement proportionnel Lanczos sans recadrage avec ImageMagick. WebP qualité 91, alpha 100, méthode 6.",
+  "assets": {
+    "draw-light": {
+      "target": "assets/combat-effects/ranger-draw-v01/draw-light.webp",
+      "width": 448,
+      "height": 149,
+      "bytes": 15774,
+      "sha256": "127b3f7bb15e9eb26e1dbd506d72d6bb819cbd33410aaaacb77cd87550eb32bf",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "de0cb513a41e9accfcd31a2f16d1bbe53b5283df",
+        "path": "effets-combat/preparation-pisteur-v01/draw-light.png",
+        "width": 2172,
+        "height": 724,
+        "bytes": 641164,
+        "sha256": "40765e68a880717fe44af3e92b7611c88672b11d408f0da7b28c63c0e1263aeb",
+        "prompt": "Create an original isolated 2D hand-painted magical effect sprite for Couronnes & Arcanes, a premium dark medieval fantasy tactical card game. This effect lifts a newly drawn card from the edge of the player hand. Paint one low, wide crescent of warm amber and copper light, concave upward like a gust along a bottom border; an ivory-gold slit of light near its floor and a few fine olive-green pine needles and tiny golden embers lifting up at both tapered tips. Shape is a long, sweeping natural arc with a hollow transparent center, gently asymmetric, textured like a brush stroke of illuminated autumn wind. Low compact composition, subject fills the middle 85 percent of the landscape width but occupies only the central third of the vertical canvas. Scattered wisps are restrained and stay close to the shape. Readable and distinct as a slim glint at 130 pixels width. Real alpha transparent background and transparent negative space. No card, lettering, character, weapon, arrow, hard outline, frame, text, emblem, ground, solid backdrop, vignette, rainbow, 3D rendering or enclosing box. Only the single artistic light effect."
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "effectId": "tempo-hourglass",
+  "version": "v01",
+  "status": "review",
+  "approval": {
+    "date": "2026-12-09",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "Poursuivre les animations des cartes et présenter le nouvel effet sur le plateau. Revue visuelle du sablier v01 en cours."
+  },
+  "provenance": "PNG RGBA généré pour Couronnes & Arcanes le 9 décembre 2026.",
+  "rights": "Création destinée à Couronnes & Arcanes. Aucun actif tiers incorporé.",
+  "export": "Redimensionnement proportionnel Lanczos sans recadrage avec ImageMagick. WebP qualité 91, alpha 100, méthode 6.",
+  "assets": {
+    "hourglass": {
+      "target": "assets/combat-effects/tempo-v01/hourglass.webp",
+      "width": 448,
+      "height": 438,
+      "bytes": 44766,
+      "sha256": "171b9b18639e0712d99171f17f9623785df637baa283f2aaa00ca84b7f84a491",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "74bc5ae69aed2ee598d85138061b02b7db009965",
+        "path": "effets-combat/sablier-du-temps-v01/hourglass.png",
+        "width": 1269,
+        "height": 1240,
+        "bytes": 1168829,
+        "sha256": "cf57e3b71da839bef9208d071d17660d09ab377576791a62f7544b26ab62ad06",
+        "prompt": "A single original hand-painted fantasy hourglass game combat VFX sprite. Transparent background, isolated compact central silhouette with generous transparent margins, no text. Tactical dark medieval painted collectible-card game. Locked straight-on viewpoint. Distinct dark oxidized brass hourglass frame with double small openwork bands, thick glass glowing, bright ivory gold sand as a tight luminous vertical stream, small pool of sand in the lower bulb, delicate curved amber dust trails and a few scattered magical embers hugging the glass. Strong warm highlights against rich shadows, imperfect brushed metal and painted glass, edges gentle taper naturally through real alpha. A restrained magical accent, extremely crisp recognizable hourglass shape even when rendered 100px tall. No card, no plaque, no decorative backdrop, no scene, no ground, no rectangular borders, no arrows, no lettering, no other objects. High fidelity painterly game production asset."
+      }
+    }
+  }
+}

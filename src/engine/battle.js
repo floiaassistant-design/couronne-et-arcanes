@@ -135,10 +135,16 @@ function play(b,side,index,lane,col=entryColumn(b,side)){
  const targetError=classSkillTargetError(b,side,c,lane)||controlTargetError(b,side,c,lane)||tempoTargetError(b,side,c);
  if(targetError)return {ok:false,reason:targetError};
  if(c.type==='unité'&&!spawn(b,side,hand,lane,col))return {ok:false,reason:'La case de déploiement est occupée.'};
- const drawAfter=c.type==='sort'?castSpell(b,side,hand.id,lane,{emit:fx,hit,damageHero,sweepDead,checkOutcome,note,controlHooks}):0;
+ const drawAfter=c.type==='sort'?castSpell(b,side,hand.id,lane,{emit:fx,hit,damageHero,sweepDead,checkOutcome,note,controlHooks,playedIndex:index}):0;
  if(side==='p'){if(!b.cardUses)b.cardUses={};b.cardUses[hand.id]=(b.cardUses[hand.id]||0)+1;}
  hero.discard.push(hand.rarity===undefined?hand.id:{id:hand.id,rarity:hand.rarity});hero.hand.splice(index,1);hero.cardsPlayed++;
- if(drawAfter)draw(b,side,drawAfter);
+ if(drawAfter){
+  const firstIndex=hero.hand.length;
+  draw(b,side,drawAfter);
+  const count=hero.hand.length-firstIndex;
+  const resolution=Array.isArray(b.vfx)&&b.vfx.findLast(event=>event.type==='spell-resolved');
+  if(resolution&&count)Object.defineProperty(resolution,'drawnHand',{value:{firstIndex,count}});
+ }
  return {ok:true};
 }
 export function playPlayerCard(b,index,lane,col=entryColumn(b,'p')){return b.phase==='player'?play(b,'p',index,lane,col):{ok:false,reason:'Ce n’est pas votre tour.'};}

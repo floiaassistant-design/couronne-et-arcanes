@@ -55,6 +55,25 @@
   to {opacity:0; scale:1.04; translate:0 -31px}
 }
 .combat-fx-aura.status {border:2px dashed var(--fx-color)}
+.combat-hourglass {
+  --hourglass-size: clamp(72px, 12vw, 106px);
+  position: absolute;
+  width: var(--hourglass-size);
+  aspect-ratio: 1;
+  margin: calc(var(--hourglass-size) / -2) 0 0 calc(var(--hourglass-size) / -2);
+  background: url("../../assets/combat-effects/tempo-v01/hourglass.webp") center / contain no-repeat;
+  filter: drop-shadow(0 0 10px #ffc06099);
+}
+.combat-hourglass.time-bind {
+  filter: hue-rotate(239deg) drop-shadow(0 0 11px #a792f8d9);
+}
+.combat-draw-arrival {
+  position: absolute;
+  aspect-ratio: 3;
+  transform: translate(-50%, -50%);
+  background: url("../../assets/combat-effects/ranger-draw-v01/draw-light.webp") center / contain no-repeat;
+  filter: drop-shadow(0 0 7px #fbc271a8);
+}
 .combat-fx-particle,.combat-fx-mote {position:absolute;font-size:22px;color:var(--fx-color);text-shadow:0 0 7px currentColor;transform:translate(-50%,-50%)}
 .combat-fx-mote {color:#b4ffca}
 .combat-statuses {

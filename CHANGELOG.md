@@ -1,5 +1,13 @@
 # Journal des changements
 
+## Préparation du pisteur — 9 décembre 2026
+
+- Une lueur peinte accompagne l’arrivée de chaque carte piochée par la Préparation du pisteur.
+
+## Sorts de temps — 9 décembre 2026
+
+- Le sablier doré d’Élan des Heures se retourne rapidement en montant sur la carte accélérée. Le sablier violet de Nœud du Temps se retourne plus lentement au-dessus de la main adverse.
+
 ## Arc des éclairs — 8 décembre 2026
 
 - Un arc turquoise relie les cibles de l’Arcaniste. Chaque nombre apparaît avec l’impact correspondant.
