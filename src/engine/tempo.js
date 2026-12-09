@@ -20,20 +20,20 @@ export function tempoTargetError(b,side,card){
 }
 export function resolveTempoSpell(b,side,card,note){
  if(card.ability==='spell_hasten'){
-  const target=accelerationTarget(b,side);if(!target)return false;
+  const target=accelerationTarget(b,side);if(!target)return null;
   target.card.wait=Math.max(0,target.wait-2);
   note(b,side==='p'
    ? `Élan des Heures : ${CARDS[target.card.id]?.name||'une carte'} passe de ${target.wait} à ${target.card.wait} tour(s) d’attente.`
    : 'L’ennemi accélère une carte de sa main.');
-  return true;
+  return target.index;
  }
  if(card.ability==='spell_slow'){
-  const target=obstructionTarget(b,side);if(!target)return false;
+  const target=obstructionTarget(b,side);if(!target)return null;
   target.card.wait=Math.min(TEMPO_MAX_WAIT,target.wait+2);
   note(b,side==='p'
    ? 'Nœud du Temps : une carte de la main ennemie est retardée de 2 tours (maximum 6).'
    : 'L’ennemi retarde une de vos cartes de 2 tours (maximum 6).');
-  return true;
+  return target.index;
  }
- return false;
+ return null;
 }

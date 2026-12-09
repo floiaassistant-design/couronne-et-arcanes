@@ -8,6 +8,9 @@ preuves et les limites. Une CI ou une fusion ne prouve pas la publication.
 
 ## Animations peintes sur le plateau
 
+Le [sablier des sorts de temps](TEMPO_V2_10.md#représentation-sur-le-plateau)
+est proposé pour Élan des Heures et Nœud du Temps.
+
 La Lame de feu est intégrée et publiée dans Sites. Le
 [bilan de la PR 114](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/114)
 et le [parcours du laboratoire](LAME_DE_FEU_PILOTE.md) donnent le détail.

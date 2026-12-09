@@ -55,6 +55,17 @@
   to {opacity:0; scale:1.04; translate:0 -31px}
 }
 .combat-fx-aura.status {border:2px dashed var(--fx-color)}
+.combat-hourglass {
+  position: absolute;
+  width: clamp(72px, 12vw, 106px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: url("../../assets/combat-effects/tempo-v01/hourglass.webp") center / contain no-repeat;
+  filter: drop-shadow(0 0 10px #ffc06099);
+}
+.combat-hourglass.time-bind {
+  filter: hue-rotate(239deg) drop-shadow(0 0 11px #a792f8d9);
+}
 .combat-fx-particle,.combat-fx-mote {position:absolute;font-size:22px;color:var(--fx-color);text-shadow:0 0 7px currentColor;transform:translate(-50%,-50%)}
 .combat-fx-mote {color:#b4ffca}
 .combat-statuses {

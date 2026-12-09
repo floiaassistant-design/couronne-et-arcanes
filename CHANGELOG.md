@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Sorts de temps — 9 décembre 2026
+
+- Élan des Heures soulève un sablier doré sur la carte qui gagne du temps. Nœud du Temps suspend un sablier violet sur la main adverse. Le délai des cartes du joueur reste lisible sur leurs cadres.
+
 ## Arc des éclairs — 8 décembre 2026
 
 - Un arc turquoise relie les cibles de l’Arcaniste. Chaque nombre apparaît avec l’impact correspondant.

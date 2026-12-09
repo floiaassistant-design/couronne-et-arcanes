@@ -447,11 +447,29 @@ export function createCombatEffects(layer,speed,animations){
    animate(p,[{translate:`${(i-1.5)*13}px 16px`,opacity:0},{opacity:1,offset:.3},{translate:`${(i-1.5)*19}px -45px`,opacity:0}],{duration:700,delay:220+i*35,fill:'both'});
   }
  }
+ function hourglass(target,slow){
+  const mark=point('combat-hourglass'+(slow?' time-bind':''),target);
+  if(!mark)return;
+  const top=parseFloat(mark.style.top)-
+   (target.matches('[data-index]')?target.getBoundingClientRect().height*.34:0);
+  mark.style.top=Math.max(54,Math.min(top,layer.clientHeight-54))+'px';
+  animate(mark,slow?[
+   {opacity:0,scale:1.28,translate:'0 -8px'},
+   {opacity:.94,scale:1,translate:'0 0',offset:.27},
+   {opacity:1,scale:.98,translate:'0 2px',offset:.73},
+   {opacity:0,scale:.7,translate:'0 7px'}
+  ]:[
+   {opacity:0,scale:.52,rotate:'-55deg',translate:'0 15px'},
+   {opacity:1,scale:1.13,rotate:'10deg',translate:'0 0',offset:.23},
+   {opacity:1,scale:1,rotate:'0deg',translate:'0 -7px',offset:.64},
+   {opacity:0,scale:.83,rotate:'0deg',translate:'0 -28px'}
+  ],{duration:slow?790:650,fill:'both',easing:'ease-out'});
+ }
  function particles(target,profile){
   for(let i=0;i<4;i++){
    const p=point('combat-fx-particle',target,profile.glyph),a=i*Math.PI/2;
    animate(p,[{translate:'0px 0px',opacity:0},{opacity:1,offset:.2},{translate:`${Math.cos(a)*36}px ${Math.sin(a)*30}px`,opacity:0}],{duration:460,delay:420,fill:'both'});
   }
  }
- return {center,point,connect,animate,impact,support,particles,firebolt,directSpell,cardAttack,attackImpact,materialImpact,immobilization,trapEffect,paintedStorm,abilityMark,portalRift,teleport};
+ return {center,point,connect,animate,impact,support,particles,firebolt,directSpell,cardAttack,attackImpact,materialImpact,immobilization,trapEffect,paintedStorm,abilityMark,portalRift,teleport,hourglass};
 }

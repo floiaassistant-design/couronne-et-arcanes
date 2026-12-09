@@ -8,6 +8,19 @@ Chaque carte conserve son délai `CARDS[id].delay`. À sa pioche, le moteur init
 
 Les deux sorts sont identiques pour joueur et IA ; ils consomment chacun une des deux actions de cartes de la manche. L'IA tient compte de sa propre main pour Élan des Heures, mais le score de Nœud du Temps reste fixe afin de ne jamais inspecter les cartes privées du joueur. Le moteur sélectionne la cible effective seulement quand le sort est résolu.
 
+## Représentation sur le plateau
+
+L’Élan doré monte sur la carte accélérée de la main du joueur en 650 ms.
+Le Nœud violet reste suspendu en place pendant 790 ms. Chaque effet visant
+la main de l’adversaire utilise son compteur public. Un Nœud lancé par l’IA
+s’affiche sur la carte du joueur que le moteur a retardée. Le lecteur utilise
+son réglage de vitesse et laisse les délais des cartes et le journal servir de
+repli quand les animations sont désactivées ou le mouvement réduit.
+
+Le WebP transparent 448 × 438 pèse 44 766 octets. L’export autonome embarque
+les mêmes octets que le web. Le reçu contient la version, les sources et les
+empreintes [du sablier en revue](approvals/sablier-du-temps-v01.json).
+
 **Acquisition :** recette Alchimie de rare (32 or + 64 éclats) ou paquet ordinaire ; aucune monnaie réelle.
 
 **Validation :** `npm test`, `npm run test:parity`, `npm run build`, `git diff --exit-code -- JOUER.html`, tests navigateur bureau/mobile simulé, `npm run control-balance`. Vérifier le vrai statut CI avant fusion.
