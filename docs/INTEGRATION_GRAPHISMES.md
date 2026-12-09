@@ -18,7 +18,7 @@ statistiques et états. Ne pas peindre ces valeurs dans l'image.
 ## Importer un nouveau visuel
 
 1. Préparer dans l'atelier une source originale et un export optimisé.
-2. Obtenir une validation humaine spécifique sur la version exacte.
+2. Présenter au propriétaire un aperçu de la version exacte et traiter les réserves signalées.
 3. Conserver provenance, droits, version, dimensions, octets et SHA-256.
 4. Déclarer la nouvelle clé dans `assets/artwork.json` et `src/visuals.js`.
 5. Ajouter le reçu humain dans le dépôt du jeu ; le builder compare la version

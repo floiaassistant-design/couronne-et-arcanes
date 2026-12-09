@@ -9,10 +9,10 @@ preuves et les limites. Une CI ou une fusion ne prouve pas la publication.
 ## Animations peintes sur le plateau
 
 Le [sablier des sorts de temps](TEMPO_V2_10.md#représentation-sur-le-plateau)
-est proposé pour Élan des Heures et Nœud du Temps.
+est intégré sur GitHub pour Élan des Heures et Nœud du Temps.
 
 La [pioche peinte de la Préparation du pisteur](ATTAQUES_DES_CARTES.md#préparation-du-pisteur)
-est proposée avec un effet sur les cartes qui arrivent en main.
+est intégrée sur GitHub avec un effet sur les cartes qui arrivent en main.
 
 La Lame de feu est intégrée et publiée dans Sites. Le
 [bilan de la PR 114](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/114)
@@ -70,13 +70,13 @@ et sa valeur figure dans la fiche de la carte. Le [bilan des repères](https://g
 indique la révision contrôlée et son statut de publication.
 
 Le [Rayon des Couronnes et la Flèche de rupture](TIRS_DE_SORTS_PEINTS.md)
-proposent un faisceau qui descend d’une couronne lumineuse et une flèche d’acier.
-Le rayon céleste v03 et la flèche v01 sont en revue visuelle.
+sont intégrés dans le jeu. Le faisceau descend d’une couronne lumineuse et
+la Flèche de rupture projette une flèche d’acier.
 
 Le [lot d’orage](ATTAQUES_DES_CARTES.md#orage-runique-et-éclairs-dobsidienne)
-propose une foudre peinte et deux impacts originaux pour Orage runique et Éclairs d’Obsidienne.
-L’[Arc des éclairs](ATTAQUES_DES_CARTES.md#arc-des-éclairs) propose un rebond
-entre deux ennemis effectivement touchés.
+est intégré dans le jeu pour Orage runique et Éclairs d’Obsidienne.
+L’[Arc des éclairs](ATTAQUES_DES_CARTES.md#arc-des-éclairs) est intégré avec
+un rebond entre deux ennemis effectivement touchés.
 
 ## Interface d’Astravelle
 
