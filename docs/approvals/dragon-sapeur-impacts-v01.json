@@ -1,0 +1,50 @@
+{
+  "effectId": "dragon-sapeur",
+  "version": "v01",
+  "status": "review",
+  "approval": {
+    "date": "2026-12-09",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "Poursuivre les animations du jeu. Griffure, souffle et éclat de poudre proposés en revue."
+  },
+  "provenance": "PNG RGBA générés pour Couronnes & Arcanes le 9 décembre 2026.",
+  "rights": "Créations destinées à Couronnes & Arcanes. Aucun actif tiers incorporé.",
+  "export": "Redimensionnement proportionnel Lanczos sans recadrage avec ImageMagick. WebP qualité 91, alpha 100, méthode 6.",
+  "assets": {
+    "dragon-gust": {
+      "target": "assets/combat-effects/dragon-sapeur-v01/dragon-gust.webp",
+      "width": 448,
+      "height": 299,
+      "bytes": 40646,
+      "sha256": "372397d0850433699b59a8c58f7426db5236a08f2e01648b0a33cbd7a6872f53",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "6d5912241e8bfabe174838f3f9d0c51277dd560b",
+        "path": "effets-combat/dragon-sapeur-v01/dragon-gust.png",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 1809862,
+        "sha256": "8e5a2e44f6532d5e53999281d6e38035a0b322cc3928d169d5b3c40da7bf027a",
+        "prompt": "Create a production-ready standalone painted combat VFX sprite for a medieval fantasy tactical card game. Isolated transparent RGBA in a wide landscape 3:2 canvas. One fierce dragon gust: two sweeping, overlapping curved ribbons of translucent teal and silvery-white vapor, a few pale turquoise sparks and fine wisps, a bright crescent crest out front with tapered curled ends. The silhouette is a broad, low, asymmetric arc visually moving outward across the ground, airy painterly hand-brushed edges. Cyan-teal base with restrained warm ivory highlights. Strong silhouette that reads at 90 pixels, generous transparent margins, actual alpha in the negative space. Only the ephemeral gust. Exclude dragon or other creatures, claw marks, objects, text, letters, card frames, a background, electric bolts, hard geometric borders, arrows, and UI."
+      }
+    },
+    "sapper-powder": {
+      "target": "assets/combat-effects/dragon-sapeur-v01/sapper-powder.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 53038,
+      "sha256": "59270dc203e35b2fa475e850b9832f05eb2bf5c0a0e6f5f3f0ac4100c02daa86",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "6d5912241e8bfabe174838f3f9d0c51277dd560b",
+        "path": "effets-combat/dragon-sapeur-v01/sapper-powder.png",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1263342,
+        "sha256": "4ee5b8261a2d6d07ea08709208291de703d43dbe7f2993e94b9bcd4a9a89f0ea",
+        "prompt": "Create a production-ready isolated hand-painted 2D game VFX sprite for a medieval fantasy tactical card game. One theatrical powder burst at the moment of contact: a luminous ivory-orange center, an outward spreading low ochre and charcoal plume, a ragged amber fire edge with copper embers, a handful of fine painted sparks. A compact, almost round silhouette, low at the base with the brightest detail in the center, readable at 90 pixels in a card battle. Painterly opaque-to-translucent fading brush edges on real alpha, generous transparent margins all around, square 1:1 canvas. Only the stylized effect. Exclude any object or device, characters, weapons, metal shrapnel, setting, text, letters, cards, dark background, and enclosing borders."
+      }
+    }
+  }
+}

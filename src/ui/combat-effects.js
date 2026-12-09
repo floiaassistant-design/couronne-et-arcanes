@@ -19,13 +19,16 @@ const MELEE_GESTURES=Object.freeze({
  militia:'sword',scoutcaptain:'sword',paladin:'sword',nightblade:'sword',mist_inquisitor:'mistblade',sylvan_trapper:'sword',
  wolf:'claw',smith:'dust',golem:'fist',sentinel:'edge',shield:'bash'
 });
+const SPLASH_GESTURES=Object.freeze({dragon:'claw',bomb:'dust'});
 const RANGED_PROJECTILES=Object.freeze({
  banshee:{part:'spectral',size:1.55},
  owl:{part:'feather',size:1.04},
  cannon:{part:'cannonball',size:1.15}
 });
 const STAR_SHOT_CARDS=new Set(['mystic','seer']);
-export const ZONE_WAVES=Object.freeze({elemental:'zone-azur',lich:'zone-ombre'});
+export const ZONE_IMPACTS=Object.freeze({
+ elemental:'zone-azur',lich:'zone-ombre',dragon:'zone-dragon',bomb:'zone-poudre'
+});
 const GLYPHS={aube:'✧',sylve:'❧',ombre:'◈',forge:'✦',ether:'ϟ'};
 export function combatEffectProfile(step){
  const faction=SPELL_THEMES[step.sourceId]||(['aube','sylve','ombre','forge','ether'].includes(step.faction)?step.faction:'ether');
@@ -248,7 +251,7 @@ export function createCombatEffects(layer,speed,animations){
   ],{delay:onset,duration:sweep,fill:'both',easing:'linear'});
   if(impact)materialImpact(target,impact);
  }
- function meleeGesture(source,target,gesture,{dx,dy,distance,charged,thrustColor}){
+ function meleeGesture(source,target,gesture,{dx,dy,distance,charged,thrustColor,paintedImpact}){
   if(CONTACT_STRIKES[gesture]){
    contactStrike(source,target,gesture,{dx,dy,distance,charged,thrustColor});
    return;
@@ -266,7 +269,7 @@ export function createCombatEffects(layer,speed,animations){
    {translate:'0 0'}
   ],{duration,easing:'ease-in-out'});
   if(heavy){
-   materialImpact(target,gesture);
+   if(!paintedImpact)materialImpact(target,gesture);
    return;
   }
   const sword=gesture==='sword'||gesture==='mistblade';
@@ -286,16 +289,18 @@ export function createCombatEffects(layer,speed,animations){
   const a=center(source),b=center(target);
   if(!b)return;
   const thrustColor=THRUST_COLORS[sourceId];
-  const gesture=!ranged&&!magic?(thrustColor?'thrust':MELEE_GESTURES[sourceId]):null;
+  const normalGesture=thrustColor?'thrust':MELEE_GESTURES[sourceId];
+  const gesture=ranged?null:SPLASH_GESTURES[sourceId]||(magic?null:normalGesture);
+  const paintedImpact=sourceId==='dragon'?undefined:ZONE_IMPACTS[sourceId];
   if(sourceId==='portal_walker')portalWave(target);
-  else if(ZONE_WAVES[sourceId])attackImpact(target,1.85,ZONE_WAVES[sourceId]);
+  else if(paintedImpact)attackImpact(target,1.85,paintedImpact);
   else attackImpact(target,gesture?1.02:1.55);
   if(ANIMATED_GUARDS.has(guardedBy))guardInterception(source,target);
   if(!a||sourceId==='portal_walker')return;
   const dx=b.x-a.x,dy=b.y-a.y,distance=Math.hypot(dx,dy);
   if(distance<2)return;
   if(gesture){
-   meleeGesture(source,target,gesture,{dx,dy,distance,charged,thrustColor});
+   meleeGesture(source,target,gesture,{dx,dy,distance,charged,thrustColor,paintedImpact});
    return;
   }
   const direction=Math.atan2(dy,dx);

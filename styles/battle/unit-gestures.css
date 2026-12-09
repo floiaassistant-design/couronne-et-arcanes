@@ -5,6 +5,9 @@
 .combat-card-attack-claw {
   background-image: url("../../assets/combat-effects/unit-gestures-v01/claw.webp");
 }
+.combat-fx-layer[data-faction="ether"] .combat-card-attack-claw {
+  filter: hue-rotate(155deg) saturate(.85) drop-shadow(0 0 4px #a5ffe9ac);
+}
 .combat-card-attack-dust {
   background-image: url("../../assets/combat-effects/unit-gestures-v01/dust.webp");
 }

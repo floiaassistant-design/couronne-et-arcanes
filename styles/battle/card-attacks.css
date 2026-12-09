@@ -81,6 +81,15 @@
 .combat-card-attack-impact.impact-zone-ombre {
   filter: hue-rotate(70deg) saturate(1.35) drop-shadow(0 0 7px #b96affbe);
 }
+.combat-card-attack-impact.impact-zone-dragon {
+  aspect-ratio: 2;
+  background-image: url("../../assets/combat-effects/dragon-sapeur-v01/dragon-gust.webp");
+  filter: drop-shadow(0 0 6px #9ff9e1b5);
+}
+.combat-card-attack-impact.impact-zone-poudre {
+  background-image: url("../../assets/combat-effects/dragon-sapeur-v01/sapper-powder.webp");
+  filter: drop-shadow(0 0 5px #f99238a6);
+}
 .combat-fx-number.card-attack-number {
   margin-top: -12px;
 }
