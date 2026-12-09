@@ -48,6 +48,7 @@
   animation-name: combat-rally;
 }
 .combat-fx-aura.rally-royal {filter:hue-rotate(160deg) saturate(.85)}
+.combat-fx-aura.rally-forge {filter:hue-rotate(-48deg) saturate(.95)}
 @keyframes combat-rally {
   from {opacity:0; scale:.76; translate:0 20px}
   18% {opacity:.96; scale:.91; translate:0 7px}

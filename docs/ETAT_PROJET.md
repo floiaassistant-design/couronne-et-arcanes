@@ -8,8 +8,11 @@ preuves et les limites. Une CI ou une fusion ne prouve pas la publication.
 
 ## Animations peintes sur le plateau
 
+Les [frappes de la Forge](ATTAQUES_DES_CARTES.md#frappes-de-la-forge) sont
+proposées pour le Colosse de braise et l’Ingénieure d’acier.
+
 La [griffure du Dragon et la poudre du Sapeur](ATTAQUES_DES_CARTES.md#griffure-du-dragon-et-poudre-du-sapeur)
-sont proposées avec un impact peint sur les cibles secondaires.
+sont intégrées sur GitHub avec un impact peint sur les cibles secondaires.
 
 Le [sablier des sorts de temps](TEMPO_V2_10.md#représentation-sur-le-plateau)
 est intégré sur GitHub pour Élan des Heures et Nœud du Temps.

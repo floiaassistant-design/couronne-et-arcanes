@@ -55,7 +55,7 @@ export function resolveUnitSupport(b,sideFilter,emit){
    const targets=inspireTargets(b,u,lane,a.inspire);if(targets.length)u.lastInspireRound=b.round;
    for(const t of targets)if(strengthen(t.u,a.inspire)){
     grantSupportStrikeState(t.u,a,b.round);
-    emit(b,{type:'state',side:u.side,lane:t.lane,col:t.col});
+    emit(b,{type:'state',side:u.side,lane:t.lane,col:t.col,supportSource:u.id});
    }
   }
  }

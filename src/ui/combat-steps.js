@@ -101,9 +101,10 @@ export function buildCombatSteps(events,before,after) {
   const changes=frameChanges(current,frame,event.round),e={...event,armor};
   if(splashHits.length)e.splashHits=splashHits;
   if(event.splashSource&&(event.damage||event.absorbed))e.splashSource=event.splashSource;
+  if(event.supportSource)e.supportSource=event.supportSource;
   const source=at(current,e.fromLane??e.lane,e.from);
-  e.faction=CARDS[e.cardId||source?.id]?.faction;
   e.sourceId=e.cardId||source?.id;
+  e.faction=CARDS[e.sourceId||e.supportSource]?.faction;
   if(e.type==='power'){
    const c=changes.find(c=>c.hp<0)||changes[0];
    if(c){e.side='p';e.lane=c.lane??0;e.to=c.hero?(c.side==='p'?0:frame.board[0].length-1):c.col;}

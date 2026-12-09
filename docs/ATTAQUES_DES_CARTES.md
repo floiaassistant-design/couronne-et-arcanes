@@ -191,6 +191,17 @@ rareté suivent leurs animations et conditions existantes.
 Les [deux visuels peints](approvals/dragon-sapeur-impacts-v01.json) sont
 vérifiés par empreinte et embarqués à l’identique dans JOUER.html.
 
+## Frappes de la Forge
+
+Le Colosse de braise arme sa frappe avant une gerbe de métal incandescent.
+Le geste de l’Ingénieure d’acier est plus court, avec un éclat d’acier bleuté.
+Les [deux impacts](approvals/frappes-de-forge-v01.json) partagent la cadence
+des dégâts à 420 ms en ×1, sur le web et hors ligne.
+
+La pulsation de renfort se joue sur la carte qui gagne réellement de l’attaque.
+Le chiffre d’ATQ affiche la nouvelle valeur à la fin de l’effet. Si l’allié est
+déjà au plafond, la pulsation ne se déclenche pas.
+
 ## Préparation du pisteur
 
 Chaque carte piochée monte dans la main, avec une lueur ambrée sur son bord

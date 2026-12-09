@@ -105,7 +105,8 @@ export function createCombatFx(getState){
   const omen=e.type==='state'&&(e.stillOmen||e.retaliatoryOmen);
   const protection=e.type==='spell'&&PAINTED_PROTECTION_SPELLS.has(e.sourceId);
   const healing=e.type==='spell'?PAINTED_HEALING_SPELLS.get(e.sourceId):undefined;
-  const rally=e.type==='spell'?PAINTED_RALLY_SPELLS.get(e.sourceId):undefined;
+  const forgeSupport=e.type==='state'&&e.supportSource==='engineer';
+  const rally=forgeSupport?'painted-rally rally-forge':PAINTED_RALLY_SPELLS.get(e.type==='spell'?e.sourceId:undefined);
   const storm=e.spellHits;
   const firstChainHit=e.sourceId==='skill_arc_chain'&&storm?.length>1?storm[0]:null;
   const binding=e.type==='spell'?IMMOBILIZATION_SPELLS.get(e.sourceId):undefined;
@@ -150,7 +151,7 @@ export function createCombatFx(getState){
    for(const col of e.harassTargets)abilityMark(anchor(e.lane,col,side),'harass');
   }else if(omen){
    abilityMark(target,'omen');
-  }else if(!muting){
+  }else if(!muting&&!forgeSupport){
    target?.classList.add('fx-target');
    if(e.type==='death'){
     point('combat-fx-impact defeated',target,'✕');
@@ -186,7 +187,7 @@ export function createCombatFx(getState){
      if(e.type==='spell')connect(source,n,'magic');
      support(n,'status');
     }
-    if(!muting||!c.silenced){
+    if(!forgeSupport&&(!muting||!c.silenced)){
      const label=c.effects.join(' · ');
      point('combat-fx-tag',n,rally?label.replace(/^Ralliement /,''):label);
     }

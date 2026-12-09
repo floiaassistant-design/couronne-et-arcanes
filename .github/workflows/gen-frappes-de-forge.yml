@@ -1,0 +1,22 @@
+name: Génération de l’export des frappes de la Forge
+on:
+  push:
+    branches: [feat/frappes-de-forge]
+permissions:
+  contents: write
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: |
+          npm run build
+          printf '%s  JOUER.html\n' 'f54f31e9f1b2a212325910275912a6ffc8cfb0e2bef5965c76bc3ced310aaab3' | sha256sum --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- JOUER.html
+          git commit -m 'Régénérer JOUER.html pour les frappes de la Forge'
+          git push origin HEAD:refs/heads/feat/frappes-de-forge

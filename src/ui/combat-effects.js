@@ -15,9 +15,16 @@ const CONTACT_STRIKES=Object.freeze({
  bash:{impact:'steel',lead:118,reach:29,lift:0,arc:-.12,size:1.06},
  thrust:{lead:144,reach:26,lift:0,arc:0,size:1.34}
 });
+const HEAVY_GESTURES=Object.freeze({
+ dust:{duration:685,windup:.48,lift:-11,recoil:-5},
+ hammer:{duration:570,windup:.43,lift:-6,recoil:-2}
+});
 const MELEE_GESTURES=Object.freeze({
  militia:'sword',scoutcaptain:'sword',paladin:'sword',nightblade:'sword',mist_inquisitor:'mistblade',sylvan_trapper:'sword',
- wolf:'claw',smith:'dust',golem:'fist',sentinel:'edge',shield:'bash'
+ wolf:'claw',smith:'dust',golem:'fist',sentinel:'edge',shield:'bash',colossus:'dust',engineer:'hammer'
+});
+const FORGE_IMPACTS=Object.freeze({
+ colossus:{style:'forge-ember',size:2.1},engineer:{style:'forge-steel',size:1.75}
 });
 const SPLASH_GESTURES=Object.freeze({dragon:'claw',bomb:'dust'});
 const RANGED_PROJECTILES=Object.freeze({
@@ -257,19 +264,19 @@ export function createCombatEffects(layer,speed,animations){
    return;
   }
   const leap=gesture==='claw'&&charged;
-  const heavy=gesture==='dust';
+  const heavy=HEAVY_GESTURES[gesture];
   const reach=leap?Math.min(32,distance*.37):Math.min(18,distance*.23);
   const shift=(length,height=0)=>`${dx*length/distance}px ${dy*length/distance+height}px`;
-  const duration=heavy?685:608;
+  const duration=heavy?.duration??608;
   animate(source,[
    {translate:'0 0'},
-   {translate:shift(-reach*.34,heavy?-11:0),offset:heavy ? .48 : .41},
-   {translate:shift(reach*.62,leap?-15:heavy?-5:0),offset:(COMBAT_IMPACT_MS-56)/duration},
+   {translate:shift(-reach*.34,heavy?.lift??0),offset:heavy?.windup??.41},
+   {translate:shift(reach*.62,leap?-15:heavy?.recoil??0),offset:(COMBAT_IMPACT_MS-56)/duration},
    {translate:shift(reach,leap?-5:0),offset:COMBAT_IMPACT_MS/duration},
    {translate:'0 0'}
   ],{duration,easing:'ease-in-out'});
   if(heavy){
-   if(!paintedImpact)materialImpact(target,gesture);
+   if(!paintedImpact)materialImpact(target,'dust');
    return;
   }
   const sword=gesture==='sword'||gesture==='mistblade';
@@ -291,9 +298,10 @@ export function createCombatEffects(layer,speed,animations){
   const thrustColor=THRUST_COLORS[sourceId];
   const normalGesture=thrustColor?'thrust':MELEE_GESTURES[sourceId];
   const gesture=ranged?null:SPLASH_GESTURES[sourceId]||(magic?null:normalGesture);
-  const paintedImpact=sourceId==='dragon'?undefined:ZONE_IMPACTS[sourceId];
+  const forged=FORGE_IMPACTS[sourceId];
+  const paintedImpact=forged?.style??(sourceId==='dragon'?undefined:ZONE_IMPACTS[sourceId]);
   if(sourceId==='portal_walker')portalWave(target);
-  else if(paintedImpact)attackImpact(target,1.85,paintedImpact);
+  else if(paintedImpact)attackImpact(target,forged?.size??1.85,paintedImpact);
   else attackImpact(target,gesture?1.02:1.55);
   if(ANIMATED_GUARDS.has(guardedBy))guardInterception(source,target);
   if(!a||sourceId==='portal_walker')return;
