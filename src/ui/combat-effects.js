@@ -454,16 +454,17 @@ export function createCombatEffects(layer,speed,animations){
    (target.matches('[data-index]')?target.getBoundingClientRect().height*.34:0);
   mark.style.top=Math.max(54,Math.min(top,layer.clientHeight-54))+'px';
   animate(mark,slow?[
-   {opacity:0,scale:1.28,translate:'0 -8px'},
-   {opacity:.94,scale:1,translate:'0 0',offset:.27},
-   {opacity:1,scale:.98,translate:'0 2px',offset:.73},
-   {opacity:0,scale:.7,translate:'0 7px'}
+   {opacity:0,scale:1.2,rotate:'0deg',translate:'0 -8px'},
+   {opacity:1,scale:1,rotate:'0deg',translate:'0 0',offset:.17,easing:'ease-in-out'},
+   {opacity:1,scale:.98,rotate:'-180deg',translate:'0 2px',offset:.8},
+   {opacity:0,scale:.7,rotate:'-180deg',translate:'0 7px'}
   ]:[
-   {opacity:0,scale:.52,rotate:'-55deg',translate:'0 15px'},
-   {opacity:1,scale:1.13,rotate:'10deg',translate:'0 0',offset:.23},
-   {opacity:1,scale:1,rotate:'0deg',translate:'0 -7px',offset:.64},
-   {opacity:0,scale:.83,rotate:'0deg',translate:'0 -28px'}
-  ],{duration:slow?790:650,fill:'both',easing:'ease-out'});
+   {opacity:0,scale:.52,rotate:'0deg',translate:'0 15px'},
+   {opacity:1,scale:1.13,rotate:'38deg',translate:'0 0',offset:.18,easing:'ease-out'},
+   {opacity:1,scale:1,rotate:'180deg',translate:'0 -7px',offset:.54},
+   {opacity:.92,scale:1,rotate:'180deg',translate:'0 -12px',offset:.75},
+   {opacity:0,scale:.83,rotate:'180deg',translate:'0 -28px'}
+  ],{duration:slow?790:650,fill:'both'});
  }
  function particles(target,profile){
   for(let i=0;i<4;i++){

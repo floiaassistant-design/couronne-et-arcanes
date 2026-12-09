@@ -2,7 +2,7 @@
 
 ## Sorts de temps — 9 décembre 2026
 
-- Élan des Heures soulève un sablier doré sur la carte qui gagne du temps. Nœud du Temps suspend un sablier violet sur la main adverse. Le délai des cartes du joueur reste lisible sur leurs cadres.
+- Le sablier doré d’Élan des Heures se retourne rapidement en montant sur la carte accélérée. Le sablier violet de Nœud du Temps se retourne plus lentement au-dessus de la main adverse.
 
 ## Arc des éclairs — 8 décembre 2026
 

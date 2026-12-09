@@ -426,14 +426,24 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
    assert await page.locator('.combat-fx-tag,.combat-fx-path,.combat-fx-aura.status').count()==0
    assert await mark.evaluate("""async (node,anchor)=>{
     const box=document.querySelector(anchor).getBoundingClientRect();
-    const center=Math.max(54,Math.min(box.y+box.height*(anchor==='.enemy-hand-count'?.5:.16),innerHeight-54));
+    const enemy=anchor==='.enemy-hand-count';
+    const center=Math.max(54,Math.min(box.y+box.height*(enemy ? .5 : .16),innerHeight-54));
     const style=getComputedStyle(node).backgroundImage;
     const aligned=Math.abs(parseFloat(node.style.left)-box.x-box.width/2)<1
      && Math.abs(parseFloat(node.style.top)-center)<1;
-    const timing=node.getAnimations()[0].effect.getTiming().duration;
+    const animation=node.getAnimations()[0];
+    const timing=animation.effect.getTiming().duration;
+    const frames=animation.effect.getKeyframes();
     const slow=node.classList.contains('time-bind');
+    const turn=frames.find(frame=>frame.rotate===(slow?'-180deg':'180deg'));
+    if(!turn)return false;
+    animation.pause();
+    animation.currentTime=timing*turn.computedOffset;
+    const flipped=node.getBoundingClientRect();
+    const stayedCentered=Math.abs(flipped.x+flipped.width/2-box.x-box.width/2)<1;
     const picture=new Image();picture.src=style.slice(5,-2);await picture.decode();
-    return aligned&&slow===(anchor==='.enemy-hand-count')&&timing===(slow?790:650)
+    return aligned&&stayedCentered&&frames[0].rotate==='0deg'&&slow===enemy
+     &&turn.computedOffset===(slow?.8:.54)&&timing===(slow?790:650)
      &&style.startsWith('url("data:image/webp;base64,')&&picture.naturalWidth===448;
    }""",anchor)
   await idle(page);await page.reload()
