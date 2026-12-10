@@ -8,8 +8,11 @@ preuves et les limites. Une CI ou une fusion ne prouve pas la publication.
 
 ## Animations peintes sur le plateau
 
+La [faux et les volutes de poison](ATTAQUES_DES_CARTES.md#faux-et-volutes-de-poison)
+sont proposées pour le Faucheur de fièvre et l’Alchimiste des Braises.
+
 Le [tir et l’estoc sylvestres](ATTAQUES_DES_CARTES.md#tir-et-estoc-sylvestres)
-sont proposés pour l’Éclaireuse sylvestre et le Traqueur d’épines.
+sont intégrés sur GitHub pour l’Éclaireuse sylvestre et le Traqueur d’épines.
 
 Les [ondes et soins de la Sylve](ATTAQUES_DES_CARTES.md#ondes-et-soins-de-la-sylve)
 sont intégrés sur GitHub pour la Dryade luminescente et l’Archidruide Feuillage.

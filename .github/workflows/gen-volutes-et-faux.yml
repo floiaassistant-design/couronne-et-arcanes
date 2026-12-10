@@ -1,0 +1,23 @@
+name: Génération de l’export des volutes et de la faux
+on:
+  push:
+    branches: [feat/animations-des-venins]
+permissions:
+  contents: write
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: |
+          npm run build
+          printf '%s  JOUER.html\n' '7a99e9abe27a66315d13fb93e20dc51413c271593ebbb2ad00aaa958fc7e5d63' | sha256sum --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -- .github/workflows/gen-volutes-et-faux.yml
+          git add -- JOUER.html
+          git commit -m 'Régénérer et vérifier l’export des volutes et de la faux'
+          git push origin HEAD:refs/heads/feat/animations-des-venins

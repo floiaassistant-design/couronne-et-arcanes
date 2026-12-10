@@ -152,7 +152,10 @@ poison ou de l’entrave de déplacement entre les deux instantanés du soin.
 
 L’application du poison ou d’une entrave de déplacement ajoute temporairement
 `appliedStatus` à l’événement de frappe. Le lecteur s’en sert pour afficher
-la pousse de l’Éclaireuse et la pointe du Traqueur sur le point d’impact.
+la pousse de l’Éclaireuse, la pointe du Traqueur et les volutes de l’Alchimiste
+et du Faucheur sur le point d’impact. L’événement d’état émis par la Contagion
+transmet son déclencheur temporaire au lecteur et conserve les coordonnées
+de l’unité effectivement contaminée.
 
 Les [sorts d’orage](ATTAQUES_DES_CARTES.md#orage-runique-et-éclairs-dobsidienne)
 reprennent les coordonnées des événements de dégâts publics, dans leur ordre

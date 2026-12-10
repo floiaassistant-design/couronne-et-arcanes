@@ -50,6 +50,16 @@
   background-image: url("../../assets/combat-effects/woodland-strikes-v01/poison-thorn.webp");
   filter: drop-shadow(0 0 4px #81ed7fb5);
 }
+.combat-card-attack-scythe-cut {
+  background-image: url("../../assets/combat-effects/venom-strikes-v01/scythe-cut.webp");
+}
+.combat-card-attack-poison-vapor {
+  background-image: url("../../assets/combat-effects/venom-strikes-v01/poison-vapor.webp");
+  filter: drop-shadow(0 0 4px #a5db5190);
+}
+.combat-card-attack-poison-vapor.vapor-ember {
+  filter: hue-rotate(-48deg) saturate(1.35) drop-shadow(0 0 5px #ff8c43ae);
+}
 .combat-card-attack-cannonball {
   background-image: url("../../assets/combat-effects/physical-shots-v01/cannonball.webp");
 }
@@ -79,9 +89,12 @@
   background-size: 100% 100%;
   filter: sepia(1) saturate(1.35) hue-rotate(119deg);
 }
-.combat-card-attack-impact:is(.impact-zone-azur,.impact-zone-ombre) {
+.combat-card-attack-impact:is(.impact-zone-azur,.impact-zone-ombre,.impact-alchemy) {
   aspect-ratio: 2;
   background-image: url("../../assets/combat-effects/zone-wave-v01/wave.webp");
+}
+.combat-card-attack-impact.impact-alchemy {
+  filter: hue-rotate(177deg) saturate(1.5) drop-shadow(0 0 6px #ff8746a8);
 }
 .combat-card-attack-impact.impact-zone-azur {
   filter: saturate(1.25) drop-shadow(0 0 7px #46c5feb3);

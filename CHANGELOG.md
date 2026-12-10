@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Faux et volutes de poison — 10 décembre 2026
+
+- L’Alchimiste des Braises frappe avec une onde cuivrée. Le Faucheur de fièvre dessine une entaille de faux. Une volute signale l’application du poison et la Contagion du Faucheur.
+
 ## Tir et estoc sylvestres — 10 décembre 2026
 
 - L’Éclaireuse sylvestre tire une flèche peinte et fait surgir une pousse à l’application de l’Entrave. Le Traqueur d’épines frappe d’un estoc vert et laisse une pointe sur la cible lorsqu’il l’empoisonne.

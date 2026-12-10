@@ -89,7 +89,7 @@ export function createCombatFx(getState){
  function animateStep(step){
   clean();layer=document.createElement('div');layer.className='combat-fx-layer';layer.setAttribute('aria-hidden','true');document.body.appendChild(layer);
   const e=step,side=e.side==='e'?'e':'p',profile=combatEffectProfile(e);layer.dataset.side=side;layer.dataset.faction=profile.faction;
-  const {center,point,connect,animate,impact,support,particles,firebolt,directSpell,cardAttack,attackImpact,materialImpact,disperseStatus,immobilization,poisonThorn,trapEffect,paintedStorm,abilityMark,portalRift,teleport,hourglass,drawArrival}=createCombatEffects(layer,speed,animations);
+  const {center,point,connect,animate,impact,support,particles,firebolt,directSpell,cardAttack,attackImpact,materialImpact,disperseStatus,immobilization,poisonThorn,poisonVapor,trapEffect,paintedStorm,abilityMark,portalRift,teleport,hourglass,drawArrival}=createCombatEffects(layer,speed,animations);
   layer.style.setProperty('--impact-delay',COMBAT_IMPACT_MS/speed+'ms');layer.style.setProperty('--impact-duration',500/speed+'ms');layer.style.setProperty('--number-duration',580/speed+'ms');
   if(e.tempo){
    hourglass(tempoAnchor(e.tempo),e.tempo.slow);
@@ -117,7 +117,8 @@ export function createCombatFx(getState){
   const muting=e.type==='silence'||(e.type==='spell'&&e.sourceId==='seal_silence');
   const trap=e.trapKind;
   const portalAttack=attack&&e.sourceId==='portal_walker';
-  const paintedStep=paintedSupport||rally||binding||storm||muting||trap||portalAttack||e.sourceId==='rune_trap'||e.sourceId==='transposition';
+  const contagion=e.poisonSpread==='poison-death';
+  const paintedStep=paintedSupport||rally||binding||storm||muting||trap||portalAttack||contagion||e.sourceId==='rune_trap'||e.sourceId==='transposition';
   const illustrated=e.type==='spell'&&(e.sourceId==='firebolt'?firebolt(source,target):directSpell(source,target,e.sourceId));
   const splashTargets=new Set();
   for(const hit of e.splashHits||[]){
@@ -140,7 +141,10 @@ export function createCombatFx(getState){
     if(e.portalEchoOrigin)portalRift(cell(e.portalEchoOrigin.lane,e.portalEchoOrigin.col),'echo');
     cardAttack(source,target,profile.kind,e);
     if(e.sourceId==='ranger'&&e.appliedStatus==='roots')immobilization(target,'shot-roots');
-    if(e.sourceId==='thorn'&&e.appliedStatus==='poison')poisonThorn(target);
+    if(e.appliedStatus==='poison'){
+     if(e.sourceId==='thorn')poisonThorn(target);
+     if(e.sourceId==='plague'||e.sourceId==='alchemist')poisonVapor(target,COMBAT_IMPACT_MS,e.sourceId==='alchemist');
+    }
    }
    else if(pushed)materialImpact(source,'dust',true);
    else if(e.type!=='spell')connect(source,target,profile.kind);
@@ -156,6 +160,8 @@ export function createCombatFx(getState){
    for(const col of e.harassTargets)abilityMark(anchor(e.lane,col,side),'harass');
   }else if(omen){
    abilityMark(target,'omen');
+  }else if(contagion){
+   poisonVapor(target,0);
   }else if(!muting&&!forgeSupport&&!sylveHealing){
    target?.classList.add('fx-target');
    if(e.type==='death'){
@@ -189,11 +195,11 @@ export function createCombatFx(getState){
      if(c.immobilized)immobilization(n,binding);
     }else if(muting){
      if(c.silenced)abilityMark(n,'mute');
-    }else if(!trap&&!sylveHealing){
+    }else if(!trap&&!sylveHealing&&!contagion){
      if(e.type==='spell')connect(source,n,'magic');
      support(n,'status');
     }
-    if(!forgeSupport&&!sylveHealing&&(!muting||!c.silenced)){
+    if(!forgeSupport&&!sylveHealing&&!contagion&&(!muting||!c.silenced)){
      const label=c.effects.join(' · ');
      point('combat-fx-tag',n,rally?label.replace(/^Ralliement /,''):label);
     }

@@ -1,0 +1,50 @@
+{
+  "effectId": "venom-strikes",
+  "version": "v01",
+  "status": "review",
+  "provenance": "PNG RGBA générés pour Couronnes & Arcanes le 10 décembre 2026.",
+  "rights": "Créations destinées à Couronnes & Arcanes. Aucun actif tiers incorporé.",
+  "export": "Redimensionnement proportionnel Lanczos sans recadrage avec ImageMagick. WebP qualité 91, alpha 100, méthode 6.",
+  "approval": {
+    "date": "2026-12-10",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "Poursuivre les intégrations du jeu. Les volutes de poison et l’entaille de faux sont proposées en revue."
+  },
+  "assets": {
+    "scythe-cut": {
+      "target": "assets/combat-effects/venom-strikes-v01/scythe-cut.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 23100,
+      "sha256": "024b346b2061c21864d280e7cb20912610a2b994029d6370f8cd5d438908b1ca",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "ffb50bd6278099ee2b2d1ea3f46b5867a62f40fb",
+        "path": "effets-combat/volutes-et-faux-v01/scythe-cut.png",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 451941,
+        "sha256": "a8b9eb9e6f6cab8c5822ee904eb27b74324f9e960c5ee0831e92ee5e0b216812",
+        "prompt": "Use case: stylized-concept. Asset type: transparent game VFX sprite for an original medieval dark fantasy tactical card game. Single short sweeping diagonal scythe slash. A broad asymmetrical crescent from lower left to upper right, in muted greyed violet steel with strong pale lilac cutting edge and a tapered dusty purple aftertrail curling into a hooked sharp point. It must read as the momentary arc of a curved harvester blade, with a precise dense central edge against busy cards, signature slashing motion, and very sparse thin painted wisps. Style hand-painted dark fantasy with clean edges. Square canvas true RGBA transparent, air around all edges. VFX only, no weapon object, handle, character, glyph, lettering, scenery, background, ground or drops."
+      }
+    },
+    "poison-vapor": {
+      "target": "assets/combat-effects/venom-strikes-v01/poison-vapor.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 46760,
+      "sha256": "bc9355da4ea5abebf5a9a385e18bb092daca104eef5724e92c894308870691a4",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "ffb50bd6278099ee2b2d1ea3f46b5867a62f40fb",
+        "path": "effets-combat/volutes-et-faux-v01/poison-vapor.png",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1063050,
+        "sha256": "2f262d4640ae528596ae0e337a25674bf4275a48027ff4c3482bcc7da6951ad8",
+        "prompt": "Use case: stylized-concept. Asset type: isolated transparent status effect sprite for original hand-painted dark medieval fantasy card game. A small toxic mist volute, two chunky curling lobes of luminous apple green and pale citron mist rising around a narrow gap, edged with fern green and a few bright drifting spores. Painterly, substantial compact flowing shape, soft transparent edges, some darker layered pockets in the center, readable at 75 pixels on a painted card. The rising cloud suggests a fleeting poison application. Square artwork against true transparent RGBA canvas, empty margins. No symbol, rune, character, potion bottle, scene, text, frame, flat background or ground plane."
+      }
+    }
+  }
+}
