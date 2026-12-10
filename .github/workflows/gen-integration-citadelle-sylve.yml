@@ -1,0 +1,23 @@
+name: Génération de l’export combiné Citadelle et Sylve
+on:
+  push:
+    branches: [integration/citadelle-sylve-dec10]
+permissions:
+  contents: write
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: |
+          npm run build
+          printf '%s  JOUER.html\n' 'ff98503a0329bb9d2dd2c149a09b92611dfe3ebe2b192b406200807549275354' | sha256sum --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -- .github/workflows/gen-integration-citadelle-sylve.yml
+          git add -- JOUER.html
+          git commit -m 'Régénérer et vérifier l’export avec les deux lots'
+          git push origin HEAD:refs/heads/integration/citadelle-sylve-dec10

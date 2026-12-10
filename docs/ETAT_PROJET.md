@@ -1,4 +1,4 @@
-# État du projet — reprise du 9 décembre 2026
+# État du projet — reprise du 10 décembre 2026
 
 GitHub est la source officielle. À chaque reprise, lire [main](https://github.com/floiaassistant-design/couronne-et-arcanes/tree/main),
 [les PR ouvertes](https://github.com/floiaassistant-design/couronne-et-arcanes/pulls) et
@@ -8,8 +8,11 @@ preuves et les limites. Une CI ou une fusion ne prouve pas la publication.
 
 ## Animations peintes sur le plateau
 
-Les [frappes de la Forge](ATTAQUES_DES_CARTES.md#frappes-de-la-forge) sont
-proposées pour le Colosse de braise et l’Ingénieure d’acier.
+Les [ondes et soins de la Sylve](ATTAQUES_DES_CARTES.md#ondes-et-soins-de-la-sylve)
+sont intégrés sur GitHub pour la Dryade luminescente et l’Archidruide Feuillage.
+
+Les [frappes de la Forge](ATTAQUES_DES_CARTES.md#frappes-de-la-forge) du Colosse
+de braise et de l’Ingénieure d’acier sont intégrées sur GitHub.
 
 La [griffure du Dragon et la poudre du Sapeur](ATTAQUES_DES_CARTES.md#griffure-du-dragon-et-poudre-du-sapeur)
 sont intégrées sur GitHub avec un impact peint sur les cibles secondaires.
@@ -89,8 +92,8 @@ un rebond entre deux ennemis effectivement touchés.
 
 ## Interface d’Astravelle
 
-Un [panorama depuis le belvédère](INTERFACE_ASTRAVELLE.md#panorama-de-la-citadelle)
-est proposé en revue pour ouvrir le cadrage de la Citadelle en plein écran.
+Le [panorama depuis le belvédère](INTERFACE_ASTRAVELLE.md#panorama-de-la-citadelle)
+ouvre le cadrage de la Citadelle en plein écran sur ordinateur et téléphone.
 
 La V4 avec les décors dédiés est intégrée et publiée. Le bilan de la [PR 112](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/112)
 identifie le commit du jeu et la version 47 de Sites.

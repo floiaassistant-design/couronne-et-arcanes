@@ -6,6 +6,7 @@ const PAINTED_HEALING_SPELLS=new Map([
  ['skill_cleric_light','painted-heal heal-concorde'],
  ['bloodpact','painted-heal heal-pacte']
 ]);
+const SYLVE_HEALERS=new Set(['dryad','archdruid']);
 
 const PAINTED_RALLY_SPELLS=new Map([
  ['warcry','painted-rally'],
@@ -88,7 +89,7 @@ export function createCombatFx(getState){
  function animateStep(step){
   clean();layer=document.createElement('div');layer.className='combat-fx-layer';layer.setAttribute('aria-hidden','true');document.body.appendChild(layer);
   const e=step,side=e.side==='e'?'e':'p',profile=combatEffectProfile(e);layer.dataset.side=side;layer.dataset.faction=profile.faction;
-  const {center,point,connect,animate,impact,support,particles,firebolt,directSpell,cardAttack,attackImpact,materialImpact,immobilization,trapEffect,paintedStorm,abilityMark,portalRift,teleport,hourglass,drawArrival}=createCombatEffects(layer,speed,animations);
+  const {center,point,connect,animate,impact,support,particles,firebolt,directSpell,cardAttack,attackImpact,materialImpact,disperseStatus,immobilization,trapEffect,paintedStorm,abilityMark,portalRift,teleport,hourglass,drawArrival}=createCombatEffects(layer,speed,animations);
   layer.style.setProperty('--impact-delay',COMBAT_IMPACT_MS/speed+'ms');layer.style.setProperty('--impact-duration',500/speed+'ms');layer.style.setProperty('--number-duration',580/speed+'ms');
   if(e.tempo){
    hourglass(tempoAnchor(e.tempo),e.tempo.slow);
@@ -104,7 +105,9 @@ export function createCombatFx(getState){
   const attack=e.type==='attack',pushed=e.type==='move'&&e.knockback;
   const omen=e.type==='state'&&(e.stillOmen||e.retaliatoryOmen);
   const protection=e.type==='spell'&&PAINTED_PROTECTION_SPELLS.has(e.sourceId);
-  const healing=e.type==='spell'?PAINTED_HEALING_SPELLS.get(e.sourceId):undefined;
+  const sylveHealing=e.type==='heal'&&(e.regeneration||SYLVE_HEALERS.has(e.supportSource));
+  const healing=sylveHealing?(e.regeneration?'painted-heal heal-regeneration':'painted-heal'):
+   PAINTED_HEALING_SPELLS.get(e.type==='spell'?e.sourceId:undefined);
   const forgeSupport=e.type==='state'&&e.supportSource==='engineer';
   const rally=forgeSupport?'painted-rally rally-forge':PAINTED_RALLY_SPELLS.get(e.type==='spell'?e.sourceId:undefined);
   const storm=e.spellHits;
@@ -151,13 +154,14 @@ export function createCombatFx(getState){
    for(const col of e.harassTargets)abilityMark(anchor(e.lane,col,side),'harass');
   }else if(omen){
    abilityMark(target,'omen');
-  }else if(!muting&&!forgeSupport){
+  }else if(!muting&&!forgeSupport&&!sylveHealing){
    target?.classList.add('fx-target');
    if(e.type==='death'){
     point('combat-fx-impact defeated',target,'✕');
     if(target)animate(target,[{opacity:1,filter:'grayscale(0)'},{opacity:0,filter:'grayscale(1)'}],{duration:420,fill:'forwards'});
    }else if(!step.changes.length)point('combat-fx-tag',target,({spawn:'DÉPLOIEMENT',silence:'SILENCE',poison:'POISON','trap-trigger':'PIÈGE','trap-place':'PIÈGE ARMÉ','trap-expire':'EXPIRÉ',damage:'ABSORBÉ','hero-damage':'ABSORBÉ'})[e.type]||'✦');
   }
+  for(const status of e.cleared||[])disperseStatus(target,status);
   if(e.type==='spell'&&!step.changes.length){if(!illustrated&&!paintedStep)support(target,'status');point('combat-fx-tag',target,e.name);}
   for(const c of step.changes){
    const n=c.hero?(illustrated?target:anchor(null,null,c.side)):anchor(c.lane,c.col,c.side);
@@ -183,11 +187,11 @@ export function createCombatFx(getState){
      if(c.immobilized)immobilization(n,binding);
     }else if(muting){
      if(c.silenced)abilityMark(n,'mute');
-    }else if(!trap){
+    }else if(!trap&&!sylveHealing){
      if(e.type==='spell')connect(source,n,'magic');
      support(n,'status');
     }
-    if(!forgeSupport&&(!muting||!c.silenced)){
+    if(!forgeSupport&&!sylveHealing&&(!muting||!c.silenced)){
      const label=c.effects.join(' · ');
      point('combat-fx-tag',n,rally?label.replace(/^Ralliement /,''):label);
     }

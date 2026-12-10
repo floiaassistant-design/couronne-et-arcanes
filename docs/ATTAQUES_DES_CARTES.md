@@ -202,6 +202,17 @@ La pulsation de renfort se joue sur la carte qui gagne réellement de l’attaqu
 Le chiffre d’ATQ affiche la nouvelle valeur à la fin de l’effet. Si l’allié est
 déjà au plafond, la pulsation ne se déclenche pas.
 
+## Ondes et soins de la Sylve
+
+La Dryade luminescente et l’Archidruide Feuillage déclenchent au contact deux
+teintes de la même [onde peinte](approvals/onde-feuillage-v01.json). Un halo
+entoure les unités qui récupèrent des PV. La régénération de la Dryade utilise
+une pulsation plus courte quand le soin différé s’applique.
+
+Les feuilles de la purification se dissipent sur la carte dont le poison ou
+l’entrave de déplacement a été retiré pendant le soin de l’Archidruide. La
+lecture et l’export hors ligne emploient les mêmes textures.
+
 ## Préparation du pisteur
 
 Chaque carte piochée monte dans la main, avec une lueur ambrée sur son bord

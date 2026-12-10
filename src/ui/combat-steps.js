@@ -102,9 +102,18 @@ export function buildCombatSteps(events,before,after) {
   if(splashHits.length)e.splashHits=splashHits;
   if(event.splashSource&&(event.damage||event.absorbed))e.splashSource=event.splashSource;
   if(event.supportSource)e.supportSource=event.supportSource;
+  if(event.type==='heal'&&e.supportSource==='archdruid'){
+   const prev=at(current,event.lane,event.col),next=at(frame,event.lane,event.col);
+   if(prev&&next){
+    const cleared=[];
+    if(prev.poisonTurns>0&&!next.poisonTurns)cleared.push('poison');
+    if(prev.movementRoot&&!next.movementRoot)cleared.push('roots');
+    if(cleared.length)e.cleared=cleared;
+   }
+  }
   const source=at(current,e.fromLane??e.lane,e.from);
   e.sourceId=e.cardId||source?.id;
-  e.faction=CARDS[e.sourceId||e.supportSource]?.faction;
+  e.faction=CARDS[e.sourceId||(event.type==='state'?e.supportSource:undefined)]?.faction;
   if(e.type==='power'){
    const c=changes.find(c=>c.hp<0)||changes[0];
    if(c){e.side='p';e.lane=c.lane??0;e.to=c.hero?(c.side==='p'?0:frame.board[0].length-1):c.col;}
