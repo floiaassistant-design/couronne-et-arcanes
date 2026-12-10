@@ -92,6 +92,15 @@ FORGE_SCENARIO=r'''({id,enemy,capped})=>{
  }
  persistBattle();render();
 }'''
+SYLVE_SCENARIO=r'''({id,enemy,purify})=>{
+ const row=battle.board[0],attacker=row[enemy?5:4],target=row[enemy?4:5];
+ Object.assign(attacker,{id,rarity:id==='dryad'?'légendaire':'éveillée',ability:'heal',hp:20,maxhp:20,armor:0});
+ Object.assign(target,{id:'bone',hp:30,maxhp:30,armor:0,stun:9});
+ const ally={...target,id:'militia',side:attacker.side,ability:'none',uid:902,hp:10,maxhp:20};
+ if(purify)Object.assign(ally,{poison:1,poisonTurns:3,movementRoot:1});
+ row[enemy?6:3]=ally;
+ persistBattle();render();
+}'''
 async def idle(page):await page.wait_for_function("!document.querySelector('.combat-playing')")
 async def skip_if_playing(page):
  # La lecture peut finir entre deux appels Playwright ; cliquer le contrôle
@@ -918,6 +927,45 @@ async def check_forge_impacts(browser,viewport,reduced=False):
  assert not errors,errors
  await ctx.close();print(f'Forge {viewport["width"]} réduit={reduced} : impacts, soutien réel, plafond et nettoyage PASS',flush=True)
 
+async def check_sylve_healing(browser,viewport,reduced=False):
+ ctx=await browser.new_context(viewport=viewport,offline=True,reduced_motion='reduce' if reduced else 'no-preference')
+ page=await ctx.new_page();errors=[]
+ page.on('pageerror',lambda error:errors.append(str(error)))
+ await page.goto((ROOT/'tests/JOUER.test.html').as_uri())
+ await page.locator('[data-action="welcome-start"]').click()
+ for card,style,enemy,purify in [('dryad','dryad',False,False),('archdruid','druid',True,True),('archdruid','druid',False,False)]:
+  await page.evaluate(SETUP)
+  await page.evaluate(SYLVE_SCENARIO,dict(id=card,enemy=enemy,purify=purify))
+  await page.locator('[data-action="end-turn"]').click()
+  wave=page.locator(f'.impact-leaf-{style}')
+  halo=page.locator('.painted-heal')
+  cleanse=page.locator('.combat-card-attack-cleansing')
+  if not reduced:
+   await wave.wait_for(state='attached')
+   await assert_painted_attack(page,f'impact.impact-leaf-{style}')
+   assert await page.locator('.combat-card-attack-melee,.combat-card-attack-magic').count()==0
+   await halo.wait_for(state='attached')
+   assert await cleanse.count()==(2 if purify else 0)
+   assert await halo.evaluate('''mark=>{
+    const box=document.querySelector('[data-unit-id="902"]').getBoundingClientRect();
+    return Math.abs(parseFloat(mark.style.left)-box.x-box.width/2)<1;
+   }''')
+   assert await page.locator('.combat-fx-tag').count()==0
+  await page.wait_for_function('battle.round===2');await idle(page)
+  assert await page.evaluate('col=>[battle.board[0][col].poisonTurns,battle.board[0][col].movementRoot??0]',6 if enemy else 3)==[0,0]
+  if card=='dryad':
+   assert await page.evaluate('battle.board[0][3].regeneration.readyRound')==2
+   await page.locator('[data-action="end-turn"]').click()
+   if not reduced:
+    regen=page.locator('.heal-regeneration')
+    await regen.wait_for(state='attached')
+    assert await page.locator('.combat-fx-number.healing').inner_text()=='+1 PV'
+   await page.wait_for_function('battle.round===3');await idle(page)
+   assert await page.evaluate('battle.board[0][3].hp')==15
+  assert await wave.count()==await halo.count()==await cleanse.count()==0
+ assert not errors,errors
+ await ctx.close();print(f'Sylve {viewport["width"]} réduit={reduced} : ondes, soins, régénération et purification PASS',flush=True)
+
 async def check_skip_while_active(browser):
  ctx=await browser.new_context(viewport={'width':1366,'height':900},offline=True)
  page=await ctx.new_page()
@@ -944,6 +992,9 @@ async def main():
   await check_forge_impacts(b,{'width':1366,'height':900})
   await check_forge_impacts(b,{'width':390,'height':844})
   await check_forge_impacts(b,{'width':390,'height':844},True)
+  await check_sylve_healing(b,{'width':1366,'height':900})
+  await check_sylve_healing(b,{'width':390,'height':844})
+  await check_sylve_healing(b,{'width':390,'height':844},True)
   await check_effect_types(b)
   await check_first_lot(b)
   await check_shared_sword(b)

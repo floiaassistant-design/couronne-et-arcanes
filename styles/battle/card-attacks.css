@@ -103,6 +103,14 @@
 .combat-fx-number.card-attack-number {
   margin-top: -12px;
 }
+.combat-card-attack:is(.impact-leaf-dryad,.impact-leaf-druid,.combat-card-attack-cleansing) {
+  aspect-ratio: 3 / 2;
+  background-image: url("../../assets/combat-effects/sylve-wave-v01/foliage.webp");
+}
+.combat-card-attack.impact-leaf-dryad {filter: saturate(1.22) drop-shadow(0 0 5px #9ef4b1b8)}
+.combat-card-attack.impact-leaf-druid {filter: hue-rotate(-32deg) drop-shadow(0 0 5px #f4d18ab8)}
+.combat-card-attack.cleansing-poison {filter: hue-rotate(130deg) saturate(.72)}
+.combat-card-attack.cleansing-roots {filter: sepia(.7) saturate(.8)}
 .combat-card-attack-tangle {
   background-image: url("../../assets/combat-effects/immobilization-v01/tangle.webp");
   filter: saturate(.82) sepia(.17);

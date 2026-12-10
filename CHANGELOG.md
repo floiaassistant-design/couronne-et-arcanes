@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Ondes et soins de la Sylve — 9 décembre 2026
+
+- La Dryade et l’Archidruide ouvrent une onde de feuilles au contact. Les soins, la régénération et la purification ont leurs effets sur les cartes concernées.
+
 ## Frappes de la Forge — 9 décembre 2026
 
 - Deux impacts peints distinguent les coups du Colosse de braise et de l’Ingénieure d’acier. Une pulsation marque le renfort réellement accordé par l’Ingénieure.
