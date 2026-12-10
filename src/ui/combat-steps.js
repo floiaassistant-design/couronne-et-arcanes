@@ -100,6 +100,7 @@ export function buildCombatSteps(events,before,after) {
   }
   const changes=frameChanges(current,frame,event.round),e={...event,armor};
   if(splashHits.length)e.splashHits=splashHits;
+  if(event.appliedStatus)e.appliedStatus=event.appliedStatus;
   if(event.splashSource&&(event.damage||event.absorbed))e.splashSource=event.splashSource;
   if(event.supportSource)e.supportSource=event.supportSource;
   if(event.type==='heal'&&e.supportSource==='archdruid'){

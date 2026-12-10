@@ -18,11 +18,13 @@ export function consumeAttackPenalty(u,raw,round=0){
  if(u.fury)delete u.fury;
  return result;
 }
-export function applyAttackEffects(source,target,suppressed=false,round=0,touched=true,{battle,lane,col,skipPoison=false,emit}={}){
+export function applyAttackEffects(source,target,suppressed=false,round=0,touched=true,{battle,lane,col,skipPoison=false,emit,attackEvent}={}){
  if(suppressed||!target||target.side===source.side)return;
  const a=versionUnitAbilities(source);
+ let appliedStatus;
  if(a?.poison&&source.ability==='poison'&&!skipPoison&&(!a.catalysis||touched)){
   applyUnitPoison(target,a.poison,{uid:source.uid,side:source.side,contagion:a.contagion});
+  appliedStatus='poison';
  }
  if(a?.harass&&target.hp>0){
   const p=a.harass;
@@ -43,8 +45,13 @@ export function applyAttackEffects(source,target,suppressed=false,round=0,touche
  }
  if(touched&&target.hp>0&&a?.entangle&&round>0){
   const p=a.entangle,ready=p.frequency==='invocation'?!source.entangleUsed:!(source.entangleReadyRound>round);
-  if(ready){target.movementRoot=1;if(p.frequency==='invocation')source.entangleUsed=true;else source.entangleReadyRound=round+p.period;}
+  if(ready){
+   target.movementRoot=1;appliedStatus='roots';
+   if(p.frequency==='invocation')source.entangleUsed=true;else source.entangleReadyRound=round+p.period;
+  }
  }
+ // Indique la réussite au lecteur sans modifier le format historique des événements.
+ if(attackEvent&&appliedStatus&&target.hp>0)Object.defineProperty(attackEvent,'appliedStatus',{value:appliedStatus});
 }
 function applyAttackPenalty(target,p){
  const old=target.attackPenalty;if(old&&old.amount>p.amount)return false;

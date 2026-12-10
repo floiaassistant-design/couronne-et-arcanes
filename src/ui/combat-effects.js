@@ -8,7 +8,7 @@ const SPELL_THEMES=Object.freeze({
  skill_cleric_light:'aube',skill_cleric_bless:'aube',seal_silence:'ombre',rune_trap:'forge'
 });
 const ANIMATED_GUARDS=new Set(['golem','sentinel','shield']);
-const THRUST_COLORS=Object.freeze({lancer:'aube',aetherknight:'ether',drill:'forge'});
+const THRUST_COLORS=Object.freeze({lancer:'aube',aetherknight:'ether',drill:'forge',thorn:'sylve'});
 const CONTACT_STRIKES=Object.freeze({
  fist:{impact:'stone',lead:168,reach:26,lift:-10,arc:-.21,size:1.32},
  edge:{impact:'crystal',lead:212,reach:22,lift:14,arc:.57,size:1.41},
@@ -27,11 +27,12 @@ const FORGE_IMPACTS=Object.freeze({
  colossus:{style:'forge-ember',size:2.1},engineer:{style:'forge-steel',size:1.75}
 });
 const SYLVE_IMPACTS=Object.freeze({dryad:'leaf-dryad',archdruid:'leaf-druid'});
-const SPLASH_GESTURES=Object.freeze({dragon:'claw',bomb:'dust'});
+const CONTACT_OVERRIDES=Object.freeze({dragon:'claw',bomb:'dust',thorn:'thrust'});
 const RANGED_PROJECTILES=Object.freeze({
  banshee:{part:'spectral',size:1.55},
  owl:{part:'feather',size:1.04},
- cannon:{part:'cannonball',size:1.15}
+ cannon:{part:'cannonball',size:1.15},
+ ranger:{part:'woodland-arrow',size:1.48,atTip:true}
 });
 const STAR_SHOT_CARDS=new Set(['mystic','seer']);
 export const ZONE_IMPACTS=Object.freeze({
@@ -114,12 +115,22 @@ export function createCombatEffects(layer,speed,animations){
   const base=target.getBoundingClientRect().height*(ivy?.26:.39);
   const mark=attackSprite(kind==='frost'?'frost':'tangle',target,hit.x,hit.y+base,ivy?1.58:1.75);
   if(ivy)mark.classList.add('is-ivy');
+  if(kind==='shot-roots')mark.classList.add('is-shot-roots');
   animate(mark,[
    {scale:kind==='frost'?.54:1.13,translate:'0 8px',opacity:0},
    {scale:1,translate:'0 0',opacity:.98,offset:.3},
    {scale:.97,translate:'0 0',opacity:.9,offset:.65},
    {scale:1.05,translate:'0 -3px',opacity:0}
   ],{delay:COMBAT_IMPACT_MS,duration:485,fill:'both',easing:'ease-out'});
+ }
+ function poisonThorn(target){
+  const hit=center(target);
+  if(!hit)return;
+  const mark=attackSprite('poison-thorn',target,hit.x,hit.y,1.26);
+  animate(mark,[
+   {scale:.65,opacity:0},{scale:1,opacity:.96,offset:.21},
+   {scale:.93,opacity:.91,offset:.64},{scale:.92,opacity:0}
+  ],{delay:COMBAT_IMPACT_MS,duration:390,fill:'both',easing:'ease-out'});
  }
  function trapEffect(tile,kind,triggered){
   const at=center(tile);
@@ -310,7 +321,7 @@ export function createCombatEffects(layer,speed,animations){
   if(!b)return;
   const thrustColor=THRUST_COLORS[sourceId];
   const normalGesture=thrustColor?'thrust':MELEE_GESTURES[sourceId];
-  const gesture=ranged?null:SPLASH_GESTURES[sourceId]||(magic?null:normalGesture);
+  const gesture=ranged?null:CONTACT_OVERRIDES[sourceId]||(magic?null:normalGesture);
   const forged=FORGE_IMPACTS[sourceId];
   const foliage=SYLVE_IMPACTS[sourceId];
   const paintedImpact=forged?.style??foliage??(sourceId==='dragon'?undefined:ZONE_IMPACTS[sourceId]);
@@ -349,7 +360,7 @@ export function createCombatEffects(layer,speed,animations){
   }
   const variant=kind==='ranged'?RANGED_PROJECTILES[sourceId]:null;
   const star=kind==='magic'&&ranged&&STAR_SHOT_CARDS.has(sourceId);
-  launchShot(source,target,a,b,star?'starshot':variant?.part||kind,variant?.size??(kind==='magic'?1.68:1.3));
+  launchShot(source,target,a,b,star?'starshot':variant?.part||kind,variant?.size??(kind==='magic'?1.68:1.3),variant?.atTip);
  }
  function visibleLineStart(target,a,b){
   // Une source hors du cadre défilant arrive à l’écran par le bord de l’arène.
@@ -524,5 +535,5 @@ export function createCombatEffects(layer,speed,animations){
    animate(p,[{translate:'0px 0px',opacity:0},{opacity:1,offset:.2},{translate:`${Math.cos(a)*36}px ${Math.sin(a)*30}px`,opacity:0}],{duration:460,delay:420,fill:'both'});
   }
  }
- return {center,point,connect,animate,impact,support,particles,firebolt,directSpell,cardAttack,attackImpact,materialImpact,disperseStatus,immobilization,trapEffect,paintedStorm,abilityMark,portalRift,teleport,hourglass,drawArrival};
+ return {center,point,connect,animate,impact,support,particles,firebolt,directSpell,cardAttack,attackImpact,materialImpact,disperseStatus,immobilization,poisonThorn,trapEffect,paintedStorm,abilityMark,portalRift,teleport,hourglass,drawArrival};
 }

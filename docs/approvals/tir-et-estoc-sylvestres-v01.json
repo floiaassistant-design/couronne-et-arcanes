@@ -1,0 +1,50 @@
+{
+  "effectId": "woodland-strikes",
+  "version": "v01",
+  "status": "review",
+  "provenance": "PNG RGBA générés pour Couronnes & Arcanes le 10 décembre 2026.",
+  "rights": "Créations destinées à Couronnes & Arcanes. Aucun actif tiers incorporé.",
+  "export": "Redimensionnement proportionnel Lanczos sans recadrage avec ImageMagick. WebP qualité 91, alpha 100, méthode 6.",
+  "approval": {
+    "date": "2026-12-10",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "Poursuivre les intégrations du jeu. Les illustrations du tir et de l’estoc sylvestres sont proposées en revue."
+  },
+  "assets": {
+    "woodland-arrow": {
+      "target": "assets/combat-effects/woodland-strikes-v01/woodland-arrow.webp",
+      "width": 448,
+      "height": 299,
+      "bytes": 8048,
+      "sha256": "d2488a7b4e0f90b81111b82322e0829f7e1770c067505bd8fe0002a8b50a1e12",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "2e26536b3397c55ec267634c46bb801b9d935d2c",
+        "path": "effets-combat/tir-et-estoc-sylvestres-v01/woodland-arrow.png",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 920056,
+        "sha256": "1cd29572aa752b9ee1d192faaa481ef4e61940b51512aa412971fd8d5ec72acf",
+        "prompt": "Use case: stylized-concept. Asset type: standalone transparent painted VFX sprite for an original medieval fantasy tactical card game. One clear right-facing wooden arrow in side profile, running exactly horizontally through center, with an ivory-sharp small leaf-shaped steel arrowhead pointed to the right, a long slim ash-wood shaft, and three compact forest-green feather fletchings at left. The materials are tactile painted wood and metal. Restrained warm sunlight along the shaft, a very faint thin green afterglow behind the fletching. Whole arrow from tail to point, long thin silhouette and strong readability at 70 pixels on a game board. Landscape 3:2 canvas, generous genuinely transparent RGBA margins. Only the single original arrow, no text, scenery, other objects, player, bow, weapon parts other than the fantasy arrow, or opaque background."
+      }
+    },
+    "poison-thorn": {
+      "target": "assets/combat-effects/woodland-strikes-v01/poison-thorn.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 26236,
+      "sha256": "bd243415345b332dbb40484570a750b3ddf1773f5a92916be09dbe1a32a4f77b",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "2e26536b3397c55ec267634c46bb801b9d935d2c",
+        "path": "effets-combat/tir-et-estoc-sylvestres-v01/poison-thorn.png",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 562872,
+        "sha256": "795bd4b829e68ffb15e18b418bb74cd33a49ac7030f6aa59be5acd71aa4d00e9",
+        "prompt": "Use case: stylized-concept. Asset type: transparent hand-painted 2D gameplay status effect for a medieval fantasy forest faction. One curved green thorn that has just bitten into an imaginary target, a compact, proud diagonal shape tilted upward with thick base below and a clear point on top. Sharp painterly edge forest teal and luminous emerald, one drop-shaped lime glint at the tip, two small wispy spore flecks and restrained fading aura. Organic briar material with a clear read at 60 pixels over a busy playing card. Square canvas with true transparent RGBA and generous transparent margins. Only the floating fantasy thorn and its faint green accent. No creature, object besides the thorn, background, flower, ring, solid frame, text, letters or spell UI."
+      }
+    }
+  }
+}
