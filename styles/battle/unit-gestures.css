@@ -24,6 +24,9 @@
 .thrust-forge {
   --thrust-tint: sepia(0.78) saturate(2.4) hue-rotate(345deg) drop-shadow(0 0 2px #e8945c);
 }
+.thrust-sylve {
+  --thrust-tint: sepia(.75) saturate(1.65) hue-rotate(70deg) drop-shadow(0 0 3px #a4e47c);
+}
 .combat-card-attack-thrust.is-charge {
   --thrust-brightness: 1.24;
 }

@@ -150,6 +150,10 @@ le marqueur `regeneration`, déjà émis au retour effectif de PV. Pour la
 purification de l’Archidruide, `combat-steps.js` vérifie la disparition du
 poison ou de l’entrave de déplacement entre les deux instantanés du soin.
 
+L’application du poison ou d’une entrave de déplacement ajoute temporairement
+`appliedStatus` à l’événement de frappe. Le lecteur s’en sert pour afficher
+la pousse de l’Éclaireuse et la pointe du Traqueur sur le point d’impact.
+
 Les [sorts d’orage](ATTAQUES_DES_CARTES.md#orage-runique-et-éclairs-dobsidienne)
 reprennent les coordonnées des événements de dégâts publics, dans leur ordre
 d’émission, au sein de l’étape de sort. `combat-effects.js` oriente le calque

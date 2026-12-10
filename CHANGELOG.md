@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Tir et estoc sylvestres — 10 décembre 2026
+
+- L’Éclaireuse sylvestre tire une flèche peinte et fait surgir une pousse à l’application de l’Entrave. Le Traqueur d’épines frappe d’un estoc vert et laisse une pointe sur la cible lorsqu’il l’empoisonne.
+
 ## Panorama de la Citadelle — 10 décembre 2026
 
 - Nouveau point de vue depuis le belvédère, avec trois terrasses de ville et les montagnes au loin. Le paysage montre le panorama entier et le téléphone en portrait utilise une composition verticale des mêmes lieux.

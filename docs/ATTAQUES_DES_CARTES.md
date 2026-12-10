@@ -202,6 +202,17 @@ La pulsation de renfort se joue sur la carte qui gagne réellement de l’attaqu
 Le chiffre d’ATQ affiche la nouvelle valeur à la fin de l’effet. Si l’allié est
 déjà au plafond, la pulsation ne se déclenche pas.
 
+## Tir et estoc sylvestres
+
+La flèche de l’Éclaireuse sylvestre suit la trajectoire des tirs physiques.
+Une petite pousse entoure la cible quand la flèche applique l’Entrave. Le
+Traqueur d’épines reprend le geste d’estoc avec une teinte verte. Sa pointe
+empoisonnée se pose sur la cible vivante lorsqu’il lui applique le poison.
+Les deux accents suivent le contact des dégâts à 420 ms en ×1.
+
+La [flèche et la pointe](approvals/tir-et-estoc-sylvestres-v01.json) sont
+embarquées à l’identique en ligne et hors ligne.
+
 ## Ondes et soins de la Sylve
 
 La Dryade luminescente et l’Archidruide Feuillage déclenchent au contact deux

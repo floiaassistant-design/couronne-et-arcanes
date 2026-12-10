@@ -18,4 +18,5 @@ export function recordCombatEvent(b,event) {
  if(splashSource)Object.defineProperty(recorded,'splashSource',{value:splashSource});
  if(supportSource)Object.defineProperty(recorded,'supportSource',{value:supportSource});
  b.vfx.push(recorded);
+ return recorded;
 }

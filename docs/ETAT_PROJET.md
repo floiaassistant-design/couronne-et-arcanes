@@ -8,6 +8,9 @@ preuves et les limites. Une CI ou une fusion ne prouve pas la publication.
 
 ## Animations peintes sur le plateau
 
+Le [tir et l’estoc sylvestres](ATTAQUES_DES_CARTES.md#tir-et-estoc-sylvestres)
+sont proposés pour l’Éclaireuse sylvestre et le Traqueur d’épines.
+
 Les [ondes et soins de la Sylve](ATTAQUES_DES_CARTES.md#ondes-et-soins-de-la-sylve)
 sont intégrés sur GitHub pour la Dryade luminescente et l’Archidruide Feuillage.
 

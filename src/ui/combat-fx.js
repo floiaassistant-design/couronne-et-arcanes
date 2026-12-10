@@ -89,7 +89,7 @@ export function createCombatFx(getState){
  function animateStep(step){
   clean();layer=document.createElement('div');layer.className='combat-fx-layer';layer.setAttribute('aria-hidden','true');document.body.appendChild(layer);
   const e=step,side=e.side==='e'?'e':'p',profile=combatEffectProfile(e);layer.dataset.side=side;layer.dataset.faction=profile.faction;
-  const {center,point,connect,animate,impact,support,particles,firebolt,directSpell,cardAttack,attackImpact,materialImpact,disperseStatus,immobilization,trapEffect,paintedStorm,abilityMark,portalRift,teleport,hourglass,drawArrival}=createCombatEffects(layer,speed,animations);
+  const {center,point,connect,animate,impact,support,particles,firebolt,directSpell,cardAttack,attackImpact,materialImpact,disperseStatus,immobilization,poisonThorn,trapEffect,paintedStorm,abilityMark,portalRift,teleport,hourglass,drawArrival}=createCombatEffects(layer,speed,animations);
   layer.style.setProperty('--impact-delay',COMBAT_IMPACT_MS/speed+'ms');layer.style.setProperty('--impact-duration',500/speed+'ms');layer.style.setProperty('--number-duration',580/speed+'ms');
   if(e.tempo){
    hourglass(tempoAnchor(e.tempo),e.tempo.slow);
@@ -139,6 +139,8 @@ export function createCombatFx(getState){
    if(attack){
     if(e.portalEchoOrigin)portalRift(cell(e.portalEchoOrigin.lane,e.portalEchoOrigin.col),'echo');
     cardAttack(source,target,profile.kind,e);
+    if(e.sourceId==='ranger'&&e.appliedStatus==='roots')immobilization(target,'shot-roots');
+    if(e.sourceId==='thorn'&&e.appliedStatus==='poison')poisonThorn(target);
    }
    else if(pushed)materialImpact(source,'dust',true);
    else if(e.type!=='spell')connect(source,target,profile.kind);

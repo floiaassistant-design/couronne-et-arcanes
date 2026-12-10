@@ -52,6 +52,16 @@ SHOT_SCENARIO=r'''({id,enemy=false})=>{
  battle.board[0][5]=null;battle.board[0][6]=right;
  persistBattle();render();
 }'''
+WOODLAND_SCENARIO=r'''({id,enemy,mode})=>{
+ const row=battle.board[0],attacker=row[enemy?5:4],target=row[enemy?4:5],ranged=id==='ranger';
+ const from=enemy?7:4,to=from+(enemy?-1:1)*(ranged?2:1);
+ Object.assign(attacker,{id,rarity:'divine',ranged,ability:ranged?'ranged':'poison'});
+ if(mode==='spent')attacker.entangleUsed=true;
+ if(mode==='silenced')attacker.silenceUntil=4;
+ Object.assign(target,{id:'bone',hp:mode==='fatal'?1:20,maxhp:20,armor:0,stun:9});
+ row.fill(null);row[from]=attacker;row[to]=target;
+ persistBattle();render();return to;
+}'''
 OMEN_SCENARIO=r'''({id,rank,enemy=false,cooldown=false})=>{
  const shooter=battle.board[0][enemy?6:4];
  if(rank)shooter.rarity=rank;
@@ -966,6 +976,42 @@ async def check_sylve_healing(browser,viewport,reduced=False):
  assert not errors,errors
  await ctx.close();print(f'Sylve {viewport["width"]} réduit={reduced} : ondes, soins, régénération et purification PASS',flush=True)
 
+async def check_woodland_strikes(browser,viewport,reduced=False):
+ ctx=await browser.new_context(viewport=viewport,offline=True,reduced_motion='reduce' if reduced else 'no-preference')
+ page=await ctx.new_page();errors=[]
+ page.on('pageerror',lambda error:errors.append(str(error)))
+ await page.goto((ROOT/'tests/JOUER.test.html').as_uri())
+ await page.locator('[data-action="welcome-start"]').click()
+ cases=[('ranger',False,'ready','roots'),('ranger',True,'spent',None),('ranger',False,'fatal',None),
+        ('thorn',True,'ready','poison'),('thorn',False,'silenced',None)]
+ for card,enemy,mode,effect in cases:
+  await page.evaluate(SETUP)
+  target=await page.evaluate(WOODLAND_SCENARIO,dict(id=card,enemy=enemy,mode=mode))
+  await page.locator('[data-action="end-turn"]').click()
+  style='woodland-arrow' if card=='ranger' else 'thrust.thrust-sylve'
+  shot=page.locator(f'.combat-card-attack-{style}')
+  roots=page.locator('.combat-card-attack-tangle.is-shot-roots')
+  thorn=page.locator('.combat-card-attack-poison-thorn')
+  if not reduced:
+   await shot.wait_for(state='attached')
+   await assert_painted_attack(page,style)
+   assert await roots.count()==int(effect=='roots')
+   assert await thorn.count()==int(effect=='poison')
+   if effect:
+    accent=roots if effect=='roots' else thorn
+    assert await accent.evaluate('''(mark,id)=>{
+     const box=document.querySelector('[data-unit-id="'+id+'"]').getBoundingClientRect();
+     return Math.abs(parseFloat(mark.style.left)-box.x-box.width/2)<1
+      &&mark.getAnimations()[0].effect.getTiming().delay===420;
+    }''',900 if enemy else 901)
+   await skip_if_playing(page)
+  await page.wait_for_function('battle.round===2');await idle(page)
+  assert await page.evaluate('col=>Boolean(battle.board[0][col]?.movementRoot)',target)==(effect=='roots')
+  assert await page.evaluate('col=>Boolean(battle.board[0][col]?.poisonTurns)',target)==(effect=='poison')
+  assert await shot.count()==await roots.count()==await thorn.count()==0
+ assert not errors,errors
+ await ctx.close();print(f'Tir et estoc Sylve {viewport["width"]} réduit={reduced} : dégâts, entrave, poison, Silence et nettoyage PASS',flush=True)
+
 async def check_skip_while_active(browser):
  ctx=await browser.new_context(viewport={'width':1366,'height':900},offline=True)
  page=await ctx.new_page()
@@ -995,6 +1041,8 @@ async def main():
   await check_sylve_healing(b,{'width':1366,'height':900})
   await check_sylve_healing(b,{'width':390,'height':844})
   await check_sylve_healing(b,{'width':390,'height':844},True)
+  await check_woodland_strikes(b,{'width':1366,'height':900})
+  await check_woodland_strikes(b,{'width':390,'height':844},True)
   await check_effect_types(b)
   await check_first_lot(b)
   await check_shared_sword(b)

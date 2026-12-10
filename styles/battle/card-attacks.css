@@ -42,6 +42,14 @@
 .combat-card-attack-feather {
   background-image: url("../../assets/combat-effects/physical-shots-v01/feather.webp");
 }
+.combat-card-attack-woodland-arrow {
+  aspect-ratio: 3 / 2;
+  background-image: url("../../assets/combat-effects/woodland-strikes-v01/woodland-arrow.webp");
+}
+.combat-card-attack-poison-thorn {
+  background-image: url("../../assets/combat-effects/woodland-strikes-v01/poison-thorn.webp");
+  filter: drop-shadow(0 0 4px #81ed7fb5);
+}
 .combat-card-attack-cannonball {
   background-image: url("../../assets/combat-effects/physical-shots-v01/cannonball.webp");
 }
@@ -118,6 +126,7 @@
 .combat-card-attack-tangle.is-ivy {
   filter: saturate(1.34);
 }
+.combat-card-attack-tangle.is-shot-roots {background-size: 72% auto}
 .combat-card-attack-frost {
   background-image: url("../../assets/combat-effects/immobilization-v01/frost.webp");
 }

@@ -33,7 +33,7 @@ export * from './guard-candidates.js';
 function rand(b){b.seed=(Math.imul(b.seed,1664525)+1013904223)>>>0;return b.seed/4294967296;}
 function shuffle(b,list){const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(rand(b)*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 export function note(b,message){b.log.unshift(message);b.log=b.log.slice(0,12);}
-function fx(b,event){recordCombatEvent(b,event);}
+function fx(b,event){return recordCombatEvent(b,event);}
 function enterCell(b,u,lane,col){noteOmenMovement(b,u);triggerTrap(b,u,lane,col,hit,fx,note);sweepDead(b);}
 const controlHooks={emit:fx,note,enter:enterCell,hit,clearDead:clearDefeatedCell};
 
@@ -306,7 +306,7 @@ function resolveAttacks(b,sideFilter,wakeStrikes){
   const guardAbilities=target.type==='hero'?null:versionUnitAbilities(target.target);
   const interposed=sameLine&&(guardAbilities?.guardWard?.interposedCrownThreat||guardAbilities?.guardPrism)&&isInterposedCrownGuardian(b,lane,intent.col,u,target.target);
   const guardian=guardIntercept?.u||(interposed?target.target:null);
-  fx(b,{type:'attack',side:u.side,lane:targetLane,...(targetLane!==lane?{fromLane:lane}:{}),
+  const attackEvent=fx(b,{type:'attack',side:u.side,lane:targetLane,...(targetLane!==lane?{fromLane:lane}:{}),
    from:intent.col,to:targetColForFx,ranged:!!u.ranged||!!target.echo,
    magic:!!target.echo||['splash','poison'].includes(ability),damage:atk,charged,icon:CARDS[u.id]?.icon||'⚔',
    ...(echoOrigin?{portalEchoOrigin:{lane:echoOrigin.lane,col:echoOrigin.col}}:{}),
@@ -318,7 +318,7 @@ function resolveAttacks(b,sideFilter,wakeStrikes){
     performed=result.performed&&result.primaryAlive;
     note(b,`${CARDS[guardIntercept.u.id]?.name||'Le gardien'} intercepte une attaque destinée à ${target.side==='p'?'votre couronne':'la couronne ennemie'} sur la ligne ${lane+1}.`);
     if(ability==='lifesteal')resolveLifesteal(b,u);
-    applyAttackEffects(u,guardIntercept.u,intent.suppressed,b.round,atk>0,{battle:b,lane:guardIntercept.lane,col:guardIntercept.col,skipPoison:result.catalysed,emit:fx});
+    applyAttackEffects(u,guardIntercept.u,intent.suppressed,b.round,atk>0,{battle:b,lane:guardIntercept.lane,col:guardIntercept.col,skipPoison:result.catalysed,emit:fx,attackEvent});
     if(result.performed)resolveStrikeRewards(b,u,lane,intent.col,{...intent,...result,victim:guardIntercept.u},fx);
     if(ability==='splash')resolveSplash(b,u,lane,intent.col,guardIntercept.lane,guardIntercept.col,atk,true,result.primaryAlive,intent.suppressed);
     resolveAttackExtras(b,u,lane,intent.col,guardIntercept.lane,guardIntercept.col,hit,silenced(b,u));
@@ -334,7 +334,7 @@ function resolveAttacks(b,sideFilter,wakeStrikes){
    const result=strike(b,u,target.target,atk,intent.col,target.col,sameLine,charged,intent.suppressed,intent.attackState);
    performed=result.performed&&result.primaryAlive;
    if(ability==='lifesteal')resolveLifesteal(b,u);
-   applyAttackEffects(u,target.target,intent.suppressed,b.round,atk>0,{battle:b,lane:targetLane,col:target.col,skipPoison:result.catalysed,emit:fx});
+   applyAttackEffects(u,target.target,intent.suppressed,b.round,atk>0,{battle:b,lane:targetLane,col:target.col,skipPoison:result.catalysed,emit:fx,attackEvent});
    if(result.performed)resolveStrikeRewards(b,u,lane,intent.col,{...intent,...result,victim:target.target},fx);
    if(ability==='splash')resolveSplash(b,u,lane,intent.col,targetLane,target.col,atk,false,result.primaryAlive,intent.suppressed);
    resolveAttackExtras(b,u,lane,intent.col,targetLane,target.col,hit,silenced(b,u));
