@@ -1,6 +1,7 @@
 /* Exports WebP épinglés dans assets/astravelle-artwork.json. */
 :root {
   --astravelle-citadelle: url("../../assets/astravelle/citadelle.webp");
+  --astravelle-citadelle-portrait: url("../../assets/astravelle/citadelle-portrait.webp");
   --astravelle-academie: url("../../assets/astravelle/academie.webp");
   --astravelle-tour: url("../../assets/astravelle/tour.webp");
   --astravelle-donjons: url("../../assets/astravelle/donjons.webp");

@@ -11,8 +11,8 @@ comprend 53 unités et 23 sorts illustrés.
 
 ## Jouer
 
-La citadelle illustrée tient sur un seul écran. Choisissez un bâtiment ou un lieu
-dans le menu. **Continuer la campagne** lance la prochaine mission. La **Porte du
+La citadelle illustrée tient sur un seul écran. Choisissez une enseigne sur le
+panorama ou un lieu dans le menu. **Continuer la campagne** lance la prochaine mission. La **Porte du
 royaume** ouvre la Campagne, avec le prochain défi et le bilan des missions.
 La **Salle du trône** affiche la progression et les victoires du héros.
 Le portrait, le niveau, la jauge d’XP et les ressources viennent de votre partie.

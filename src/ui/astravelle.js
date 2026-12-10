@@ -1,15 +1,15 @@
 // Habillage des écrans d’Astravelle. Chaque destination utilise la navigation du jeu.
 const places = [
-  ['Bibliothèque', 'collection', '', 15.3, 35.8, 22, 22, 'gold'],
-  ['Salle du trône', 'forge', 'atelier-heros', 48.5, 30, 27, 26, 'gold'],
-  ['Académie', 'deck', '', 72.7, 34.5, 16.5, 23, 'blue'],
-  ['Tour des Couronnes', 'tower', '', 87.6, 44.8, 15, 30, 'gold'],
-  ['Forge', 'forge', 'atelier-forge', 24.7, 55.8, 22, 19, 'fire'],
-  ['Sanctuaire', 'trials', '', 63.1, 55.6, 19, 22, 'violet'],
-  ['Marchand', 'forge', 'atelier-marchand', 12.2, 77.3, 20, 21, 'fire'],
-  ['Portail des donjons', 'dungeons', '', 32.6, 82.4, 18, 21, 'violet'],
-  ['Porte du royaume', 'campaign', '', 65.2, 86.3, 19, 23, 'gold'],
-  ['Alchimie', 'alchemy', '', 89, 78.9, 17, 24, 'blue']
+  ['Bibliothèque', 'collection', '', [28, 32, 12, 12], [23.2, 36.7], 'gold'],
+  ['Salle du trône', 'forge', 'atelier-heros', [51, 30.5, 16, 16], [49.8, 35.9], 'gold'],
+  ['Académie', 'deck', '', [68.5, 31.7, 13, 14], [71.4, 37.2], 'blue'],
+  ['Tour des Couronnes', 'tower', '', [82.4, 38, 13, 17], [88, 40.2], 'gold'],
+  ['Forge', 'forge', 'atelier-forge', [31.7, 48, 13, 12], [29.8, 46.3], 'fire'],
+  ['Sanctuaire', 'trials', '', [62.3, 48, 12, 15], [65.9, 47.1], 'violet'],
+  ['Marchand', 'forge', 'atelier-marchand', [20.5, 63.4, 16, 12], [18.1, 56.5], 'fire'],
+  ['Portail des donjons', 'dungeons', '', [38.6, 66, 13, 15], [39.2, 57.7], 'violet'],
+  ['Porte du royaume', 'campaign', '', [61.2, 65.8, 14, 14], [64.5, 59], 'gold'],
+  ['Alchimie', 'alchemy', '', [78.6, 64.5, 13, 16], [81.4, 56.4], 'blue']
 ];
 
 function navigation(page, section = '') {
@@ -19,8 +19,9 @@ function navigation(page, section = '') {
 export function citadelScene(startButton) {
   return `<section class="citadel-scene" aria-labelledby="citadel-title">
     <div class="citadel-plane">
-      <div class="citadel-map">${places.map(([name, page, section, x, y, w, h, tone]) =>
-        `<button type="button" class="citadel-place" ${navigation(page, section)} data-tone="${tone}" style="--x:${x}%;--y:${y}%;--w:${w}%;--h:${h}%">
+      <div class="citadel-map">${places.map(([name, page, section, [x, y, w, h], [portraitX, portraitY], tone]) =>
+        `<button type="button" class="citadel-place" ${navigation(page, section)} data-tone="${tone}"
+          style="--x:${x}%;--y:${y}%;--w:${w}%;--h:${h}%;--portrait-x:${portraitX}%;--portrait-y:${portraitY}%">
           <span class="citadel-sign">${name}</span>
         </button>`).join('')}</div>
     </div>

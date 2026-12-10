@@ -10,8 +10,20 @@ Le propriétaire a validé la direction V4 le 2 décembre 2026. [Pilote de l’a
 - Les repères de début de jeu sont dans **Guide → Premiers pas**. Le raccourci **Sauvegardes** ouvre la section du Guide qui permet aussi de commencer une nouvelle partie et de restaurer la partie précédente.
 - Le niveau, la progression, les ressources et la reprise d’un combat lisent le profil actif. Le bouton Animations utilise le réglage de combat existant.
 - Le bouton Plein écran demande au navigateur de masquer ses barres. Le combat présente sa version compacte dans le titre. L’arène conserve ses commandes, sa main et son défilement.
-- La Citadelle, l’Académie et la Tour utilisent leurs trois images du pilote. La Campagne, les Donjons, le Sanctuaire, l’Alchimie, l’Atelier, le Laboratoire et le Guide ont leurs propres panoramas. La Collection et l’arène utilisent leurs décors intégrés. Le Guide conserve ses panneaux parchemin.
+- L’Académie et la Tour utilisent leurs images du pilote. La Campagne, les Donjons, le Sanctuaire, l’Alchimie, l’Atelier, le Laboratoire et le Guide ont leurs propres panoramas. La Collection et l’arène utilisent leurs décors intégrés. Le Guide conserve ses panneaux parchemin.
 - Les coffres, montures et nouveaux déblocages en ville décrits dans la feuille de route font l’objet de travaux distincts.
+
+## Panorama de la Citadelle
+
+L’essai du 10 décembre place la caméra sur un belvédère au-dessus de la vallée.
+Le premier plan, les terrasses de la ville et la chaîne de montagnes donnent
+des repères de distance. En paysage, la scène montre l’image entière à son
+format natif. En portrait, une composition verticale des mêmes lieux remplit
+l’écran. Les deux vues partagent les mêmes destinations, avec des coordonnées
+adaptées à chaque bâtiment. Le menu couvre les enseignes hors champ.
+
+Le [reçu du panorama](approvals/astravelle-panoramique-v01.json) identifie les
+PNG originaux, les deux WebP d’essai et l’image du pilote utilisée comme référence.
 
 ## Sources et distributions
 
@@ -25,7 +37,7 @@ Les PNG originaux et les prompts disponibles figurent dans la
 `index.html` charge les feuilles dans l’ordre du web. Le builder vérifie le reçu
 et les empreintes des fichiers, puis encode les WebP dans la feuille autonome.
 Le paquet web distribue les assets locaux et le même `JOUER.html` régénéré.
-Le [parcours navigateur](../tests/browser_astravelle.py) décode les fonds par écran,
-vérifie que la Citadelle tient sur un écran, puis contrôle les accès déplacés,
-le clavier et la reprise d’un combat sur ordinateur et dans les deux
-orientations du téléphone.
+Le [parcours navigateur](../tests/browser_astravelle.py) décode les fonds par
+écran, vérifie le cadrage et les points d’accès en plein écran, puis contrôle
+le clavier et la reprise d’un combat sur ordinateur, écran large et dans les
+deux orientations du téléphone.

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "status": "review",
+  "approvedOn": "2026-12-10",
+  "approvedBy": "Propriétaire de Couronnes & Arcanes pour l’essai en PR",
+  "instruction": "Essayer un cadrage plein écran plus ouvert de la Citadelle avec plus de profondeur.",
+  "scope": "Essai en PR des compositions paysage et portrait et de leurs zones cliquables. Fusion et publication après validation distincte.",
+  "sourceRepo": "floiaassistant-design/couronne-et-arcanes-art",
+  "sourceCommit": "17627cbdfc4a4d870463ff49bdc46e02ab589e17",
+  "license": "Illustration originale produite avec ImageGen pour Couronnes & Arcanes, utilisable dans ce projet.",
+  "reference": {
+    "repository": "floiaassistant-design/couronne-et-arcanes-art",
+    "commit": "ffdb02b5e9bb7db688f86a314e9897098b82eb84",
+    "path": "ui/citadelle/pilote-v03/assets/citadelle.webp",
+    "sha256": "28b774cc1b59bde42d54f16fea4df6158b821ffb2642427e86411bb0f3b24a47"
+  },
+  "assets": [
+    {
+      "key": "citadelle",
+      "sha256": "e7fb64a6b4b7526433701aeeb7a80e0d93ca234f6265f8645e40375036ead496",
+      "sourceAsset": "ui/citadelle/panoramique-v01/panorama.webp",
+      "sourceOriginal": "ui/citadelle/panoramique-v01/panorama.png",
+      "sourceOriginalSha256": "d4f435a245c603b89c1faca69fb5e438d11e0c30fe5975e900fb768e3b927278",
+      "prompt": "Use case: stylized-concept. Asset type: a replacement wide painted environment background for the full-screen interactive Citadelle d’Astravelle in the original game Couronnes & Arcanes. Edit the attached citadel image, retaining its architecture, original fantasy identity, blue and gold heraldry, ivy, violet blossoms, white stone terraces, natural waterfalls and bright readable daylight. Substantially pull the camera back (the central palace must look about two thirds the current size), and look slightly down from a high stone belvedere across a broad green mountain valley. Aim for a distinct, believable sense of volume: darker nearby stone balustrades and climbing violet flowers in the very bottom corners, three successively higher stepped city terraces connected by winding stairs and visible large stone bridges, mist behind the far terraces, distant aerial-perspective blue snow mountains and a wide luminous sky. Show roofs, side walls, and roads between the landmark buildings, with shadows consistent from the upper left. There should be real in-between space and exposed rock between terraces, no cramped collage of façades. Preserve these TEN landmark identities and their broad relative map placement: on the highest tier left a rectangular golden library with books visible, center the blue-and-gold palace with a golden central entrance, upper right the blue crystalline academy and observatory, far right a tall round crown tower. On the middle terraces left the warm workshop forge with a visible orange fire and right the golden Gothic sanctuary. On the closest city tier left the amber market awnings, center-left the unmistakable purple dungeon portal, center-right the pale golden rounded kingdom gate looking out into the valley, far right the turquoise glass domed alchemy hall. Each is distinct and readable. The sky and distant mountain silhouettes should fill about the upper fifth of the new wide frame to leave space for the game's existing translucent headers. At the base show a wider curved foreground overlook and a distant drop rather than large cropped buildings. Keep the principal landmarks away from the outer borders to allow reasonable responsive cropping. A premium painterly 2D game panorama with atmospheric gradation, coherent architectural perspective and restrained color saturation. Output a 16:9 landscape composition. Illustration only, no labels, numbers, UI, interface elements, text, watermarks or icons."
+    },
+    {
+      "key": "citadelle-portrait",
+      "sha256": "e5d0fbe395a5084a81d8b8f411355ccaad65375e3fb746e333eff5ea82dd3712",
+      "sourceAsset": "ui/citadelle/panoramique-v01/portrait.webp",
+      "sourceOriginal": "ui/citadelle/panoramique-v01/portrait.png",
+      "sourceOriginalSha256": "e529caf28091f36bed1026614bbd5dd4164f52d963aef06dad66932e3249db26",
+      "prompt": "Use case: stylized-concept. Asset type: a vertical full-screen portrait environment for the mobile Citadelle d’Astravelle map in the original game Couronnes & Arcanes. Recompose the provided wide new panorama as a true tall 9:16 painted environment, preserving the same recognisable landscape, architecture, luminous light and camera distance. The image must depict the further-away citadel from the same foreground belvedere, and fill the vertical composition with painted detail, never a small horizontal image glued onto a background. In the top 20 percent: luminous blue sky with clouds and snow peaks, with room for an existing UI which we add in code. From 25 to 76 percent height: the terraced blue-and-gold citadel with three stacked stages and winding pale stone roads, waterfalls receding in haze between them. The third tier is a little broader than the two higher tiers. Show the TEN existing landmark structures in approximately this spatial arrangement, all distinct and contained inside the central 78 percent width: first tier gold library left, blue-and-gold palace center, blue crystal academy right and round royal tower slightly lower on the far right; second tier orange forge left and gilded gothic sanctuary right; third tier amber market stalls left, violet dungeon portal just left of center, open city gate just right of center, teal glass alchemy dome right. The landmarks should be small enough to leave visible bridges, stairs, and clear exposure of walls and cliff faces, not one tightly framed building. Lower 20 percent: a high curved paved lookout framed by shadowed pale stone balustrades, weathered gilding, climbing violet flowers and foliage in both lower corners, with an airy valley behind the foreground. Preserve original weather, warm upper-left sunlight, blue-and-gold heraldry, purple flowers and water. Refined 2D painterly fantasy map and believable aerial perspective. Illustration only, no text, UI, signs with writing, game buttons, labels, characters, watermark, blur-fill bands or letterboxing. Output portrait 9:16, preferably 941 by 1672 or equivalent."
+    }
+  ]
+}

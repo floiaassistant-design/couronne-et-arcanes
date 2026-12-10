@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Panorama de la Citadelle — 10 décembre 2026
+
+- Nouveau point de vue depuis le belvédère, avec trois terrasses de ville et les montagnes au loin. Le paysage montre le panorama entier et le téléphone en portrait utilise une composition verticale des mêmes lieux.
+
 ## Ondes et soins de la Sylve — 9 décembre 2026
 
 - La Dryade et l’Archidruide ouvrent une onde de feuilles au contact. Les soins, la régénération et la purification ont leurs effets sur les cartes concernées.
