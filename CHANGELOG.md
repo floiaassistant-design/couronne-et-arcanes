@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Panorama de la Citadelle — 10 décembre 2026
+
+- Nouveau point de vue depuis le belvédère, avec trois terrasses de ville et les montagnes au loin. Le paysage montre le panorama entier et le téléphone en portrait utilise une composition verticale des mêmes lieux.
+
 ## Frappes de la Forge — 9 décembre 2026
 
 - Deux impacts peints distinguent les coups du Colosse de braise et de l’Ingénieure d’acier. Une pulsation marque le renfort réellement accordé par l’Ingénieure.

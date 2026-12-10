@@ -12,6 +12,13 @@ La feuille de styles associe les panoramas aux écrans d’après le nom de la
 vue publié par `app.js`. L’export incorpore les mêmes octets après vérification
 des empreintes et du reçu du lot de chaque image.
 
+Le plan net et les zones cliquables de la Citadelle partagent les mêmes
+dimensions et coordonnées. En paysage, le plan entre dans la fenêtre en
+conservant les proportions du WebP. En portrait, CSS sélectionne le plan
+vertical et ses coordonnées sur les mêmes boutons. Une couche assombrie
+raccorde les bords quand le format l’exige. `bindAstravelleLayout` maintient
+l’accès par le menu quand un repère sort du cadre.
+
 
 ## Repères des effets sur le plateau
 

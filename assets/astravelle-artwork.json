@@ -6,13 +6,24 @@
     {
       "key": "citadelle",
       "target": "assets/astravelle/citadelle.webp",
-      "sourceAsset": "ui/citadelle/pilote-v03/assets/citadelle.webp",
-      "sourceOriginal": "ui/citadelle/pilote-v03/assets/citadelle.png",
-      "sha256": "28b774cc1b59bde42d54f16fea4df6158b821ffb2642427e86411bb0f3b24a47",
-      "bytes": 624056,
+      "sourceAsset": "ui/citadelle/panoramique-v01/panorama.webp",
+      "sourceOriginal": "ui/citadelle/panoramique-v01/panorama.png",
+      "sha256": "e7fb64a6b4b7526433701aeeb7a80e0d93ca234f6265f8645e40375036ead496",
+      "bytes": 627306,
       "width": 1672,
       "height": 941,
-      "source": "pilote-v04"
+      "source": "panoramique-v01"
+    },
+    {
+      "key": "citadelle-portrait",
+      "target": "assets/astravelle/citadelle-portrait.webp",
+      "sourceAsset": "ui/citadelle/panoramique-v01/portrait.webp",
+      "sourceOriginal": "ui/citadelle/panoramique-v01/portrait.png",
+      "sha256": "e5d0fbe395a5084a81d8b8f411355ccaad65375e3fb746e333eff5ea82dd3712",
+      "bytes": 567672,
+      "width": 941,
+      "height": 1672,
+      "source": "panoramique-v01"
     },
     {
       "key": "academie",
@@ -302,6 +313,10 @@
     }
   ],
   "sources": {
+    "panoramique-v01": {
+      "commit": "17627cbdfc4a4d870463ff49bdc46e02ab589e17",
+      "approvalRef": "docs/approvals/astravelle-panoramique-v01.json"
+    },
     "pilote-v04": {
       "commit": "ffdb02b5e9bb7db688f86a314e9897098b82eb84",
       "approvalRef": "docs/approvals/astravelle-v04.json"

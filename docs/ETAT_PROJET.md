@@ -89,6 +89,9 @@ un rebond entre deux ennemis effectivement touchés.
 
 ## Interface d’Astravelle
 
+Un [panorama depuis le belvédère](INTERFACE_ASTRAVELLE.md#panorama-de-la-citadelle)
+est proposé en revue pour ouvrir le cadrage de la Citadelle en plein écran.
+
 La V4 avec les décors dédiés est intégrée et publiée. Le bilan de la [PR 112](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/112)
 identifie le commit du jeu et la version 47 de Sites.
 

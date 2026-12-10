@@ -23,8 +23,10 @@ SCENES = {
 }
 SCENE_IMAGE = '''async (body, key) => {
   const styles = getComputedStyle(body);
-  const scene = styles.getPropertyValue('--astravelle-room').trim();
-  if (scene !== styles.getPropertyValue('--astravelle-' + key).trim()) {
+  const citadel = key.startsWith('citadelle');
+  const scene = citadel ? getComputedStyle(body.querySelector('.citadel-plane'), '::before').backgroundImage
+    : styles.getPropertyValue('--astravelle-room').trim();
+  if (!citadel && scene !== styles.getPropertyValue('--astravelle-' + key).trim()) {
     throw new Error('Fond incorrect : ' + key);
   }
   const image = new Image();
@@ -38,6 +40,50 @@ SCENE_IMAGE = '''async (body, key) => {
 class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, *_):
         pass
+
+
+def check_citadel(page, body, offline):
+    portrait = page.evaluate("matchMedia('(orientation: portrait)').matches")
+    art = 'citadelle-portrait' if portrait else 'citadelle'
+    width, height, embedded, basename = body.evaluate(SCENE_IMAGE, art)
+    assert (width, height) == ((941, 1672) if portrait else (1672, 941)) and embedded is offline
+    assert offline or basename == f'{art}.webp'
+
+    fullscreen = page.locator('[data-astravelle-fullscreen]')
+    fullscreen.click()
+    expect(fullscreen).to_have_attribute('aria-label', 'Quitter le plein écran')
+    page.wait_for_function('document.fullscreenElement === document.documentElement')
+    assert page.evaluate('''([width, height]) => {
+      const scene = document.querySelector('.citadel-scene').getBoundingClientRect();
+      const art = document.querySelector('.citadel-plane').getBoundingClientRect();
+      const portrait = matchMedia('(orientation: portrait)').matches;
+      return art.width <= scene.width * (portrait ? 1.49 : 1) + 1
+        && (portrait || art.top >= scene.top - 1 && art.bottom <= scene.bottom + 1)
+        && Math.abs(art.width / art.height - width / height) < .01;
+    }''', [width, height])
+    assert page.evaluate('document.scrollingElement.scrollHeight <= innerHeight + 1')
+    expect(page.get_by_role('button', name='Continuer la campagne')).to_be_in_viewport()
+    if page.viewport_size['width'] >= 1200:
+        expect(page.locator('.citadel-place:not([inert])')).to_have_count(10)
+    assert page.locator('.citadel-place:not([inert]) .citadel-sign').evaluate_all('''signs =>
+      signs.length > 0 && signs.every(sign => {
+        const r = sign.getBoundingClientRect();
+        const target = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+        return target?.closest('.citadel-place') === sign.parentElement;
+      })
+    ''')
+    forge = page.locator('.citadel-place[data-section="atelier-forge"]:not([inert])')
+    if forge.count():
+        forge.click()
+        expect(page.locator('#atelier-forge')).to_be_focused()
+    else:
+        page.locator('.citadel-place[data-destination="campaign"]:not([inert])').click()
+        expect(body).to_have_attribute('data-game-screen', 'campaign')
+    expect(fullscreen).to_have_attribute('aria-label', 'Quitter le plein écran')
+    page.locator('#nav [data-page="home"]').click()
+    fullscreen.click()
+    expect(fullscreen).to_have_attribute('aria-label', 'Plein écran')
+    page.wait_for_function('document.fullscreenElement === null')
 
 
 def visit(browser, url, viewport, offline=False):
@@ -56,13 +102,11 @@ def visit(browser, url, viewport, offline=False):
         expect(page.locator('#view > *')).to_have_class('citadel-scene')
         expect(page.get_by_role('button', name='Continuer la campagne')).to_be_in_viewport()
         assert page.evaluate('document.scrollingElement.scrollHeight <= innerHeight + 1')
+        check_citadel(page, body, offline)
 
         # Les enseignes ajustées à l’étroitesse de l’écran ont toujours un accès dans le menu.
         expect(nav.locator('button[data-page]')).to_have_count(11)
         if viewport['width'] >= 1200:
-            page.locator('.citadel-place[data-section="atelier-forge"]').click()
-            expect(page.locator('#atelier-forge')).to_be_focused()
-            nav.locator('[data-page="home"]').click()
             page.get_by_role('button', name='Salle du trône').click()
             hero = page.locator('#atelier-heros')
             expect(hero).to_be_focused()
@@ -124,6 +168,7 @@ def main():
                     offline = (ROOT / 'JOUER.html').as_uri()
                     visit(browser, web, {'width': 1440, 'height': 850})
                     visit(browser, offline, {'width': 1440, 'height': 850}, offline=True)
+                    visit(browser, offline, {'width': 1920, 'height': 820}, offline=True)
                     visit(browser, offline, {'width': 390, 'height': 844}, offline=True)
                     visit(browser, offline, {'width': 844, 'height': 390}, offline=True)
                 finally:
