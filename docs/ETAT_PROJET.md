@@ -8,8 +8,11 @@ preuves et les limites. Une CI ou une fusion ne prouve pas la publication.
 
 ## Animations peintes sur le plateau
 
+Les [bâtons et soins de l’Aube](ATTAQUES_DES_CARTES.md#bâtons-et-soins-de-laube)
+sont proposés pour la Sœur de l’Aurore et le Prieur solaire.
+
 Les [gardiens de bois et de pierre](GESTES_DE_GARDE.md#gardiens-de-bois-et-de-pierre)
-sont proposés pour le Gardien des Racines et le Veilleur du tombeau.
+sont intégrés sur GitHub pour le Gardien des Racines et le Veilleur du tombeau.
 
 La [patte et les griffes](ATTAQUES_DES_CARTES.md#patte-et-griffes) sont
 intégrées sur GitHub pour l’Ours des Roches et l’Ombre vorace.

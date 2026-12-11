@@ -1,0 +1,50 @@
+{
+  "effectId": "dawn-healers",
+  "version": "v01",
+  "status": "review",
+  "provenance": "PNG RGBA générés pour Couronnes & Arcanes le 11 décembre 2026.",
+  "rights": "Créations destinées à Couronnes & Arcanes. Aucun actif tiers incorporé.",
+  "export": "Redimensionnement proportionnel Lanczos sans recadrage avec ImageMagick. WebP qualité 91, alpha 100, méthode 6.",
+  "approval": {
+    "date": "2026-12-11",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "Poursuivre les intégrations du jeu. Les deux frappes au bâton de l’Aube sont proposées en revue."
+  },
+  "assets": {
+    "dawn-staff": {
+      "target": "assets/combat-effects/dawn-healers-v01/dawn-staff.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 33382,
+      "sha256": "9f49b06ecd86a79cb69546571f937e06a8b04c8d4618538416b7c19498ed0b95",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "b916cdd63be4df692c01cb24cb498779c44c8e66",
+        "path": "effets-combat/batons-de-aube-v01/dawn-staff.png",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 731982,
+        "sha256": "dd7aa254e9cf33cde7e7032d2bca3a0a5d3eab277ea6ee7c9129d2cf4b00488d",
+        "prompt": "Use case: stylized-concept. Standalone transparent 2D contact VFX sprite for an original hand-painted medieval fantasy tactics game. A light descending staff strike of a dawn cleric, suggested by a short slender ivory sweep tapering into a clearly blunt rounded end, pale rose-gold glints and a partly transparent buff silk-like trail. A slightly steep diagonal from upper left down toward lower right, one clear motion and a few fine ivory sparks hugging the contact end. Real brush-painted texture, subtle instead of blazing, high readability at 70 pixels on a game board. Square true RGBA transparent canvas, empty clean corners and outer margins, no whole weapon or person, no lettering, symbol, scene, backdrop, solid fill or frame."
+      }
+    },
+    "sun-staff": {
+      "target": "assets/combat-effects/dawn-healers-v01/sun-staff.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 28778,
+      "sha256": "e7fba8bc4f1b0328d014cd1c193da76e083fadf6115a54d981f528c0528d057c",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "b916cdd63be4df692c01cb24cb498779c44c8e66",
+        "path": "effets-combat/batons-de-aube-v01/sun-staff.png",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 607804,
+        "sha256": "acbf5fa375b98a526194b561c1089c38b764aad8011677ff53c0cd4f73e22041",
+        "prompt": "Use case: stylized-concept. Standalone transparent 2D contact VFX sprite for an original hand-painted medieval fantasy tactics game. One firm sweeping blunt staff strike, with a warm honey-gold shaft-like streak terminating in a compact amber burst. A partly broken curved gold air trail and three tiny sunlit sparks emphasize the heavy rightward contact. Strong painterly silhouette, darker bronze at the trailing edge, golden ivory at the tip, restrained glow, readable at 75 pixels. Angle from upper left down to lower right, ornament-free, very little smoke. Square isolated true RGBA transparent canvas with clean clear outer edges. No intact weapon, figure, limb, text, emblem, scenery, background, or frame."
+      }
+    }
+  }
+}

@@ -202,6 +202,14 @@ La pulsation de renfort se joue sur la carte qui gagne réellement de l’attaqu
 Le chiffre d’ATQ affiche la nouvelle valeur à la fin de l’effet. Si l’allié est
 déjà au plafond, la pulsation ne se déclenche pas.
 
+## Bâtons et soins de l’Aube
+
+La [Sœur de l’Aurore et le Prieur solaire](approvals/batons-de-aube-v01.json)
+utilisent deux frappes peintes au bâton. Le premier geste est ivoire et plus
+court. Le second laisse un éclair ambré. Le halo commun se joue sur les
+cartes qui récupèrent des PV. Si le soin du Prieur augmente aussi la barrière,
+la coque se forme sur le même bénéficiaire après l’apparition du halo.
+
 ## Gardiens de bois et de pierre
 
 Le Gardien des Racines et le Veilleur du tombeau ont leurs propres matières

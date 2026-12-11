@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Bâtons et soins de l’Aube — 11 décembre 2026
+
+- La Sœur de l’Aurore et le Prieur solaire ont leur propre coup de bâton. Un halo entoure le bénéficiaire d’un soin. Pour le Prieur, la coque arrive après le halo lorsque la barrière augmente.
+
 ## Gardiens de bois et de pierre — 11 décembre 2026
 
 - Le Gardien des Racines et le Veilleur du tombeau ont chacun un coup lourd peint. L’écu de Garde s’ouvre sur celui qui intercepte. Le Gardien répond d’un geste plus court quand il riposte.
