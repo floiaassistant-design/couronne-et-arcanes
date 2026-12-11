@@ -6,7 +6,10 @@ const PAINTED_HEALING_SPELLS=new Map([
  ['skill_cleric_light','painted-heal heal-concorde'],
  ['bloodpact','painted-heal heal-pacte']
 ]);
-const SYLVE_HEALERS=new Set(['dryad','archdruid']);
+const UNIT_HEAL_ART=new Map([
+ ['dryad','painted-heal'],['archdruid','painted-heal'],
+ ['cleric','painted-heal heal-dawn'],['sunpriest','painted-heal heal-solar']
+]);
 
 const PAINTED_RALLY_SPELLS=new Map([
  ['warcry','painted-rally'],
@@ -106,9 +109,9 @@ export function createCombatFx(getState){
   const omen=e.type==='state'&&(e.stillOmen||e.retaliatoryOmen);
   const protection=e.type==='spell'&&PAINTED_PROTECTION_SPELLS.has(e.sourceId)||e.type==='state'&&e.supportSource==='stag';
   const griffinFlight=e.type==='move'&&e.sourceId==='griffin'&&e.flightCrossing;
-  const sylveHealing=e.type==='heal'&&(e.regeneration||SYLVE_HEALERS.has(e.supportSource));
-  const healing=sylveHealing?(e.regeneration?'painted-heal heal-regeneration':'painted-heal'):
-   PAINTED_HEALING_SPELLS.get(e.type==='spell'?e.sourceId:undefined);
+  const unitHealing=e.type==='heal'&&(e.regeneration?'painted-heal heal-regeneration':UNIT_HEAL_ART.get(e.supportSource));
+  const healing=unitHealing||PAINTED_HEALING_SPELLS.get(e.type==='spell'?e.sourceId:undefined);
+  const healProtection=unitHealing&&e.supportSource==='sunpriest';
   const forgeSupport=e.type==='state'&&e.supportSource==='engineer';
   const rally=forgeSupport?'painted-rally rally-forge':PAINTED_RALLY_SPELLS.get(e.type==='spell'?e.sourceId:undefined);
   const storm=e.spellHits;
@@ -165,7 +168,7 @@ export function createCombatFx(getState){
    abilityMark(target,'omen');
   }else if(contagion){
    poisonVapor(target,0);
-  }else if(!muting&&!forgeSupport&&!sylveHealing){
+  }else if(!muting&&!forgeSupport&&!unitHealing){
    target?.classList.add('fx-target');
    if(e.type==='death'){
     point('combat-fx-impact defeated',target,'✕');
@@ -189,7 +192,7 @@ export function createCombatFx(getState){
      if(e.type==='spell'||profile.kind==='magic')particles(n,profile);
     }
    }else if(c.hp>0)support(supportTarget,'heal',healing);
-   if(c.shield>0)support(supportTarget,'shield',protection?'painted-protection':undefined);
+   if(c.shield>0)support(supportTarget,'shield',healProtection?'painted-protection after-heal':protection?'painted-protection':undefined);
    if(c.shield<0&&(attack||trap||c.hp>=0))impact(n,'shield','⬡',delay);
    if(c.effects?.length){
     if(rally){
@@ -198,11 +201,11 @@ export function createCombatFx(getState){
      if(c.immobilized)immobilization(n,binding);
     }else if(muting){
      if(c.silenced)abilityMark(n,'mute');
-    }else if(!trap&&!sylveHealing&&!contagion){
+    }else if(!trap&&!unitHealing&&!contagion){
      if(e.type==='spell')connect(source,n,'magic');
      support(n,'status');
     }
-    if(!forgeSupport&&!sylveHealing&&!contagion&&(!muting||!c.silenced)){
+    if(!forgeSupport&&!unitHealing&&!contagion&&(!muting||!c.silenced)){
      const label=c.effects.join(' · ');
      point('combat-fx-tag',n,rally?label.replace(/^Ralliement /,''):label);
     }

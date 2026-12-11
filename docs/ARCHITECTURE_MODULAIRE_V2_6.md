@@ -152,6 +152,9 @@ Le soin périodique rapporte lui aussi `supportSource`. La régénération conse
 le marqueur `regeneration`, déjà émis au retour effectif de PV. Pour la
 purification de l’Archidruide, `combat-steps.js` vérifie la disparition du
 poison ou de l’entrave de déplacement entre les deux instantanés du soin.
+La Sœur de l’Aurore et le Prieur solaire sélectionnent leurs teintes du halo
+à partir de cette même origine. La coque du Prieur apparaît après le halo
+si le même instantané signale une augmentation de barrière.
 
 L’application du poison ou d’une entrave de déplacement ajoute temporairement
 `appliedStatus` à l’événement de frappe. Le lecteur s’en sert pour afficher
