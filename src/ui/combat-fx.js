@@ -89,7 +89,7 @@ export function createCombatFx(getState){
  function animateStep(step){
   clean();layer=document.createElement('div');layer.className='combat-fx-layer';layer.setAttribute('aria-hidden','true');document.body.appendChild(layer);
   const e=step,side=e.side==='e'?'e':'p',profile=combatEffectProfile(e);layer.dataset.side=side;layer.dataset.faction=profile.faction;
-  const {center,point,connect,animate,impact,support,particles,firebolt,directSpell,cardAttack,attackImpact,materialImpact,disperseStatus,immobilization,poisonThorn,poisonVapor,trapEffect,paintedStorm,abilityMark,portalRift,teleport,hourglass,drawArrival}=createCombatEffects(layer,speed,animations);
+  const {center,point,connect,animate,impact,support,particles,firebolt,directSpell,cardAttack,attackImpact,materialImpact,disperseStatus,immobilization,poisonThorn,poisonVapor,trapEffect,paintedStorm,abilityMark,portalRift,teleport,flightLeap,hourglass,drawArrival}=createCombatEffects(layer,speed,animations);
   layer.style.setProperty('--impact-delay',COMBAT_IMPACT_MS/speed+'ms');layer.style.setProperty('--impact-duration',500/speed+'ms');layer.style.setProperty('--number-duration',580/speed+'ms');
   if(e.tempo){
    hourglass(tempoAnchor(e.tempo),e.tempo.slow);
@@ -104,7 +104,8 @@ export function createCombatFx(getState){
   const target=e.type==='hero-damage'?anchor(null,null,side):anchor(e.lane,e.to??e.col,side);
   const attack=e.type==='attack',pushed=e.type==='move'&&e.knockback;
   const omen=e.type==='state'&&(e.stillOmen||e.retaliatoryOmen);
-  const protection=e.type==='spell'&&PAINTED_PROTECTION_SPELLS.has(e.sourceId);
+  const protection=e.type==='spell'&&PAINTED_PROTECTION_SPELLS.has(e.sourceId)||e.type==='state'&&e.supportSource==='stag';
+  const griffinFlight=e.type==='move'&&e.sourceId==='griffin'&&e.flightCrossing;
   const sylveHealing=e.type==='heal'&&(e.regeneration||SYLVE_HEALERS.has(e.supportSource));
   const healing=sylveHealing?(e.regeneration?'painted-heal heal-regeneration':'painted-heal'):
    PAINTED_HEALING_SPELLS.get(e.type==='spell'?e.sourceId:undefined);
@@ -118,7 +119,7 @@ export function createCombatFx(getState){
   const trap=e.trapKind;
   const portalAttack=attack&&e.sourceId==='portal_walker';
   const contagion=e.poisonSpread==='poison-death';
-  const paintedStep=paintedSupport||rally||binding||storm||muting||trap||portalAttack||contagion||e.sourceId==='rune_trap'||e.sourceId==='transposition';
+  const paintedStep=paintedSupport||rally||binding||storm||muting||trap||portalAttack||contagion||griffinFlight||e.sourceId==='rune_trap'||e.sourceId==='transposition';
   const illustrated=e.type==='spell'&&(e.sourceId==='firebolt'?firebolt(source,target):directSpell(source,target,e.sourceId));
   const splashTargets=new Set();
   for(const hit of e.splashHits||[]){
@@ -134,6 +135,8 @@ export function createCombatFx(getState){
   if(binding==='frost')materialImpact(target,'frosthit');
   if(e.type==='teleport'){
    teleport(source,target);
+  }else if(griffinFlight){
+   flightLeap(source,target);
   }else if(['attack','spell','power','move'].includes(e.type)){
    if(!paintedStep){source?.classList.add('fx-source');target?.classList.add('fx-target');}
    if(attack||pushed)root()?.classList.add('combat-unit-attack');

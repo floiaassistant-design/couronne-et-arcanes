@@ -228,7 +228,9 @@ function moveUnits(b,sideFilter=null){
     }
     if(tracked)u.movedCellsThisRound+=Math.abs(destination-col);
     if(wake)delete u.flightWake;
-    b.board[lane][destination]=u;b.board[lane][col]=null;u.movedThisRound=true;fx(b,{type:'move',lane,from:col,to:destination,side,icon:CARDS[u.id]?.icon||'♞'});col=destination;
+    b.board[lane][destination]=u;b.board[lane][col]=null;u.movedThisRound=true;
+    fx(b,{type:'move',lane,from:col,to:destination,side,icon:CARDS[u.id]?.icon||'♞',flightCrossing:flownAlly?.side===side});
+    col=destination;
     if(step>=steps&&wake?.strike)wakeStrikes.set(u,wake.strike);
     if(flownAlly)resolveFlightSupport(b,u,flownAlly,lane,next,col,suppressed,fx);
     enterCell(b,u,lane,col);if(u.hp<=0||u.stun>0)break;

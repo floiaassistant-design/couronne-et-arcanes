@@ -157,6 +157,12 @@ et du Faucheur sur le point d’impact. L’événement d’état émis par la C
 transmet son déclencheur temporaire au lecteur et conserve les coordonnées
 de l’unité effectivement contaminée.
 
+Le franchissement d’un allié marqué par le moteur permet au lecteur de
+montrer le battement d’ailes du Griffon entre les deux cases réelles.
+L’origine de la protection du Cerf accompagne l’événement d’état émis quand
+la barrière augmente. Le lecteur réutilise la coque de protection au point
+d’application et conserve la temporisation et le mode de mouvement réduit.
+
 Les [sorts d’orage](ATTAQUES_DES_CARTES.md#orage-runique-et-éclairs-dobsidienne)
 reprennent les coordonnées des événements de dégâts publics, dans leur ordre
 d’émission, au sein de l’étape de sort. `combat-effects.js` oriente le calque

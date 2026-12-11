@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Bois, serres et ailes — 11 décembre 2026
+
+- Le Cerf astral frappe avec ses bois et montre la protection gagnée après une Charge. Le Griffon du Zénith frappe des serres et déploie ses ailes lorsqu’il franchit un allié.
+
 ## Faux et volutes de poison — 10 décembre 2026
 
 - L’Alchimiste des Braises frappe avec une onde cuivrée. Le Faucheur de fièvre dessine une entaille de faux. Une volute signale l’application du poison et la Contagion du Faucheur.

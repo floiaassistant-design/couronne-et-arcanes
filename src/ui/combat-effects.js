@@ -22,8 +22,10 @@ const HEAVY_GESTURES=Object.freeze({
 });
 const MELEE_GESTURES=Object.freeze({
  militia:'sword',scoutcaptain:'sword',paladin:'sword',nightblade:'sword',mist_inquisitor:'mistblade',sylvan_trapper:'sword',
- wolf:'claw',smith:'dust',golem:'fist',sentinel:'edge',shield:'bash',colossus:'dust',engineer:'hammer'
+ wolf:'claw',stag:'antler-sweep',griffin:'talon-sweep',
+ smith:'dust',golem:'fist',sentinel:'edge',shield:'bash',colossus:'dust',engineer:'hammer'
 });
+const ANIMAL_GESTURES=new Set(['claw','antler-sweep','talon-sweep']);
 const FORGE_IMPACTS=Object.freeze({
  colossus:{style:'forge-ember',size:2.1},engineer:{style:'forge-steel',size:1.75}
 });
@@ -69,6 +71,23 @@ export function createCombatEffects(layer,speed,animations){
   const sprite=element('combat-card-attack combat-card-attack-'+part);
   sprite.style.left=x+'px';sprite.style.top=y+'px';sprite.style.width=size+'px';
   return sprite;
+ }
+ function flightLeap(source,target){
+  const a=center(source),b=center(target);
+  if(!a||!b)return;
+  const dx=b.x-a.x,dy=b.y-a.y;
+  const middle=`${dx*.5}px ${dy*.5-25}px`,landing=`${dx}px ${dy}px`;
+  const wings=attackSprite('wingbeat',source,a.x,a.y,2);
+  animate(source,[
+   {translate:'0 0'},{translate:middle,offset:.49},{translate:landing}
+  ],{duration:500,fill:'forwards',easing:'ease-in-out'});
+  animate(wings,[
+   {translate:'0 0',scale:'.56 .35',opacity:0},
+   {translate:`${dx*.18}px ${dy*.18-13}px`,scale:'.86 .93',opacity:.8,offset:.24},
+   {translate:middle,scale:'1.06 .74',opacity:.94,offset:.49},
+   {translate:`${dx*.8}px ${dy*.8-10}px`,scale:'1.15 .43',opacity:.76,offset:.75},
+   {translate:landing,scale:'1.03 .3',opacity:0}
+  ],{duration:500,fill:'both',easing:'ease-in-out'});
  }
  function attackImpact(target,sizeFactor=1.55,appearance){
   const hit=center(target);
@@ -300,7 +319,7 @@ export function createCombatEffects(layer,speed,animations){
    contactStrike(source,target,gesture,{dx,dy,distance,charged,thrustColor});
    return;
   }
-  const leap=gesture==='claw'&&charged;
+  const leap=ANIMAL_GESTURES.has(gesture)&&charged;
   const heavy=HEAVY_GESTURES[gesture];
   const reach=leap?Math.min(32,distance*.37):Math.min(18,distance*.23);
   const shift=(length,height=0)=>`${dx*length/distance}px ${dy*length/distance+height}px`;
@@ -548,5 +567,5 @@ export function createCombatEffects(layer,speed,animations){
    animate(p,[{translate:'0px 0px',opacity:0},{opacity:1,offset:.2},{translate:`${Math.cos(a)*36}px ${Math.sin(a)*30}px`,opacity:0}],{duration:460,delay:420,fill:'both'});
   }
  }
- return {center,point,connect,animate,impact,support,particles,firebolt,directSpell,cardAttack,attackImpact,materialImpact,disperseStatus,immobilization,poisonThorn,poisonVapor,trapEffect,paintedStorm,abilityMark,portalRift,teleport,hourglass,drawArrival};
+ return {center,point,connect,animate,impact,support,particles,firebolt,directSpell,cardAttack,attackImpact,materialImpact,disperseStatus,immobilization,poisonThorn,poisonVapor,trapEffect,paintedStorm,abilityMark,portalRift,teleport,flightLeap,hourglass,drawArrival};
 }
