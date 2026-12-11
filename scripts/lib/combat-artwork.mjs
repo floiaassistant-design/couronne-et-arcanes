@@ -22,6 +22,8 @@ const EFFECTS=[
   receipt:'volutes-et-faux-v01',parts:['scythe-cut','poison-vapor']},
  {id:'astral-beasts',idField:'effectId',folder:'astral-beasts-v01',sheet:'card-attacks',
   receipt:'bois-serres-ailes-v01',parts:['antler-sweep','talon-sweep','wingbeat']},
+ {id:'rock-and-shadow',idField:'effectId',folder:'rock-and-shadow-v01',sheet:'card-attacks',
+  receipt:'patte-et-griffes-v01',parts:['bear-paw','shadow-rake']},
  {id:'physical-shots',idField:'effectId',folder:'physical-shots-v01',sheet:'card-attacks',
   receipt:'tirs-physiques-v01',parts:['feather','cannonball']},
  {id:'direct-spell-shot',idField:'effectId',folder:'direct-spells-v01',sheet:'card-attacks',

@@ -163,6 +163,10 @@ L’origine de la protection du Cerf accompagne l’événement d’état émis 
 la barrière augmente. Le lecteur réutilise la coque de protection au point
 d’application et conserve la temporisation et le mode de mouvement réduit.
 
+La Fureur consommée lors d’une attaque positive est signalée au lecteur
+avec l’événement de frappe. Le lecteur accentue le coup de patte de l’Ours.
+L’Ombre réutilise le bond de Charge quand le moteur signale une frappe chargée.
+
 Les [sorts d’orage](ATTAQUES_DES_CARTES.md#orage-runique-et-éclairs-dobsidienne)
 reprennent les coordonnées des événements de dégâts publics, dans leur ordre
 d’émission, au sein de l’étape de sort. `combat-effects.js` oriente le calque

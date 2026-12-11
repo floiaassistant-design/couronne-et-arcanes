@@ -73,6 +73,17 @@ BEAST_SCENARIO=r'''({id,mode,enemy=false})=>{
  persistBattle();render();
  return {source:from+(distance-1)*dir,target:to,ally:allyCol};
 }'''
+ROCK_SHADOW_SCENARIO=r'''({id,mode})=>{
+ const row=battle.board[0],bear=id==='bear',enemy=bear||mode==='still';
+ const source=row[enemy?5:4],target=row[enemy?4:5];
+ const from=enemy?5:3,to=enemy?4:5;
+ Object.assign(source,{id,rarity:bear?'éveillée':'épique',ability:bear?'armor':'haste',hp:16,maxhp:16,armor:0});
+ Object.assign(target,{id:'bone',armor:0,hp:20,maxhp:20,stun:bear&&mode!=='normal'?0:9});
+ if(mode==='shielded')source.barrier=5;
+ row.fill(null);row[from]=source;row[to]=target;
+ persistBattle();render();
+ return {source:enemy?5:4,target:to};
+}'''
 VENOM_SCENARIO=r'''({id,mode,enemy=false})=>{
  const row=battle.board[0],source=row[enemy?5:4],target=row[enemy?4:5],alchemist=id==='alchemist';
  Object.assign(source,{id,rarity:alchemist?'divine':'éveillée',ability:'poison'});
@@ -1140,6 +1151,41 @@ async def check_astral_beasts(browser,viewport,reduced=False):
  assert not errors,errors
  await ctx.close();print(f'Cerf et Griffon {viewport["width"]} réduit={reduced} : Charge, Vol, Sillage et barrières PASS',flush=True)
 
+async def check_rock_and_shadow(browser,viewport,reduced=False):
+ ctx=await browser.new_context(viewport=viewport,offline=True,reduced_motion='reduce' if reduced else 'no-preference')
+ page=await ctx.new_page();errors=[]
+ page.on('pageerror',lambda error:errors.append(str(error)))
+ await page.goto((ROOT/'tests/JOUER.test.html').as_uri())
+ await page.locator('[data-action="welcome-start"]').click()
+ cases=[('bear','normal'),('bear','furious'),('bear','shielded'),('shade','charge'),('shade','still')]
+ for card,mode in cases:
+  await page.evaluate(SETUP)
+  cells=await page.evaluate(ROCK_SHADOW_SCENARIO,dict(id=card,mode=mode))
+  await page.locator('[data-action="end-turn"]').click()
+  style='bear-paw' if card=='bear' else 'shadow-rake'
+  sprite=page.locator('.combat-card-attack-'+style)
+  dust=page.locator('.combat-card-attack-dust')
+  if not reduced:
+   await sprite.wait_for(state='attached')
+   await assert_painted_attack(page,style)
+   assert await sprite.evaluate('''(node,mode)=>node.classList.contains('is-furious')===(mode==='furious')
+    &&node.classList.contains('is-charge')===(mode==='charge')''',mode)
+   if card=='bear':
+    assert await dust.evaluate('node=>node.getAnimations()[0].effect.getTiming().delay===420')
+   else:
+    assert await page.locator('.combat-card-attack-impact.impact-shadow-rake').count()==1
+   if mode=='furious':assert 'Fureur' in await page.locator('.combat-action').inner_text()
+   await skip_if_playing(page)
+  await page.wait_for_function('battle.round===2');await idle(page)
+  assert await page.evaluate('''({cells,mode})=>{
+   const row=battle.board[0],source=row[cells.source],target=row[cells.target];
+   return target.hp===(mode==='furious'?13:mode==='charge'?14:16)&&!source.fury
+    &&source.hp===(mode==='furious'?12:16);
+  }''',dict(cells=cells,mode=mode))
+  assert not await sprite.count() and not await dust.count()
+ assert not errors,errors
+ await ctx.close();print(f'Ours et Ombre {viewport["width"]} réduit={reduced} : Fureur, absorption, Charge et nettoyage PASS',flush=True)
+
 async def check_skip_while_active(browser):
  ctx=await browser.new_context(viewport={'width':1366,'height':900},offline=True)
  page=await ctx.new_page()
@@ -1175,6 +1221,8 @@ async def main():
   await check_venom_strikes(b,{'width':390,'height':844},True)
   await check_astral_beasts(b,{'width':1366,'height':900})
   await check_astral_beasts(b,{'width':390,'height':844},True)
+  await check_rock_and_shadow(b,{'width':1366,'height':900})
+  await check_rock_and_shadow(b,{'width':390,'height':844},True)
   await check_effect_types(b)
   await check_first_lot(b)
   await check_shared_sword(b)

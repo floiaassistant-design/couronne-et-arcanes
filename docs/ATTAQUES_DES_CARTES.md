@@ -202,6 +202,15 @@ La pulsation de renfort se joue sur la carte qui gagne réellement de l’attaqu
 Le chiffre d’ATQ affiche la nouvelle valeur à la fin de l’effet. Si l’allié est
 déjà au plafond, la pulsation ne se déclenche pas.
 
+## Patte et griffes
+
+L’Ours des Roches frappe d’un large coup de patte qui soulève de la poussière.
+La patte s’illumine lorsque la Fureur est consommée sur une frappe positive.
+L’Ombre vorace laisse des griffures violettes et allonge son bond en Charge.
+Les dégâts, la poussière et l’éclat de contact se rencontrent à 420 ms en ×1.
+Les [deux visuels peints](approvals/patte-et-griffes-v01.json) sont embarqués
+dans la distribution web et l’export hors ligne.
+
 ## Bois, serres et ailes
 
 Le Cerf astral heurte la cible avec ses bois et le Griffon du Zénith la

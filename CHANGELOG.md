@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Patte et griffes — 11 décembre 2026
+
+- L’Ours des Roches soulève de la terre au contact et sa patte s’illumine quand il frappe avec la Fureur. L’Ombre vorace bondit à la Charge et laisse une griffure violette.
+
 ## Bois, serres et ailes — 11 décembre 2026
 
 - Le Cerf astral frappe avec ses bois et montre la protection gagnée après une Charge. Le Griffon du Zénith frappe des serres et déploie ses ailes lorsqu’il franchit un allié.
