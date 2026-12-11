@@ -84,6 +84,9 @@ l’affiche sur la cible calculée, y compris si un gardien intercepte.
 Quand un de ces gardiens attaque au contact, le lecteur part de sa carte et
 anime son geste orienté vers la cible. Une seule échéance synchronise la fin
 du geste, l’impact reçu et le nombre de dégâts.
+Le Gardien des Racines et le Veilleur du tombeau réutilisent cet écu et le
+même geste avec leur propre matière d’impact. L’indicateur de Riposte
+raccourcit l’armement du Gardien.
 Le [lot d’estoc](GESTES_ESTOC.md) réutilise ce trajet depuis la carte source et
 l’impact peint commun. Le calque est partagé. La feuille de style adapte sa
 teinte et le lecteur accentue l’élan sur l’indicateur de Charge du moteur.

@@ -1,0 +1,50 @@
+{
+  "effectId": "ancient-guardians",
+  "version": "v01",
+  "status": "review",
+  "provenance": "PNG RGBA générés pour Couronnes & Arcanes le 11 décembre 2026.",
+  "rights": "Créations destinées à Couronnes & Arcanes. Aucun actif tiers incorporé.",
+  "export": "Redimensionnement proportionnel Lanczos sans recadrage avec ImageMagick. WebP qualité 91, alpha 100, méthode 6.",
+  "approval": {
+    "date": "2026-12-11",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "Poursuivre les intégrations du jeu. Les impacts des deux gardiens sont proposés en revue."
+  },
+  "assets": {
+    "bark-impact": {
+      "target": "assets/combat-effects/ancient-guardians-v01/bark-impact.webp",
+      "width": 448,
+      "height": 299,
+      "bytes": 30248,
+      "sha256": "f97f97919a0374a9f4c1edc6f970d046db6e987fa8208257f7a1a718d6145537",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "128b6cbd54f5ac2e258f40459ad5662cf24a3213",
+        "path": "effets-combat/gardiens-bois-et-pierre-v01/bark-impact.png",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 1604353,
+        "sha256": "3d512bf6da24a168c6a92ea6b7e03d7aa7c6eca680e89d59498da3cb6e3079f4",
+        "prompt": "Use case: stylized-concept. Standalone transparent 2D hit-effect sprite for an original hand-painted medieval fantasy tactics game. An abrupt side-on strike at the moment of contact by the heavy limb of an ancient tree guardian, seen as a tight ivory and warm sap-amber flash curled inside several long curled pieces of torn oak bark and a few soft green moss flecks, with short natural wood splinters fanning outward and deep brown material shadows. Force clearly centered at the right half of the silhouette, direction toward the right. Small strong compact composition and solid painted brush shapes readable at 75 pixels. Wide 3:2 transparent RGBA canvas, fully empty outer margins. Only the ephemeral impact and fragments, no branch as an object, face, full animal, blood, hands, silhouettes, letters, backdrop or frame."
+      }
+    },
+    "crypt-impact": {
+      "target": "assets/combat-effects/ancient-guardians-v01/crypt-impact.webp",
+      "width": 448,
+      "height": 299,
+      "bytes": 21616,
+      "sha256": "48255569e3e960731b504cb23156eb820ccec602467d837d352085c345a398e8",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "128b6cbd54f5ac2e258f40459ad5662cf24a3213",
+        "path": "effets-combat/gardiens-bois-et-pierre-v01/crypt-impact.png",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 1501913,
+        "sha256": "b20deafef47ccb1ed19a535ad432dd915ea84e99f4bfd231e8673735cc26d5f8",
+        "prompt": "Use case: stylized-concept. Standalone transparent 2D hit-effect sprite for an original hand-painted medieval fantasy tactical card game. The instant a tomb guardian makes a blunt heavy strike on armor, a compact smoke-grey fracture with a narrow pale cold lavender contact spark, several angular dark basalt chips and chunks of weathered bronze with faded verdigris green and tiny cool metallic sparks. Rich realistic brush-painted stone and aged metal. Uneven fan of fragments from a dense central contact point angled toward the right. Short clean shape and limited dust, especially readable at 75 pixels. Wide 3:2 true transparent RGBA canvas with fully empty outer margins. Only the impact, no sculpture, character, weapon, stone surface, lettering, sigil, background, or frame."
+      }
+    }
+  }
+}

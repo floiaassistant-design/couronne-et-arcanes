@@ -21,6 +21,22 @@ LOT_SCENARIO=r'''({id,charged=false,knockback=false,blocked=false})=>{
  if(blocked)battle.board[0][6]={...target,uid:902};
  persistBattle();render();
 }'''
+ANCIENT_GUARD_SCENARIO=r'''({guardian,mode,enemy=false})=>{
+ const row=battle.board[0],attacker=row[enemy?5:4],target=row[enemy?4:5];
+ const guarding=mode==='guard'||mode==='riposte';
+ const keeper=guarding?target:attacker;
+ Object.assign(keeper,{id:guardian,rarity:'éveillée',ability:'armor',armor:0,hp:20,maxhp:20});
+ Object.assign(guarding?attacker:target,{id:'bone',armor:0,hp:20,maxhp:20,stun:guarding?0:9});
+ if(guarding)keeper.stun=9;
+ const col=enemy?4:5;
+ if(mode==='guard'){
+  const end=row.length-2;
+  row.fill(null);row[enemy?1:end]=attacker;
+  battle.board[1][enemy?2:end-1]=keeper;
+ }
+ persistBattle();render();
+ return {target:mode==='guard'?(enemy?2:row.length-3):col,keeper:keeper.uid,attacker:attacker.uid};
+}'''
 GUARD_SCENARIO=r'''({guardian,mode})=>{
  const left=battle.board[0][4],right=battle.board[0][5];
  const attacker=mode==='enemy'?right:left,defender=mode==='enemy'?left:right;
@@ -1186,6 +1202,51 @@ async def check_rock_and_shadow(browser,viewport,reduced=False):
  assert not errors,errors
  await ctx.close();print(f'Ours et Ombre {viewport["width"]} réduit={reduced} : Fureur, absorption, Charge et nettoyage PASS',flush=True)
 
+async def check_ancient_guardians(browser,viewport,reduced=False):
+ ctx=await browser.new_context(viewport=viewport,offline=True,reduced_motion='reduce' if reduced else 'no-preference')
+ page=await ctx.new_page();errors=[]
+ page.on('pageerror',lambda error:errors.append(str(error)))
+ await page.goto((ROOT/'tests/JOUER.test.html').as_uri())
+ await page.locator('[data-action="welcome-start"]').click()
+ cases=[('treant','attack',False),('crypt','attack',True),('treant','riposte',False),
+        ('treant','guard',False),('crypt','guard',True)]
+ for guardian,mode,enemy in cases:
+  await page.evaluate(SETUP)
+  cells=await page.evaluate(ANCIENT_GUARD_SCENARIO,dict(guardian=guardian,mode=mode,enemy=enemy))
+  await page.locator('[data-action="end-turn"]').click()
+  style='root-fist' if guardian=='treant' else 'crypt-fist'
+  hit=page.locator('.combat-card-attack-'+style)
+  ward=page.locator('.combat-card-attack-ward')
+  if not reduced:
+   if mode=='guard':
+    await ward.wait_for(state='attached')
+    assert not await hit.count()
+    assert await ward.evaluate('''(node,uid)=>{
+     const box=document.querySelector('[data-unit-id="'+uid+'"]').getBoundingClientRect();
+     return Math.abs(parseFloat(node.style.left)-box.x-box.width/2)<20
+      &&node.getAnimations()[0].effect.getTiming().delay<420;
+    }''',cells['keeper'])
+   else:
+    await hit.wait_for(state='attached')
+    await assert_painted_attack(page,style)
+    assert not await ward.count()
+    assert await hit.evaluate('(node)=>node.classList.contains("is-riposte")')==(mode=='riposte')
+    if mode=='riposte':
+     assert 'Riposte' in await page.locator('.combat-action').inner_text()
+     assert await hit.evaluate('node=>node.getAnimations()[0].effect.getTiming().delay')==308
+    impact=page.locator('.impact-bark-burst' if guardian=='treant' else '.impact-crypt-burst')
+    assert await impact.evaluate('(node)=>node.style.transform.includes("scaleX(-1)")')==(enemy or mode=='riposte')
+   await skip_if_playing(page)
+  await page.wait_for_function('battle.round===2');await idle(page)
+  assert await page.evaluate('''({mode,cells,enemy})=>{
+   const row=battle.board[mode==='guard'?1:0];
+   return row[cells.target].hp<20&&battle.heroes[enemy?'p':'e'].hp===100
+    &&(mode!=='riposte'||battle.board[0][4].hp===16&&battle.board[0][5].lastRiposteRound===1);
+  }''',dict(mode=mode,cells=cells,enemy=enemy))
+  assert not await hit.count() and not await ward.count()
+ assert not errors,errors
+ await ctx.close();print(f'Gardiens bois et pierre {viewport["width"]} réduit={reduced} : frappe, Riposte, Garde interligne et nettoyage PASS',flush=True)
+
 async def check_skip_while_active(browser):
  ctx=await browser.new_context(viewport={'width':1366,'height':900},offline=True)
  page=await ctx.new_page()
@@ -1223,6 +1284,8 @@ async def main():
   await check_astral_beasts(b,{'width':390,'height':844},True)
   await check_rock_and_shadow(b,{'width':1366,'height':900})
   await check_rock_and_shadow(b,{'width':390,'height':844},True)
+  await check_ancient_guardians(b,{'width':1366,'height':900})
+  await check_ancient_guardians(b,{'width':390,'height':844},True)
   await check_effect_types(b)
   await check_first_lot(b)
   await check_shared_sword(b)

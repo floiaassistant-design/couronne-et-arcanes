@@ -8,11 +8,14 @@ preuves et les limites. Une CI ou une fusion ne prouve pas la publication.
 
 ## Animations peintes sur le plateau
 
+Les [gardiens de bois et de pierre](GESTES_DE_GARDE.md#gardiens-de-bois-et-de-pierre)
+sont proposés pour le Gardien des Racines et le Veilleur du tombeau.
+
 La [patte et les griffes](ATTAQUES_DES_CARTES.md#patte-et-griffes) sont
-proposées pour l’Ours des Roches et l’Ombre vorace.
+intégrées sur GitHub pour l’Ours des Roches et l’Ombre vorace.
 
 Les [bois, serres et ailes](ATTAQUES_DES_CARTES.md#bois-serres-et-ailes)
-sont proposés pour le Cerf astral et le Griffon du Zénith.
+sont intégrés sur GitHub pour le Cerf astral et le Griffon du Zénith.
 
 La [faux et les volutes de poison](ATTAQUES_DES_CARTES.md#faux-et-volutes-de-poison)
 sont intégrées sur GitHub pour le Faucheur de fièvre et l’Alchimiste des Braises.

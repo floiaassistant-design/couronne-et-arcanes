@@ -202,6 +202,13 @@ La pulsation de renfort se joue sur la carte qui gagne réellement de l’attaqu
 Le chiffre d’ATQ affiche la nouvelle valeur à la fin de l’effet. Si l’allié est
 déjà au plafond, la pulsation ne se déclenche pas.
 
+## Gardiens de bois et de pierre
+
+Le Gardien des Racines et le Veilleur du tombeau ont leurs propres matières
+de contact et réutilisent l’écu commun quand ils interceptent une frappe.
+Le contrat des [gardiens de bois et de pierre](GESTES_DE_GARDE.md#gardiens-de-bois-et-de-pierre)
+précise le rendu et la Riposte du Gardien.
+
 ## Patte et griffes
 
 L’Ours des Roches frappe d’un large coup de patte qui soulève de la poussière.
