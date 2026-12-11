@@ -12,7 +12,7 @@ Les [gardiens de bois et de pierre](GESTES_DE_GARDE.md#gardiens-de-bois-et-de-pi
 sont proposés pour le Gardien des Racines et le Veilleur du tombeau.
 
 La [patte et les griffes](ATTAQUES_DES_CARTES.md#patte-et-griffes) sont
-proposées pour l’Ours des Roches et l’Ombre vorace.
+intégrées sur GitHub pour l’Ours des Roches et l’Ombre vorace.
 
 Les [bois, serres et ailes](ATTAQUES_DES_CARTES.md#bois-serres-et-ailes)
 sont intégrés sur GitHub pour le Cerf astral et le Griffon du Zénith.
