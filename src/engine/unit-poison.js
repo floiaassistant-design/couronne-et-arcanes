@@ -28,7 +28,7 @@ export function spreadUnitPoison(b,dead,lane,col,emit,readyRound){
   .sort((a,z)=>Math.abs(a.col-col)-Math.abs(z.col-col)||a.col-z.col||a.u.uid-z.u.uid)[0];
  if(!target)return;
  applyUnitPoison(target.u,{...p,sourceBound:true},{uid:origin.uid,side:origin.side},readyRound);
- emit(b,{type:'state',side:origin.side,lane,col:target.col});
+ emit(b,{type:'state',side:origin.side,lane,col:target.col,poisonSpread:p.trigger||'death'});
 }
 const positive=n=>Number.isSafeInteger(n)&&n>0&&n<=100;
 export function validPoisonOrigin(p){

@@ -13,7 +13,8 @@ const CONTACT_STRIKES=Object.freeze({
  fist:{impact:'stone',lead:168,reach:26,lift:-10,arc:-.21,size:1.32},
  edge:{impact:'crystal',lead:212,reach:22,lift:14,arc:.57,size:1.41},
  bash:{impact:'steel',lead:118,reach:29,lift:0,arc:-.12,size:1.06},
- thrust:{lead:144,reach:26,lift:0,arc:0,size:1.34}
+ thrust:{lead:144,reach:26,lift:0,arc:0,size:1.34},
+ 'scythe-cut':{lead:178,reach:28,lift:12,arc:.55,size:1.46}
 });
 const HEAVY_GESTURES=Object.freeze({
  dust:{duration:685,windup:.48,lift:-11,recoil:-5},
@@ -26,8 +27,8 @@ const MELEE_GESTURES=Object.freeze({
 const FORGE_IMPACTS=Object.freeze({
  colossus:{style:'forge-ember',size:2.1},engineer:{style:'forge-steel',size:1.75}
 });
-const SYLVE_IMPACTS=Object.freeze({dryad:'leaf-dryad',archdruid:'leaf-druid'});
-const CONTACT_OVERRIDES=Object.freeze({dragon:'claw',bomb:'dust',thorn:'thrust'});
+const CONTACT_WAVES=Object.freeze({dryad:'leaf-dryad',archdruid:'leaf-druid',alchemist:'alchemy'});
+const CONTACT_OVERRIDES=Object.freeze({dragon:'claw',bomb:'dust',thorn:'thrust',plague:'scythe-cut'});
 const RANGED_PROJECTILES=Object.freeze({
  banshee:{part:'spectral',size:1.55},
  owl:{part:'feather',size:1.04},
@@ -131,6 +132,18 @@ export function createCombatEffects(layer,speed,animations){
    {scale:.65,opacity:0},{scale:1,opacity:.96,offset:.21},
    {scale:.93,opacity:.91,offset:.64},{scale:.92,opacity:0}
   ],{delay:COMBAT_IMPACT_MS,duration:390,fill:'both',easing:'ease-out'});
+ }
+ function poisonVapor(target,delay,ember=false){
+  const hit=center(target);
+  if(!hit)return;
+  const mist=attackSprite('poison-vapor',target,hit.x,hit.y+10,1.52);
+  if(ember)mist.classList.add('vapor-ember');
+  animate(mist,[
+   {translate:'0 8px',scale:.48,opacity:0},
+   {translate:'0 1px',scale:.91,opacity:.93,offset:.24},
+   {translate:'0 -8px',scale:1.04,opacity:.75,offset:.59},
+   {translate:'0 -22px',scale:1.23,opacity:0}
+  ],{delay,duration:460,fill:'both',easing:'ease-out'});
  }
  function trapEffect(tile,kind,triggered){
   const at=center(tile);
@@ -323,14 +336,14 @@ export function createCombatEffects(layer,speed,animations){
   const normalGesture=thrustColor?'thrust':MELEE_GESTURES[sourceId];
   const gesture=ranged?null:CONTACT_OVERRIDES[sourceId]||(magic?null:normalGesture);
   const forged=FORGE_IMPACTS[sourceId];
-  const foliage=SYLVE_IMPACTS[sourceId];
-  const paintedImpact=forged?.style??foliage??(sourceId==='dragon'?undefined:ZONE_IMPACTS[sourceId]);
+  const wave=CONTACT_WAVES[sourceId];
+  const paintedImpact=forged?.style??wave??(sourceId==='dragon'?undefined:ZONE_IMPACTS[sourceId]);
   if(sourceId==='portal_walker')portalWave(target);
   else if(paintedImpact)attackImpact(target,forged?.size??1.85,paintedImpact);
   else attackImpact(target,gesture?1.02:1.55);
   if(ANIMATED_GUARDS.has(guardedBy))guardInterception(source,target);
   if(!a||sourceId==='portal_walker')return;
-  if(foliage){
+  if(wave){
    animate(source,[{filter:'brightness(1)'},{filter:'brightness(1.42)',offset:.75},{filter:'brightness(1)'}],{duration:540});
    return;
   }
@@ -535,5 +548,5 @@ export function createCombatEffects(layer,speed,animations){
    animate(p,[{translate:'0px 0px',opacity:0},{opacity:1,offset:.2},{translate:`${Math.cos(a)*36}px ${Math.sin(a)*30}px`,opacity:0}],{duration:460,delay:420,fill:'both'});
   }
  }
- return {center,point,connect,animate,impact,support,particles,firebolt,directSpell,cardAttack,attackImpact,materialImpact,disperseStatus,immobilization,poisonThorn,trapEffect,paintedStorm,abilityMark,portalRift,teleport,hourglass,drawArrival};
+ return {center,point,connect,animate,impact,support,particles,firebolt,directSpell,cardAttack,attackImpact,materialImpact,disperseStatus,immobilization,poisonThorn,poisonVapor,trapEffect,paintedStorm,abilityMark,portalRift,teleport,hourglass,drawArrival};
 }

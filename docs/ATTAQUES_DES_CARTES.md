@@ -202,6 +202,16 @@ La pulsation de renfort se joue sur la carte qui gagne réellement de l’attaqu
 Le chiffre d’ATQ affiche la nouvelle valeur à la fin de l’effet. Si l’allié est
 déjà au plafond, la pulsation ne se déclenche pas.
 
+## Faux et volutes de poison
+
+L’Alchimiste des Braises frappe avec une onde cuivrée au point de contact et
+le Faucheur de fièvre porte une entaille de faux dans le sens de sa frappe.
+La [volute peinte](approvals/volutes-et-faux-v01.json) se lève au contact sur
+la cible réellement empoisonnée. Elle prend une teinte ambrée pour l’Alchimiste.
+Quand sa Catalyse consomme le poison, seule l’onde accompagne les dégâts.
+La Contagion du Faucheur emploie la même volute verte sur le destinataire
+du poison transmis, au moment où le moteur signale la transmission.
+
 ## Tir et estoc sylvestres
 
 La flèche de l’Éclaireuse sylvestre suit la trajectoire des tirs physiques.

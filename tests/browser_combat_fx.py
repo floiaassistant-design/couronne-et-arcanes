@@ -62,6 +62,18 @@ WOODLAND_SCENARIO=r'''({id,enemy,mode})=>{
  row.fill(null);row[from]=attacker;row[to]=target;
  persistBattle();render();return to;
 }'''
+VENOM_SCENARIO=r'''({id,mode,enemy=false})=>{
+ const row=battle.board[0],source=row[enemy?5:4],target=row[enemy?4:5],alchemist=id==='alchemist';
+ Object.assign(source,{id,rarity:alchemist?'divine':'éveillée',ability:'poison'});
+ Object.assign(target,{id:'bone',armor:0,hp:mode==='spread'?5:20,maxhp:20,stun:9});
+ if(mode==='silenced')source.silenceUntil=4;
+ if(mode==='catalysis')Object.assign(target,{poison:1,poisonTurns:2,poisonOrigin:{uid:source.uid,side:source.side}});
+ if(mode==='spread'){
+  row[6]={...target,uid:902,hp:20};
+  row[8]={...target,uid:903,hp:20};
+ }
+ persistBattle();render();
+}'''
 OMEN_SCENARIO=r'''({id,rank,enemy=false,cooldown=false})=>{
  const shooter=battle.board[0][enemy?6:4];
  if(rank)shooter.rarity=rank;
@@ -1012,6 +1024,52 @@ async def check_woodland_strikes(browser,viewport,reduced=False):
  assert not errors,errors
  await ctx.close();print(f'Tir et estoc Sylve {viewport["width"]} réduit={reduced} : dégâts, entrave, poison, Silence et nettoyage PASS',flush=True)
 
+async def check_venom_strikes(browser,viewport,reduced=False):
+ ctx=await browser.new_context(viewport=viewport,offline=True,reduced_motion='reduce' if reduced else 'no-preference')
+ page=await ctx.new_page();errors=[]
+ page.on('pageerror',lambda error:errors.append(str(error)))
+ await page.goto((ROOT/'tests/JOUER.test.html').as_uri())
+ await page.locator('[data-action="welcome-start"]').click()
+ cases=[('alchemist','normal',False,True),('alchemist','catalysis',False,False),
+        ('plague','silenced',True,False),('plague','spread',False,True)]
+ for card,mode,enemy,applies in cases:
+  await page.evaluate(SETUP)
+  await page.evaluate(VENOM_SCENARIO,dict(id=card,mode=mode,enemy=enemy))
+  await page.locator('[data-action="end-turn"]').click()
+  style='impact.impact-alchemy' if card=='alchemist' else 'scythe-cut'
+  sprite=page.locator('.combat-card-attack-'+style)
+  vapor=page.locator('.combat-card-attack-poison-vapor')
+  if not reduced:
+   await sprite.wait_for(state='attached')
+   await assert_painted_attack(page,style)
+   assert await vapor.count()==int(applies)
+   if applies:
+    assert await vapor.evaluate('''async (node,ember)=>{
+     const url=getComputedStyle(node).backgroundImage, image=new Image();
+     image.src=url.slice(5,-2);await image.decode();
+     return url.startsWith('url("data:image/webp;base64,')&&image.naturalWidth===448
+      &&node.classList.contains('vapor-ember')===ember&&node.getAnimations()[0].effect.getTiming().delay===420;
+    }''',card=='alchemist')
+   if mode=='spread':
+    await page.wait_for_function('document.querySelector(".combat-action").textContent.startsWith("Contagion")')
+    assert await vapor.count()==1
+    assert await vapor.evaluate('''node=>{
+     const box=document.querySelector('[data-unit-id="902"]').getBoundingClientRect();
+     return Math.abs(parseFloat(node.style.left)-box.x-box.width/2)<1
+      &&node.getAnimations()[0].effect.getTiming().delay===0;
+    }''')
+   await skip_if_playing(page)
+  await page.wait_for_function('battle.round===2');await idle(page)
+  if mode=='spread':
+   assert await page.evaluate('battle.board[0][5]===null&&battle.board[0][6].poisonTurns===2&&!battle.board[0][8].poisonTurns')
+  else:
+   col=4 if enemy else 5
+   assert await page.evaluate('col=>Boolean(battle.board[0][col].poisonTurns)',col)==applies
+   if mode=='catalysis':assert await page.evaluate('battle.board[0][4].catalysisReadyRound===4&&battle.board[0][5].hp===14')
+  assert not await vapor.count() and not await sprite.count()
+ assert not errors,errors
+ await ctx.close();print(f'Venins {viewport["width"]} réduit={reduced} : dégâts, poison, catalyse, Silence et contagion PASS',flush=True)
+
 async def check_skip_while_active(browser):
  ctx=await browser.new_context(viewport={'width':1366,'height':900},offline=True)
  page=await ctx.new_page()
@@ -1043,6 +1101,8 @@ async def main():
   await check_sylve_healing(b,{'width':390,'height':844},True)
   await check_woodland_strikes(b,{'width':1366,'height':900})
   await check_woodland_strikes(b,{'width':390,'height':844},True)
+  await check_venom_strikes(b,{'width':1366,'height':900})
+  await check_venom_strikes(b,{'width':390,'height':844},True)
   await check_effect_types(b)
   await check_first_lot(b)
   await check_shared_sword(b)
