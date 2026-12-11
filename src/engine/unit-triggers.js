@@ -158,7 +158,10 @@ export function resolveStrikeRewards(b,u,lane,col,{charged,furious,killed,suppre
   const barrier=p?grantAbilityBarrier(u,'scrapBarrier',{...p,amount:Math.min(p.amount,a.strikeWard.amount-gained)}):0;
   if(gained||barrier)emit(b,{type:'state',side:u.side,lane,col});
  }
- const protect=(target,key,p)=>{if(grantAbilityBarrier(target.u,key,p))emit(b,{type:'state',side:u.side,lane:target.lane,col:target.col});};
+ const protect=(target,key,p)=>{
+  if(grantAbilityBarrier(target.u,key,p))emit(b,{type:'state',side:u.side,lane:target.lane,col:target.col,
+   ...(u.id==='stag'?{supportSource:u.id}:{})});
+ };
  if(charged&&a.chargeBarrier&&(!a.chargeBarrier.requiresKill||killed)&&(!a.chargeBarrier.frequency||u.lastChargeBarrierRound!==b.round)){
   if(a.chargeBarrier.frequency)u.lastChargeBarrierRound=b.round;
   protect({u,lane,col},'chargeBarrier',a.chargeBarrier);

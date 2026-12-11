@@ -202,6 +202,18 @@ La pulsation de renfort se joue sur la carte qui gagne réellement de l’attaqu
 Le chiffre d’ATQ affiche la nouvelle valeur à la fin de l’effet. Si l’allié est
 déjà au plafond, la pulsation ne se déclenche pas.
 
+## Bois, serres et ailes
+
+Le Cerf astral heurte la cible avec ses bois et le Griffon du Zénith la
+lacère avec ses serres. L’élan s’accentue lorsque le moteur calcule la Charge.
+La coque existante apparaît sur chaque carte qui gagne une barrière après la
+Charge du Cerf. Une carte déjà au plafond conserve sa barrière actuelle.
+
+Le Griffon déploie ses ailes pendant le franchissement d’un allié, puis
+se pose sur sa case d’arrivée. La traversée ordinaire garde son déplacement.
+Les [trois visuels peints](approvals/bois-serres-ailes-v01.json) sont embarqués
+dans la distribution web et l’export hors ligne.
+
 ## Faux et volutes de poison
 
 L’Alchimiste des Braises frappe avec une onde cuivrée au point de contact et

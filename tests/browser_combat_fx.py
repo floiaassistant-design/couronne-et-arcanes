@@ -62,6 +62,17 @@ WOODLAND_SCENARIO=r'''({id,enemy,mode})=>{
  row.fill(null);row[from]=attacker;row[to]=target;
  persistBattle();render();return to;
 }'''
+BEAST_SCENARIO=r'''({id,mode,enemy=false})=>{
+ const row=battle.board[0],source=row[enemy?5:4],target=row[enemy?4:5],dir=enemy?-1:1,from=enemy?7:3;
+ const distance=mode==='flight'?3:mode==='stationary'?1:2,to=from+distance*dir,allyCol=from+(mode==='flight'?dir:-dir);
+ Object.assign(source,{id,rarity:'éveillée',ability:'haste'});
+ Object.assign(target,{id:'bone',armor:0,hp:20,maxhp:20,stun:9});
+ const ally={...source,id:'cleric',uid:902,ability:'none',rarity:'rare',stun:9,hp:3};
+ if(mode==='capped')Object.assign(source,{barrier:2,abilityBarriers:{chargeBarrier:2}});
+ row.fill(null);row[from]=source;row[to]=target;row[allyCol]=ally;
+ persistBattle();render();
+ return {source:from+(distance-1)*dir,target:to,ally:allyCol};
+}'''
 VENOM_SCENARIO=r'''({id,mode,enemy=false})=>{
  const row=battle.board[0],source=row[enemy?5:4],target=row[enemy?4:5],alchemist=id==='alchemist';
  Object.assign(source,{id,rarity:alchemist?'divine':'éveillée',ability:'poison'});
@@ -1070,6 +1081,65 @@ async def check_venom_strikes(browser,viewport,reduced=False):
  assert not errors,errors
  await ctx.close();print(f'Venins {viewport["width"]} réduit={reduced} : dégâts, poison, catalyse, Silence et contagion PASS',flush=True)
 
+async def check_astral_beasts(browser,viewport,reduced=False):
+ ctx=await browser.new_context(viewport=viewport,offline=True,reduced_motion='reduce' if reduced else 'no-preference')
+ page=await ctx.new_page();errors=[]
+ page.on('pageerror',lambda error:errors.append(str(error)))
+ await page.goto((ROOT/'tests/JOUER.test.html').as_uri())
+ await page.locator('[data-action="welcome-start"]').click()
+ cases=[('griffin','flight',False),('griffin','walking',True),('stag','advance',False),('stag','capped',True),('stag','stationary',False)]
+ for card,mode,enemy in cases:
+  await page.evaluate(SETUP)
+  cells=await page.evaluate(BEAST_SCENARIO,dict(id=card,mode=mode,enemy=enemy))
+  await page.evaluate('''()=>{
+   window.wingPlayed=false;
+   window.wingObserver?.disconnect();
+   window.wingObserver=new MutationObserver(()=>{
+    if(document.querySelector('.combat-card-attack-wingbeat'))window.wingPlayed=true;
+   });
+   window.wingObserver.observe(document.body,{childList:true,subtree:true});
+  }''')
+  await page.locator('[data-action="end-turn"]').click()
+  style='talon-sweep' if card=='griffin' else 'antler-sweep'
+  hit=page.locator('.combat-card-attack-'+style)
+  wings=page.locator('.combat-card-attack-wingbeat')
+  shell=page.locator('.combat-fx-aura.painted-protection')
+  if not reduced:
+   if mode=='flight':
+    await wings.wait_for(state='attached')
+    assert not await page.locator('.combat-fx-path.travel').count()
+    assert await wings.evaluate('''async node=>{
+     const url=getComputedStyle(node).backgroundImage,picture=new Image();
+     picture.src=url.slice(5,-2);await picture.decode();
+     return url.startsWith('url("data:image/webp;base64,')&&picture.naturalWidth===448
+      &&node.getAnimations()[0].effect.getKeyframes().some(frame=>parseFloat(frame.translate.split(' ')[1])<-18);
+    }''')
+   await hit.wait_for(state='attached')
+   await assert_painted_attack(page,style)
+   assert await hit.evaluate('(node)=>node.classList.contains("is-charge")')==(mode!='stationary')
+   if card=='stag' and mode!='stationary':
+    expected=[900,902] if mode=='advance' else [902]
+    for uid in expected:
+     await page.wait_for_function('''id=>{
+      const aura=document.querySelector('.painted-protection');
+      const box=document.querySelector('[data-unit-id="'+id+'"]')?.getBoundingClientRect();
+      return aura&&box&&Math.abs(parseFloat(aura.style.left)-box.x-box.width/2)<1;
+     }''',arg=uid)
+    await skip_if_playing(page)
+   elif mode!='stationary':await skip_if_playing(page)
+  await page.wait_for_function('battle.round===2');await idle(page)
+  assert await page.evaluate('window.wingPlayed')==(mode=='flight' and not reduced)
+  assert await page.evaluate('''({cells,card,mode})=>{
+   const row=battle.board[0],source=row[cells.source],target=row[cells.target],ally=row[cells.ally];
+   return source.id===card&&target.hp===(mode==='stationary'?16:14)
+    &&(source.barrier||0)===(card==='stag'&&mode!=='stationary'?2:0)
+    &&(ally.barrier||0)===(card==='stag'&&mode!=='stationary'?2:0)
+    &&Boolean(ally.flightWake)===(mode==='flight');
+  }''',dict(cells=cells,card=card,mode=mode))
+  assert await hit.count()==await wings.count()==await shell.count()==0
+ assert not errors,errors
+ await ctx.close();print(f'Cerf et Griffon {viewport["width"]} réduit={reduced} : Charge, Vol, Sillage et barrières PASS',flush=True)
+
 async def check_skip_while_active(browser):
  ctx=await browser.new_context(viewport={'width':1366,'height':900},offline=True)
  page=await ctx.new_page()
@@ -1103,6 +1173,8 @@ async def main():
   await check_woodland_strikes(b,{'width':390,'height':844},True)
   await check_venom_strikes(b,{'width':1366,'height':900})
   await check_venom_strikes(b,{'width':390,'height':844},True)
+  await check_astral_beasts(b,{'width':1366,'height':900})
+  await check_astral_beasts(b,{'width':390,'height':844},True)
   await check_effect_types(b)
   await check_first_lot(b)
   await check_shared_sword(b)

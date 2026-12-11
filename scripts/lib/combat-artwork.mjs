@@ -20,6 +20,8 @@ const EFFECTS=[
   receipt:'tir-et-estoc-sylvestres-v01',parts:['woodland-arrow','poison-thorn']},
  {id:'venom-strikes',idField:'effectId',folder:'venom-strikes-v01',sheet:'card-attacks',
   receipt:'volutes-et-faux-v01',parts:['scythe-cut','poison-vapor']},
+ {id:'astral-beasts',idField:'effectId',folder:'astral-beasts-v01',sheet:'card-attacks',
+  receipt:'bois-serres-ailes-v01',parts:['antler-sweep','talon-sweep','wingbeat']},
  {id:'physical-shots',idField:'effectId',folder:'physical-shots-v01',sheet:'card-attacks',
   receipt:'tirs-physiques-v01',parts:['feather','cannonball']},
  {id:'direct-spell-shot',idField:'effectId',folder:'direct-spells-v01',sheet:'card-attacks',

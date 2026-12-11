@@ -1,4 +1,4 @@
-# État du projet — reprise du 10 décembre 2026
+# État du projet — reprise du 11 décembre 2026
 
 GitHub est la source officielle. À chaque reprise, lire [main](https://github.com/floiaassistant-design/couronne-et-arcanes/tree/main),
 [les PR ouvertes](https://github.com/floiaassistant-design/couronne-et-arcanes/pulls) et
@@ -8,8 +8,11 @@ preuves et les limites. Une CI ou une fusion ne prouve pas la publication.
 
 ## Animations peintes sur le plateau
 
+Les [bois, serres et ailes](ATTAQUES_DES_CARTES.md#bois-serres-et-ailes)
+sont proposés pour le Cerf astral et le Griffon du Zénith.
+
 La [faux et les volutes de poison](ATTAQUES_DES_CARTES.md#faux-et-volutes-de-poison)
-sont proposées pour le Faucheur de fièvre et l’Alchimiste des Braises.
+sont intégrées sur GitHub pour le Faucheur de fièvre et l’Alchimiste des Braises.
 
 Le [tir et l’estoc sylvestres](ATTAQUES_DES_CARTES.md#tir-et-estoc-sylvestres)
 sont intégrés sur GitHub pour l’Éclaireuse sylvestre et le Traqueur d’épines.

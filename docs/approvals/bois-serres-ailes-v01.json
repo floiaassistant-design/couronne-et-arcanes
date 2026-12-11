@@ -1,0 +1,71 @@
+{
+  "effectId": "astral-beasts",
+  "version": "v01",
+  "status": "review",
+  "provenance": "PNG RGBA générés pour Couronnes & Arcanes le 11 décembre 2026.",
+  "rights": "Créations destinées à Couronnes & Arcanes. Aucun actif tiers incorporé.",
+  "export": "Redimensionnement proportionnel Lanczos sans recadrage avec ImageMagick. WebP qualité 91, alpha 100, méthode 6.",
+  "approval": {
+    "date": "2026-12-11",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "Poursuivre les intégrations du jeu. Les bois, les serres et les ailes sont proposés en revue."
+  },
+  "assets": {
+    "antler-sweep": {
+      "target": "assets/combat-effects/astral-beasts-v01/antler-sweep.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 42388,
+      "sha256": "a2c30abaa24691f0cf70a1f39496802cb937cbe21e117c51286a9110947c5bc3",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "f810e4885534d6c90dd4018a2a8dc5b947a98972",
+        "path": "effets-combat/bois-serres-ailes-v01/antler-sweep.png",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 797881,
+        "sha256": "2252a571023274979b08d0f85e61072f83c0bdef3f4d2752b4c05aa7841ba282",
+        "prompt": "Use case: stylized-concept. Standalone transparent 2D VFX sprite for original hand-painted medieval fantasy tactics. A quick low thrust of branching stag antlers expressed as a single sweeping, sharply forward-facing silhouette with ivory and honeyed wooden edges, moss green and pale gold streaks tracing the velocity toward the right. Clear pronged tines in profile and subtle moss dust. Medium thickness, readable at 75 pixels above cards, surprisingly solid and tactile. Asymmetric, slightly rising low-left to upper-right. True transparent square RGBA background and generous transparent margins. Only the shape of the antler strike and trace, no head, eyes, animal, separate antler trophies, hands, letters, geometry, environment, frame or solid background."
+      }
+    },
+    "talon-sweep": {
+      "target": "assets/combat-effects/astral-beasts-v01/talon-sweep.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 51160,
+      "sha256": "e0d090356a7cf30e3daf488fd42d443fe5eef34791fdf5a89ec07a852d638681",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "f810e4885534d6c90dd4018a2a8dc5b947a98972",
+        "path": "effets-combat/bois-serres-ailes-v01/talon-sweep.png",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 914840,
+        "sha256": "226c3da090be882a0a95a2a9301a4f3c3cffa15b2582a355838a0ce6bb980434",
+        "prompt": "Use case: stylized-concept. Standalone transparent 2D VFX sprite for original hand-painted medieval fantasy tactics. A swift right-facing raking motion from the talons of a celestial griffin, three tightly grouped tapered silver blue claw streaks curving into sharp hooks, warm ivory along the edge, a few restrained gold flecks. Dynamic compact readable hooked shape with a few half-transparent blue brush vapors, highly legible at 75 pixels. Curves travel toward upper right across center rather than a radial cross, bold painted silhouette. Square true RGBA transparent canvas with margin, effect only. No animal or body part, scenery, background, logo, text, frame or glow ring."
+      }
+    },
+    "wingbeat": {
+      "target": "assets/combat-effects/astral-beasts-v01/wingbeat.webp",
+      "width": 448,
+      "height": 299,
+      "bytes": 55792,
+      "sha256": "8a60e596a052b5034d6bc1f6986431be765e6ea8dd1d0292bbf6054807c824d9",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "f810e4885534d6c90dd4018a2a8dc5b947a98972",
+        "path": "effets-combat/bois-serres-ailes-v01/wingbeat.png",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 2227699,
+        "sha256": "55ff84004697ba5214a26b4090d4071d3c957fc54c9e02332f2d6ae7ee853368",
+        "prompt": "Edit this transparent game VFX sprite for Couronnes & Arcanes. Keep the two original blue and ivory feathered griffin wings, their shape, arrangement, subtle attached blue wind streaks, and tiny sparks. Remove all white/cream fog and the veil surrounding and between the wings. Give the left, right, top and bottom outer 10% of the canvas genuine clean alpha 0, and a transparent open gap between the wings. Preserve clean feather edges with transparent gaps where no feather or compact streak is present. Transparent background, no white halo or rectangular backdrop, no added text, animal, frame, or scene. Keep a wide 3:2 transparent canvas.",
+        "reference": {
+          "description": "Première génération des ailes, affinée pour retirer le voile opaque",
+          "sha256": "bd9e1cd82ed203bfd24e5cbcff99c5fd69050bcc6674cf76905229682887993e"
+        }
+      }
+    }
+  }
+}
