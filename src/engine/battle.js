@@ -310,7 +310,7 @@ function resolveAttacks(b,sideFilter,wakeStrikes){
   const guardian=guardIntercept?.u||(interposed?target.target:null);
   const attackEvent=fx(b,{type:'attack',side:u.side,lane:targetLane,...(targetLane!==lane?{fromLane:lane}:{}),
    from:intent.col,to:targetColForFx,ranged:!!u.ranged||!!target.echo,
-   magic:!!target.echo||['splash','poison'].includes(ability),damage:atk,charged,icon:CARDS[u.id]?.icon||'⚔',
+   magic:!!target.echo||['splash','poison'].includes(ability),damage:atk,charged,furious:intent.furious&&atk>0,icon:CARDS[u.id]?.icon||'⚔',
    ...(echoOrigin?{portalEchoOrigin:{lane:echoOrigin.lane,col:echoOrigin.col}}:{}),
    ...(guardian&&atk>0?{guardedBy:guardian.id}:{})});
   if(charged)note(b,`Charge de ${CARDS[u.id]?.name||'la créature'} : +${unitChargeAmount(u)} attaque sur la ligne ${lane+1}.`);

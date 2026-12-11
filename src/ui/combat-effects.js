@@ -22,10 +22,10 @@ const HEAVY_GESTURES=Object.freeze({
 });
 const MELEE_GESTURES=Object.freeze({
  militia:'sword',scoutcaptain:'sword',paladin:'sword',nightblade:'sword',mist_inquisitor:'mistblade',sylvan_trapper:'sword',
- wolf:'claw',stag:'antler-sweep',griffin:'talon-sweep',
+ wolf:'claw',stag:'antler-sweep',griffin:'talon-sweep',bear:'bear-paw',shade:'shadow-rake',
  smith:'dust',golem:'fist',sentinel:'edge',shield:'bash',colossus:'dust',engineer:'hammer'
 });
-const ANIMAL_GESTURES=new Set(['claw','antler-sweep','talon-sweep']);
+const ANIMAL_GESTURES=new Set(['claw','antler-sweep','talon-sweep','shadow-rake']);
 const FORGE_IMPACTS=Object.freeze({
  colossus:{style:'forge-ember',size:2.1},engineer:{style:'forge-steel',size:1.75}
 });
@@ -314,7 +314,7 @@ export function createCombatEffects(layer,speed,animations){
   ],{delay:onset,duration:sweep,fill:'both',easing:'linear'});
   if(impact)materialImpact(target,impact);
  }
- function meleeGesture(source,target,gesture,{dx,dy,distance,charged,thrustColor,paintedImpact}){
+ function meleeGesture(source,target,gesture,{dx,dy,distance,charged,furious,thrustColor,paintedImpact}){
   if(CONTACT_STRIKES[gesture]){
    contactStrike(source,target,gesture,{dx,dy,distance,charged,thrustColor});
    return;
@@ -336,9 +336,14 @@ export function createCombatEffects(layer,speed,animations){
    return;
   }
   const sword=gesture==='sword'||gesture==='mistblade';
+  const paw=gesture==='bear-paw';
   const b=center(target),approach=target.getBoundingClientRect().width*.22;
-  const slash=attackSprite(gesture,target,b.x-dx*approach/distance,b.y-dy*approach/distance,sword?1.06:1.11);
+  const slash=attackSprite(gesture,target,b.x-dx*approach/distance,b.y-dy*approach/distance,paw?1.46:sword?1.06:1.11);
   if(leap)slash.classList.add('is-charge');
+  if(paw){
+   materialImpact(target,'dust');
+   if(furious)slash.classList.add('is-furious');
+  }
   slash.style.transform=`rotate(${Math.atan2(dy,dx)}rad) translate(-50%, -50%)`;
   const lead=sword?40:50;
   animate(slash,[
@@ -348,7 +353,7 @@ export function createCombatEffects(layer,speed,animations){
    {translate:shift(approach*.76),scale:1.1,opacity:0}
   ],{delay:COMBAT_IMPACT_MS-lead,duration:sword?146:178,fill:'both',easing:'ease-out'});
  }
- function cardAttack(source,target,kind,{sourceId,charged,guardedBy,ranged,magic}){
+ function cardAttack(source,target,kind,{sourceId,charged,furious,guardedBy,ranged,magic}){
   const a=center(source),b=center(target);
   if(!b)return;
   const thrustColor=THRUST_COLORS[sourceId];
@@ -359,6 +364,7 @@ export function createCombatEffects(layer,speed,animations){
   const paintedImpact=forged?.style??wave??(sourceId==='dragon'?undefined:ZONE_IMPACTS[sourceId]);
   if(sourceId==='portal_walker')portalWave(target);
   else if(paintedImpact)attackImpact(target,forged?.size??1.85,paintedImpact);
+  else if(sourceId==='shade')attackImpact(target,1.12,'shadow-rake');
   else attackImpact(target,gesture?1.02:1.55);
   if(ANIMATED_GUARDS.has(guardedBy))guardInterception(source,target);
   if(!a||sourceId==='portal_walker')return;
@@ -369,7 +375,7 @@ export function createCombatEffects(layer,speed,animations){
   const dx=b.x-a.x,dy=b.y-a.y,distance=Math.hypot(dx,dy);
   if(distance<2)return;
   if(gesture){
-   meleeGesture(source,target,gesture,{dx,dy,distance,charged,thrustColor,paintedImpact});
+   meleeGesture(source,target,gesture,{dx,dy,distance,charged,furious,thrustColor,paintedImpact});
    return;
   }
   const direction=Math.atan2(dy,dx);

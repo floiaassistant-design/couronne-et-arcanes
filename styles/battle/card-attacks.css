@@ -71,6 +71,18 @@
   background-image: url("../../assets/combat-effects/astral-beasts-v01/wingbeat.webp");
   filter: drop-shadow(0 0 4px #9fbaff95);
 }
+.combat-card-attack-bear-paw {
+  background-image: url("../../assets/combat-effects/rock-and-shadow-v01/bear-paw.webp");
+}
+.combat-card-attack-bear-paw.is-furious {
+  filter: brightness(1.38) saturate(1.28) drop-shadow(0 0 6px #ffbd5dbb);
+}
+.combat-card-attack-shadow-rake {
+  background-image: url("../../assets/combat-effects/rock-and-shadow-v01/shadow-rake.webp");
+}
+.combat-card-attack-impact.impact-shadow-rake {
+  filter: sepia(.7) saturate(1.7) hue-rotate(230deg) drop-shadow(0 0 5px #ad73f7aa);
+}
 .combat-card-attack-cannonball {
   background-image: url("../../assets/combat-effects/physical-shots-v01/cannonball.webp");
 }

@@ -1,0 +1,50 @@
+{
+  "effectId": "rock-and-shadow",
+  "version": "v01",
+  "status": "review",
+  "provenance": "PNG RGBA générés pour Couronnes & Arcanes le 11 décembre 2026.",
+  "rights": "Créations destinées à Couronnes & Arcanes. Aucun actif tiers incorporé.",
+  "export": "Redimensionnement proportionnel Lanczos sans recadrage avec ImageMagick. WebP qualité 91, alpha 100, méthode 6.",
+  "approval": {
+    "date": "2026-12-11",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "Poursuivre les intégrations du jeu. La patte de l’Ours et les griffes de l’Ombre sont proposées en revue."
+  },
+  "assets": {
+    "bear-paw": {
+      "target": "assets/combat-effects/rock-and-shadow-v01/bear-paw.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 60394,
+      "sha256": "ee0f470baf3e99845a0904df4a30415c523950462d2339d240897f811cc1bd7b",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "be81e0c888aee565b44fef14c0b23e8d2d81108a",
+        "path": "effets-combat/patte-et-griffes-v01/bear-paw.png",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1294753,
+        "sha256": "315f1211c84cb1ce012933bf43b28660af0be1944b8c4481b54fd84927f798ab",
+        "prompt": "Use case: stylized-concept. Standalone transparent 2D VFX impact sprite for an original hand-painted medieval fantasy tactics game. A single huge grizzly paw strike conveyed by four broad crescent claw slashes, golden beige tips, earthy brown-and-moss edges, and a dense small spray of ochre dirt and tan stone chips concentrated low at the point of contact. The slash reads in a compact diagonal thrust from lower left to upper right, powerful, round, and short. Thick clean painterly silhouette, readable at 75 pixels. Isolated game VFX on a square true RGBA transparent canvas with strictly clear alpha 0 around all four outer edges. No animal limb, skin, full animal, blood, text, frame, background, or environmental scene."
+      }
+    },
+    "shadow-rake": {
+      "target": "assets/combat-effects/rock-and-shadow-v01/shadow-rake.webp",
+      "width": 448,
+      "height": 405,
+      "bytes": 55388,
+      "sha256": "1bd111fcf94947a56d3fc9f1c4e681d704557a1ca754159a37de681b0db9d574",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "be81e0c888aee565b44fef14c0b23e8d2d81108a",
+        "path": "effets-combat/patte-et-griffes-v01/shadow-rake.png",
+        "width": 1320,
+        "height": 1192,
+        "bytes": 1119425,
+        "sha256": "12ff27530b14d08d8ea3063dcc744e42910a12fc24d87e59d0fb5ba6cf3748b1",
+        "prompt": "Use case: stylized-concept. Standalone transparent 2D VFX attack sprite for an original hand-painted medieval dark fantasy tactics game. A sharp three-claw rake of shadow, entirely made of compact black-purple smoke edged in vivid amethyst and pale lilac, curling into three right-pointing hooked blades. Strong spiky silhouette low-left to upper-right. A few trail wisps fade closely behind, with a bright thin lilac contact edge so the shadow is readable over a busy playing card at 75 pixels. Isolated transient arc of the attack. Square true transparent RGBA canvas with completely clear outer margins. No literal animal, body, hands, weapons, eyes, scenery, background, text, or frame."
+      }
+    }
+  }
+}

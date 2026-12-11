@@ -1,0 +1,23 @@
+name: Génération de l’export de l’Ours et de l’Ombre
+on:
+  push:
+    branches: [feat/ours-et-ombre]
+permissions:
+  contents: write
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: |
+          npm run build
+          printf '%s  JOUER.html\n' '1c25863737ccf0b1b4962ee8e50b7f0e9600006c1d16a96a040530058d670533' | sha256sum --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -- .github/workflows/gen-ours-et-ombre.yml
+          git add -- JOUER.html
+          git commit -m 'Régénérer et vérifier l’export de l’Ours et de l’Ombre'
+          git push origin HEAD:refs/heads/feat/ours-et-ombre

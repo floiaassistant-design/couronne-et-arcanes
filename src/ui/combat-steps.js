@@ -51,7 +51,7 @@ function describe(e,before,after,changes) {
  if(e.poisonSpread==='poison-death')return `Contagion sur ${targetName}${line}`;
  if(e.flightCrossing&&e.sourceId==='griffin')return `${source} survole un allié${line}`;
  const titles={spawn:`${e.side==='e'?'L’IA invoque':'Vous invoquez'} ${unitName(at(after,e.lane,e.col))}`,
-  move:e.knockback?`Recul de ${source} vers la case ${e.to}`:`${source} avance de ${e.from} à ${e.to}`,attack:`${e.riposte?'Riposte':e.charged?'Charge':e.magic?'Attaque magique':e.ranged?'Tir à distance':'Attaque'} : ${source} → ${targetName}`,
+  move:e.knockback?`Recul de ${source} vers la case ${e.to}`:`${source} avance de ${e.from} à ${e.to}`,attack:`${e.riposte?'Riposte':e.furious?'Fureur':e.charged?'Charge':e.magic?'Attaque magique':e.ranged?'Tir à distance':'Attaque'} : ${source} → ${targetName}`,
   spell:`${e.side==='e'?'Sort adverse':'Votre sort'}${e.name?' : '+e.name:''}`,power:'Pouvoir du souverain',
   damage:changes.length?'Dégâts subis':'Coup absorbé', 'hero-damage':changes.length?'Couronne touchée':'Coup absorbé par la couronne',
   death:`${unitName(at(before,e.lane,e.col))} est vaincu`,heal:'Soin',poison:'Poison',
@@ -105,6 +105,7 @@ export function buildCombatSteps(events,before,after) {
   if(event.appliedStatus)e.appliedStatus=event.appliedStatus;
   if(event.poisonSpread)e.poisonSpread=event.poisonSpread;
   if(event.flightCrossing)e.flightCrossing=true;
+  if(event.furious)e.furious=true;
   if(event.splashSource&&(event.damage||event.absorbed))e.splashSource=event.splashSource;
   if(event.supportSource)e.supportSource=event.supportSource;
   if(event.type==='heal'&&e.supportSource==='archdruid'){

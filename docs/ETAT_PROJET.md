@@ -8,6 +8,9 @@ preuves et les limites. Une CI ou une fusion ne prouve pas la publication.
 
 ## Animations peintes sur le plateau
 
+La [patte et les griffes](ATTAQUES_DES_CARTES.md#patte-et-griffes) sont
+proposées pour l’Ours des Roches et l’Ombre vorace.
+
 Les [bois, serres et ailes](ATTAQUES_DES_CARTES.md#bois-serres-et-ailes)
 sont proposés pour le Cerf astral et le Griffon du Zénith.
 

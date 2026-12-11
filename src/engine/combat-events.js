@@ -12,13 +12,14 @@ export function recordCombatEvent(b,event) {
  // Le moteur retire la carte juste après l'émission ; le lecteur la retire à la fin de l'effet.
  if(event.type==='death')frame.board[event.lane][event.col]=null;
  // Métadonnées locales non énumérables : préserver le contrat des événements historiques.
- const {tempo,splashSource,supportSource,poisonSpread,flightCrossing,...recorded}=event;
+ const {tempo,splashSource,supportSource,poisonSpread,flightCrossing,furious,...recorded}=event;
  Object.defineProperty(recorded,'frame',{value:frame});
  if(tempo)Object.defineProperty(recorded,'tempo',{value:tempo});
  if(splashSource)Object.defineProperty(recorded,'splashSource',{value:splashSource});
  if(supportSource)Object.defineProperty(recorded,'supportSource',{value:supportSource});
  if(poisonSpread)Object.defineProperty(recorded,'poisonSpread',{value:poisonSpread});
  if(flightCrossing)Object.defineProperty(recorded,'flightCrossing',{value:true});
+ if(furious)Object.defineProperty(recorded,'furious',{value:true});
  b.vfx.push(recorded);
  return recorded;
 }
