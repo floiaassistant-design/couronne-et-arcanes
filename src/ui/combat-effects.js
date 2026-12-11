@@ -7,10 +7,12 @@ const SPELL_THEMES=Object.freeze({
  healing:'sylve',warcry:'sylve',sanctuary:'aube',skill_guard_wall:'aube',skill_guard_rally:'aube',
  skill_cleric_light:'aube',skill_cleric_bless:'aube',seal_silence:'ombre',rune_trap:'forge'
 });
-const ANIMATED_GUARDS=new Set(['golem','sentinel','shield']);
+const ANIMATED_GUARDS=new Set(['golem','sentinel','shield','treant','crypt']);
 const THRUST_COLORS=Object.freeze({lancer:'aube',aetherknight:'ether',drill:'forge',thorn:'sylve'});
 const CONTACT_STRIKES=Object.freeze({
  fist:{impact:'stone',lead:168,reach:26,lift:-10,arc:-.21,size:1.32},
+ 'root-fist':{lead:195,reach:27,lift:-19,arc:-.52,size:1.46},
+ 'crypt-fist':{lead:162,reach:24,lift:-8,arc:-.23,size:1.36},
  edge:{impact:'crystal',lead:212,reach:22,lift:14,arc:.57,size:1.41},
  bash:{impact:'steel',lead:118,reach:29,lift:0,arc:-.12,size:1.06},
  thrust:{lead:144,reach:26,lift:0,arc:0,size:1.34},
@@ -23,11 +25,14 @@ const HEAVY_GESTURES=Object.freeze({
 const MELEE_GESTURES=Object.freeze({
  militia:'sword',scoutcaptain:'sword',paladin:'sword',nightblade:'sword',mist_inquisitor:'mistblade',sylvan_trapper:'sword',
  wolf:'claw',stag:'antler-sweep',griffin:'talon-sweep',bear:'bear-paw',shade:'shadow-rake',
- smith:'dust',golem:'fist',sentinel:'edge',shield:'bash',colossus:'dust',engineer:'hammer'
+ smith:'dust',golem:'fist',sentinel:'edge',shield:'bash',colossus:'dust',engineer:'hammer',
+ treant:'root-fist',crypt:'crypt-fist'
 });
 const ANIMAL_GESTURES=new Set(['claw','antler-sweep','talon-sweep','shadow-rake']);
-const FORGE_IMPACTS=Object.freeze({
- colossus:{style:'forge-ember',size:2.1},engineer:{style:'forge-steel',size:1.75}
+const MATERIAL_IMPACTS=Object.freeze({
+ colossus:{style:'forge-ember',size:2.1},engineer:{style:'forge-steel',size:1.75},
+ treant:{style:'bark-burst',size:1.84,directional:true},
+ crypt:{style:'crypt-burst',size:1.64,directional:true}
 });
 const CONTACT_WAVES=Object.freeze({dryad:'leaf-dryad',archdruid:'leaf-druid',alchemist:'alchemy'});
 const CONTACT_OVERRIDES=Object.freeze({dragon:'claw',bomb:'dust',thorn:'thrust',plague:'scythe-cut'});
@@ -89,11 +94,12 @@ export function createCombatEffects(layer,speed,animations){
    {translate:landing,scale:'1.03 .3',opacity:0}
   ],{duration:500,fill:'both',easing:'ease-in-out'});
  }
- function attackImpact(target,sizeFactor=1.55,appearance){
+ function attackImpact(target,sizeFactor=1.55,appearance,mirrored=false){
   const hit=center(target);
   if(!hit)return;
   const mark=attackSprite('impact',target,hit.x,hit.y,sizeFactor);
   if(appearance)mark.classList.add('impact-'+appearance);
+  if(mirrored)mark.style.transform='translate(-50%, -50%) scaleX(-1)';
   animate(mark,[
    {scale:.44,opacity:0},{scale:.74,opacity:1,offset:.12},
    {scale:.94,opacity:.8,offset:.37},{scale:1.18,opacity:0}
@@ -287,8 +293,10 @@ export function createCombatEffects(layer,speed,animations){
    {scale:1.04,opacity:.85,offset:.67},{scale:1.14,opacity:0}
   ],{duration:420,fill:'both',easing:'ease-out'});
  }
- function contactStrike(source,target,gesture,{dx,dy,distance,charged,thrustColor}){
-  const {impact,lead,reach,lift,arc,size}=CONTACT_STRIKES[gesture];
+ function contactStrike(source,target,gesture,{dx,dy,distance,charged,riposte,thrustColor}){
+  const {impact,lead:normalLead,reach,lift,arc,size}=CONTACT_STRIKES[gesture];
+  const quickRiposte=gesture==='root-fist'&&riposte;
+  const lead=quickRiposte?112:normalLead;
   const origin=center(source),ux=dx/distance,uy=dy/distance;
   const start=source.getBoundingClientRect().width*.23;
   const travel=Math.max(0,distance-start-target.getBoundingClientRect().width*.42);
@@ -305,6 +313,7 @@ export function createCombatEffects(layer,speed,animations){
   const strike=attackSprite(gesture,source,origin.x+ux*start,origin.y+uy*start,size);
   if(thrustColor)strike.classList.add('thrust-'+thrustColor);
   if(chargedThrust)strike.classList.add('is-charge');
+  if(quickRiposte)strike.classList.add('is-riposte');
   const sweep=lead+96;
   animate(strike,[
    {translate:shift(-10,lift),transform:pose(arc),scale:.7,opacity:0},
@@ -314,9 +323,9 @@ export function createCombatEffects(layer,speed,animations){
   ],{delay:onset,duration:sweep,fill:'both',easing:'linear'});
   if(impact)materialImpact(target,impact);
  }
- function meleeGesture(source,target,gesture,{dx,dy,distance,charged,furious,thrustColor,paintedImpact}){
+ function meleeGesture(source,target,gesture,{dx,dy,distance,charged,furious,riposte,thrustColor,paintedImpact}){
   if(CONTACT_STRIKES[gesture]){
-   contactStrike(source,target,gesture,{dx,dy,distance,charged,thrustColor});
+   contactStrike(source,target,gesture,{dx,dy,distance,charged,riposte,thrustColor});
    return;
   }
   const leap=ANIMAL_GESTURES.has(gesture)&&charged;
@@ -353,17 +362,17 @@ export function createCombatEffects(layer,speed,animations){
    {translate:shift(approach*.76),scale:1.1,opacity:0}
   ],{delay:COMBAT_IMPACT_MS-lead,duration:sword?146:178,fill:'both',easing:'ease-out'});
  }
- function cardAttack(source,target,kind,{sourceId,charged,furious,guardedBy,ranged,magic}){
+ function cardAttack(source,target,kind,{sourceId,charged,furious,riposte,guardedBy,ranged,magic}){
   const a=center(source),b=center(target);
   if(!b)return;
   const thrustColor=THRUST_COLORS[sourceId];
   const normalGesture=thrustColor?'thrust':MELEE_GESTURES[sourceId];
   const gesture=ranged?null:CONTACT_OVERRIDES[sourceId]||(magic?null:normalGesture);
-  const forged=FORGE_IMPACTS[sourceId];
+  const material=MATERIAL_IMPACTS[sourceId];
   const wave=CONTACT_WAVES[sourceId];
-  const paintedImpact=forged?.style??wave??(sourceId==='dragon'?undefined:ZONE_IMPACTS[sourceId]);
+  const paintedImpact=material?.style??wave??(sourceId==='dragon'?undefined:ZONE_IMPACTS[sourceId]);
   if(sourceId==='portal_walker')portalWave(target);
-  else if(paintedImpact)attackImpact(target,forged?.size??1.85,paintedImpact);
+  else if(paintedImpact)attackImpact(target,material?.size??1.85,paintedImpact,material?.directional&&a?.x>b.x);
   else if(sourceId==='shade')attackImpact(target,1.12,'shadow-rake');
   else attackImpact(target,gesture?1.02:1.55);
   if(ANIMATED_GUARDS.has(guardedBy))guardInterception(source,target);
@@ -375,7 +384,7 @@ export function createCombatEffects(layer,speed,animations){
   const dx=b.x-a.x,dy=b.y-a.y,distance=Math.hypot(dx,dy);
   if(distance<2)return;
   if(gesture){
-   meleeGesture(source,target,gesture,{dx,dy,distance,charged,furious,thrustColor,paintedImpact});
+   meleeGesture(source,target,gesture,{dx,dy,distance,charged,furious,riposte,thrustColor,paintedImpact});
    return;
   }
   const direction=Math.atan2(dy,dx);

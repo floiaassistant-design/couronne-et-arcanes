@@ -32,3 +32,15 @@ Le test navigateur vérifie les départs et les contacts pour les deux camps,
 la Garde interligne du Porte-égide contre deux attaques différentes et les
 tirs reçus par le Golem et la Sentinelle. Ce lot est proposé à la
 revue visuelle. [Tableau d’animations](https://app.notion.com/p/42c6633072a8814fbe1bedd2f2fb949d)
+
+## Gardiens de bois et de pierre
+
+Le Gardien des Racines arme un coup accompagné d’écorce et d’éclats de bois.
+Le Veilleur du tombeau soulève des éclats de pierre et de métal ancien.
+Leurs [impacts peints](approvals/gardiens-bois-et-pierre-v01.json) s’orientent
+dans le sens de la frappe. Le point de contact et les dégâts restent à 420 ms.
+Quand le Gardien riposte, son armement est plus court.
+
+Les deux unités réutilisent l’écu de Garde lors d’une interception réelle,
+y compris d’une ligne à l’autre. Lorsqu’une unité les attaque directement,
+ils reçoivent l’impact de ce coup.

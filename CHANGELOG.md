@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Gardiens de bois et de pierre — 11 décembre 2026
+
+- Le Gardien des Racines et le Veilleur du tombeau ont chacun un coup lourd peint. L’écu de Garde s’ouvre sur celui qui intercepte. Le Gardien répond d’un geste plus court quand il riposte.
+
 ## Patte et griffes — 11 décembre 2026
 
 - L’Ours des Roches soulève de la terre au contact et sa patte s’illumine quand il frappe avec la Fureur. L’Ombre vorace bondit à la Charge et laisse une griffure violette.

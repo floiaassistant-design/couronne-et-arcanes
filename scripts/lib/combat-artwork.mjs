@@ -24,6 +24,8 @@ const EFFECTS=[
   receipt:'bois-serres-ailes-v01',parts:['antler-sweep','talon-sweep','wingbeat']},
  {id:'rock-and-shadow',idField:'effectId',folder:'rock-and-shadow-v01',sheet:'card-attacks',
   receipt:'patte-et-griffes-v01',parts:['bear-paw','shadow-rake']},
+ {id:'ancient-guardians',idField:'effectId',folder:'ancient-guardians-v01',sheet:'guardian-gestures',
+  receipt:'gardiens-bois-et-pierre-v01',parts:['bark-impact','crypt-impact']},
  {id:'physical-shots',idField:'effectId',folder:'physical-shots-v01',sheet:'card-attacks',
   receipt:'tirs-physiques-v01',parts:['feather','cannonball']},
  {id:'direct-spell-shot',idField:'effectId',folder:'direct-spells-v01',sheet:'card-attacks',

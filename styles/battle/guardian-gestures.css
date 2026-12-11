@@ -13,12 +13,22 @@
 }
 
 /* Calques projetés depuis le gardien lorsqu’il donne le coup. */
-.combat-card-attack-fist {
+.combat-card-attack:is(.combat-card-attack-fist,.combat-card-attack-root-fist,.combat-card-attack-crypt-fist) {
   background-image: url("../../assets/combat-effects/guardian-strikes-v01/fist.webp");
 }
+.combat-card-attack-root-fist {filter: sepia(.49) saturate(1.34) hue-rotate(26deg)}
+.combat-card-attack-crypt-fist {filter: saturate(.53) hue-rotate(43deg) brightness(.93)}
 .combat-card-attack-edge {
   background-image: url("../../assets/combat-effects/guardian-strikes-v01/edge.webp");
 }
 .combat-card-attack-bash {
   background-image: url("../../assets/combat-effects/guardian-strikes-v01/bash.webp");
+}
+.combat-card-attack-impact.impact-bark-burst {
+  aspect-ratio: 3 / 2;
+  background-image: url("../../assets/combat-effects/ancient-guardians-v01/bark-impact.webp");
+}
+.combat-card-attack-impact.impact-crypt-burst {
+  aspect-ratio: 3 / 2;
+  background-image: url("../../assets/combat-effects/ancient-guardians-v01/crypt-impact.webp");
 }
