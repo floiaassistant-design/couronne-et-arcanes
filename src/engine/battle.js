@@ -108,9 +108,9 @@ function spawn(b,side,reference,lane,col=entryColumn(b,side)){
   hp:stats.maxhp,armor:definition.abilities.armor?.amount||0,ranged:!!definition.abilities.ranged,
   ability:c.ability,stun:0,poison:0,poisonTurns:0,rarity:definition.rarity,cardRules:CARD_RULESET};
  b.board[lane][col]=u;
- fx(b,{type:'spawn',side,lane,col,icon:c.icon});
+ const arrival=fx(b,{type:'spawn',side,lane,col,icon:c.icon});
  if(formationBonus(b,lane,u))note(b,`Concorde de ${FACTIONS[c.faction].short} : +1 attaque aux alliés de cet ordre sur la ligne ${lane+1}.`);
- resolveUnitArrival(b,u,lane,col,{hit,emit:fx,note});sweepDead(b);
+ resolveUnitArrival(b,u,lane,col,{hit,emit:fx,note,arrival});sweepDead(b);
  note(b,`${side==='p'?'Vous invoquez': 'L’ennemi invoque'} ${c.name} (ligne ${lane+1}).`);
  enterCell(b,u,lane,col);
  return true;

@@ -331,3 +331,16 @@ dans les deux sens. À vitesse normale, l’impact rejoint les dégâts à 420 m
 
 Les valeurs finales restent visibles en mouvement réduit ou sans animations.
 Une reprise après interruption ne rejoue pas le coup.
+
+## Protecteurs de la couronne
+
+Les [six illustrations](approvals/protecteurs-couronne-v01.json) suivent
+le sens de la frappe. À vitesse normale, l’impact rejoint les dégâts à 420 ms.
+
+- L’Ange du Bastion dessine un croissant doré suivi d’un éclat de plumes.
+- La Luciole des Épineuses laisse un sillage vert qui libère des pétales et des épines.
+- Le Marchefer projette un poing de métal et fait jaillir des éclats de forge.
+
+À l’arrivée, le halo commun signale le gain effectif de protection de la
+couronne, y compris un gain partiel. Au plafond, il reste absent. En mouvement
+réduit ou sans animations, la valeur finale apparaît directement.

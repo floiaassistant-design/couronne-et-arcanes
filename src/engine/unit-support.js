@@ -16,7 +16,12 @@ export function resolveUnitArrival(b,u,lane,col,hooks){
  const a=versionUnitAbilities(u);
  if(!a||u.arrivalResolved||!(a.ward||a.arrivalInspire||a.intervention||a.arrivalBarrier))return;
  u.arrivalResolved=true;
- if(a.ward)grantCrownShield(b.heroes[u.side],a.ward);
+ if(a.ward){
+  const hero=b.heroes[u.side];
+  const gained=grantCrownShield(hero,a.ward);
+  // Rattacher le gain à la pose, avant les éventuels effets suivants.
+  if(gained&&hooks.arrival)hooks.arrival.frame.heroes[u.side].shield=hero.shield;
+ }
  if(a.arrivalBarrier)for(const t of alliedTargets(b,u,lane,a.arrivalBarrier).sort(injuryOrder).slice(0,a.arrivalBarrier.targets)){
   if(grantAbilityBarrier(t.u,'arrivalBarrier',a.arrivalBarrier))hooks.emit(b,{type:'state',side:u.side,lane:t.lane,col:t.col});
  }

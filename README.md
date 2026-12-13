@@ -119,6 +119,9 @@ une onde sur l’unité touchée et signale l’origine d’un Écho actif.
 Le [Cri des anciens et le Ralliement royal](docs/ATTAQUES_DES_CARTES.md#renforts-peints)
 font remonter une onde dorée ou bleue sur les alliés qui gagnent de l’attaque.
 
+Les [protecteurs de la couronne](docs/ATTAQUES_DES_CARTES.md#protecteurs-de-la-couronne)
+font apparaître un halo sur leur couronne si leur arrivée augmente sa protection.
+
 Les [entailles de l’Ombre](docs/ATTAQUES_DES_CARTES.md#entailles-de-lombre)
 distinguent les éclats d’os, la lame rouge du Chevalier et la traînée du Spectre.
 

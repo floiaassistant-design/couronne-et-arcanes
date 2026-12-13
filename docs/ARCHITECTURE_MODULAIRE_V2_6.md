@@ -31,6 +31,13 @@ nécessaire. La fiche consultable donne les valeurs et durées complètes.
 
 ## Animations peintes du combat
 
+Lors de la pose, `battle.js` passe l’événement temporaire d’invocation à
+`resolveUnitArrival`. Si `grantCrownShield` accorde de la protection,
+la valeur obtenue complète la copie publique de la couronne dans cet
+événement avant les effets suivants. Le lecteur réutilise la variation
+de protection de la couronne pour déclencher la coque. Aucune donnée
+supplémentaire ne rejoint la sauvegarde.
+
 Le Fracas d’os utilise la même métadonnée temporaire `splashSource` que
 les autres dégâts secondaires. Le lecteur place la gerbe sur la victime
 indiquée par le moteur. Pour le Spectre, `combat-steps.js` constate le
