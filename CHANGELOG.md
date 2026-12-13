@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Duo de l’Aube — 13 décembre 2026
+
+- Le Paladin solaire déploie un croissant doré avec une Riposte plus rapide. Le Capitaine de l’Aube frappe d’un trait bleu argent. Le Milicien garde son entaille.
+
 ## Obsidienne et Azur — 13 décembre 2026
 
 - Le Vampire d’Obsidienne, l’Esprit de Tempête et le Séraphin d’Azur ont chacun un geste et un impact peints. Le plateau montre aussi le Vol de vie effectif, la Foudre transversale et les soins en vol.

@@ -92,7 +92,8 @@ sauvegardé avant les effets ; une interruption ne rejoue aucune attaque.
 L’[estoc partagé](docs/GESTES_ESTOC.md) équipe le Lancier des Remparts, le
 Chevalier du Zénith et le Foreur de fer.
 L’[entaille courte](docs/PREMIER_LOT_GESTES.md#entaille-partagée) est commune au
-Milicien, au Capitaine de l’Aube, au Paladin solaire et à la Lame nocturne.
+Milicien et à la Lame nocturne. Le [Paladin et le Capitaine](docs/ATTAQUES_DES_CARTES.md#duo-de-laube)
+frappent respectivement avec un croissant solaire et un trait bleu argent.
 
 Les trois [sorts de protection](docs/ATTAQUES_DES_CARTES.md#protections-peintes)
 font apparaître une coque de lumière à l’endroit où le bouclier ou la barrière augmente.
