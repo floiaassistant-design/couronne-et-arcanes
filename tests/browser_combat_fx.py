@@ -102,6 +102,39 @@ BEAST_SCENARIO=r'''({id,mode,enemy=false})=>{
 }'''
 WARD_CASES=[('dawnbastion','feather-cut','feather-burst'),('pixie','firefly-wave','thorn-burst'),('ironwraith','iron-punch','slag-burst')]
 
+async def check_crescents(browser,viewport):
+ ctx=await browser.new_context(viewport=viewport,offline=True)
+ page=await ctx.new_page()
+ await page.goto((ROOT/'tests/JOUER.test.html').as_uri())
+ await page.locator('[data-action="welcome-start"]').click()
+ for card,gesture in [('dawnbastion','feather-cut'),('graveknight','grave-cut'),('bone','bone-cut'),
+                      ('spectre','wraith-cut'),('plague','scythe-cut'),('mist_inquisitor','mistblade'),('vampire','melee')]:
+  for enemy in (False,True):
+   await page.evaluate(SETUP)
+   await page.evaluate(FORGE_SCENARIO,dict(id=card,enemy=enemy,capped=False))
+   # Mesurer le dessin au contact, même si une autre action précède la frappe ennemie.
+   await page.evaluate("""gesture=>{
+    window.crescent=null;
+    const observer=new MutationObserver(()=>{
+     const node=document.querySelector('.combat-card-attack-'+gesture);
+     if(!node)return;
+     observer.disconnect();
+     const animation=node.getAnimations()[0];
+     animation.pause();animation.currentTime=420;
+     const m=new DOMMatrix(getComputedStyle(node).transform);
+     const center=m.transformPoint(new DOMPoint(node.offsetWidth/2,node.offsetHeight/2));
+     window.crescent={forward:-m.a,centered:Math.hypot(center.x,center.y)<1};
+     animation.play();
+    });
+    observer.observe(document.body,{childList:true,subtree:true});
+   }""",gesture)
+   await page.locator('[data-action="end-turn"]').click()
+   await page.wait_for_function('window.crescent!==null',timeout=6500)
+   result=await page.evaluate('window.crescent')
+   assert result['centered'] and result['forward']*(-1 if enemy else 1)>.6,(card,enemy,result)
+   await skip_if_playing(page);await idle(page)
+ await ctx.close();print('Croissants PASS',viewport,flush=True)
+
 async def check_crown_wards(browser,viewport,reduced=False):
  ctx=await browser.new_context(viewport=viewport,offline=True,reduced_motion='reduce' if reduced else 'no-preference')
  page=await ctx.new_page();errors=[]
@@ -1488,6 +1521,7 @@ async def main():
   await check_zone_impacts(b,'desktop',{'width':1366,'height':900})
   await check_zone_impacts(b,'portrait',{'width':390,'height':844})
   await check_zone_impacts(b,'reduced',{'width':390,'height':844},True)
+  await check_crescents(b,dict(width=1366,height=900))
   await check_crown_wards(b,{'width':1366,'height':900})
   await check_crown_wards(b,{'width':390,'height':844})
   await check_crown_wards(b,{'width':390,'height':844},True)
