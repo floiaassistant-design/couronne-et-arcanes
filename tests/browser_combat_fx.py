@@ -411,6 +411,10 @@ async def check_cross_lane_guard(browser,label,viewport,reduced=False,off=False,
   persistBattle();render();
  }""",attacker)
  if off:await page.locator('[data-action="toggle-animations"]').click()
+ if not reduced and not off:
+  # Conserver la première étape pendant les mesures, même sur un navigateur lent.
+  await page.clock.install(time='2026-12-13T00:00:00Z')
+  await page.clock.pause_at('2026-12-13T00:01:00Z')
  await page.locator('[data-action="end-turn"]').click()
  if not reduced and not off:
   await page.wait_for_selector('.combat-playing')
@@ -441,6 +445,7 @@ async def check_cross_lane_guard(browser,label,viewport,reduced=False,off=False,
   saved=json.loads(await page.evaluate('(k)=>localStorage.getItem(k)',KEY))
   assert saved['board'][1][9]['hp']==10 and saved['heroes']['e']['hp']==100 and 'vfx' not in saved
   await page.screenshot(path=f'/tmp/ca-guard-{label}.png')
+  await page.clock.resume()
   await skip_if_playing(page)
  await page.wait_for_function('battle.round===2');await idle(page)
  state=await page.evaluate('({hp:battle.board[1][9].hp,uid:battle.board[1][9].uid,crown:battle.heroes.e.hp,attacker:battle.board[0][10].hp})')
