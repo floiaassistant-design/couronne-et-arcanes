@@ -1,4 +1,4 @@
-# État du projet — reprise du 11 décembre 2026
+# État du projet — reprise du 13 décembre 2026
 
 GitHub est la source officielle. À chaque reprise, lire [main](https://github.com/floiaassistant-design/couronne-et-arcanes/tree/main),
 [les PR ouvertes](https://github.com/floiaassistant-design/couronne-et-arcanes/pulls) et
@@ -8,8 +8,11 @@ preuves et les limites. Une CI ou une fusion ne prouve pas la publication.
 
 ## Animations peintes sur le plateau
 
+Les [frappes de hampe et de piston](ATTAQUES_DES_CARTES.md#hampe-et-piston)
+sont proposées pour le Porte-étendard et le Mécaniste des Hauts-Fours.
+
 Les [bâtons et soins de l’Aube](ATTAQUES_DES_CARTES.md#bâtons-et-soins-de-laube)
-sont proposés pour la Sœur de l’Aurore et le Prieur solaire.
+sont intégrés sur GitHub pour la Sœur de l’Aurore et le Prieur solaire.
 
 Les [gardiens de bois et de pierre](GESTES_DE_GARDE.md#gardiens-de-bois-et-de-pierre)
 sont intégrés sur GitHub pour le Gardien des Racines et le Veilleur du tombeau.

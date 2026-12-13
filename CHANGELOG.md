@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Hampe et piston — 13 décembre 2026
+
+- Le Porte-étendard frappe en diagonale et le Mécaniste des Hauts-Fours projette son poing mécanique. Une pulsation marque chaque allié dont l’attaque augmente.
+
 ## Bâtons et soins de l’Aube — 11 décembre 2026
 
 - La Sœur de l’Aurore et le Prieur solaire ont leur propre coup de bâton. Un halo entoure le bénéficiaire d’un soin. Pour le Prieur, la coque arrive après le halo lorsque la barrière augmente.

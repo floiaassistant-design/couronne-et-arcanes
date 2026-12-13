@@ -156,7 +156,7 @@ FORGE_SCENARIO=r'''({id,enemy,capped})=>{
  const row=battle.board[0],attacker=row[enemy?5:4],target=row[enemy?4:5];
  Object.assign(attacker,{id,hp:20,maxhp:20,armor:0});
  Object.assign(target,{id:'bone',hp:20,maxhp:20,armor:0,stun:9});
- if(id==='engineer'){
+ if(['engineer','banner','mechanist'].includes(id)){
   battle.round=3;
   row[enemy?6:3]={...attacker,id:'militia',uid:902,atk:capped?12:4,stun:9};
   battle.board[1][enemy?6:3]={...row[enemy?6:3],uid:903,atk:4};
@@ -948,6 +948,46 @@ async def check_zone_impacts(browser,label,viewport,reduced=False):
  assert not errors,errors
  await ctx.close();print(f'Impacts {label} : ondes, griffure, souffle, poudre et protections PASS',flush=True)
 
+async def check_rally_strikes(browser,viewport,reduced=False):
+ ctx=await browser.new_context(viewport=viewport,offline=True,reduced_motion='reduce' if reduced else 'no-preference')
+ page=await ctx.new_page();errors=[]
+ page.on('pageerror',lambda error:errors.append(str(error)))
+ await page.goto((ROOT/'tests/JOUER.test.html').as_uri())
+ await page.locator('[data-action="welcome-start"]').click()
+ for card,gesture,theme in [('banner','banner-pole','banner'),('mechanist','piston','forge')]:
+  for capped in (False,True):
+   enemy=(card=='mechanist')!=capped
+   await page.evaluate(SETUP)
+   await page.evaluate(FORGE_SCENARIO,dict(id=card,enemy=enemy,capped=capped))
+   await page.evaluate("""()=>{
+    window.rallyMarks?.disconnect();window.marks=[];
+    window.rallyMarks=new MutationObserver(records=>{
+     for(const r of records)for(const n of r.addedNodes){
+      if(n.classList?.contains('painted-rally')){
+       const box=document.querySelector('[data-unit-id="902"]').getBoundingClientRect();
+       window.marks.push([n.className,Math.abs(parseFloat(n.style.left)-box.x-box.width/2),
+        Math.abs(parseFloat(n.style.top)-box.y-box.height/2)]);
+      }
+     }
+    });
+    window.rallyMarks.observe(document.body,{subtree:true,childList:true});
+   }""")
+   await page.locator('[data-action="end-turn"]').click()
+   if not reduced:
+    await page.locator('.combat-card-attack-'+gesture).wait_for(state='attached',timeout=4000)
+    await assert_painted_attack(page,gesture)
+    assert await page.locator('.impact-forge-steel').count()==int(card=='mechanist')
+   await page.wait_for_function('battle.round===4');await idle(page)
+   marks=await page.evaluate('window.marks')
+   assert len(marks)==int(not reduced and not capped),(card,marks)
+   if marks:
+    css,x,y=marks[0]
+    assert 'rally-'+theme in css and x<1 and y<1,marks
+   assert await page.evaluate('col=>battle.board.slice(0,2).map(row=>row[col].atk)',6 if enemy else 3)==[12 if capped else 5,4]
+   assert not await page.locator('.painted-rally,.combat-card-attack').count()
+ assert not errors,errors
+ await ctx.close();print('Renforts PASS',viewport,reduced,flush=True)
+
 async def check_forge_impacts(browser,viewport,reduced=False):
  ctx=await browser.new_context(viewport=viewport,offline=True,reduced_motion='reduce' if reduced else 'no-preference')
  page=await ctx.new_page();errors=[]
@@ -1330,6 +1370,9 @@ async def main():
   await check_zone_impacts(b,'desktop',{'width':1366,'height':900})
   await check_zone_impacts(b,'portrait',{'width':390,'height':844})
   await check_zone_impacts(b,'reduced',{'width':390,'height':844},True)
+  await check_rally_strikes(b,{'width':1366,'height':900})
+  await check_rally_strikes(b,{'width':390,'height':844})
+  await check_rally_strikes(b,{'width':390,'height':844},True)
   await check_forge_impacts(b,{'width':1366,'height':900})
   await check_forge_impacts(b,{'width':390,'height':844})
   await check_forge_impacts(b,{'width':390,'height':844},True)

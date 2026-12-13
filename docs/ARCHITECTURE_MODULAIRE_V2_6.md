@@ -146,7 +146,9 @@ protections et des soins, avec deux teintes du même WebP.
 Le soutien périodique rapporte aussi `supportSource` quand l’attaque augmente.
 Cette métadonnée temporaire et non énumérable identifie l’unité qui accorde le
 renfort. Le lecteur l’associe à la variation observée pour jouer la pulsation
-de l’Ingénieure d’acier sur l’allié concerné.
+sur l’allié concerné. Dans `combat-fx.js`, `UNIT_RALLY_ART` associe le
+Porte-étendard à la variante dorée et le Mécaniste des Hauts-Fours à la
+même pulsation de Forge que l’Ingénieure d’acier.
 
 Le soin périodique rapporte lui aussi `supportSource`. La régénération conserve
 le marqueur `regeneration`, déjà émis au retour effectif de PV. Pour la
