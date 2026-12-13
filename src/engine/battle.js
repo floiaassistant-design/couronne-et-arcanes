@@ -319,7 +319,7 @@ function resolveAttacks(b,sideFilter,wakeStrikes){
     const result=strike(b,u,guardIntercept.u,atk,intent.col,guardIntercept.col,guardIntercept.lane===lane,charged,intent.suppressed,intent.attackState);
     performed=result.performed&&result.primaryAlive;
     note(b,`${CARDS[guardIntercept.u.id]?.name||'Le gardien'} intercepte une attaque destinée à ${target.side==='p'?'votre couronne':'la couronne ennemie'} sur la ligne ${lane+1}.`);
-    if(ability==='lifesteal')resolveLifesteal(b,u);
+    if(ability==='lifesteal')resolveLifesteal(b,u,attackEvent);
     applyAttackEffects(u,guardIntercept.u,intent.suppressed,b.round,atk>0,{battle:b,lane:guardIntercept.lane,col:guardIntercept.col,skipPoison:result.catalysed,emit:fx,attackEvent});
     if(result.performed)resolveStrikeRewards(b,u,lane,intent.col,{...intent,...result,victim:guardIntercept.u},fx);
     if(ability==='splash')resolveSplash(b,u,lane,intent.col,guardIntercept.lane,guardIntercept.col,atk,true,result.primaryAlive,intent.suppressed);
@@ -331,11 +331,11 @@ function resolveAttacks(b,sideFilter,wakeStrikes){
     placeStillOmen(b,u,guardIntercept.u,{...result,suppressed:intent.suppressed},fx);
     placeRetaliatoryOmen(b,u,guardIntercept.u,{...result,suppressed:intent.suppressed},fx);
     resolveSpectralRetreat(b,u,guardIntercept.u,{...result,suppressed:intent.suppressed},controlHooks);
-   }else{damageHero(b,target.side,atk);if(ability==='lifesteal')resolveLifesteal(b,u);}
+   }else{damageHero(b,target.side,atk);if(ability==='lifesteal')resolveLifesteal(b,u,attackEvent);}
   } else {
    const result=strike(b,u,target.target,atk,intent.col,target.col,sameLine,charged,intent.suppressed,intent.attackState);
    performed=result.performed&&result.primaryAlive;
-   if(ability==='lifesteal')resolveLifesteal(b,u);
+   if(ability==='lifesteal')resolveLifesteal(b,u,attackEvent);
    applyAttackEffects(u,target.target,intent.suppressed,b.round,atk>0,{battle:b,lane:targetLane,col:target.col,skipPoison:result.catalysed,emit:fx,attackEvent});
    if(result.performed)resolveStrikeRewards(b,u,lane,intent.col,{...intent,...result,victim:target.target},fx);
    if(ability==='splash')resolveSplash(b,u,lane,intent.col,targetLane,target.col,atk,false,result.primaryAlive,intent.suppressed);

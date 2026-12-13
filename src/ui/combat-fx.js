@@ -7,7 +7,7 @@ const PAINTED_HEALING_SPELLS=new Map([
  ['bloodpact','painted-heal heal-pacte']
 ]);
 const UNIT_HEAL_ART=new Map([
- ['dryad','painted-heal'],['archdruid','painted-heal'],
+ ['seraph','painted-heal'],['dryad','painted-heal'],['archdruid','painted-heal'],
  ['cleric','painted-heal heal-dawn'],['sunpriest','painted-heal heal-solar']
 ]);
 
@@ -97,7 +97,7 @@ export function createCombatFx(getState){
  function animateStep(step){
   clean();layer=document.createElement('div');layer.className='combat-fx-layer';layer.setAttribute('aria-hidden','true');document.body.appendChild(layer);
   const e=step,side=e.side==='e'?'e':'p',profile=combatEffectProfile(e);layer.dataset.side=side;layer.dataset.faction=profile.faction;
-  const {center,point,connect,animate,impact,support,particles,firebolt,directSpell,cardAttack,attackImpact,materialImpact,disperseStatus,immobilization,poisonThorn,poisonVapor,trapEffect,paintedStorm,abilityMark,portalRift,teleport,flightLeap,hourglass,drawArrival}=createCombatEffects(layer,speed,animations);
+  const {center,point,connect,tempestArc,animate,impact,support,particles,firebolt,directSpell,cardAttack,attackImpact,materialImpact,disperseStatus,immobilization,poisonThorn,poisonVapor,trapEffect,paintedStorm,abilityMark,portalRift,teleport,flightLeap,hourglass,drawArrival}=createCombatEffects(layer,speed,animations);
   layer.style.setProperty('--impact-delay',COMBAT_IMPACT_MS/speed+'ms');layer.style.setProperty('--impact-duration',500/speed+'ms');layer.style.setProperty('--number-duration',580/speed+'ms');
   if(e.tempo){
    hourglass(tempoAnchor(e.tempo),e.tempo.slow);
@@ -114,7 +114,7 @@ export function createCombatFx(getState){
   const omen=e.type==='state'&&(e.stillOmen||e.retaliatoryOmen);
   const arrivalWard=e.type==='spawn'&&step.changes.some(c=>c.hero&&c.side===side&&c.shield>0);
   const protection=arrivalWard||e.type==='spell'&&PAINTED_PROTECTION_SPELLS.has(e.sourceId)||e.type==='state'&&e.supportSource==='stag';
-  const griffinFlight=e.type==='move'&&e.sourceId==='griffin'&&e.flightCrossing;
+  const wingedFlight=e.type==='move'&&(e.sourceId==='griffin'||e.sourceId==='seraph')&&e.flightCrossing;
   const unitHealing=e.type==='heal'&&(e.regeneration?'painted-heal heal-regeneration':UNIT_HEAL_ART.get(e.supportSource));
   const healing=unitHealing||PAINTED_HEALING_SPELLS.get(e.type==='spell'?e.sourceId:undefined);
   const healProtection=unitHealing&&e.supportSource==='sunpriest';
@@ -128,23 +128,25 @@ export function createCombatFx(getState){
   const trap=e.trapKind;
   const portalAttack=attack&&e.sourceId==='portal_walker';
   const contagion=e.poisonSpread==='poison-death';
-  const paintedStep=paintedSupport||rally||binding||storm||muting||trap||portalAttack||contagion||griffinFlight||e.spectralCrossing||e.sourceId==='rune_trap'||e.sourceId==='transposition';
+  const paintedStep=paintedSupport||rally||binding||storm||muting||trap||portalAttack||contagion||wingedFlight||e.spectralCrossing||e.sourceId==='rune_trap'||e.sourceId==='transposition';
   const illustrated=e.type==='spell'&&(e.sourceId==='firebolt'?firebolt(source,target):directSpell(source,target,e.sourceId));
   const splashTargets=new Set();
   for(const hit of e.splashHits||[]){
    const style=ZONE_IMPACTS[hit.sourceId],victim=anchor(hit.lane,hit.col,side);
    if(style&&victim&&!splashTargets.has(victim)){
     splashTargets.add(victim);
+    if(hit.arcFrom)tempestArc(anchor(hit.arcFrom.lane,hit.arcFrom.col,side),victim);
     attackImpact(victim,1.48,style);
    }
   }
   const separateSplash=ZONE_IMPACTS[e.splashSource];
+  if(e.arcFrom)tempestArc(anchor(e.arcFrom.lane,e.arcFrom.col,side),target);
   if(separateSplash)attackImpact(target,1.48,separateSplash);
   if(storm?.length)paintedStorm(storm.map(({lane,col})=>anchor(lane,col,side)).filter(Boolean),e.sourceId,source);
   if(binding==='frost')materialImpact(target,'frosthit');
   if(e.type==='teleport'){
    teleport(source,target);
-  }else if(griffinFlight||e.spectralCrossing){
+  }else if(wingedFlight||e.spectralCrossing){
    flightLeap(source,target,e.spectralCrossing);
   }else if(['attack','spell','power','move'].includes(e.type)){
    if(!paintedStep){source?.classList.add('fx-source');target?.classList.add('fx-target');}
@@ -152,6 +154,7 @@ export function createCombatFx(getState){
    if(attack){
     if(e.portalEchoOrigin)portalRift(cell(e.portalEchoOrigin.lane,e.portalEchoOrigin.col),'echo');
     cardAttack(source,target,profile.kind,e);
+    if(e.lifestealGain>0)connect(target,crownSupportAnchor(side),'lifesteal');
     if(e.sourceId==='ranger'&&e.appliedStatus==='roots')immobilization(target,'shot-roots');
     if(e.appliedStatus==='poison'){
      if(e.sourceId==='thorn')poisonThorn(target);

@@ -136,6 +136,8 @@ relient par la foudre les cartes touchées dans la ligne ciblée.
 L’[Arc des éclairs](docs/ATTAQUES_DES_CARTES.md#arc-des-éclairs) frappe le
 premier ennemi puis rebondit sur le suivant s’il est présent.
 
+Les [attaques du Vampire, de l’Esprit de Tempête et du Séraphin](docs/ATTAQUES_DES_CARTES.md#obsidienne-et-azur) montrent le Vol de vie, la Foudre transversale et le survol d’un allié lorsqu’ils se produisent.
+
 La **Lame de feu** sert de pilote pour les effets peints. Le croissant, sa
 traînée, l’impact et les braises se succèdent dans les deux camps. Le
 [parcours du laboratoire](docs/LAME_DE_FEU_PILOTE.md) permet de l’essayer.

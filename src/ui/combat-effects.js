@@ -10,6 +10,9 @@ const SPELL_THEMES=Object.freeze({
 const ANIMATED_GUARDS=new Set(['golem','sentinel','shield','treant','crypt']);
 const THRUST_COLORS=Object.freeze({lancer:'aube',aetherknight:'ether',drill:'forge',thorn:'sylve'});
 const CONTACT_STRIKES=Object.freeze({
+ 'ruby-claw':{centered:true,lead:165,reach:24,lift:12,arc:.42,size:1.41},
+ 'tempest-wave':{centered:true,lead:236,reach:14,lift:0,arc:0,size:1.52},
+ 'azure-cut':{centered:true,lead:190,reach:23,lift:-17,arc:-.62,size:1.59},
  fist:{impact:'stone',lead:168,reach:26,lift:-10,arc:-.21,size:1.32},
  'root-fist':{lead:195,reach:27,lift:-19,arc:-.52,size:1.46},
  'crypt-fist':{lead:162,reach:24,lift:-8,arc:-.23,size:1.36},
@@ -33,7 +36,7 @@ const HEAVY_GESTURES=Object.freeze({
  hammer:{duration:570,windup:.43,lift:-6,recoil:-2}
 });
 const MELEE_GESTURES=Object.freeze({
- dawnbastion:'feather-cut',pixie:'firefly-wave',ironwraith:'iron-punch',
+ vampire:'ruby-claw',seraph:'azure-cut',dawnbastion:'feather-cut',pixie:'firefly-wave',ironwraith:'iron-punch',
  bone:'bone-cut',graveknight:'grave-cut',spectre:'wraith-cut',
  militia:'sword',scoutcaptain:'sword',paladin:'sword',nightblade:'sword',mist_inquisitor:'mistblade',sylvan_trapper:'sword',
  wolf:'claw',stag:'antler-sweep',griffin:'talon-sweep',bear:'bear-paw',shade:'shadow-rake',
@@ -43,6 +46,7 @@ const MELEE_GESTURES=Object.freeze({
 });
 const ANIMAL_GESTURES=new Set(['claw','antler-sweep','talon-sweep','shadow-rake']);
 const MATERIAL_IMPACTS=Object.freeze({
+ vampire:{style:'ruby-burst',size:1.55},seraph:{style:'azure-burst',size:1.71},
  dawnbastion:{style:'feather-burst',size:1.72},pixie:{style:'thorn-burst',size:1.62},
  ironwraith:{style:'slag-burst',size:1.8},
  graveknight:{style:'grave-burst',size:1.8},spectre:{style:'wraith-burst',size:1.7},
@@ -52,7 +56,7 @@ const MATERIAL_IMPACTS=Object.freeze({
  crypt:{style:'crypt-burst',size:1.64,directional:true}
 });
 const CONTACT_WAVES=Object.freeze({dryad:'leaf-dryad',archdruid:'leaf-druid',alchemist:'alchemy'});
-const CONTACT_OVERRIDES=Object.freeze({dragon:'claw',bomb:'dust',thorn:'thrust',plague:'scythe-cut'});
+const CONTACT_OVERRIDES=Object.freeze({tempest:'tempest-wave',dragon:'claw',bomb:'dust',thorn:'thrust',plague:'scythe-cut'});
 const RANGED_PROJECTILES=Object.freeze({
  banshee:{part:'spectral',size:1.55},
  owl:{part:'feather',size:1.04},
@@ -61,7 +65,7 @@ const RANGED_PROJECTILES=Object.freeze({
 });
 const STAR_SHOT_CARDS=new Set(['mystic','seer']);
 export const ZONE_IMPACTS=Object.freeze({
- bone:'bone-burst',elemental:'zone-azur',lich:'zone-ombre',dragon:'zone-dragon',bomb:'zone-poudre'
+ tempest:'tempest-burst',bone:'bone-burst',elemental:'zone-azur',lich:'zone-ombre',dragon:'zone-dragon',bomb:'zone-poudre'
 });
 const GLYPHS={aube:'✧',sylve:'❧',ombre:'◈',forge:'✦',ether:'ϟ'};
 export function combatEffectProfile(step){
@@ -80,6 +84,12 @@ export function createCombatEffects(layer,speed,animations){
   const trail=element('combat-fx-path '+kind);trail.style.left=a.x+'px';trail.style.top=a.y+'px';
   trail.style.width=length+'px';trail.style.transform=`rotate(${Math.atan2(dy,dx)}rad)`;
   const projectile=element('combat-fx-projectile '+kind);projectile.style.left=a.x+'px';projectile.style.top=a.y+'px';projectile.style.rotate=Math.atan2(dy,dx)+'rad';
+  if(kind==='lifesteal'){
+   const timing={delay:COMBAT_IMPACT_MS,duration:320,fill:'both',easing:'ease-out'};
+   animate(trail,[{scale:'0 1',opacity:0},{scale:'1 1',opacity:1,offset:.77},{opacity:0}],timing);
+   animate(projectile,[{translate:'0 0',opacity:0},{opacity:1,offset:.15},{translate:`${dx}px ${dy}px`,opacity:0}],timing);
+   return;
+  }
   animate(source,[{filter:'brightness(1)'},{filter:'brightness(1.6)'},{filter:'brightness(1)'}],{duration:260});
   animate(projectile,[{translate:'0px 0px',opacity:0},{translate:'0px 0px',opacity:1,offset:.18},{translate:`${dx}px ${dy}px`,opacity:1}],{duration:420,fill:'forwards',easing:'ease-in'});
  }
@@ -215,6 +225,25 @@ export function createCombatEffects(layer,speed,animations){
    {delay:COMBAT_IMPACT_MS,duration:100,fill:'forwards'});
   animate(mark,frames,{delay:triggered?COMBAT_IMPACT_MS:0,duration:triggered?400:480,fill:'both',easing:'ease-out'});
  }
+ function tempestArc(origin,victim){
+  const from=center(origin),to=center(victim);
+  if(from&&to)drawBolt(from,to,'tempest-arc',ARC_CHAIN_JUMP_MS,COMBAT_IMPACT_MS-ARC_CHAIN_JUMP_MS);
+ }
+ function drawBolt(from,at,variant,pace,delay){
+  const dx=at.x-from.x,dy=at.y-from.y;
+  const bolt=element('painted-storm-bolt');
+  if(variant)bolt.classList.add(variant);
+  bolt.style.left=from.x+'px';bolt.style.top=from.y+'px';
+  const length=Math.hypot(dx,dy);
+  bolt.style.width=length+'px';bolt.style.height=Math.max(18,Math.min(50,length/3))+'px';
+  bolt.style.rotate=Math.atan2(dy,dx)+'rad';
+  const duration=pace+140,arrival=pace/duration;
+  animate(bolt,[
+   {clipPath:'inset(0 100% 0 0)',opacity:.78},
+   {clipPath:'inset(0)',opacity:1,offset:arrival},
+   {clipPath:'inset(0)',opacity:0}
+  ],{delay,duration,fill:'both',easing:'linear'});
+ }
  function paintedStorm(targets,spell,source){
   const chain=spell==='skill_arc_chain';
   const variant=chain?'storm-chain':spell==='arcflare'?'storm-obsidian':null;
@@ -232,19 +261,7 @@ export function createCombatEffects(layer,speed,animations){
 
    const origin=chain&&!previous?center(source):null;
    const from=previous??(origin?visibleLineStart(target,origin,at):{x:at.x-height*.36,y:at.y-height*1.07});
-   const dx=at.x-from.x,dy=at.y-from.y;
-   const bolt=element('painted-storm-bolt');
-   if(variant)bolt.classList.add(variant);
-   bolt.style.left=from.x+'px';bolt.style.top=from.y+'px';
-   const length=Math.hypot(dx,dy);
-   bolt.style.width=length+'px';bolt.style.height=Math.max(18,Math.min(50,length/3))+'px';
-   bolt.style.rotate=Math.atan2(dy,dx)+'rad';
-   const duration=pace+140,arrival=pace/duration;
-   animate(bolt,[
-    {clipPath:'inset(0 100% 0 0)',opacity:.78},
-    {clipPath:'inset(0)',opacity:1,offset:arrival},
-    {clipPath:'inset(0)',opacity:0}
-   ],{delay:start+index*pace,duration,fill:'both',easing:'linear'});
+   drawBolt(from,at,variant,pace,start+index*pace);
    previous=at;
   });
  }
@@ -319,7 +336,7 @@ export function createCombatEffects(layer,speed,animations){
   ],{duration:420,fill:'both',easing:'ease-out'});
  }
  function contactStrike(source,target,gesture,{dx,dy,distance,charged,riposte,thrustColor}){
-  const {impact,lead:normalLead,reach,lift,arc,size,crescent}=CONTACT_STRIKES[gesture];
+  const {impact,lead:normalLead,reach,lift,arc,size,crescent,centered}=CONTACT_STRIKES[gesture];
   const quickRiposte=riposte&&(gesture==='root-fist'||gesture==='grave-cut');
   const lead=quickRiposte?112:gesture==='grave-cut'&&charged?158:normalLead;
   const origin=center(source),ux=dx/distance,uy=dy/distance;
@@ -331,7 +348,7 @@ export function createCombatEffects(layer,speed,animations){
   const facing=crescent===undefined?'':` rotate(${crescent}deg) scaleX(-1)`;
   const pose=turn=>{
    const swing=`rotate(${axis+turn*direction}rad) scaleX(${direction})`;
-   return facing?`${swing}${facing} translate(-50%, -50%)`:`translate(-50%, -50%) ${swing}`;
+   return facing||centered?`${swing}${facing} translate(-50%, -50%)`:`translate(-50%, -50%) ${swing}`;
   };
   const onset=COMBAT_IMPACT_MS-lead,duration=660;
   const chargedThrust=gesture==='thrust'&&charged;
@@ -613,5 +630,5 @@ export function createCombatEffects(layer,speed,animations){
    animate(p,[{translate:'0px 0px',opacity:0},{opacity:1,offset:.2},{translate:`${Math.cos(a)*36}px ${Math.sin(a)*30}px`,opacity:0}],{duration:460,delay:420,fill:'both'});
   }
  }
- return {center,point,connect,animate,impact,support,particles,firebolt,directSpell,cardAttack,attackImpact,materialImpact,disperseStatus,immobilization,poisonThorn,poisonVapor,trapEffect,paintedStorm,abilityMark,portalRift,teleport,flightLeap,hourglass,drawArrival};
+ return {center,point,connect,tempestArc,animate,impact,support,particles,firebolt,directSpell,cardAttack,attackImpact,materialImpact,disperseStatus,immobilization,poisonThorn,poisonVapor,trapEffect,paintedStorm,abilityMark,portalRift,teleport,flightLeap,hourglass,drawArrival};
 }

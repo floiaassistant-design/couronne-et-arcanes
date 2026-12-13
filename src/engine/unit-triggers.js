@@ -67,7 +67,7 @@ export function resolveImpactEffect(b,source,target,lane,col,damaged,suppressed,
   const other=b.board[adjacent]?.[col];
   if(!other||other.hp<=0||other.side!==target.side||other.uid===target.uid)continue;
   source.impactExtraReadyRound=b.round+arc.period;
-  hooks.hit(b,other,arc.amount,source.side);
+  hooks.hit(b,other,arc.amount,source.side,false,false,null,{sourceId:source.id,arcFrom:{lane,col}});
   break;
  }
 }

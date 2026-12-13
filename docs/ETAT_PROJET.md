@@ -8,6 +8,8 @@ preuves et les limites. Une CI ou une fusion ne prouve pas la publication.
 
 ## Animations peintes sur le plateau
 
+Le lot [Obsidienne et Azur](ATTAQUES_DES_CARTES.md#obsidienne-et-azur) est proposé pour le Vampire, l’Esprit de Tempête et le Séraphin. La validation graphique et les fusions restent en attente.
+
 La correction du [sens des croissants](ATTAQUES_DES_CARTES.md) est proposée pour les deux camps. Elle réutilise les images existantes.
 
 Les [protecteurs de la couronne](ATTAQUES_DES_CARTES.md#protecteurs-de-la-couronne)

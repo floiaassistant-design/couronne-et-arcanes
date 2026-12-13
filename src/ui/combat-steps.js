@@ -16,6 +16,12 @@ export function unitEffectChanges(prev,u,round){
 }
 
 
+// Un arc conserve la position de départ fournie par le moteur, même après un décès.
+function splashInfo(event){
+ const source=event.splashSource;
+ if(!source||!(event.damage||event.absorbed))return null;
+ return typeof source==='string'?{sourceId:source}:source;
+}
 export function frameChanges(before,after,round) {
  const old=new Map(units(before).map(u=>[u.uid,u])),changes=[];
  for(let lane=0;lane<after.board.length;lane++)for(let col=1;col<after.board[lane].length-1;col++){
@@ -98,7 +104,8 @@ export function buildCombatSteps(events,before,after) {
   const splashHits=[];
   if(['attack','spell','power'].includes(event.type))while(damageType(events[i+1]?.type)){
    const damage=events[++i];frame=damage.frame;armor+=damage.armor||0;
-   if(damage.splashSource&&(damage.damage||damage.absorbed))splashHits.push({lane:damage.lane,col:damage.col,sourceId:damage.splashSource});
+   const splash=splashInfo(damage);
+   if(splash)splashHits.push({lane:damage.lane,col:damage.col,...splash});
   }
   const changes=frameChanges(current,frame,event.round),e={...event,armor};
   if(splashHits.length)e.splashHits=splashHits;
@@ -106,7 +113,10 @@ export function buildCombatSteps(events,before,after) {
   if(event.poisonSpread)e.poisonSpread=event.poisonSpread;
   if(event.flightCrossing)e.flightCrossing=true;
   if(event.furious)e.furious=true;
-  if(event.splashSource&&(event.damage||event.absorbed))e.splashSource=event.splashSource;
+  const splash=splashInfo(event);
+  if(splash)e.splashSource=splash.sourceId;
+  if(splash?.arcFrom)e.arcFrom=splash.arcFrom;
+  if(event.lifestealGain)e.lifestealGain=event.lifestealGain;
   if(event.supportSource)e.supportSource=event.supportSource;
   if(event.type==='heal'&&e.supportSource==='archdruid'){
    const prev=at(current,event.lane,event.col),next=at(frame,event.lane,event.col);
