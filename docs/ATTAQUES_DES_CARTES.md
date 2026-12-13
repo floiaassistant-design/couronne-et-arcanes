@@ -346,3 +346,11 @@ le sens de la frappe. À vitesse normale, l’impact rejoint les dégâts à 420
 À l’arrivée, le halo commun signale le gain effectif de protection de la
 couronne, y compris un gain partiel. Au plafond, il reste absent. En mouvement
 réduit ou sans animations, la valeur finale apparaît directement.
+
+## Obsidienne et Azur
+
+- Le Vampire d’Obsidienne frappe de trois griffes. Un filet rouge rejoint sa couronne uniquement si le Vol de vie a rendu des PV.
+- L’Esprit de Tempête lance une onde turquoise. Les impacts suivent les victimes de la frappe et de l’Impact de zone. Seule la Foudre transversale émise par le moteur relie deux lignes, y compris si une mort sépare les étapes.
+- Le Séraphin d’Azur frappe avec le bord bombé de sa lame. Ses ailes accompagnent le franchissement réel d’un allié. Le halo suit les soins ordinaires et ceux du survol.
+
+Le [reçu du lot](approvals/obsidienne-azur-v01.json) identifie les six images en revue. Les effets suivent la vitesse du lecteur, disparaissent avec Passer et restent désactivés en mouvement réduit. Le plateau affiche alors directement le résultat.

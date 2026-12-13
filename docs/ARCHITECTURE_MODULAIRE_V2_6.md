@@ -38,6 +38,12 @@ la valeur obtenue complète la copie publique de la couronne dans cet
 de protection de la couronne pour déclencher la coque. Aucune donnée
 supplémentaire ne rejoint la sauvegarde.
 
+Pour le Vol de vie, le moteur joint le gain réel à la frappe sous forme de
+métadonnée temporaire `lifestealGain`. Pour la Foudre transversale, le champ
+local `splashSource` peut contenir l’identifiant et la case de départ
+`arcFrom`. Le lecteur normalise aussi les identifiants simples. Le soin
+en vol réutilise `supportSource`. Ces données restent hors des sauvegardes.
+
 Le Fracas d’os utilise la même métadonnée temporaire `splashSource` que
 les autres dégâts secondaires. Le lecteur place la gerbe sur la victime
 indiquée par le moteur. Pour le Spectre, `combat-steps.js` constate le

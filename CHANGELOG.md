@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Obsidienne et Azur — 13 décembre 2026
+
+- Le Vampire d’Obsidienne, l’Esprit de Tempête et le Séraphin d’Azur ont chacun un geste et un impact peints. Le plateau montre aussi le Vol de vie effectif, la Foudre transversale et les soins en vol.
+
 ## Sens des croissants — 13 décembre 2026
 
 - Le côté bombé avance vers la cible pour la mêlée standard, la lame de brume, la faux, les trois entailles de l’Ombre et l’Ange du Bastion.
