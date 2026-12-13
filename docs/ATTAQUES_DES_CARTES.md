@@ -319,3 +319,15 @@ suivent le sens du coup. Chaque impact apparaît sur la cible à 420 ms
 La pulsation commune de renfort se joue sur chaque allié dont l’attaque augmente.
 Au plafond, aucun halo ne se déclenche. Sans animation ou en mouvement réduit,
 les valeurs finales restent visibles. La reprise ne rejoue pas le soutien.
+
+## Entailles de l’Ombre
+
+Les [six images dédiées](approvals/entailles-ombre-v01.json) se jouent
+dans les deux sens. À vitesse normale, l’impact rejoint les dégâts à 420 ms.
+
+- Le Guerrier d’ossements trace une entaille ivoire. Le Fracas d’os réutilise la gerbe sur l’attaquant touché.
+- Le Chevalier du Tombeau projette une lame rouge. Son geste dure moins longtemps en Charge et en Riposte.
+- Le Spectre du Caveau frappe en violet et turquoise. Lorsqu’il franchit un allié, une silhouette accompagne son déplacement.
+
+Les valeurs finales restent visibles en mouvement réduit ou sans animations.
+Une reprise après interruption ne rejoue pas le coup.

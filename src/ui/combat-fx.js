@@ -127,7 +127,7 @@ export function createCombatFx(getState){
   const trap=e.trapKind;
   const portalAttack=attack&&e.sourceId==='portal_walker';
   const contagion=e.poisonSpread==='poison-death';
-  const paintedStep=paintedSupport||rally||binding||storm||muting||trap||portalAttack||contagion||griffinFlight||e.sourceId==='rune_trap'||e.sourceId==='transposition';
+  const paintedStep=paintedSupport||rally||binding||storm||muting||trap||portalAttack||contagion||griffinFlight||e.spectralCrossing||e.sourceId==='rune_trap'||e.sourceId==='transposition';
   const illustrated=e.type==='spell'&&(e.sourceId==='firebolt'?firebolt(source,target):directSpell(source,target,e.sourceId));
   const splashTargets=new Set();
   for(const hit of e.splashHits||[]){
@@ -143,8 +143,8 @@ export function createCombatFx(getState){
   if(binding==='frost')materialImpact(target,'frosthit');
   if(e.type==='teleport'){
    teleport(source,target);
-  }else if(griffinFlight){
-   flightLeap(source,target);
+  }else if(griffinFlight||e.spectralCrossing){
+   flightLeap(source,target,e.spectralCrossing);
   }else if(['attack','spell','power','move'].includes(e.type)){
    if(!paintedStep){source?.classList.add('fx-source');target?.classList.add('fx-target');}
    if(attack||pushed)root()?.classList.add('combat-unit-attack');

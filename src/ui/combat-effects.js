@@ -13,6 +13,9 @@ const CONTACT_STRIKES=Object.freeze({
  fist:{impact:'stone',lead:168,reach:26,lift:-10,arc:-.21,size:1.32},
  'root-fist':{lead:195,reach:27,lift:-19,arc:-.52,size:1.46},
  'crypt-fist':{lead:162,reach:24,lift:-8,arc:-.23,size:1.36},
+ 'bone-cut':{lead:152,reach:21,lift:-12,arc:-.54,size:1.32},
+ 'grave-cut':{lead:236,reach:29,lift:-21,arc:-.76,size:1.52},
+ 'wraith-cut':{lead:210,reach:25,lift:14,arc:.51,size:1.49},
  'banner-pole':{lead:238,reach:26,lift:-22,arc:-.83,size:1.17},
  'piston':{lead:172,reach:29,lift:0,arc:0,size:1.41},
  'dawn-staff':{lead:138,reach:16,lift:-14,arc:-.49,size:1.34},
@@ -27,6 +30,7 @@ const HEAVY_GESTURES=Object.freeze({
  hammer:{duration:570,windup:.43,lift:-6,recoil:-2}
 });
 const MELEE_GESTURES=Object.freeze({
+ bone:'bone-cut',graveknight:'grave-cut',spectre:'wraith-cut',
  militia:'sword',scoutcaptain:'sword',paladin:'sword',nightblade:'sword',mist_inquisitor:'mistblade',sylvan_trapper:'sword',
  wolf:'claw',stag:'antler-sweep',griffin:'talon-sweep',bear:'bear-paw',shade:'shadow-rake',
  smith:'dust',golem:'fist',sentinel:'edge',shield:'bash',colossus:'dust',engineer:'hammer',
@@ -35,6 +39,7 @@ const MELEE_GESTURES=Object.freeze({
 });
 const ANIMAL_GESTURES=new Set(['claw','antler-sweep','talon-sweep','shadow-rake']);
 const MATERIAL_IMPACTS=Object.freeze({
+ graveknight:{style:'grave-burst',size:1.8},spectre:{style:'wraith-burst',size:1.7},
  banner:{style:'sun-burst',size:1.56},mechanist:{style:'copper-burst',size:1.7},
  colossus:{style:'forge-ember',size:2.1},engineer:{style:'forge-steel',size:1.75},
  treant:{style:'bark-burst',size:1.84,directional:true},
@@ -50,7 +55,7 @@ const RANGED_PROJECTILES=Object.freeze({
 });
 const STAR_SHOT_CARDS=new Set(['mystic','seer']);
 export const ZONE_IMPACTS=Object.freeze({
- elemental:'zone-azur',lich:'zone-ombre',dragon:'zone-dragon',bomb:'zone-poudre'
+ bone:'bone-burst',elemental:'zone-azur',lich:'zone-ombre',dragon:'zone-dragon',bomb:'zone-poudre'
 });
 const GLYPHS={aube:'✧',sylve:'❧',ombre:'◈',forge:'✦',ether:'ϟ'};
 export function combatEffectProfile(step){
@@ -83,11 +88,19 @@ export function createCombatEffects(layer,speed,animations){
   sprite.style.left=x+'px';sprite.style.top=y+'px';sprite.style.width=size+'px';
   return sprite;
  }
- function flightLeap(source,target){
+ function flightLeap(source,target,spectral=false){
   const a=center(source),b=center(target);
   if(!a||!b)return;
   const dx=b.x-a.x,dy=b.y-a.y;
   const middle=`${dx*.5}px ${dy*.5-25}px`,landing=`${dx}px ${dy}px`;
+  if(spectral){
+   const trail=attackSprite('wraith-cut',source,a.x,a.y,1.58);
+   trail.classList.add('is-crossing');
+   if(dx<0)trail.style.transform='translate(-50%, -50%) scaleX(-1)';
+   animate(source,[{translate:'0 0'},{translate:middle,opacity:.18},{translate:landing}],{duration:480,fill:'forwards'});
+   animate(trail,[{translate:'0 0',opacity:0},{translate:middle,opacity:.96},{translate:landing,opacity:0}],{duration:480,fill:'both'});
+   return;
+  }
   const wings=attackSprite('wingbeat',source,a.x,a.y,2);
   animate(source,[
    {translate:'0 0'},{translate:middle,offset:.49},{translate:landing}
@@ -301,8 +314,8 @@ export function createCombatEffects(layer,speed,animations){
  }
  function contactStrike(source,target,gesture,{dx,dy,distance,charged,riposte,thrustColor}){
   const {impact,lead:normalLead,reach,lift,arc,size}=CONTACT_STRIKES[gesture];
-  const quickRiposte=gesture==='root-fist'&&riposte;
-  const lead=quickRiposte?112:normalLead;
+  const quickRiposte=riposte&&(gesture==='root-fist'||gesture==='grave-cut');
+  const lead=quickRiposte?112:gesture==='grave-cut'&&charged?158:normalLead;
   const origin=center(source),ux=dx/distance,uy=dy/distance;
   const start=source.getBoundingClientRect().width*.23;
   const travel=Math.max(0,distance-start-target.getBoundingClientRect().width*.42);

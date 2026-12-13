@@ -8,6 +8,9 @@ preuves et les limites. Une CI ou une fusion ne prouve pas la publication.
 
 ## Animations peintes sur le plateau
 
+Les [entailles de l’Ombre](ATTAQUES_DES_CARTES.md#entailles-de-lombre)
+sont proposées pour le Guerrier d’ossements, le Chevalier du Tombeau et le Spectre du Caveau.
+
 Les [frappes de hampe et de piston](ATTAQUES_DES_CARTES.md#hampe-et-piston)
 sont proposées pour le Porte-étendard et le Mécaniste des Hauts-Fours.
 

@@ -411,6 +411,10 @@ async def check_cross_lane_guard(browser,label,viewport,reduced=False,off=False,
   persistBattle();render();
  }""",attacker)
  if off:await page.locator('[data-action="toggle-animations"]').click()
+ if not reduced and not off:
+  # Conserver la première étape pendant les mesures, même sur un navigateur lent.
+  await page.clock.install(time='2026-12-13T00:00:00Z')
+  await page.clock.pause_at('2026-12-13T00:01:00Z')
  await page.locator('[data-action="end-turn"]').click()
  if not reduced and not off:
   await page.wait_for_selector('.combat-playing')
@@ -423,7 +427,14 @@ async def check_cross_lane_guard(browser,label,viewport,reduced=False,off=False,
   assert 'Porte-égide' in projection['label'],projection
   assert '−3 PV' in projection['label'],projection
   assert projection['paths']==0,projection
-  await assert_painted_attack(page,'fist' if attacker=='golem' else 'melee')
+  await assert_painted_attack(page,'fist' if attacker=='golem' else 'bone-cut')
+  if attacker=='bone':
+   assert await page.locator('.combat-card-attack-melee').count()==0
+   assert await page.locator('.impact-bone-burst').evaluate('''node=>{
+    const box=document.querySelector('[data-unit-id="901"]').getBoundingClientRect();
+    return Math.abs(parseFloat(node.style.left)-box.x-box.width/2)<1
+     &&Math.abs(parseFloat(node.style.top)-box.y-box.height/2)<1;
+   }''')
   assert await page.locator('.combat-card-attack-ward').count()==1
   assert await page.locator('.combat-card-attack-steel,.combat-card-attack-crystal').count()==0
   if attacker=='golem':
@@ -434,6 +445,7 @@ async def check_cross_lane_guard(browser,label,viewport,reduced=False,off=False,
   saved=json.loads(await page.evaluate('(k)=>localStorage.getItem(k)',KEY))
   assert saved['board'][1][9]['hp']==10 and saved['heroes']['e']['hp']==100 and 'vfx' not in saved
   await page.screenshot(path=f'/tmp/ca-guard-{label}.png')
+  await page.clock.resume()
   await skip_if_playing(page)
  await page.wait_for_function('battle.round===2');await idle(page)
  state=await page.evaluate('({hp:battle.board[1][9].hp,uid:battle.board[1][9].uid,crown:battle.heroes.e.hp,attacker:battle.board[0][10].hp})')
@@ -948,6 +960,64 @@ async def check_zone_impacts(browser,label,viewport,reduced=False):
  assert not errors,errors
  await ctx.close();print(f'Impacts {label} : ondes, griffure, souffle, poudre et protections PASS',flush=True)
 
+SHADOW_SCENARIO=r'''({id,enemy=false,mode=''})=>{
+ const row=battle.board[0],col=enemy?5:4,source=row[col],target=row[9-col];
+ Object.assign(source,{id,hp:14,maxhp:14,armor:0});
+ Object.assign(target,{id:'militia',armor:0,hp:20,maxhp:20,stun:9});
+ if(mode==='cross'||mode==='charge'){
+  source.rarity='éveillée';row[mode==='charge'?3:2]=source;row[4]=null;
+  if(mode==='cross')row[3]={...source,uid:902,id:'militia',rarity:'commun',stun:9};
+ }
+ if(mode==='death'||mode==='silence'){
+  Object.assign(target,{id:'bone',rarity:'divine',hp:1,stun:0});
+  if(mode==='silence')target.silenceUntil=4;
+ }
+ if(mode==='riposte')Object.assign(target,{id:'graveknight',stun:0});
+ persistBattle();render();
+}'''
+async def check_shadow_cuts(browser,viewport,reduced=False):
+ ctx=await browser.new_context(viewport=viewport,offline=True,reduced_motion='reduce' if reduced else 'no-preference')
+ page=await ctx.new_page();errors=[]
+ page.on('pageerror',lambda error:errors.append(str(error)))
+ await page.goto((ROOT/'tests/JOUER.test.html').as_uri())
+ await page.locator('[data-action="welcome-start"]').click()
+ for card,style,enemy,mode in [('bone','bone',False,''),('graveknight','grave',True,''),
+                               ('spectre','wraith',False,'cross'),('graveknight','grave',False,'charge'),
+                               ('militia','',False,'death'),('militia','',False,'silence'),('militia','',False,'riposte')]:
+  await page.evaluate(SETUP)
+  await page.evaluate(SHADOW_SCENARIO,dict(id=card,enemy=enemy,mode=mode))
+  await page.evaluate("""()=>{
+   window.shadowWatch?.disconnect();window.marks=[];
+   window.shadowWatch=new MutationObserver(records=>{
+    for(const r of records)for(const n of r.addedNodes)if(n.classList?.contains('combat-card-attack'))
+     marks.push(n.className);
+   });
+   shadowWatch.observe(document.body,{subtree:true,childList:true});
+  }""")
+  await page.locator('[data-action="end-turn"]').click()
+  if not reduced and style:
+   cut=page.locator('.combat-card-attack-'+style+'-cut:not(.is-crossing)')
+   await cut.wait_for(state='attached',timeout=6500)
+   await assert_painted_attack(page,style+'-cut')
+   assert await page.locator('.impact-'+style+'-burst').count()==1
+   if mode=='charge':assert await cut.evaluate('n=>n.getAnimations()[0].effect.getTiming().delay')==262
+  await page.wait_for_function('battle.round===2');await idle(page)
+  marks=await page.evaluate('marks')
+  if reduced:assert not marks,marks
+  else:
+   assert sum('is-crossing' in m for m in marks)==int(mode=='cross'),marks
+   if mode in ('death','silence'):
+    assert any('impact-bone-burst' in m for m in marks)==(mode=='death'),marks
+   if mode=='riposte':assert any('grave-cut is-riposte' in m for m in marks),marks
+  assert not await page.locator('.combat-card-attack').count()
+  if mode=='cross':
+   saved=await page.evaluate('(k)=>localStorage.getItem(k)',KEY)
+   await page.reload();await idle(page)
+   assert await page.evaluate('(k)=>localStorage.getItem(k)',KEY)==saved
+   assert not await page.locator('.combat-card-attack').count()
+ assert not errors,errors
+ await ctx.close();print('Ombre PASS',viewport,reduced,flush=True)
+
 async def check_rally_strikes(browser,viewport,reduced=False):
  ctx=await browser.new_context(viewport=viewport,offline=True,reduced_motion='reduce' if reduced else 'no-preference')
  page=await ctx.new_page();errors=[]
@@ -1376,6 +1446,9 @@ async def main():
   await check_zone_impacts(b,'desktop',{'width':1366,'height':900})
   await check_zone_impacts(b,'portrait',{'width':390,'height':844})
   await check_zone_impacts(b,'reduced',{'width':390,'height':844},True)
+  await check_shadow_cuts(b,{'width':1366,'height':900})
+  await check_shadow_cuts(b,{'width':390,'height':844})
+  await check_shadow_cuts(b,{'width':390,'height':844},True)
   await check_rally_strikes(b,{'width':1366,'height':900})
   await check_rally_strikes(b,{'width':390,'height':844})
   await check_rally_strikes(b,{'width':390,'height':844},True)
