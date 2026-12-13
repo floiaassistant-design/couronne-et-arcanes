@@ -43,7 +43,7 @@ export function hit(b,u,raw,bySide,ignoreArmor=false,attack=false,direct=null,sp
     Math.abs(direct.from-direct.to)<=deathStrike.range&&!silenced(b,{...u,hp:before})){
   u.deathStrikeUsed=true;
   // Dégât secondaire : ne crée ni nouvelle attaque ni chaîne de Fracas.
-  hit(b,attacker,deathStrike.amount,u.side);
+  hit(b,attacker,deathStrike.amount,u.side,false,false,null,u.id);
   if(attacker.hp>0&&deathStrike.entangle)attacker.movementRoot=1;
  }
  if(directStrike)grantCalibrationReward(b,direct.attacker,directStrike.calibration,before>u.hp,recordCombatEvent);

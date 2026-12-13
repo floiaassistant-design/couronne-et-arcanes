@@ -1,0 +1,129 @@
+{
+  "effectId": "shadow-cuts",
+  "version": "v01",
+  "status": "review",
+  "provenance": "Atlas transparent original généré pour Couronnes & Arcanes le 13 décembre 2026. Découpe en six cellules (colonnes de 512 px, lignes 0–489, 490–975 et 976–1535) centrées sur fond transparent de 560 px.",
+  "rights": "Créations destinées à Couronnes & Arcanes. Aucun actif tiers incorporé.",
+  "export": "ImageMagick, Lanczos 448 × 448, WebP qualité 91, alpha 100, méthode 6.",
+  "approval": {
+    "date": "2026-12-13",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "Poursuivre les animations avec une attaque et un impact originaux pour chaque carte. Revue du lot de l’Ombre."
+  },
+  "cardIds": [
+    "bone",
+    "graveknight",
+    "spectre"
+  ],
+  "assets": {
+    "bone-cut": {
+      "target": "assets/combat-effects/entailles-ombre-v01/bone-cut.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 50056,
+      "sha256": "e5377d46807cd8a76b5c4079ef7d3ff14cfcc2490b3304036888667fae992b73",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "15aae69497919630b3a7c22178689e70ab646933",
+        "path": "effets-combat/entailles-ombre-v01/bone-cut.png",
+        "width": 560,
+        "height": 560,
+        "bytes": 262642,
+        "sha256": "f60804e3b6535ab850ec91567405fda61a292175bd57dd43d10e17b2e7c5a39a",
+        "prompt": "Tall portrait transparent PNG sprite atlas for an original fantasy tactical card game. Exact aspect ratio 2:3, exactly 2 columns by 3 rows, six separate square sprites, each centered in its own invisible equal square cell with 12 percent fully transparent padding on every side. The three left cells are different diagonal slash effects, the three right cells matching compact radial impacts. No grid lines, no background, no lettering or labels, no characters or whole weapons. Isolated hand-painted gouache strokes with jewel-like specular highlights, bold silhouettes readable at tiny scale, sharply tapered ends, dynamic VFX with transparent negative space. Each sprite separate, no overlaps, no elements crossing the two vertical halves or the three horizontal thirds. TOP LEFT a ragged crescent slash of dusty ivory and tarnished brass, with pale bone splinters and a small broken skull fragment, a fast swing from upper left down to lower right. TOP RIGHT a compact exploding star of chalky ivory bone fragments, ochre dust, sharp shards radiating from a white center. MIDDLE LEFT heavy broad diagonal arc of blackened gothic iron edged with vivid crimson ruby fire and a few angular red embers, powerful downward cleave. MIDDLE RIGHT visceral bright red and orange starburst smashing dark steel shards out in a circle, glowing white hot core, no blood. BOTTOM LEFT ethereal flowing slash, wispy violet and ghostly mint turquoise with a tiny spectral hooded face dissolving into a luminous curved ribbon of transparent smoke. BOTTOM RIGHT a haunting explosion of mint green ghostfire, violet spectral wisps, luminous cyan white center. Clean clear spaces between all six sprites. True alpha.",
+        "cell": 1
+      }
+    },
+    "bone-burst": {
+      "target": "assets/combat-effects/entailles-ombre-v01/bone-burst.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 61174,
+      "sha256": "7ad90b48ef0f2c04e8bbe015c70bb86896de827d7a92e6eae8e3bcf32406c636",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "15aae69497919630b3a7c22178689e70ab646933",
+        "path": "effets-combat/entailles-ombre-v01/bone-burst.png",
+        "width": 560,
+        "height": 560,
+        "bytes": 302613,
+        "sha256": "bb6e79359d8c81c4a8219a316c53b280615af11658a2b1c1bf5e1407c1fd4c71",
+        "prompt": "Tall portrait transparent PNG sprite atlas for an original fantasy tactical card game. Exact aspect ratio 2:3, exactly 2 columns by 3 rows, six separate square sprites, each centered in its own invisible equal square cell with 12 percent fully transparent padding on every side. The three left cells are different diagonal slash effects, the three right cells matching compact radial impacts. No grid lines, no background, no lettering or labels, no characters or whole weapons. Isolated hand-painted gouache strokes with jewel-like specular highlights, bold silhouettes readable at tiny scale, sharply tapered ends, dynamic VFX with transparent negative space. Each sprite separate, no overlaps, no elements crossing the two vertical halves or the three horizontal thirds. TOP LEFT a ragged crescent slash of dusty ivory and tarnished brass, with pale bone splinters and a small broken skull fragment, a fast swing from upper left down to lower right. TOP RIGHT a compact exploding star of chalky ivory bone fragments, ochre dust, sharp shards radiating from a white center. MIDDLE LEFT heavy broad diagonal arc of blackened gothic iron edged with vivid crimson ruby fire and a few angular red embers, powerful downward cleave. MIDDLE RIGHT visceral bright red and orange starburst smashing dark steel shards out in a circle, glowing white hot core, no blood. BOTTOM LEFT ethereal flowing slash, wispy violet and ghostly mint turquoise with a tiny spectral hooded face dissolving into a luminous curved ribbon of transparent smoke. BOTTOM RIGHT a haunting explosion of mint green ghostfire, violet spectral wisps, luminous cyan white center. Clean clear spaces between all six sprites. True alpha.",
+        "cell": 2
+      }
+    },
+    "grave-cut": {
+      "target": "assets/combat-effects/entailles-ombre-v01/grave-cut.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 48128,
+      "sha256": "ead88e2be83ac05a73f49dfa936229b8fdf61f2baf6c13aa58e8d4fa6236feb3",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "15aae69497919630b3a7c22178689e70ab646933",
+        "path": "effets-combat/entailles-ombre-v01/grave-cut.png",
+        "width": 560,
+        "height": 560,
+        "bytes": 255925,
+        "sha256": "300d0d5cb0d32dd6e991adbfecff737c4fc54d961ec94222dcbb57bd27212c5e",
+        "prompt": "Tall portrait transparent PNG sprite atlas for an original fantasy tactical card game. Exact aspect ratio 2:3, exactly 2 columns by 3 rows, six separate square sprites, each centered in its own invisible equal square cell with 12 percent fully transparent padding on every side. The three left cells are different diagonal slash effects, the three right cells matching compact radial impacts. No grid lines, no background, no lettering or labels, no characters or whole weapons. Isolated hand-painted gouache strokes with jewel-like specular highlights, bold silhouettes readable at tiny scale, sharply tapered ends, dynamic VFX with transparent negative space. Each sprite separate, no overlaps, no elements crossing the two vertical halves or the three horizontal thirds. TOP LEFT a ragged crescent slash of dusty ivory and tarnished brass, with pale bone splinters and a small broken skull fragment, a fast swing from upper left down to lower right. TOP RIGHT a compact exploding star of chalky ivory bone fragments, ochre dust, sharp shards radiating from a white center. MIDDLE LEFT heavy broad diagonal arc of blackened gothic iron edged with vivid crimson ruby fire and a few angular red embers, powerful downward cleave. MIDDLE RIGHT visceral bright red and orange starburst smashing dark steel shards out in a circle, glowing white hot core, no blood. BOTTOM LEFT ethereal flowing slash, wispy violet and ghostly mint turquoise with a tiny spectral hooded face dissolving into a luminous curved ribbon of transparent smoke. BOTTOM RIGHT a haunting explosion of mint green ghostfire, violet spectral wisps, luminous cyan white center. Clean clear spaces between all six sprites. True alpha.",
+        "cell": 3
+      }
+    },
+    "grave-burst": {
+      "target": "assets/combat-effects/entailles-ombre-v01/grave-burst.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 55402,
+      "sha256": "908c62918610f7cba2d5d2da32493832f85f3e9a32f69edd52e7d0acbdf914db",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "15aae69497919630b3a7c22178689e70ab646933",
+        "path": "effets-combat/entailles-ombre-v01/grave-burst.png",
+        "width": 560,
+        "height": 560,
+        "bytes": 279324,
+        "sha256": "a03d5c17aeb005b1aa687fb08775a854114159d328b6af9e60d19e15e4688867",
+        "prompt": "Tall portrait transparent PNG sprite atlas for an original fantasy tactical card game. Exact aspect ratio 2:3, exactly 2 columns by 3 rows, six separate square sprites, each centered in its own invisible equal square cell with 12 percent fully transparent padding on every side. The three left cells are different diagonal slash effects, the three right cells matching compact radial impacts. No grid lines, no background, no lettering or labels, no characters or whole weapons. Isolated hand-painted gouache strokes with jewel-like specular highlights, bold silhouettes readable at tiny scale, sharply tapered ends, dynamic VFX with transparent negative space. Each sprite separate, no overlaps, no elements crossing the two vertical halves or the three horizontal thirds. TOP LEFT a ragged crescent slash of dusty ivory and tarnished brass, with pale bone splinters and a small broken skull fragment, a fast swing from upper left down to lower right. TOP RIGHT a compact exploding star of chalky ivory bone fragments, ochre dust, sharp shards radiating from a white center. MIDDLE LEFT heavy broad diagonal arc of blackened gothic iron edged with vivid crimson ruby fire and a few angular red embers, powerful downward cleave. MIDDLE RIGHT visceral bright red and orange starburst smashing dark steel shards out in a circle, glowing white hot core, no blood. BOTTOM LEFT ethereal flowing slash, wispy violet and ghostly mint turquoise with a tiny spectral hooded face dissolving into a luminous curved ribbon of transparent smoke. BOTTOM RIGHT a haunting explosion of mint green ghostfire, violet spectral wisps, luminous cyan white center. Clean clear spaces between all six sprites. True alpha.",
+        "cell": 4
+      }
+    },
+    "wraith-cut": {
+      "target": "assets/combat-effects/entailles-ombre-v01/wraith-cut.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 52974,
+      "sha256": "99c3ba11c2b552f7da750e86e93803d9d9fd15c874aab7870f0dffcce2c3c53e",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "15aae69497919630b3a7c22178689e70ab646933",
+        "path": "effets-combat/entailles-ombre-v01/wraith-cut.png",
+        "width": 560,
+        "height": 560,
+        "bytes": 299594,
+        "sha256": "d5743ea329931eb89137a9e5344586640e7cc43501cf1d1dbdf706942695d87a",
+        "prompt": "Tall portrait transparent PNG sprite atlas for an original fantasy tactical card game. Exact aspect ratio 2:3, exactly 2 columns by 3 rows, six separate square sprites, each centered in its own invisible equal square cell with 12 percent fully transparent padding on every side. The three left cells are different diagonal slash effects, the three right cells matching compact radial impacts. No grid lines, no background, no lettering or labels, no characters or whole weapons. Isolated hand-painted gouache strokes with jewel-like specular highlights, bold silhouettes readable at tiny scale, sharply tapered ends, dynamic VFX with transparent negative space. Each sprite separate, no overlaps, no elements crossing the two vertical halves or the three horizontal thirds. TOP LEFT a ragged crescent slash of dusty ivory and tarnished brass, with pale bone splinters and a small broken skull fragment, a fast swing from upper left down to lower right. TOP RIGHT a compact exploding star of chalky ivory bone fragments, ochre dust, sharp shards radiating from a white center. MIDDLE LEFT heavy broad diagonal arc of blackened gothic iron edged with vivid crimson ruby fire and a few angular red embers, powerful downward cleave. MIDDLE RIGHT visceral bright red and orange starburst smashing dark steel shards out in a circle, glowing white hot core, no blood. BOTTOM LEFT ethereal flowing slash, wispy violet and ghostly mint turquoise with a tiny spectral hooded face dissolving into a luminous curved ribbon of transparent smoke. BOTTOM RIGHT a haunting explosion of mint green ghostfire, violet spectral wisps, luminous cyan white center. Clean clear spaces between all six sprites. True alpha.",
+        "cell": 5
+      }
+    },
+    "wraith-burst": {
+      "target": "assets/combat-effects/entailles-ombre-v01/wraith-burst.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 61414,
+      "sha256": "de11217cd8f5ab0c873f3f9189f4918640cff61e7619e27d13ed4f65886dd9b7",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "15aae69497919630b3a7c22178689e70ab646933",
+        "path": "effets-combat/entailles-ombre-v01/wraith-burst.png",
+        "width": 560,
+        "height": 560,
+        "bytes": 339460,
+        "sha256": "79ab992df1f680dc32d50b22ff74b204e05b33ad99348d0d66b2c02d5575264e",
+        "prompt": "Tall portrait transparent PNG sprite atlas for an original fantasy tactical card game. Exact aspect ratio 2:3, exactly 2 columns by 3 rows, six separate square sprites, each centered in its own invisible equal square cell with 12 percent fully transparent padding on every side. The three left cells are different diagonal slash effects, the three right cells matching compact radial impacts. No grid lines, no background, no lettering or labels, no characters or whole weapons. Isolated hand-painted gouache strokes with jewel-like specular highlights, bold silhouettes readable at tiny scale, sharply tapered ends, dynamic VFX with transparent negative space. Each sprite separate, no overlaps, no elements crossing the two vertical halves or the three horizontal thirds. TOP LEFT a ragged crescent slash of dusty ivory and tarnished brass, with pale bone splinters and a small broken skull fragment, a fast swing from upper left down to lower right. TOP RIGHT a compact exploding star of chalky ivory bone fragments, ochre dust, sharp shards radiating from a white center. MIDDLE LEFT heavy broad diagonal arc of blackened gothic iron edged with vivid crimson ruby fire and a few angular red embers, powerful downward cleave. MIDDLE RIGHT visceral bright red and orange starburst smashing dark steel shards out in a circle, glowing white hot core, no blood. BOTTOM LEFT ethereal flowing slash, wispy violet and ghostly mint turquoise with a tiny spectral hooded face dissolving into a luminous curved ribbon of transparent smoke. BOTTOM RIGHT a haunting explosion of mint green ghostfire, violet spectral wisps, luminous cyan white center. Clean clear spaces between all six sprites. True alpha.",
+        "cell": 6
+      }
+    }
+  }
+}

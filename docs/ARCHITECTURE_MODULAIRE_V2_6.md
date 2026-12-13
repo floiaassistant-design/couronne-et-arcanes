@@ -31,6 +31,12 @@ nécessaire. La fiche consultable donne les valeurs et durées complètes.
 
 ## Animations peintes du combat
 
+Le Fracas d’os utilise la même métadonnée temporaire `splashSource` que
+les autres dégâts secondaires. Le lecteur place la gerbe sur la victime
+indiquée par le moteur. Pour le Spectre, `combat-steps.js` constate le
+franchissement sur la position précédente et le déplacement réalisé.
+La traînée ne modifie ni les cases franchies ni la sauvegarde.
+
 Les dégâts secondaires de l’Impact de zone gardent l’identité publique de
 l’attaquant dans les événements de présentation. Le lecteur conserve cette
 origine que les dégâts se jouent avec la frappe principale ou après une

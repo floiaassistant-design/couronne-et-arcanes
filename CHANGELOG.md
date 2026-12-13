@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Entailles de l’Ombre — 13 décembre 2026
+
+- Le Guerrier d’ossements, le Chevalier du Tombeau et le Spectre du Caveau ont chacun une frappe et un impact peints. Le Fracas d’os atteint visuellement l’attaquant. Le Spectre laisse une traînée en franchissant un allié.
+
 ## Hampe et piston — 13 décembre 2026
 
 - Le Porte-étendard frappe en diagonale et le Mécaniste des Hauts-Fours projette son poing mécanique. Chaque frappe possède une illustration et un impact dédiés. Une pulsation marque chaque allié dont l’attaque augmente.
