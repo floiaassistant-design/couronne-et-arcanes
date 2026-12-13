@@ -255,3 +255,21 @@
 .combat-card-attack-storm-impact.storm-chain {
   filter: hue-rotate(-32deg) saturate(1.2);
 }
+.combat-card-attack-bone-cut {
+  background-image: url("../../assets/combat-effects/entailles-ombre-v01/bone-cut.webp");
+}
+.combat-card-attack-impact.impact-bone-burst {
+  background-image: url("../../assets/combat-effects/entailles-ombre-v01/bone-burst.webp");
+}
+.combat-card-attack-grave-cut {
+  background-image: url("../../assets/combat-effects/entailles-ombre-v01/grave-cut.webp");
+}
+.combat-card-attack-impact.impact-grave-burst {
+  background-image: url("../../assets/combat-effects/entailles-ombre-v01/grave-burst.webp");
+}
+.combat-card-attack-wraith-cut {
+  background-image: url("../../assets/combat-effects/entailles-ombre-v01/wraith-cut.webp");
+}
+.combat-card-attack-impact.impact-wraith-burst {
+  background-image: url("../../assets/combat-effects/entailles-ombre-v01/wraith-burst.webp");
+}

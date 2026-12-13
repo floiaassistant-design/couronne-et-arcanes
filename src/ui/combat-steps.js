@@ -119,6 +119,8 @@ export function buildCombatSteps(events,before,after) {
   }
   const source=at(current,e.fromLane??e.lane,e.from);
   e.sourceId=e.cardId||source?.id;
+  if(e.type==='move'&&e.sourceId==='spectre'&&!e.knockback&&Math.abs(e.to-e.from)===2
+    &&at(current,e.lane,(e.from+e.to)/2)?.side===e.side)e.spectralCrossing=true;
   e.faction=CARDS[e.sourceId||(event.type==='state'?e.supportSource:undefined)]?.faction;
   if(e.type==='power'){
    const c=changes.find(c=>c.hp<0)||changes[0];
