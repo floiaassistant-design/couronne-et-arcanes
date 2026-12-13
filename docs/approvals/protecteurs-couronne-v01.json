@@ -1,0 +1,129 @@
+{
+  "effectId": "crown-wards",
+  "version": "v01",
+  "status": "review",
+  "provenance": "Atlas transparent original généré pour Couronnes & Arcanes le 13 décembre 2026. Découpe en six cellules (colonnes de 512 px, lignes 0–506, 507–980 et 981–1535) centrées sur fond transparent de 556 px.",
+  "rights": "Créations destinées à Couronnes & Arcanes. Aucun actif tiers incorporé.",
+  "export": "ImageMagick, Lanczos 448 × 448, WebP qualité 91, alpha 100, méthode 6.",
+  "approval": {
+    "date": "2026-12-13",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "Poursuivre les animations avec une attaque et un impact originaux pour chaque carte. Revue des trois protecteurs."
+  },
+  "cardIds": [
+    "dawnbastion",
+    "pixie",
+    "ironwraith"
+  ],
+  "assets": {
+    "feather-cut": {
+      "target": "assets/combat-effects/crown-wards-v01/feather-cut.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 52816,
+      "sha256": "6d0a8f64ea701527f3729467311b87d083e06ab33603b44d8af917a7b9ebcff2",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "7a60303523ebadd84ceb2f4dc6460a99f89132c5",
+        "path": "effets-combat/protecteurs-couronne-v01/feather-cut.png",
+        "width": 556,
+        "height": 556,
+        "bytes": 331822,
+        "sha256": "73b1ee4afbc603a9ab055ae6fb4d88228deef6ade811af8b7c9ddc26a8306b7f",
+        "prompt": "Portrait 2:3 transparent RGBA PNG sprite atlas for an original hand-painted fantasy tactical card game. EXACTLY two columns by three rows, 6 separate square cells. Center every illustration in its own cell, generous 12 percent fully transparent padding on all four sides. No text, no lines, no icons or frames, no scenery or figures. Left column is 3 attacks moving to the right, right column is 3 distinct radial impacts. Bold dramatic brushwork, crisp painterly texture and bright focal highlights readable in miniature. Top left ONLY: white angel feathers following a slender radiant golden crescent slash curving from upper left down to lower right, long tapering tip, hints of sapphire blue. Top right ONLY: matching impact of white feathers bursting out from an eight point sun of pearl and gold with a few bright blue sparks. Middle left ONLY: a short curling luminous green magic wave moving RIGHT with a bright lime firefly as its leading edge, gossamer translucent wings and a trail of emerald vines with tiny pink flower buds. Middle right ONLY: compact circular burst of flying dark green thorny leaves and pink petals, yellow-green luminous center with flecks of pollen. Bottom left ONLY: huge angular dark forged steel closed fist in side view, four armored knuckles on the RIGHT, short layered iron wrist on left with glowing orange lava seams, bright rivets, and thick fire trails shooting back left. Bottom right ONLY: compact explosive volcanic impact of molten orange sparks and dark chunks of iron bursting radially from a bright white core, no fist. Clean space between rows. True transparent negative space.",
+        "cell": 1
+      }
+    },
+    "feather-burst": {
+      "target": "assets/combat-effects/crown-wards-v01/feather-burst.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 76358,
+      "sha256": "609877a39394c116e5b67e995ae5e22f1ff8535ba51230dca680b34b736826bd",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "7a60303523ebadd84ceb2f4dc6460a99f89132c5",
+        "path": "effets-combat/protecteurs-couronne-v01/feather-burst.png",
+        "width": 556,
+        "height": 556,
+        "bytes": 443605,
+        "sha256": "e7c132277c351c47257360fa5b2c923a91424a43809a2b1a869cd89a4bb494e7",
+        "prompt": "Portrait 2:3 transparent RGBA PNG sprite atlas for an original hand-painted fantasy tactical card game. EXACTLY two columns by three rows, 6 separate square cells. Center every illustration in its own cell, generous 12 percent fully transparent padding on all four sides. No text, no lines, no icons or frames, no scenery or figures. Left column is 3 attacks moving to the right, right column is 3 distinct radial impacts. Bold dramatic brushwork, crisp painterly texture and bright focal highlights readable in miniature. Top left ONLY: white angel feathers following a slender radiant golden crescent slash curving from upper left down to lower right, long tapering tip, hints of sapphire blue. Top right ONLY: matching impact of white feathers bursting out from an eight point sun of pearl and gold with a few bright blue sparks. Middle left ONLY: a short curling luminous green magic wave moving RIGHT with a bright lime firefly as its leading edge, gossamer translucent wings and a trail of emerald vines with tiny pink flower buds. Middle right ONLY: compact circular burst of flying dark green thorny leaves and pink petals, yellow-green luminous center with flecks of pollen. Bottom left ONLY: huge angular dark forged steel closed fist in side view, four armored knuckles on the RIGHT, short layered iron wrist on left with glowing orange lava seams, bright rivets, and thick fire trails shooting back left. Bottom right ONLY: compact explosive volcanic impact of molten orange sparks and dark chunks of iron bursting radially from a bright white core, no fist. Clean space between rows. True transparent negative space.",
+        "cell": 2
+      }
+    },
+    "firefly-wave": {
+      "target": "assets/combat-effects/crown-wards-v01/firefly-wave.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 54226,
+      "sha256": "c71e4ddac1b65bf6846b0e978a314db8e9110fde432cc5f1743ed0a895c50193",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "7a60303523ebadd84ceb2f4dc6460a99f89132c5",
+        "path": "effets-combat/protecteurs-couronne-v01/firefly-wave.png",
+        "width": 556,
+        "height": 556,
+        "bytes": 296081,
+        "sha256": "34050bb406638bd8948a8effc2e8ba3eb48c1bb78aa9a7ba3c9b11a80efde388",
+        "prompt": "Portrait 2:3 transparent RGBA PNG sprite atlas for an original hand-painted fantasy tactical card game. EXACTLY two columns by three rows, 6 separate square cells. Center every illustration in its own cell, generous 12 percent fully transparent padding on all four sides. No text, no lines, no icons or frames, no scenery or figures. Left column is 3 attacks moving to the right, right column is 3 distinct radial impacts. Bold dramatic brushwork, crisp painterly texture and bright focal highlights readable in miniature. Top left ONLY: white angel feathers following a slender radiant golden crescent slash curving from upper left down to lower right, long tapering tip, hints of sapphire blue. Top right ONLY: matching impact of white feathers bursting out from an eight point sun of pearl and gold with a few bright blue sparks. Middle left ONLY: a short curling luminous green magic wave moving RIGHT with a bright lime firefly as its leading edge, gossamer translucent wings and a trail of emerald vines with tiny pink flower buds. Middle right ONLY: compact circular burst of flying dark green thorny leaves and pink petals, yellow-green luminous center with flecks of pollen. Bottom left ONLY: huge angular dark forged steel closed fist in side view, four armored knuckles on the RIGHT, short layered iron wrist on left with glowing orange lava seams, bright rivets, and thick fire trails shooting back left. Bottom right ONLY: compact explosive volcanic impact of molten orange sparks and dark chunks of iron bursting radially from a bright white core, no fist. Clean space between rows. True transparent negative space.",
+        "cell": 3
+      }
+    },
+    "thorn-burst": {
+      "target": "assets/combat-effects/crown-wards-v01/thorn-burst.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 81858,
+      "sha256": "b456aa9a82523a8fbe4b36d37474ed98e00cf03095bd462dc29393caf1d7eeef",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "7a60303523ebadd84ceb2f4dc6460a99f89132c5",
+        "path": "effets-combat/protecteurs-couronne-v01/thorn-burst.png",
+        "width": 556,
+        "height": 556,
+        "bytes": 415024,
+        "sha256": "272b5ab8696e4e8d3d0f651753fadec875636689719937611a8b8b0867b34029",
+        "prompt": "Portrait 2:3 transparent RGBA PNG sprite atlas for an original hand-painted fantasy tactical card game. EXACTLY two columns by three rows, 6 separate square cells. Center every illustration in its own cell, generous 12 percent fully transparent padding on all four sides. No text, no lines, no icons or frames, no scenery or figures. Left column is 3 attacks moving to the right, right column is 3 distinct radial impacts. Bold dramatic brushwork, crisp painterly texture and bright focal highlights readable in miniature. Top left ONLY: white angel feathers following a slender radiant golden crescent slash curving from upper left down to lower right, long tapering tip, hints of sapphire blue. Top right ONLY: matching impact of white feathers bursting out from an eight point sun of pearl and gold with a few bright blue sparks. Middle left ONLY: a short curling luminous green magic wave moving RIGHT with a bright lime firefly as its leading edge, gossamer translucent wings and a trail of emerald vines with tiny pink flower buds. Middle right ONLY: compact circular burst of flying dark green thorny leaves and pink petals, yellow-green luminous center with flecks of pollen. Bottom left ONLY: huge angular dark forged steel closed fist in side view, four armored knuckles on the RIGHT, short layered iron wrist on left with glowing orange lava seams, bright rivets, and thick fire trails shooting back left. Bottom right ONLY: compact explosive volcanic impact of molten orange sparks and dark chunks of iron bursting radially from a bright white core, no fist. Clean space between rows. True transparent negative space.",
+        "cell": 4
+      }
+    },
+    "iron-punch": {
+      "target": "assets/combat-effects/crown-wards-v01/iron-punch.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 77078,
+      "sha256": "43d1837349ed564ad0bb0344649e1283176d8444f4e51934d6271dd4e6c1b599",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "7a60303523ebadd84ceb2f4dc6460a99f89132c5",
+        "path": "effets-combat/protecteurs-couronne-v01/iron-punch.png",
+        "width": 556,
+        "height": 556,
+        "bytes": 468940,
+        "sha256": "a60eed0abc45470be7db332f7ea94e194cb010cd0b8f65be52bd912353a509bf",
+        "prompt": "Portrait 2:3 transparent RGBA PNG sprite atlas for an original hand-painted fantasy tactical card game. EXACTLY two columns by three rows, 6 separate square cells. Center every illustration in its own cell, generous 12 percent fully transparent padding on all four sides. No text, no lines, no icons or frames, no scenery or figures. Left column is 3 attacks moving to the right, right column is 3 distinct radial impacts. Bold dramatic brushwork, crisp painterly texture and bright focal highlights readable in miniature. Top left ONLY: white angel feathers following a slender radiant golden crescent slash curving from upper left down to lower right, long tapering tip, hints of sapphire blue. Top right ONLY: matching impact of white feathers bursting out from an eight point sun of pearl and gold with a few bright blue sparks. Middle left ONLY: a short curling luminous green magic wave moving RIGHT with a bright lime firefly as its leading edge, gossamer translucent wings and a trail of emerald vines with tiny pink flower buds. Middle right ONLY: compact circular burst of flying dark green thorny leaves and pink petals, yellow-green luminous center with flecks of pollen. Bottom left ONLY: huge angular dark forged steel closed fist in side view, four armored knuckles on the RIGHT, short layered iron wrist on left with glowing orange lava seams, bright rivets, and thick fire trails shooting back left. Bottom right ONLY: compact explosive volcanic impact of molten orange sparks and dark chunks of iron bursting radially from a bright white core, no fist. Clean space between rows. True transparent negative space.",
+        "cell": 5
+      }
+    },
+    "slag-burst": {
+      "target": "assets/combat-effects/crown-wards-v01/slag-burst.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 97234,
+      "sha256": "5b783bf816659f4826d37c11e2a69e71f6ffed3ded8f761aad84e057599c8109",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "7a60303523ebadd84ceb2f4dc6460a99f89132c5",
+        "path": "effets-combat/protecteurs-couronne-v01/slag-burst.png",
+        "width": 556,
+        "height": 556,
+        "bytes": 493212,
+        "sha256": "1ddd4fa06921825e51633ebec00c32ec12fea27f5e5e3a78c03a2d8763b47b01",
+        "prompt": "Portrait 2:3 transparent RGBA PNG sprite atlas for an original hand-painted fantasy tactical card game. EXACTLY two columns by three rows, 6 separate square cells. Center every illustration in its own cell, generous 12 percent fully transparent padding on all four sides. No text, no lines, no icons or frames, no scenery or figures. Left column is 3 attacks moving to the right, right column is 3 distinct radial impacts. Bold dramatic brushwork, crisp painterly texture and bright focal highlights readable in miniature. Top left ONLY: white angel feathers following a slender radiant golden crescent slash curving from upper left down to lower right, long tapering tip, hints of sapphire blue. Top right ONLY: matching impact of white feathers bursting out from an eight point sun of pearl and gold with a few bright blue sparks. Middle left ONLY: a short curling luminous green magic wave moving RIGHT with a bright lime firefly as its leading edge, gossamer translucent wings and a trail of emerald vines with tiny pink flower buds. Middle right ONLY: compact circular burst of flying dark green thorny leaves and pink petals, yellow-green luminous center with flecks of pollen. Bottom left ONLY: huge angular dark forged steel closed fist in side view, four armored knuckles on the RIGHT, short layered iron wrist on left with glowing orange lava seams, bright rivets, and thick fire trails shooting back left. Bottom right ONLY: compact explosive volcanic impact of molten orange sparks and dark chunks of iron bursting radially from a bright white core, no fist. Clean space between rows. True transparent negative space.",
+        "cell": 6
+      }
+    }
+  }
+}

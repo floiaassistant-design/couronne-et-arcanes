@@ -273,3 +273,21 @@
 .combat-card-attack-impact.impact-wraith-burst {
   background-image: url("../../assets/combat-effects/entailles-ombre-v01/wraith-burst.webp");
 }
+.combat-card-attack-feather-cut {
+  background-image: url("../../assets/combat-effects/crown-wards-v01/feather-cut.webp");
+}
+.combat-card-attack-impact.impact-feather-burst {
+  background-image: url("../../assets/combat-effects/crown-wards-v01/feather-burst.webp");
+}
+.combat-card-attack-firefly-wave {
+  background-image: url("../../assets/combat-effects/crown-wards-v01/firefly-wave.webp");
+}
+.combat-card-attack-impact.impact-thorn-burst {
+  background-image: url("../../assets/combat-effects/crown-wards-v01/thorn-burst.webp");
+}
+.combat-card-attack-iron-punch {
+  background-image: url("../../assets/combat-effects/crown-wards-v01/iron-punch.webp");
+}
+.combat-card-attack-impact.impact-slag-burst {
+  background-image: url("../../assets/combat-effects/crown-wards-v01/slag-burst.webp");
+}

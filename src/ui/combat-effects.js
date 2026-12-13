@@ -13,6 +13,9 @@ const CONTACT_STRIKES=Object.freeze({
  fist:{impact:'stone',lead:168,reach:26,lift:-10,arc:-.21,size:1.32},
  'root-fist':{lead:195,reach:27,lift:-19,arc:-.52,size:1.46},
  'crypt-fist':{lead:162,reach:24,lift:-8,arc:-.23,size:1.36},
+ 'feather-cut':{lead:216,reach:24,lift:-18,arc:-.79,size:1.55},
+ 'firefly-wave':{lead:260,reach:15,lift:12,arc:.29,size:1.55},
+ 'iron-punch':{lead:184,reach:32,lift:-3,arc:-.12,size:1.44},
  'bone-cut':{lead:152,reach:21,lift:-12,arc:-.54,size:1.32},
  'grave-cut':{lead:236,reach:29,lift:-21,arc:-.76,size:1.52},
  'wraith-cut':{lead:210,reach:25,lift:14,arc:.51,size:1.49},
@@ -30,6 +33,7 @@ const HEAVY_GESTURES=Object.freeze({
  hammer:{duration:570,windup:.43,lift:-6,recoil:-2}
 });
 const MELEE_GESTURES=Object.freeze({
+ dawnbastion:'feather-cut',pixie:'firefly-wave',ironwraith:'iron-punch',
  bone:'bone-cut',graveknight:'grave-cut',spectre:'wraith-cut',
  militia:'sword',scoutcaptain:'sword',paladin:'sword',nightblade:'sword',mist_inquisitor:'mistblade',sylvan_trapper:'sword',
  wolf:'claw',stag:'antler-sweep',griffin:'talon-sweep',bear:'bear-paw',shade:'shadow-rake',
@@ -39,6 +43,8 @@ const MELEE_GESTURES=Object.freeze({
 });
 const ANIMAL_GESTURES=new Set(['claw','antler-sweep','talon-sweep','shadow-rake']);
 const MATERIAL_IMPACTS=Object.freeze({
+ dawnbastion:{style:'feather-burst',size:1.72},pixie:{style:'thorn-burst',size:1.62},
+ ironwraith:{style:'slag-burst',size:1.8},
  graveknight:{style:'grave-burst',size:1.8},spectre:{style:'wraith-burst',size:1.7},
  banner:{style:'sun-burst',size:1.56},mechanist:{style:'copper-burst',size:1.7},
  colossus:{style:'forge-ember',size:2.1},engineer:{style:'forge-steel',size:1.75},

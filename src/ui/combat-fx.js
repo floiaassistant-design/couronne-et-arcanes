@@ -112,7 +112,8 @@ export function createCombatFx(getState){
   const target=e.type==='hero-damage'?anchor(null,null,side):anchor(e.lane,e.to??e.col,side);
   const attack=e.type==='attack',pushed=e.type==='move'&&e.knockback;
   const omen=e.type==='state'&&(e.stillOmen||e.retaliatoryOmen);
-  const protection=e.type==='spell'&&PAINTED_PROTECTION_SPELLS.has(e.sourceId)||e.type==='state'&&e.supportSource==='stag';
+  const arrivalWard=e.type==='spawn'&&step.changes.some(c=>c.hero&&c.side===side&&c.shield>0);
+  const protection=arrivalWard||e.type==='spell'&&PAINTED_PROTECTION_SPELLS.has(e.sourceId)||e.type==='state'&&e.supportSource==='stag';
   const griffinFlight=e.type==='move'&&e.sourceId==='griffin'&&e.flightCrossing;
   const unitHealing=e.type==='heal'&&(e.regeneration?'painted-heal heal-regeneration':UNIT_HEAL_ART.get(e.supportSource));
   const healing=unitHealing||PAINTED_HEALING_SPELLS.get(e.type==='spell'?e.sourceId:undefined);

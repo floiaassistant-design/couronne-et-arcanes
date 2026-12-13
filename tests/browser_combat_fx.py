@@ -100,6 +100,48 @@ BEAST_SCENARIO=r'''({id,mode,enemy=false})=>{
  persistBattle();render();
  return {source:from+(distance-1)*dir,target:to,ally:allyCol};
 }'''
+WARD_CASES=[('dawnbastion','feather-cut','feather-burst'),('pixie','firefly-wave','thorn-burst'),('ironwraith','iron-punch','slag-burst')]
+
+async def check_crown_wards(browser,viewport,reduced=False):
+ ctx=await browser.new_context(viewport=viewport,offline=True,reduced_motion='reduce' if reduced else 'no-preference')
+ page=await ctx.new_page();errors=[]
+ page.on('pageerror',lambda error:errors.append(str(error)))
+ await page.goto((ROOT/'tests/JOUER.test.html').as_uri())
+ await page.locator('[data-action="welcome-start"]').click()
+ for card,gesture,burst in WARD_CASES:
+  await page.evaluate(SETUP)
+  await page.evaluate(FORGE_SCENARIO,dict(id=card,enemy=card=='pixie',capped=False))
+  await page.locator('[data-action="end-turn"]').click()
+  if not reduced:
+   await page.locator('.combat-card-attack-'+gesture).wait_for(state='attached',timeout=4500)
+   await assert_painted_attack(page,gesture)
+   assert await page.locator('.impact-'+burst).count()==1
+  await page.wait_for_function('battle.round===2');await idle(page)
+  assert not await page.locator('.combat-card-attack').count()
+ for card,shield in [('dawnbastion',0),('pixie',19),('ironwraith',20),('ironwraith',0)]:
+  await page.evaluate(SETUP)
+  await page.evaluate("""({card,shield})=>{
+   battle.heroes.p.shield=shield;battle.heroes.p.hand=[{id:card,wait:0}];render();
+   window.wardObserver?.disconnect();window.wards=0;
+   window.wardObserver=new MutationObserver(records=>{
+    for(const r of records)for(const n of r.addedNodes)if(n.classList?.contains('painted-protection'))wards++;
+   });
+   wardObserver.observe(document.body,{subtree:true,childList:true});
+  }""",dict(card=card,shield=shield))
+  await page.locator('.hand-card').click()
+  await page.locator('[data-action="deploy"][data-col="3"][data-lane="0"]').click()
+  if not reduced and shield<20:
+   await page.locator('.painted-protection').wait_for(state='attached',timeout=3000)
+  await idle(page)
+  assert await page.evaluate('wards')==int(not reduced and shield<20),card
+  assert await page.evaluate('battle.heroes.p.shield')==min(20,shield+3),card
+ saved=await page.evaluate('(k)=>localStorage.getItem(k)',KEY)
+ await page.reload();await idle(page)
+ assert await page.evaluate('(k)=>localStorage.getItem(k)',KEY)==saved
+ assert not await page.locator('.painted-protection').count()
+ assert not errors,errors
+ await ctx.close();print('Protecteurs PASS',viewport,reduced,flush=True)
+
 ROCK_SHADOW_SCENARIO=r'''({id,mode})=>{
  const row=battle.board[0],bear=id==='bear',enemy=bear||mode==='still';
  const source=row[enemy?5:4],target=row[enemy?4:5];
@@ -1441,6 +1483,9 @@ async def main():
   await check_zone_impacts(b,'desktop',{'width':1366,'height':900})
   await check_zone_impacts(b,'portrait',{'width':390,'height':844})
   await check_zone_impacts(b,'reduced',{'width':390,'height':844},True)
+  await check_crown_wards(b,{'width':1366,'height':900})
+  await check_crown_wards(b,{'width':390,'height':844})
+  await check_crown_wards(b,{'width':390,'height':844},True)
   await check_shadow_cuts(b,{'width':1366,'height':900})
   await check_shadow_cuts(b,{'width':390,'height':844})
   await check_shadow_cuts(b,{'width':390,'height':844},True)

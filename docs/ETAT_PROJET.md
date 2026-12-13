@@ -8,11 +8,14 @@ preuves et les limites. Une CI ou une fusion ne prouve pas la publication.
 
 ## Animations peintes sur le plateau
 
+Les [protecteurs de la couronne](ATTAQUES_DES_CARTES.md#protecteurs-de-la-couronne)
+sont proposés pour l’Ange du Bastion, la Luciole des Épineuses et le Marchefer.
+
 Les [entailles de l’Ombre](ATTAQUES_DES_CARTES.md#entailles-de-lombre)
 sont proposées pour le Guerrier d’ossements, le Chevalier du Tombeau et le Spectre du Caveau.
 
 Les [frappes de hampe et de piston](ATTAQUES_DES_CARTES.md#hampe-et-piston)
-sont proposées pour le Porte-étendard et le Mécaniste des Hauts-Fours.
+sont intégrées sur GitHub pour le Porte-étendard et le Mécaniste des Hauts-Fours.
 
 Les [bâtons et soins de l’Aube](ATTAQUES_DES_CARTES.md#bâtons-et-soins-de-laube)
 sont intégrés sur GitHub pour la Sœur de l’Aurore et le Prieur solaire.

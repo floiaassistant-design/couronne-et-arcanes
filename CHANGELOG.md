@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Protecteurs de la couronne — 13 décembre 2026
+
+- L’Ange du Bastion, la Luciole des Épineuses et le Marchefer ont chacun une attaque et un impact peints. À leur arrivée, un halo marque la couronne qui gagne de la protection.
+
 ## Entailles de l’Ombre — 13 décembre 2026
 
 - Le Guerrier d’ossements, le Chevalier du Tombeau et le Spectre du Caveau ont chacun une frappe et un impact peints. Le Fracas d’os atteint visuellement l’attaquant. Le Spectre laisse une traînée en franchissant un allié.
