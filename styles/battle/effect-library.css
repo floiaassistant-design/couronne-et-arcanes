@@ -57,6 +57,7 @@
   background-image: url("../../assets/combat-effects/rally-v01/surge.webp");
   animation-name: combat-rally;
 }
+.combat-fx-aura.rally-banner {filter:sepia(.88) saturate(1.55) brightness(1.14)}
 .combat-fx-aura.rally-royal {filter:hue-rotate(160deg) saturate(.85)}
 .combat-fx-aura.rally-forge {filter:hue-rotate(-48deg) saturate(.95)}
 @keyframes combat-rally {

@@ -53,6 +53,8 @@
 .combat-card-attack-dawn-staff {
   background-image: url("../../assets/combat-effects/dawn-healers-v01/dawn-staff.webp");
 }
+.combat-card-attack-banner-pole {filter: brightness(1.2) saturate(.75)}
+.combat-card-attack-banner-pole,
 .combat-card-attack-sun-staff {
   background-image: url("../../assets/combat-effects/dawn-healers-v01/sun-staff.webp");
 }
