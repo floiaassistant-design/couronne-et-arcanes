@@ -11566,12 +11566,12 @@ const CONTACT_STRIKES=Object.freeze({
  fist:{impact:'stone',lead:168,reach:26,lift:-10,arc:-.21,size:1.32},
  'root-fist':{lead:195,reach:27,lift:-19,arc:-.52,size:1.46},
  'crypt-fist':{lead:162,reach:24,lift:-8,arc:-.23,size:1.36},
- 'feather-cut':{lead:216,reach:24,lift:-18,arc:-.79,size:1.55},
+ 'feather-cut':{crescent:-32,lead:216,reach:24,lift:-18,arc:-.79,size:1.55},
  'firefly-wave':{lead:260,reach:15,lift:12,arc:.29,size:1.55},
  'iron-punch':{lead:184,reach:32,lift:-3,arc:-.12,size:1.44},
- 'bone-cut':{lead:152,reach:21,lift:-12,arc:-.54,size:1.32},
- 'grave-cut':{lead:236,reach:29,lift:-21,arc:-.76,size:1.52},
- 'wraith-cut':{lead:210,reach:25,lift:14,arc:.51,size:1.49},
+ 'bone-cut':{crescent:-36,lead:152,reach:21,lift:-12,arc:-.54,size:1.32},
+ 'grave-cut':{crescent:-36,lead:236,reach:29,lift:-21,arc:-.76,size:1.52},
+ 'wraith-cut':{crescent:-36,lead:210,reach:25,lift:14,arc:.51,size:1.49},
  'banner-pole':{lead:238,reach:26,lift:-22,arc:-.83,size:1.17},
  'piston':{lead:172,reach:29,lift:0,arc:0,size:1.41},
  'dawn-staff':{lead:138,reach:16,lift:-14,arc:-.49,size:1.34},
@@ -11579,7 +11579,7 @@ const CONTACT_STRIKES=Object.freeze({
  edge:{impact:'crystal',lead:212,reach:22,lift:14,arc:.57,size:1.41},
  bash:{impact:'steel',lead:118,reach:29,lift:0,arc:-.12,size:1.06},
  thrust:{lead:144,reach:26,lift:0,arc:0,size:1.34},
- 'scythe-cut':{lead:178,reach:28,lift:12,arc:.55,size:1.46}
+ 'scythe-cut':{crescent:43,lead:178,reach:28,lift:12,arc:.55,size:1.46}
 });
 const HEAVY_GESTURES=Object.freeze({
  dust:{duration:685,windup:.48,lift:-11,recoil:-5},
@@ -11872,7 +11872,7 @@ function createCombatEffects(layer,speed,animations){
   ],{duration:420,fill:'both',easing:'ease-out'});
  }
  function contactStrike(source,target,gesture,{dx,dy,distance,charged,riposte,thrustColor}){
-  const {impact,lead:normalLead,reach,lift,arc,size}=CONTACT_STRIKES[gesture];
+  const {impact,lead:normalLead,reach,lift,arc,size,crescent}=CONTACT_STRIKES[gesture];
   const quickRiposte=riposte&&(gesture==='root-fist'||gesture==='grave-cut');
   const lead=quickRiposte?112:gesture==='grave-cut'&&charged?158:normalLead;
   const origin=center(source),ux=dx/distance,uy=dy/distance;
@@ -11880,7 +11880,12 @@ function createCombatEffects(layer,speed,animations){
   const travel=Math.max(0,distance-start-target.getBoundingClientRect().width*.42);
   const shift=(length,height=0)=>`${ux*length}px ${uy*length+height}px`;
   const direction=dx<0?-1:1,axis=Math.atan2(uy*direction,ux*direction);
-  const pose=turn=>`translate(-50%, -50%) rotate(${axis+turn*direction}rad) scaleX(${direction})`;
+  // Les croissants peints sont ouverts à droite, avec une inclinaison propre à chaque dessin.
+  const facing=crescent===undefined?'':` rotate(${crescent}deg) scaleX(-1)`;
+  const pose=turn=>{
+   const swing=`rotate(${axis+turn*direction}rad) scaleX(${direction})`;
+   return facing?`${swing}${facing} translate(-50%, -50%)`:`translate(-50%, -50%) ${swing}`;
+  };
   const onset=COMBAT_IMPACT_MS-lead,duration=660;
   const chargedThrust=gesture==='thrust'&&charged;
   const step=chargedThrust?Math.min(reach+10,distance*.46):Math.min(reach,distance*.36);
@@ -11931,7 +11936,8 @@ function createCombatEffects(layer,speed,animations){
    materialImpact(target,'dust');
    if(furious)slash.classList.add('is-furious');
   }
-  slash.style.transform=`rotate(${Math.atan2(dy,dx)}rad) translate(-50%, -50%)`;
+  const mirror=gesture==='mistblade'?' scaleX(-1)':'';
+  slash.style.transform=`rotate(${Math.atan2(dy,dx)}rad)${mirror} translate(-50%, -50%)`;
   const lead=sword?40:50;
   animate(slash,[
    {translate:shift(-approach*.48),scale:.67,opacity:0},
@@ -11974,7 +11980,7 @@ function createCombatEffects(layer,speed,animations){
     {translate:shift(reach),offset:COMBAT_IMPACT_MS/640},{translate:'0 0'}
    ],{duration:640,easing:'ease-in-out'});
    const arc=attackSprite('melee',target,b.x,b.y,1.65);
-   arc.style.transform=`rotate(${direction}rad) translate(-50%, -50%)`;
+   arc.style.transform=`rotate(${direction}rad) scaleX(-1) translate(-50%, -50%)`;
    animate(arc,[
     {translate:shift(-distance*.29),rotate:'-42deg',scale:.7,opacity:0},
     {rotate:'-13deg',opacity:1,offset:.36},
