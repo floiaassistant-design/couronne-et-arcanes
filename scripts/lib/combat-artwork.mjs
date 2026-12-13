@@ -4,6 +4,8 @@ import {createHash} from 'node:crypto';
 
 // Le web sert les WebP locaux et JOUER.html embarque exactement les mêmes octets.
 const EFFECTS=[
+ {id:'rally-strikes',idField:'effectId',folder:'renforts-v01',sheet:'card-attacks',
+  receipt:'renforts-v01',parts:['banner-pole','sun-burst','piston','copper-burst']},
  {id:'firebolt',idField:'cardId',folder:'firebolt-v01',sheet:'firebolt',
   receipt:'lame-de-feu-pilote-v01',parts:['slash','trail','impact','embers']},
  {id:'unit-attacks',idField:'effectId',folder:'unit-attacks-v01',sheet:'card-attacks',

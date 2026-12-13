@@ -307,3 +307,15 @@ Le 4 décembre 2026, le propriétaire a validé le projectile arcanique du Feu
 follet et le tir de l’Arbalétrière vus sur le plateau. L’entaille courte du
 Milicien, la griffure du Loup et la frappe du Marteau des Monts ont été
 validées dans le [premier lot d’animations de contact](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/116).
+
+## Hampe et piston
+
+Le Porte-étendard abat sa bannière rouge et or en arc. Un éclat solaire
+marque le contact. Le Mécaniste des Hauts-Fours projette son gantelet à
+piston en ligne droite, suivi d’un éclat bleu et cuivre. Les deux gestes
+suivent le sens du coup. Chaque impact apparaît sur la cible à 420 ms
+à vitesse normale. [Reçu des quatre images](approvals/renforts-v01.json).
+
+La pulsation commune de renfort se joue sur chaque allié dont l’attaque augmente.
+Au plafond, aucun halo ne se déclenche. Sans animation ou en mouvement réduit,
+les valeurs finales restent visibles. La reprise ne rejoue pas le soutien.

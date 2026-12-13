@@ -118,6 +118,8 @@ une onde sur l’unité touchée et signale l’origine d’un Écho actif.
 
 Le [Cri des anciens et le Ralliement royal](docs/ATTAQUES_DES_CARTES.md#renforts-peints)
 font remonter une onde dorée ou bleue sur les alliés qui gagnent de l’attaque.
+Le [Porte-étendard et le Mécaniste](docs/ATTAQUES_DES_CARTES.md#hampe-et-piston)
+signalent aussi les gains d’attaque par une pulsation sur chaque bénéficiaire.
 
 Le [Rayon des Couronnes et la Flèche de rupture](docs/TIRS_DE_SORTS_PEINTS.md)
 se distinguent par un rayon qui descend d’une couronne lumineuse et une flèche d’acier.

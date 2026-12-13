@@ -11,6 +11,11 @@ const UNIT_HEAL_ART=new Map([
  ['cleric','painted-heal heal-dawn'],['sunpriest','painted-heal heal-solar']
 ]);
 
+const UNIT_RALLY_ART=new Map([
+ ['engineer','painted-rally rally-forge'],
+ ['mechanist','painted-rally rally-forge'],
+ ['banner','painted-rally rally-banner']
+]);
 const PAINTED_RALLY_SPELLS=new Map([
  ['warcry','painted-rally'],
  ['skill_guard_rally','painted-rally rally-royal']
@@ -112,8 +117,8 @@ export function createCombatFx(getState){
   const unitHealing=e.type==='heal'&&(e.regeneration?'painted-heal heal-regeneration':UNIT_HEAL_ART.get(e.supportSource));
   const healing=unitHealing||PAINTED_HEALING_SPELLS.get(e.type==='spell'?e.sourceId:undefined);
   const healProtection=unitHealing&&e.supportSource==='sunpriest';
-  const forgeSupport=e.type==='state'&&e.supportSource==='engineer';
-  const rally=forgeSupport?'painted-rally rally-forge':PAINTED_RALLY_SPELLS.get(e.type==='spell'?e.sourceId:undefined);
+  const unitRally=e.type==='state'&&UNIT_RALLY_ART.get(e.supportSource);
+  const rally=unitRally||PAINTED_RALLY_SPELLS.get(e.type==='spell'?e.sourceId:undefined);
   const storm=e.spellHits;
   const firstChainHit=e.sourceId==='skill_arc_chain'&&storm?.length>1?storm[0]:null;
   const binding=e.type==='spell'?IMMOBILIZATION_SPELLS.get(e.sourceId):undefined;
@@ -168,7 +173,7 @@ export function createCombatFx(getState){
    abilityMark(target,'omen');
   }else if(contagion){
    poisonVapor(target,0);
-  }else if(!muting&&!forgeSupport&&!unitHealing){
+  }else if(!muting&&!unitRally&&!unitHealing){
    target?.classList.add('fx-target');
    if(e.type==='death'){
     point('combat-fx-impact defeated',target,'✕');
@@ -205,7 +210,7 @@ export function createCombatFx(getState){
      if(e.type==='spell')connect(source,n,'magic');
      support(n,'status');
     }
-    if(!forgeSupport&&!unitHealing&&!contagion&&(!muting||!c.silenced)){
+    if(!unitRally&&!unitHealing&&!contagion&&(!muting||!c.silenced)){
      const label=c.effects.join(' · ');
      point('combat-fx-tag',n,rally?label.replace(/^Ralliement /,''):label);
     }

@@ -1,0 +1,92 @@
+{
+  "effectId": "rally-strikes",
+  "version": "v01",
+  "status": "review",
+  "provenance": "Atlas transparent original généré pour Couronnes & Arcanes le 13 décembre 2026. Découpe en quatre cellules PNG de 627 px.",
+  "rights": "Créations destinées à Couronnes & Arcanes. Aucun actif tiers incorporé.",
+  "export": "ImageMagick, Lanczos 448 × 448, WebP qualité 91, alpha 100, méthode 6.",
+  "approval": {
+    "date": "2026-12-13",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "Reprendre les deux cartes avec des illustrations originales pour chaque attaque et chaque impact."
+  },
+  "cardIds": [
+    "banner",
+    "mechanist"
+  ],
+  "assets": {
+    "banner-pole": {
+      "target": "assets/combat-effects/renforts-v01/banner-pole.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 87934,
+      "sha256": "6263bd8dba4c482149b7f3ca6c1093aa26afda163bb380953c50565c092476b3",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "25475e022993e6f5ac7e420ceb040bf19e7d0692",
+        "path": "effets-combat/renforts-v01/banner-pole.png",
+        "width": 627,
+        "height": 627,
+        "bytes": 470475,
+        "sha256": "3ca5ca712b4bcfbd5cc570f358edd482090285d3d61bd8fec1a2f86e0483a334",
+        "prompt": "Square transparent RGBA sprite atlas, exactly 2 by 2 invisible equal square cells, four independent hand-painted fantasy VFX sprites for an original medieval tactical card game. No borders, no scenery, no letters or labels, no UI. Center each sprite precisely at its quadrant center with transparent gutters, generous clear margin on ALL sides of each. Readable bold silhouettes when tiny. Premium painted gouache, striking bright lights with dark contrast, expressive sharp brushstrokes. Top left ONLY: the sweeping strike of a standard bearer. Short diagonal segment of gleaming gold and ivory ceremonial staff with rounded blunt sun pommel on the LOWER RIGHT, trailing a flowing crimson pennant curling back to the upper LEFT with a gold embroidered sun. Bright golden curved sweep trail. Top right ONLY: matching impact, a compact explosive radial burst of bright white golden sunlight, flying golden flecks and two tiny crimson ribbon curls, empty of objects or weapons. Bottom left ONLY: side view of a massive articulated closed mechanical gauntlet punching horizontally to the RIGHT, knuckles at right, short telescopic brass and blackened iron forearm pistons at left, cyan luminous seams, fiery copper streaks trailing to left, no character. Bottom right ONLY: mechanical impact explosion of cyan-white core with angular steel chips and orange copper sparks flying radially out, short broken arc of cyan lightning. No fist here. Each effect fully contained in its own quarter, nothing crosses middle horizontal or vertical axis. True transparent negative space.",
+        "cell": 1
+      }
+    },
+    "sun-burst": {
+      "target": "assets/combat-effects/renforts-v01/sun-burst.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 97186,
+      "sha256": "177d14310b710cd43125bbeeb600646fd7afe9d7dc0edd89dbaf8fed7c4f267a",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "25475e022993e6f5ac7e420ceb040bf19e7d0692",
+        "path": "effets-combat/renforts-v01/sun-burst.png",
+        "width": 627,
+        "height": 627,
+        "bytes": 452540,
+        "sha256": "d2aa8f5bd56ba08197b1ce6dc6ea978b0d49f01196d3ab5670332ca90c9cdc66",
+        "prompt": "Square transparent RGBA sprite atlas, exactly 2 by 2 invisible equal square cells, four independent hand-painted fantasy VFX sprites for an original medieval tactical card game. No borders, no scenery, no letters or labels, no UI. Center each sprite precisely at its quadrant center with transparent gutters, generous clear margin on ALL sides of each. Readable bold silhouettes when tiny. Premium painted gouache, striking bright lights with dark contrast, expressive sharp brushstrokes. Top left ONLY: the sweeping strike of a standard bearer. Short diagonal segment of gleaming gold and ivory ceremonial staff with rounded blunt sun pommel on the LOWER RIGHT, trailing a flowing crimson pennant curling back to the upper LEFT with a gold embroidered sun. Bright golden curved sweep trail. Top right ONLY: matching impact, a compact explosive radial burst of bright white golden sunlight, flying golden flecks and two tiny crimson ribbon curls, empty of objects or weapons. Bottom left ONLY: side view of a massive articulated closed mechanical gauntlet punching horizontally to the RIGHT, knuckles at right, short telescopic brass and blackened iron forearm pistons at left, cyan luminous seams, fiery copper streaks trailing to left, no character. Bottom right ONLY: mechanical impact explosion of cyan-white core with angular steel chips and orange copper sparks flying radially out, short broken arc of cyan lightning. No fist here. Each effect fully contained in its own quarter, nothing crosses middle horizontal or vertical axis. True transparent negative space.",
+        "cell": 2
+      }
+    },
+    "piston": {
+      "target": "assets/combat-effects/renforts-v01/piston.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 65986,
+      "sha256": "bce4d95b2b1cf42f4062a1828c2842c36ad2a29eb6da2ac4c7a2761e30b4c171",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "25475e022993e6f5ac7e420ceb040bf19e7d0692",
+        "path": "effets-combat/renforts-v01/piston.png",
+        "width": 627,
+        "height": 627,
+        "bytes": 396592,
+        "sha256": "9241ab5dd44a922093353c166b43a38cf8c635b4db644f14934dc1b7ea5fac21",
+        "prompt": "Square transparent RGBA sprite atlas, exactly 2 by 2 invisible equal square cells, four independent hand-painted fantasy VFX sprites for an original medieval tactical card game. No borders, no scenery, no letters or labels, no UI. Center each sprite precisely at its quadrant center with transparent gutters, generous clear margin on ALL sides of each. Readable bold silhouettes when tiny. Premium painted gouache, striking bright lights with dark contrast, expressive sharp brushstrokes. Top left ONLY: the sweeping strike of a standard bearer. Short diagonal segment of gleaming gold and ivory ceremonial staff with rounded blunt sun pommel on the LOWER RIGHT, trailing a flowing crimson pennant curling back to the upper LEFT with a gold embroidered sun. Bright golden curved sweep trail. Top right ONLY: matching impact, a compact explosive radial burst of bright white golden sunlight, flying golden flecks and two tiny crimson ribbon curls, empty of objects or weapons. Bottom left ONLY: side view of a massive articulated closed mechanical gauntlet punching horizontally to the RIGHT, knuckles at right, short telescopic brass and blackened iron forearm pistons at left, cyan luminous seams, fiery copper streaks trailing to left, no character. Bottom right ONLY: mechanical impact explosion of cyan-white core with angular steel chips and orange copper sparks flying radially out, short broken arc of cyan lightning. No fist here. Each effect fully contained in its own quarter, nothing crosses middle horizontal or vertical axis. True transparent negative space.",
+        "cell": 3
+      }
+    },
+    "copper-burst": {
+      "target": "assets/combat-effects/renforts-v01/copper-burst.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 105726,
+      "sha256": "3d1e0f9e329e432acc6d9dfe2d1e97eb1fea019f4a1f4cfb83ac5fd9707c45f7",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "25475e022993e6f5ac7e420ceb040bf19e7d0692",
+        "path": "effets-combat/renforts-v01/copper-burst.png",
+        "width": 627,
+        "height": 627,
+        "bytes": 516317,
+        "sha256": "e5a851c2376260d5a291fa1645d1ddf2a860898660bf868da014193b67cfe8d9",
+        "prompt": "Square transparent RGBA sprite atlas, exactly 2 by 2 invisible equal square cells, four independent hand-painted fantasy VFX sprites for an original medieval tactical card game. No borders, no scenery, no letters or labels, no UI. Center each sprite precisely at its quadrant center with transparent gutters, generous clear margin on ALL sides of each. Readable bold silhouettes when tiny. Premium painted gouache, striking bright lights with dark contrast, expressive sharp brushstrokes. Top left ONLY: the sweeping strike of a standard bearer. Short diagonal segment of gleaming gold and ivory ceremonial staff with rounded blunt sun pommel on the LOWER RIGHT, trailing a flowing crimson pennant curling back to the upper LEFT with a gold embroidered sun. Bright golden curved sweep trail. Top right ONLY: matching impact, a compact explosive radial burst of bright white golden sunlight, flying golden flecks and two tiny crimson ribbon curls, empty of objects or weapons. Bottom left ONLY: side view of a massive articulated closed mechanical gauntlet punching horizontally to the RIGHT, knuckles at right, short telescopic brass and blackened iron forearm pistons at left, cyan luminous seams, fiery copper streaks trailing to left, no character. Bottom right ONLY: mechanical impact explosion of cyan-white core with angular steel chips and orange copper sparks flying radially out, short broken arc of cyan lightning. No fist here. Each effect fully contained in its own quarter, nothing crosses middle horizontal or vertical axis. True transparent negative space.",
+        "cell": 4
+      }
+    }
+  }
+}
