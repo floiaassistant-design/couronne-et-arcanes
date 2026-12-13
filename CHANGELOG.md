@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Sens des croissants — 13 décembre 2026
+
+- Le côté bombé avance vers la cible pour la mêlée standard, la lame de brume, la faux, les trois entailles de l’Ombre et l’Ange du Bastion.
+
 ## Protecteurs de la couronne — 13 décembre 2026
 
 - L’Ange du Bastion, la Luciole des Épineuses et le Marchefer ont chacun une attaque et un impact peints. À leur arrivée, un halo marque la couronne qui gagne de la protection.
