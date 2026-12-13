@@ -66,7 +66,7 @@ GUARD_SCENARIO=r'''({guardian,mode})=>{
 }'''
 SWORD_SCENARIO=r'''({id,riposte=false})=>{
  const player=battle.board[0][4],enemy=battle.board[0][5];
- const abilities={scoutcaptain:'inspire',paladin:'armor',nightblade:'pierce'};
+ const abilities={militia:'',scoutcaptain:'inspire',paladin:'armor',nightblade:'pierce'};
  Object.assign(player,{id:riposte?'bone':id,ability:riposte?'none':abilities[id],hp:20,maxhp:20});
  Object.assign(enemy,{id:riposte?id:'bone',ability:riposte?abilities[id]:'none',hp:20,maxhp:20,armor:2,stun:9});
  persistBattle();render();
@@ -622,18 +622,36 @@ async def check_first_lot(browser):
  await ctx.close()
  print('Premier lot : griffure, charge réelle, frappe lourde et recul réel ou bloqué PASS')
 
-async def check_shared_sword(browser):
+async def check_dawn_blades(browser):
  ctx=await browser.new_context(viewport={'width':1366,'height':900},offline=True)
  page=await ctx.new_page();errors=[]
  page.on('pageerror',lambda e:errors.append(str(e)))
  await page.goto((ROOT/'tests/JOUER.test.html').as_uri())
  await page.locator('[data-action="welcome-start"]').click()
- for id,riposte in [('scoutcaptain',False),('paladin',False),('nightblade',False),('paladin',True)]:
+ # Garder le contact affiché pendant le décodage des images sur machine lente.
+ await page.clock.install(time='2026-12-13T00:00:00Z')
+ await page.clock.pause_at('2026-12-13T00:01:00Z')
+ blades={'militia':('sword',None),'nightblade':('sword',None),
+         'scoutcaptain':('captain-dash','captain-flash'),'paladin':('solar-sweep','solar-flash')}
+ for id,riposte in [(card,False) for card in blades]+[('paladin',True)]:
+  gesture,burst=blades[id]
   await page.evaluate(SETUP)
   await page.evaluate(SWORD_SCENARIO,dict(id=id,riposte=riposte))
   await page.locator('[data-action="end-turn"]').click()
-  await page.locator('.combat-card-attack-sword').wait_for(state='attached')
-  await assert_painted_attack(page,'sword')
+  if riposte:await page.clock.fast_forward(1000)
+  strike=page.locator('.combat-card-attack-'+gesture)
+  await strike.wait_for(state='attached')
+  await assert_painted_attack(page,gesture)
+  if burst:
+   assert await page.locator('.impact-'+burst).count()==1
+   assert not await page.locator('.combat-card-attack-sword').count()
+   timing=await strike.evaluate('''node=>{
+    const effect=node.getAnimations()[0].effect,contact=effect.getKeyframes()[2],t=effect.getTiming();
+    return [t.delay,Math.round(t.delay+t.duration*contact.computedOffset),contact.transform.includes('scaleX(-1)')];
+   }''')
+   assert timing==[308 if riposte else 161 if id=='paladin' else 282,420,riposte],(id,timing)
+  else:
+   assert not await page.locator('.impact-solar-flash,.impact-captain-flash').count()
   assert (await page.locator('.combat-action').inner_text()).startswith('Riposte')==riposte
   assert await page.locator('.fx-source [data-unit-id],.fx-source[data-unit-id]').first.get_attribute('data-unit-id')==('901' if riposte else '900')
   assert await page.locator('.combat-card-attack-ward,.combat-card-attack-dust,.combat-card-attack-stone,.combat-card-attack-crystal,.combat-card-attack-steel').count()==0
@@ -642,7 +660,7 @@ async def check_shared_sword(browser):
   assert await page.locator('.combat-card-attack').count()==0
  assert not errors,errors
  await ctx.close()
- print('Entaille partagée : trois attaques, Riposte du Paladin et impact commun vérifiés hors ligne PASS')
+ print('Duo de l’Aube, entaille conservée et Riposte du Paladin hors ligne PASS')
 
 async def check_physical_projectiles(browser):
  ctx=await browser.new_context(viewport={'width':1366,'height':900},offline=True)
@@ -1606,7 +1624,7 @@ async def main():
   await check_dawn_healers(b,{'width':390,'height':844},True)
   await check_effect_types(b)
   await check_first_lot(b)
-  await check_shared_sword(b)
+  await check_dawn_blades(b)
   await check_physical_projectiles(b)
   await check_star_omens(b)
   await check_spectral_shot(b)
