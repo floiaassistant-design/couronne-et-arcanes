@@ -21,6 +21,17 @@ LOT_SCENARIO=r'''({id,charged=false,knockback=false,blocked=false})=>{
  if(blocked)battle.board[0][6]={...target,uid:902};
  persistBattle();render();
 }'''
+DAWN_HEAL_SCENARIO=r'''({healer,mode,enemy=false})=>{
+ const row=battle.board[0],source=row[enemy?5:4],target=row[enemy?4:5],other=healer==='cleric'?1:0;
+ const ally={...source,id:'militia',uid:902,ability:'none',rarity:'commun',stun:9,hp:mode==='full'?10:4,maxhp:10,armor:0};
+ if(mode==='capped')Object.assign(ally,{barrier:2,abilityBarriers:{healBarrier:2}});
+ Object.assign(source,{id:healer,rarity:'éveillée',ability:'heal',hp:12,maxhp:12});
+ if(mode==='silenced')source.silenceUntil=4;
+ Object.assign(target,{id:'bone',armor:0,hp:20,maxhp:20,stun:9});
+ battle.board[other][enemy?6:3]=ally;
+ persistBattle();render();
+ return {lane:other,col:enemy?6:3,target:enemy?4:5};
+}'''
 ANCIENT_GUARD_SCENARIO=r'''({guardian,mode,enemy=false})=>{
  const row=battle.board[0],attacker=row[enemy?5:4],target=row[enemy?4:5];
  const guarding=mode==='guard'||mode==='riposte';
@@ -1247,6 +1258,55 @@ async def check_ancient_guardians(browser,viewport,reduced=False):
  assert not errors,errors
  await ctx.close();print(f'Gardiens bois et pierre {viewport["width"]} réduit={reduced} : frappe, Riposte, Garde interligne et nettoyage PASS',flush=True)
 
+async def check_dawn_healers(browser,viewport,reduced=False):
+ ctx=await browser.new_context(viewport=viewport,offline=True,reduced_motion='reduce' if reduced else 'no-preference')
+ page=await ctx.new_page();errors=[]
+ page.on('pageerror',lambda error:errors.append(str(error)))
+ await page.goto((ROOT/'tests/JOUER.test.html').as_uri())
+ await page.locator('[data-action="welcome-start"]').click()
+ cases=[('cleric','wounded',False),('sunpriest','wounded',True),('sunpriest','capped',False),
+        ('sunpriest','full',False),('cleric','silenced',True)]
+ for healer,mode,enemy in cases:
+  await page.evaluate(SETUP)
+  cells=await page.evaluate(DAWN_HEAL_SCENARIO,dict(healer=healer,mode=mode,enemy=enemy))
+  await page.locator('[data-action="end-turn"]').click()
+  style='dawn-staff' if healer=='cleric' else 'sun-staff'
+  hit=page.locator('.combat-card-attack-'+style)
+  halo=page.locator('.combat-fx-aura.heal-'+('dawn' if healer=='cleric' else 'solar'))
+  shell=page.locator('.combat-fx-aura.painted-protection.after-heal')
+  if not reduced:
+   await hit.wait_for(state='attached')
+   await assert_painted_attack(page,style)
+   assert not await halo.count() and not await shell.count()
+   if mode in ('wounded','capped'):
+    await halo.wait_for(state='attached')
+    assert await shell.count()==int(healer=='sunpriest' and mode=='wounded')
+    assert await halo.evaluate('''node=>{
+     const box=document.querySelector('[data-unit-id="902"]').getBoundingClientRect();
+     return Math.abs(parseFloat(node.style.left)-box.x-box.width/2)<1
+      &&getComputedStyle(node).backgroundImage.startsWith('url("data:image/webp;base64,');
+    }''')
+    if healer=='sunpriest' and mode=='wounded':
+     assert await shell.evaluate('''node=>{
+      const halo=document.querySelector('.heal-solar');
+      return node.style.left===halo.style.left&&node.style.top===halo.style.top
+       &&node.getAnimations()[0].effect.getTiming().delay>halo.getAnimations()[0].effect.getTiming().delay
+       &&getComputedStyle(node).backgroundImage.startsWith('url("data:image/webp;base64,');
+     }''')
+    await skip_if_playing(page)
+   else:
+    await idle(page)
+  await page.wait_for_function('battle.round===2');await idle(page)
+  assert await page.evaluate('''({cells,healer,mode})=>{
+   const ally=battle.board[cells.lane][cells.col];
+   return battle.board[0][cells.target].hp===(healer==='sunpriest'?15:16)
+    &&ally.hp===(mode==='full'?10:mode==='silenced'?4:7)
+    &&(ally.barrier||0)===(healer==='sunpriest'&&['wounded','capped'].includes(mode)?2:0);
+  }''',dict(cells=cells,healer=healer,mode=mode))
+  assert not await hit.count() and not await halo.count() and not await shell.count()
+ assert not errors,errors
+ await ctx.close();print(f'Soins de l’Aube {viewport["width"]} réduit={reduced} : frappe, soins, barrière au plafond et Silence PASS',flush=True)
+
 async def check_skip_while_active(browser):
  ctx=await browser.new_context(viewport={'width':1366,'height':900},offline=True)
  page=await ctx.new_page()
@@ -1286,6 +1346,8 @@ async def main():
   await check_rock_and_shadow(b,{'width':390,'height':844},True)
   await check_ancient_guardians(b,{'width':1366,'height':900})
   await check_ancient_guardians(b,{'width':390,'height':844},True)
+  await check_dawn_healers(b,{'width':1366,'height':900})
+  await check_dawn_healers(b,{'width':390,'height':844},True)
   await check_effect_types(b)
   await check_first_lot(b)
   await check_shared_sword(b)

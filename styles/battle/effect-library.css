@@ -24,6 +24,10 @@
   transform-origin: 50% 70%;
   animation-name: combat-protection;
 }
+.combat-fx-aura.painted-protection.after-heal {
+  animation-delay: calc(var(--impact-delay) * 1.46);
+  animation-duration: calc(var(--number-duration) * .61);
+}
 @keyframes combat-protection {
   from {opacity:0; scale:.88; clip-path:inset(86% 0 0)}
   15% {opacity:.85}
@@ -37,6 +41,8 @@
 }
 .combat-fx-aura.heal-concorde {filter:hue-rotate(-82deg) saturate(.92)}
 .combat-fx-aura.heal-pacte {filter:hue-rotate(-148deg) saturate(.75)}
+.combat-fx-aura.heal-dawn {filter:sepia(.62) saturate(.72) brightness(1.12)}
+.combat-fx-aura.heal-solar {filter:sepia(.92) saturate(1.55)}
 .combat-fx-aura.heal-regeneration {
   filter: hue-rotate(24deg) saturate(1.12);
   animation-duration: calc(var(--number-duration) * .7);

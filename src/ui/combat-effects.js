@@ -13,6 +13,8 @@ const CONTACT_STRIKES=Object.freeze({
  fist:{impact:'stone',lead:168,reach:26,lift:-10,arc:-.21,size:1.32},
  'root-fist':{lead:195,reach:27,lift:-19,arc:-.52,size:1.46},
  'crypt-fist':{lead:162,reach:24,lift:-8,arc:-.23,size:1.36},
+ 'dawn-staff':{lead:138,reach:16,lift:-14,arc:-.49,size:1.34},
+ 'sun-staff':{lead:171,reach:23,lift:-17,arc:-.44,size:1.46},
  edge:{impact:'crystal',lead:212,reach:22,lift:14,arc:.57,size:1.41},
  bash:{impact:'steel',lead:118,reach:29,lift:0,arc:-.12,size:1.06},
  thrust:{lead:144,reach:26,lift:0,arc:0,size:1.34},
@@ -26,7 +28,7 @@ const MELEE_GESTURES=Object.freeze({
  militia:'sword',scoutcaptain:'sword',paladin:'sword',nightblade:'sword',mist_inquisitor:'mistblade',sylvan_trapper:'sword',
  wolf:'claw',stag:'antler-sweep',griffin:'talon-sweep',bear:'bear-paw',shade:'shadow-rake',
  smith:'dust',golem:'fist',sentinel:'edge',shield:'bash',colossus:'dust',engineer:'hammer',
- treant:'root-fist',crypt:'crypt-fist'
+ treant:'root-fist',crypt:'crypt-fist',cleric:'dawn-staff',sunpriest:'sun-staff'
 });
 const ANIMAL_GESTURES=new Set(['claw','antler-sweep','talon-sweep','shadow-rake']);
 const MATERIAL_IMPACTS=Object.freeze({

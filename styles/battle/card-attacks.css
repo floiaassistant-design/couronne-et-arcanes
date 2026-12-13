@@ -50,6 +50,12 @@
   background-image: url("../../assets/combat-effects/woodland-strikes-v01/poison-thorn.webp");
   filter: drop-shadow(0 0 4px #81ed7fb5);
 }
+.combat-card-attack-dawn-staff {
+  background-image: url("../../assets/combat-effects/dawn-healers-v01/dawn-staff.webp");
+}
+.combat-card-attack-sun-staff {
+  background-image: url("../../assets/combat-effects/dawn-healers-v01/sun-staff.webp");
+}
 .combat-card-attack-scythe-cut {
   background-image: url("../../assets/combat-effects/venom-strikes-v01/scythe-cut.webp");
 }
