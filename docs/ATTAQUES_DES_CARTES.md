@@ -12,6 +12,8 @@ chaque carte blessée. La charge et la riposte restent nommées dans le bandeau.
 | Attaque magique | Projectile arcanique orienté vers la cible | Départ et arrivée en 420 ms |
 | Impact | Éclat peint et brève réaction | Départ à 420 ms avec les nombres de dégâts, puis fondu de 280 ms |
 
+Les croissants de mêlée présentent leur bord bombé à la cible et leur creux à l’attaquant. Chaque entaille inclinée pivote autour de son centre pour suivre la ligne de frappe dans les deux camps. La Lame de feu utilise déjà cette orientation.
+
 Au bord du plateau mobile, un projectile peut entrer par le côté visible.
 L’orientation utilise les positions réelles, y compris pour le camp adverse
 et les interceptions en diagonale. Le défilement, les nombres, le journal

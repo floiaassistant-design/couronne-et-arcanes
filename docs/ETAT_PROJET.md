@@ -8,6 +8,8 @@ preuves et les limites. Une CI ou une fusion ne prouve pas la publication.
 
 ## Animations peintes sur le plateau
 
+La correction du [sens des croissants](ATTAQUES_DES_CARTES.md) est proposée pour les deux camps. Elle réutilise les images existantes.
+
 Les [protecteurs de la couronne](ATTAQUES_DES_CARTES.md#protecteurs-de-la-couronne)
 sont proposés pour l’Ange du Bastion, la Luciole des Épineuses et le Marchefer.
 
