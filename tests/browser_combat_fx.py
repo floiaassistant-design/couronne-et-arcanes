@@ -976,7 +976,13 @@ async def check_rally_strikes(browser,viewport,reduced=False):
    if not reduced:
     await page.locator('.combat-card-attack-'+gesture).wait_for(state='attached',timeout=4000)
     await assert_painted_attack(page,gesture)
-    assert await page.locator('.impact-forge-steel').count()==int(card=='mechanist')
+    burst='sun-burst' if card=='banner' else 'copper-burst'
+    impact=page.locator('.impact-'+burst)
+    assert await impact.evaluate('''(node,id)=>{
+     const box=document.querySelector('[data-unit-id="'+id+'"]').getBoundingClientRect();
+     return Math.abs(parseFloat(node.style.left)-box.x-box.width/2)<1
+      &&Math.abs(parseFloat(node.style.top)-box.y-box.height/2)<1;
+    }''',900 if enemy else 901)
    await page.wait_for_function('battle.round===4');await idle(page)
    marks=await page.evaluate('window.marks')
    assert len(marks)==int(not reduced and not capped),(card,marks)
