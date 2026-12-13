@@ -310,10 +310,11 @@ validées dans le [premier lot d’animations de contact](https://github.com/flo
 
 ## Hampe et piston
 
-Le Porte-étendard réutilise la trace ambrée du Prieur avec un arc plus large.
-Le Mécaniste des Hauts-Fours reprend le poing des gardiens avec un piston en
-CSS et un éclat d’acier de la Forge. Les deux gestes suivent le sens du coup
-et rejoignent leur cible à 420 ms à vitesse normale.
+Le Porte-étendard abat sa bannière rouge et or en arc. Un éclat solaire
+marque le contact. Le Mécaniste des Hauts-Fours projette son gantelet à
+piston en ligne droite, suivi d’un éclat bleu et cuivre. Les deux gestes
+suivent le sens du coup. Chaque impact apparaît sur la cible à 420 ms
+à vitesse normale. [Reçu des quatre images](approvals/renforts-v01.json).
 
 La pulsation commune de renfort se joue sur chaque allié dont l’attaque augmente.
 Au plafond, aucun halo ne se déclenche. Sans animation ou en mouvement réduit,

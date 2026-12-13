@@ -2,7 +2,7 @@
 
 ## Hampe et piston — 13 décembre 2026
 
-- Le Porte-étendard frappe en diagonale et le Mécaniste des Hauts-Fours projette son poing mécanique. Une pulsation marque chaque allié dont l’attaque augmente.
+- Le Porte-étendard frappe en diagonale et le Mécaniste des Hauts-Fours projette son poing mécanique. Chaque frappe possède une illustration et un impact dédiés. Une pulsation marque chaque allié dont l’attaque augmente.
 
 ## Bâtons et soins de l’Aube — 11 décembre 2026
 

@@ -13,8 +13,8 @@ const CONTACT_STRIKES=Object.freeze({
  fist:{impact:'stone',lead:168,reach:26,lift:-10,arc:-.21,size:1.32},
  'root-fist':{lead:195,reach:27,lift:-19,arc:-.52,size:1.46},
  'crypt-fist':{lead:162,reach:24,lift:-8,arc:-.23,size:1.36},
- 'banner-pole':{lead:208,reach:26,lift:-22,arc:-.73,size:1.55},
- 'piston':{lead:130,reach:29,lift:0,arc:0,size:1.37},
+ 'banner-pole':{lead:238,reach:26,lift:-22,arc:-.83,size:1.17},
+ 'piston':{lead:172,reach:29,lift:0,arc:0,size:1.41},
  'dawn-staff':{lead:138,reach:16,lift:-14,arc:-.49,size:1.34},
  'sun-staff':{lead:171,reach:23,lift:-17,arc:-.44,size:1.46},
  edge:{impact:'crystal',lead:212,reach:22,lift:14,arc:.57,size:1.41},
@@ -35,7 +35,7 @@ const MELEE_GESTURES=Object.freeze({
 });
 const ANIMAL_GESTURES=new Set(['claw','antler-sweep','talon-sweep','shadow-rake']);
 const MATERIAL_IMPACTS=Object.freeze({
- mechanist:{style:'forge-steel',size:1.92},
+ banner:{style:'sun-burst',size:1.56},mechanist:{style:'copper-burst',size:1.7},
  colossus:{style:'forge-ember',size:2.1},engineer:{style:'forge-steel',size:1.75},
  treant:{style:'bark-burst',size:1.84,directional:true},
  crypt:{style:'crypt-burst',size:1.64,directional:true}
