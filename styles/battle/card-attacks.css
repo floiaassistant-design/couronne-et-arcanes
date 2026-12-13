@@ -291,3 +291,29 @@
 .combat-card-attack-impact.impact-slag-burst {
   background-image: url("../../assets/combat-effects/crown-wards-v01/slag-burst.webp");
 }
+.combat-card-attack-ruby-claw {
+  background-image: url("../../assets/combat-effects/obsidian-azure-v01/ruby-claw.webp");
+}
+.combat-card-attack-impact.impact-ruby-burst {
+  background-image: url("../../assets/combat-effects/obsidian-azure-v01/ruby-burst.webp");
+}
+.combat-card-attack-tempest-wave {
+  background-image: url("../../assets/combat-effects/obsidian-azure-v01/tempest-wave.webp");
+}
+.combat-card-attack-impact.impact-tempest-burst {
+  background-image: url("../../assets/combat-effects/obsidian-azure-v01/tempest-burst.webp");
+}
+.combat-card-attack-azure-cut {
+  background-image: url("../../assets/combat-effects/obsidian-azure-v01/azure-cut.webp");
+}
+.combat-card-attack-impact.impact-azure-burst {
+  background-image: url("../../assets/combat-effects/obsidian-azure-v01/azure-burst.webp");
+}
+.combat-fx-path.lifesteal {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ff204a, #ffbdab);
+  box-shadow: 0 0 5px #ca0028;
+}
+.combat-fx-path.lifesteal::after { display: none; }
+.combat-fx-projectile.lifesteal { background: #ffabb8; box-shadow: 0 0 7px 3px #df1037; }
+.painted-storm-bolt.tempest-arc { filter: hue-rotate(-35deg); }

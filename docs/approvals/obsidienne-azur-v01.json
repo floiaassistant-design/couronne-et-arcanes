@@ -1,0 +1,129 @@
+{
+  "effectId": "obsidian-azure",
+  "version": "v01",
+  "status": "review",
+  "provenance": "Atlas transparent original généré pour Couronnes & Arcanes le 13 décembre 2026. Découpe en six cellules de largeur 512 px, lignes 0–499, 500–999 et 1000–1535, centrées sur fond transparent de 556 px.",
+  "rights": "Créations destinées à Couronnes & Arcanes. Aucun actif tiers incorporé.",
+  "export": "ImageMagick, Lanczos 448 × 448, WebP qualité 91, alpha 100, méthode 6.",
+  "approval": {
+    "date": "2026-12-13",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "Poursuivre les animations avec une attaque et un impact originaux par carte. Revue du Vampire, de l’Esprit de Tempête et du Séraphin."
+  },
+  "cardIds": [
+    "vampire",
+    "tempest",
+    "seraph"
+  ],
+  "assets": {
+    "ruby-claw": {
+      "target": "assets/combat-effects/obsidian-azure-v01/ruby-claw.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 54230,
+      "sha256": "3b4404fe4be5ba4fd993781922131fdea24a82dbdce88b12c1a360b88e6842a1",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "76344f3a5bde8de7a382f022c058d0880491b64d",
+        "path": "effets-combat/obsidienne-azur-v01/ruby-claw.png",
+        "width": 556,
+        "height": 556,
+        "bytes": 306659,
+        "sha256": "49d09f9d9a252766972bfafe2db7d60954daa3762350011213e04fafc22b6ae3",
+        "prompt": "Original fantasy trading card game painted VFX sprite sheet. Portrait 1024 x 1536 RGBA transparent. EXACTLY two equal columns by three equal rows. Each cell 512 square contains just ONE compact fully isolated magical effect centered, generous transparent margins on all sides. No text, no lines, no grid, no ground, no characters or background. Bold readable luminous core strokes, hand-rendered tapering gouache and enamel brushwork, crisp elegant high contrast edges, restrained sparks, no haze. Top left centered x256 y256: vampire obsidian attack, three parallel hooked black glass claw streaks with glowing ruby crimson cutting edges sweeping from bottom left up to top right. Top right x768 y256: matching ruby impact, compact radial starburst of shattered black gemstones flying away from bright crimson core. Middle left x256 y768: storm spirit forward-moving wave, ball of branching turquoise electric lightning with horizontal electric filaments trailing left, brilliant mint point on right. Middle right x768 y768: matching circular burst of crackling teal lightning around white impact star. Bottom left x256 y1280: angelic azure slash, a single graceful upright bright sapphire blue and white crescent like a right parenthesis ) with convex edge on right and tips pointing LEFT. Fine delicate gold rim and three tiny blue feathers. Bottom right x768 y1280: matching white and sapphire blue radiant impact star scattering little gold-edged blue feathers. Keep every motif inside its own 420x420 centered area. No borders or labels.",
+        "cell": 1
+      }
+    },
+    "ruby-burst": {
+      "target": "assets/combat-effects/obsidian-azure-v01/ruby-burst.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 59990,
+      "sha256": "8bf5de82508c8c3d6943169f9d433de0cc274d5a7eea3f17335b68f5a7d7e442",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "76344f3a5bde8de7a382f022c058d0880491b64d",
+        "path": "effets-combat/obsidienne-azur-v01/ruby-burst.png",
+        "width": 556,
+        "height": 556,
+        "bytes": 322917,
+        "sha256": "002745335cd7c88f83a7dc9bcf37411efcf42f856061b3681735520d0f1a5496",
+        "prompt": "Original fantasy trading card game painted VFX sprite sheet. Portrait 1024 x 1536 RGBA transparent. EXACTLY two equal columns by three equal rows. Each cell 512 square contains just ONE compact fully isolated magical effect centered, generous transparent margins on all sides. No text, no lines, no grid, no ground, no characters or background. Bold readable luminous core strokes, hand-rendered tapering gouache and enamel brushwork, crisp elegant high contrast edges, restrained sparks, no haze. Top left centered x256 y256: vampire obsidian attack, three parallel hooked black glass claw streaks with glowing ruby crimson cutting edges sweeping from bottom left up to top right. Top right x768 y256: matching ruby impact, compact radial starburst of shattered black gemstones flying away from bright crimson core. Middle left x256 y768: storm spirit forward-moving wave, ball of branching turquoise electric lightning with horizontal electric filaments trailing left, brilliant mint point on right. Middle right x768 y768: matching circular burst of crackling teal lightning around white impact star. Bottom left x256 y1280: angelic azure slash, a single graceful upright bright sapphire blue and white crescent like a right parenthesis ) with convex edge on right and tips pointing LEFT. Fine delicate gold rim and three tiny blue feathers. Bottom right x768 y1280: matching white and sapphire blue radiant impact star scattering little gold-edged blue feathers. Keep every motif inside its own 420x420 centered area. No borders or labels.",
+        "cell": 2
+      }
+    },
+    "tempest-wave": {
+      "target": "assets/combat-effects/obsidian-azure-v01/tempest-wave.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 60020,
+      "sha256": "5f08cd68b14e464a146b08cac58d9f1e85e4e9066e94e5d7762e5d8a9c125d99",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "76344f3a5bde8de7a382f022c058d0880491b64d",
+        "path": "effets-combat/obsidienne-azur-v01/tempest-wave.png",
+        "width": 556,
+        "height": 556,
+        "bytes": 392373,
+        "sha256": "bad4ed24f954c13a34e7f5399128de0f33891d7aef48c91f64c596a888ffb687",
+        "prompt": "Original fantasy trading card game painted VFX sprite sheet. Portrait 1024 x 1536 RGBA transparent. EXACTLY two equal columns by three equal rows. Each cell 512 square contains just ONE compact fully isolated magical effect centered, generous transparent margins on all sides. No text, no lines, no grid, no ground, no characters or background. Bold readable luminous core strokes, hand-rendered tapering gouache and enamel brushwork, crisp elegant high contrast edges, restrained sparks, no haze. Top left centered x256 y256: vampire obsidian attack, three parallel hooked black glass claw streaks with glowing ruby crimson cutting edges sweeping from bottom left up to top right. Top right x768 y256: matching ruby impact, compact radial starburst of shattered black gemstones flying away from bright crimson core. Middle left x256 y768: storm spirit forward-moving wave, ball of branching turquoise electric lightning with horizontal electric filaments trailing left, brilliant mint point on right. Middle right x768 y768: matching circular burst of crackling teal lightning around white impact star. Bottom left x256 y1280: angelic azure slash, a single graceful upright bright sapphire blue and white crescent like a right parenthesis ) with convex edge on right and tips pointing LEFT. Fine delicate gold rim and three tiny blue feathers. Bottom right x768 y1280: matching white and sapphire blue radiant impact star scattering little gold-edged blue feathers. Keep every motif inside its own 420x420 centered area. No borders or labels.",
+        "cell": 3
+      }
+    },
+    "tempest-burst": {
+      "target": "assets/combat-effects/obsidian-azure-v01/tempest-burst.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 62448,
+      "sha256": "ca8000052b199820a2788da5e5186dba2934f789020d004e4a9d467d2eb43bcd",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "76344f3a5bde8de7a382f022c058d0880491b64d",
+        "path": "effets-combat/obsidienne-azur-v01/tempest-burst.png",
+        "width": 556,
+        "height": 556,
+        "bytes": 401681,
+        "sha256": "a72e8f21b3c8d59143dbfe7340cd6efa3e6c5d491913eb9bc7f68ee1e4683ca7",
+        "prompt": "Original fantasy trading card game painted VFX sprite sheet. Portrait 1024 x 1536 RGBA transparent. EXACTLY two equal columns by three equal rows. Each cell 512 square contains just ONE compact fully isolated magical effect centered, generous transparent margins on all sides. No text, no lines, no grid, no ground, no characters or background. Bold readable luminous core strokes, hand-rendered tapering gouache and enamel brushwork, crisp elegant high contrast edges, restrained sparks, no haze. Top left centered x256 y256: vampire obsidian attack, three parallel hooked black glass claw streaks with glowing ruby crimson cutting edges sweeping from bottom left up to top right. Top right x768 y256: matching ruby impact, compact radial starburst of shattered black gemstones flying away from bright crimson core. Middle left x256 y768: storm spirit forward-moving wave, ball of branching turquoise electric lightning with horizontal electric filaments trailing left, brilliant mint point on right. Middle right x768 y768: matching circular burst of crackling teal lightning around white impact star. Bottom left x256 y1280: angelic azure slash, a single graceful upright bright sapphire blue and white crescent like a right parenthesis ) with convex edge on right and tips pointing LEFT. Fine delicate gold rim and three tiny blue feathers. Bottom right x768 y1280: matching white and sapphire blue radiant impact star scattering little gold-edged blue feathers. Keep every motif inside its own 420x420 centered area. No borders or labels.",
+        "cell": 4
+      }
+    },
+    "azure-cut": {
+      "target": "assets/combat-effects/obsidian-azure-v01/azure-cut.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 50260,
+      "sha256": "e70ac6b647d2eea0c3307cf4f191eb9cefa5c9f3b2d3f90d18b60babeeb5d5c8",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "76344f3a5bde8de7a382f022c058d0880491b64d",
+        "path": "effets-combat/obsidienne-azur-v01/azure-cut.png",
+        "width": 556,
+        "height": 556,
+        "bytes": 350280,
+        "sha256": "6b89615dc50a03fe69aa742605d7a97f4557f71e9672196232b20141bec77cd5",
+        "prompt": "Original fantasy trading card game painted VFX sprite sheet. Portrait 1024 x 1536 RGBA transparent. EXACTLY two equal columns by three equal rows. Each cell 512 square contains just ONE compact fully isolated magical effect centered, generous transparent margins on all sides. No text, no lines, no grid, no ground, no characters or background. Bold readable luminous core strokes, hand-rendered tapering gouache and enamel brushwork, crisp elegant high contrast edges, restrained sparks, no haze. Top left centered x256 y256: vampire obsidian attack, three parallel hooked black glass claw streaks with glowing ruby crimson cutting edges sweeping from bottom left up to top right. Top right x768 y256: matching ruby impact, compact radial starburst of shattered black gemstones flying away from bright crimson core. Middle left x256 y768: storm spirit forward-moving wave, ball of branching turquoise electric lightning with horizontal electric filaments trailing left, brilliant mint point on right. Middle right x768 y768: matching circular burst of crackling teal lightning around white impact star. Bottom left x256 y1280: angelic azure slash, a single graceful upright bright sapphire blue and white crescent like a right parenthesis ) with convex edge on right and tips pointing LEFT. Fine delicate gold rim and three tiny blue feathers. Bottom right x768 y1280: matching white and sapphire blue radiant impact star scattering little gold-edged blue feathers. Keep every motif inside its own 420x420 centered area. No borders or labels.",
+        "cell": 5
+      }
+    },
+    "azure-burst": {
+      "target": "assets/combat-effects/obsidian-azure-v01/azure-burst.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 71946,
+      "sha256": "657238eb7799ff559ed1e753d29dff94f6ecea1e5e7c42b17555bc15d06c841c",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "76344f3a5bde8de7a382f022c058d0880491b64d",
+        "path": "effets-combat/obsidienne-azur-v01/azure-burst.png",
+        "width": 556,
+        "height": 556,
+        "bytes": 422257,
+        "sha256": "c98d57ca2effefa2b901c87817b668654e430a1859046c0f2b99cc6151a56f0d",
+        "prompt": "Original fantasy trading card game painted VFX sprite sheet. Portrait 1024 x 1536 RGBA transparent. EXACTLY two equal columns by three equal rows. Each cell 512 square contains just ONE compact fully isolated magical effect centered, generous transparent margins on all sides. No text, no lines, no grid, no ground, no characters or background. Bold readable luminous core strokes, hand-rendered tapering gouache and enamel brushwork, crisp elegant high contrast edges, restrained sparks, no haze. Top left centered x256 y256: vampire obsidian attack, three parallel hooked black glass claw streaks with glowing ruby crimson cutting edges sweeping from bottom left up to top right. Top right x768 y256: matching ruby impact, compact radial starburst of shattered black gemstones flying away from bright crimson core. Middle left x256 y768: storm spirit forward-moving wave, ball of branching turquoise electric lightning with horizontal electric filaments trailing left, brilliant mint point on right. Middle right x768 y768: matching circular burst of crackling teal lightning around white impact star. Bottom left x256 y1280: angelic azure slash, a single graceful upright bright sapphire blue and white crescent like a right parenthesis ) with convex edge on right and tips pointing LEFT. Fine delicate gold rim and three tiny blue feathers. Bottom right x768 y1280: matching white and sapphire blue radiant impact star scattering little gold-edged blue feathers. Keep every motif inside its own 420x420 centered area. No borders or labels.",
+        "cell": 6
+      }
+    }
+  }
+}

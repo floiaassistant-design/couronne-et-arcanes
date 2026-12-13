@@ -19,8 +19,8 @@ export function resolveFlightSupport(b,source,ally,lane,col,landing,suppressed,e
   const p=abilities.flightHeal;
   const healed=healUnit(ally,p.amount,b.round);
   source.flightSupportReadyRound=b.round+p.period;
-  emit(b,{type:healed?'heal':'state',side:ally.side,lane,col});
-  if(healed&&p.selfHeal&&healUnit(source,p.selfHeal,b.round))emit(b,{type:'heal',side:source.side,lane,col:landing});
+  emit(b,{type:healed?'heal':'state',side:ally.side,lane,col,supportSource:healed?source.id:undefined});
+  if(healed&&p.selfHeal&&healUnit(source,p.selfHeal,b.round))emit(b,{type:'heal',side:source.side,lane,col:landing,supportSource:source.id});
  }
 }
 

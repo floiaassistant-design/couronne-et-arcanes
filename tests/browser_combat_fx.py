@@ -102,13 +102,66 @@ BEAST_SCENARIO=r'''({id,mode,enemy=false})=>{
 }'''
 WARD_CASES=[('dawnbastion','feather-cut','feather-burst'),('pixie','firefly-wave','thorn-burst'),('ironwraith','iron-punch','slag-burst')]
 
+AZURE_SCENARIO=r'''({id,active})=>{
+ const row=battle.board[0],source=row[4],target=row[5];
+ Object.assign(source,{id,rarity:id==='vampire'?'épique':'éveillée',
+   ability:{vampire:'lifesteal',tempest:'splash',seraph:'heal'}[id]});
+ Object.assign(target,{id:'bone',armor:0,hp:20,maxhp:20,stun:9});
+ if(id==='vampire'&&active)battle.heroes.p.hp=80;
+ if(id==='tempest'){
+  row[6]={...target,uid:902};
+  battle.board[1][6]={...target,uid:903};
+  if(!active)source.impactExtraReadyRound=4;
+ }
+ persistBattle();render();
+}'''
+AZURE_CASES=[('vampire','ruby-claw','ruby-burst'),('tempest','tempest-wave','tempest-burst'),('seraph','azure-cut','azure-burst')]
+
+async def check_azure(browser,viewport,reduced=False):
+ ctx=await browser.new_context(viewport=viewport,offline=True,reduced_motion='reduce' if reduced else 'no-preference')
+ page=await ctx.new_page();errors=[]
+ page.on('pageerror',lambda error:errors.append(str(error)))
+ await page.goto((ROOT/'tests/JOUER.test.html').as_uri())
+ await page.locator('[data-action="welcome-start"]').click()
+ for card,gesture,burst in AZURE_CASES:
+  for active in (True,False):
+   await page.evaluate(SETUP)
+   if card=='seraph' and active:
+    await page.evaluate(BEAST_SCENARIO,dict(id=card,mode='flight',enemy=False))
+   else:await page.evaluate(AZURE_SCENARIO,dict(id=card,active=active))
+   await page.evaluate("""({gesture,burst})=>{
+    window.observed={};
+    const selectors={gesture:'.combat-card-attack-'+gesture,impact:'.impact-'+burst,arc:'.tempest-arc',
+      drain:'.combat-fx-path.lifesteal',flight:'.combat-card-attack-wingbeat',heal:'.painted-heal'};
+    window.watch=new MutationObserver(()=>{
+     for(const [key,selector] of Object.entries(selectors)){
+      const count=document.querySelectorAll(selector).length;
+      if(count)observed[key]=Math.max(observed[key]||0,count);
+     }
+    });
+    watch.observe(document.body,{childList:true,subtree:true});
+   }""",dict(gesture=gesture,burst=burst))
+   await page.locator('[data-action="end-turn"]').click()
+   await page.wait_for_function('battle.round===2');await idle(page)
+   seen=await page.evaluate('()=>{watch.disconnect();return observed}')
+   expected=dict(gesture=1,impact=(3 if active else 2) if card=='tempest' else 1)
+   if active:expected.update(dict(vampire=dict(drain=1),tempest=dict(arc=1),seraph=dict(flight=1,heal=1))[card])
+   assert seen==({} if reduced else expected),(card,active,seen,expected,errors)
+   assert not await page.locator('.combat-card-attack,.tempest-arc,.lifesteal').count()
+   if card=='vampire':assert await page.evaluate('battle.heroes.p.hp')==(82 if active else 100)
+ saved=await page.evaluate('(k)=>localStorage.getItem(k)',KEY)
+ await page.reload();await idle(page)
+ assert await page.evaluate('(k)=>localStorage.getItem(k)',KEY)==saved
+ assert not errors,errors
+ await ctx.close();print('Obsidienne et Azur PASS',viewport,reduced,flush=True)
+
 async def check_crescents(browser,viewport):
  ctx=await browser.new_context(viewport=viewport,offline=True)
  page=await ctx.new_page()
  await page.goto((ROOT/'tests/JOUER.test.html').as_uri())
  await page.locator('[data-action="welcome-start"]').click()
  for card,gesture in [('dawnbastion','feather-cut'),('graveknight','grave-cut'),('bone','bone-cut'),
-                      ('spectre','wraith-cut'),('plague','scythe-cut'),('mist_inquisitor','mistblade'),('vampire','melee')]:
+                      ('spectre','wraith-cut'),('plague','scythe-cut'),('mist_inquisitor','mistblade'),('ranger','melee')]:
   for enemy in (False,True):
    await page.evaluate(SETUP)
    await page.evaluate(FORGE_SCENARIO,dict(id=card,enemy=enemy,capped=False))
@@ -1521,6 +1574,8 @@ async def main():
   await check_zone_impacts(b,'desktop',{'width':1366,'height':900})
   await check_zone_impacts(b,'portrait',{'width':390,'height':844})
   await check_zone_impacts(b,'reduced',{'width':390,'height':844},True)
+  await check_azure(b,dict(width=1366,height=900))
+  await check_azure(b,dict(width=390,height=844),True)
   await check_crescents(b,dict(width=1366,height=900))
   await check_crown_wards(b,{'width':1366,'height':900})
   await check_crown_wards(b,{'width':390,'height':844})

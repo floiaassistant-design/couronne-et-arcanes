@@ -62,9 +62,11 @@ export function executionBonus(u,target,suppressed=false){
  const p=versionUnitAbilities(u)?.execution;
  return !suppressed&&p&&target.hp>0&&target.hp*2<=target.maxhp?p.amount:0;
 }
-export function resolveLifesteal(b,u){
+export function resolveLifesteal(b,u,attackEvent){
  const p=versionUnitAbilities(u)?.lifesteal;if(!p)return;
- const hero=b.heroes[u.side];hero.hp=Math.min(hero.maxhp,hero.hp+p.amount);
+ const hero=b.heroes[u.side],before=hero.hp;
+ hero.hp=Math.min(hero.maxhp,hero.hp+p.amount);
+ if(attackEvent&&hero.hp>before)Object.defineProperty(attackEvent,'lifestealGain',{value:hero.hp-before});
 }
 export function grantRegeneration(b,target,parameters){
  target.regeneration={amount:parameters.amount,remaining:parameters.resolutions,readyRound:b.round+1};
