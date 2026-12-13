@@ -423,7 +423,14 @@ async def check_cross_lane_guard(browser,label,viewport,reduced=False,off=False,
   assert 'Porte-égide' in projection['label'],projection
   assert '−3 PV' in projection['label'],projection
   assert projection['paths']==0,projection
-  await assert_painted_attack(page,'fist' if attacker=='golem' else 'melee')
+  await assert_painted_attack(page,'fist' if attacker=='golem' else 'bone-cut')
+  if attacker=='bone':
+   assert await page.locator('.combat-card-attack-melee').count()==0
+   assert await page.locator('.impact-bone-burst').evaluate('''node=>{
+    const box=document.querySelector('[data-unit-id="901"]').getBoundingClientRect();
+    return Math.abs(parseFloat(node.style.left)-box.x-box.width/2)<1
+     &&Math.abs(parseFloat(node.style.top)-box.y-box.height/2)<1;
+   }''')
   assert await page.locator('.combat-card-attack-ward').count()==1
   assert await page.locator('.combat-card-attack-steel,.combat-card-attack-crystal').count()==0
   if attacker=='golem':
