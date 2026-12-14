@@ -10,6 +10,8 @@ const SPELL_THEMES=Object.freeze({
 const ANIMATED_GUARDS=new Set(['golem','sentinel','shield','treant','crypt']);
 const THRUST_COLORS=Object.freeze({lancer:'aube',aetherknight:'ether',drill:'forge',thorn:'sylve'});
 const CONTACT_STRIKES=Object.freeze({
+ 'mountain-mallet':{centered:true,lead:280,reach:26,lift:-26,arc:-1.38,size:1.42},
+ 'gear-arc':{centered:true,lead:153,reach:16,lift:-2,arc:-.1,size:1.46},
  'briar-cut':{centered:true,lead:176,reach:26,lift:14,arc:.51,size:1.55},
  'night-cut':{centered:true,lead:145,reach:30,lift:14,arc:.55,size:1.55},
  mistblade:{crescent:0,lead:230,reach:25,lift:-16,arc:-.76,size:1.56},
@@ -37,15 +39,14 @@ const CONTACT_STRIKES=Object.freeze({
  'scythe-cut':{crescent:43,lead:178,reach:28,lift:12,arc:.55,size:1.46}
 });
 const HEAVY_GESTURES=Object.freeze({
- dust:{duration:685,windup:.48,lift:-11,recoil:-5},
- hammer:{duration:570,windup:.43,lift:-6,recoil:-2}
+ dust:{duration:685,windup:.48,lift:-11,recoil:-5}
 });
 const MELEE_GESTURES=Object.freeze({
  vampire:'ruby-claw',seraph:'azure-cut',dawnbastion:'feather-cut',pixie:'firefly-wave',ironwraith:'iron-punch',
  bone:'bone-cut',graveknight:'grave-cut',spectre:'wraith-cut',
  militia:'sword',scoutcaptain:'captain-dash',paladin:'solar-sweep',nightblade:'night-cut',mist_inquisitor:'mistblade',sylvan_trapper:'briar-cut',
  wolf:'claw',stag:'antler-sweep',griffin:'talon-sweep',bear:'bear-paw',shade:'shadow-rake',
- smith:'dust',golem:'fist',sentinel:'edge',shield:'bash',colossus:'dust',engineer:'hammer',
+ smith:'mountain-mallet',golem:'fist',sentinel:'edge',shield:'bash',colossus:'dust',engineer:'gear-arc',
  treant:'root-fist',crypt:'crypt-fist',banner:'banner-pole',mechanist:'piston',
  cleric:'dawn-staff',sunpriest:'sun-staff'
 });
@@ -60,7 +61,8 @@ const MATERIAL_IMPACTS=Object.freeze({
  ironwraith:{style:'slag-burst',size:1.8},
  graveknight:{style:'grave-burst',size:1.8},spectre:{style:'wraith-burst',size:1.7},
  banner:{style:'sun-burst',size:1.56},mechanist:{style:'copper-burst',size:1.7},
- colossus:{style:'forge-ember',size:2.1},engineer:{style:'forge-steel',size:1.75},
+ colossus:{style:'forge-ember',size:2.1},engineer:{style:'forge-steel',size:1.45},
+ smith:{style:'stone-split',size:1.57},
  treant:{style:'bark-burst',size:1.84,directional:true},
  crypt:{style:'crypt-burst',size:1.64,directional:true}
 });
@@ -418,6 +420,18 @@ export function createCombatEffects(layer,speed,animations){
    {translate:shift(approach*.76),scale:1.1,opacity:0}
   ],{delay:COMBAT_IMPACT_MS-lead,duration:sword?146:178,fill:'both',easing:'ease-out'});
  }
+ function tossFlask(target,a,b){
+  const flask=attackSprite('ember-flask',target,a.x,a.y,1.04);
+  const direction=b.x<a.x?-1:1;
+  const height=Math.min(34,target.getBoundingClientRect().height*.34);
+  const frames=Array.from({length:9},(_,i)=>{
+   const t=i/8;
+   return {offset:t*.8,translate:`${(b.x-a.x)*t}px ${(b.y-a.y)*t-4*height*t*(1-t)}px`,
+    rotate:`${direction*(t*205-32)}deg`,scale:.6+.4*t,opacity:i===0?0:1};
+  });
+  frames.push({...frames[8],offset:1,scale:.32,opacity:0});
+  animate(flask,frames,{delay:COMBAT_IMPACT_MS-320,duration:400,fill:'both',easing:'linear'});
+ }
  function sylvanGesture(wave,target,a,b){
   if(wave==='leaf-dryad'){
    const petals=attackSprite('petal-spiral',target,a.x,a.y,1.35);
@@ -454,7 +468,8 @@ export function createCombatEffects(layer,speed,animations){
   if(ANIMATED_GUARDS.has(guardedBy))guardInterception(source,target);
   if(!a||sourceId==='portal_walker')return;
   if(wave){
-   sylvanGesture(wave,target,a,b);
+   if(wave==='alchemy')tossFlask(target,a,b);
+   else sylvanGesture(wave,target,a,b);
    animate(source,[{filter:'brightness(1)'},{filter:'brightness(1.42)',offset:.75},{filter:'brightness(1)'}],{duration:540});
    return;
   }

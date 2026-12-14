@@ -1,0 +1,129 @@
+{
+  "effectId": "forge-sparks",
+  "version": "v01",
+  "status": "review",
+  "provenance": "Atlas original généré le 14 décembre 2026 pour Couronnes & Arcanes. Grille 1536 × 1024, six cases de 512 px en ordre de lecture.",
+  "rights": "Création originale pour le jeu, sans actif tiers.",
+  "export": "ImageMagick, Lanczos 448 × 448, WebP qualité 91, alpha 100, méthode 6.",
+  "approval": {
+    "date": "2026-12-14",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "Revue Forge, attaques 1, 6 et 10."
+  },
+  "cardIds": [
+    "smith",
+    "engineer",
+    "alchemist"
+  ],
+  "assets": {
+    "mountain-mallet": {
+      "target": "assets/combat-effects/forge-sparks-v01/mountain-mallet.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 46552,
+      "sha256": "f6a00685982eab3a8f12cfa66068aca999c6faf36ee35cb2fa6b22a08325825f",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "889dfc15120977702aefe42f7721d6b8ac7ba2fb",
+        "prompt": "Original painterly fantasy card game VFX sprite sheet. Strict 3 columns by 2 rows, exactly SIX entirely isolated illustrations, landscape 1536 by 1024 transparent PNG. Invisible equal square cells 512 by 512, one distinct sprite centered in each, fully transparent empty gutters, 45px padding on all four sides per sprite. No shared or diffuse background, no text, no numbers, no borders, no hands or characters. High contrast dark rims, intense highlights, visually bold chunky effects legible when tiny. Top row from left to right: 1) a fantasy blacksmith's heavy cubic silver iron and basalt forging mallet with ornate bronze bands and a small glowing golden mountain emblem, head upper RIGHT, short wooden handle diagonally down LEFT, dramatic three-quarter view. 2) a wide horizontal electric blue mechanical discharge flying to RIGHT, jagged white-hot blue lightning emerging from a compact partial copper gear ring at left and streaking towards the right in a broad thick cyan lightning core with fine blue arcs. 3) one round small corked spherical glass alchemy potion flask filled with brilliant orange glowing liquid, bronze neck tilted to upper left, a few trailing orange embers. Bottom row from left to right: 1) dramatic heavy stone impact: large broken charcoal grey angular flying rock chunks, orange fissures and a bright amber ground shock crack underneath. 2) Electric contact burst: bright cyan white angular star spark in middle, broken metallic gear teeth and tiny lightning arcs radiating, clear circular silhouette. 3) Orange copper alchemy splash explosion, brilliant yellow center with fiery orange splashes, bubbles and glass glints flying out. Keep bursts completely separate, centered in their own square. No other objects. Transparent alpha background.",
+        "path": "effets-combat/etincelles-v01/mountain-mallet.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 365486,
+        "sha256": "e028acbec23d20e7bff063b542d87301d2b7d7d859b01c9f626280afc86778e9",
+        "cell": 1
+      }
+    },
+    "gear-arc": {
+      "target": "assets/combat-effects/forge-sparks-v01/gear-arc.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 61830,
+      "sha256": "1967e6049f399e8fb7a782465721534e220d6973a4e33ac101004e07eef11a26",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "889dfc15120977702aefe42f7721d6b8ac7ba2fb",
+        "prompt": "Original painterly fantasy card game VFX sprite sheet. Strict 3 columns by 2 rows, exactly SIX entirely isolated illustrations, landscape 1536 by 1024 transparent PNG. Invisible equal square cells 512 by 512, one distinct sprite centered in each, fully transparent empty gutters, 45px padding on all four sides per sprite. No shared or diffuse background, no text, no numbers, no borders, no hands or characters. High contrast dark rims, intense highlights, visually bold chunky effects legible when tiny. Top row from left to right: 1) a fantasy blacksmith's heavy cubic silver iron and basalt forging mallet with ornate bronze bands and a small glowing golden mountain emblem, head upper RIGHT, short wooden handle diagonally down LEFT, dramatic three-quarter view. 2) a wide horizontal electric blue mechanical discharge flying to RIGHT, jagged white-hot blue lightning emerging from a compact partial copper gear ring at left and streaking towards the right in a broad thick cyan lightning core with fine blue arcs. 3) one round small corked spherical glass alchemy potion flask filled with brilliant orange glowing liquid, bronze neck tilted to upper left, a few trailing orange embers. Bottom row from left to right: 1) dramatic heavy stone impact: large broken charcoal grey angular flying rock chunks, orange fissures and a bright amber ground shock crack underneath. 2) Electric contact burst: bright cyan white angular star spark in middle, broken metallic gear teeth and tiny lightning arcs radiating, clear circular silhouette. 3) Orange copper alchemy splash explosion, brilliant yellow center with fiery orange splashes, bubbles and glass glints flying out. Keep bursts completely separate, centered in their own square. No other objects. Transparent alpha background.",
+        "path": "effets-combat/etincelles-v01/gear-arc.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 344965,
+        "sha256": "a2b67950dbc49c138d931dc947be3ecf8aeb7d2db089058a403f197e63c97347",
+        "cell": 2
+      }
+    },
+    "ember-flask": {
+      "target": "assets/combat-effects/forge-sparks-v01/ember-flask.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 56330,
+      "sha256": "fbf2367f6e5b47fa3b5e9bc0c801e627b2fd38988dbaa222f48421c2920a38c1",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "889dfc15120977702aefe42f7721d6b8ac7ba2fb",
+        "prompt": "Original painterly fantasy card game VFX sprite sheet. Strict 3 columns by 2 rows, exactly SIX entirely isolated illustrations, landscape 1536 by 1024 transparent PNG. Invisible equal square cells 512 by 512, one distinct sprite centered in each, fully transparent empty gutters, 45px padding on all four sides per sprite. No shared or diffuse background, no text, no numbers, no borders, no hands or characters. High contrast dark rims, intense highlights, visually bold chunky effects legible when tiny. Top row from left to right: 1) a fantasy blacksmith's heavy cubic silver iron and basalt forging mallet with ornate bronze bands and a small glowing golden mountain emblem, head upper RIGHT, short wooden handle diagonally down LEFT, dramatic three-quarter view. 2) a wide horizontal electric blue mechanical discharge flying to RIGHT, jagged white-hot blue lightning emerging from a compact partial copper gear ring at left and streaking towards the right in a broad thick cyan lightning core with fine blue arcs. 3) one round small corked spherical glass alchemy potion flask filled with brilliant orange glowing liquid, bronze neck tilted to upper left, a few trailing orange embers. Bottom row from left to right: 1) dramatic heavy stone impact: large broken charcoal grey angular flying rock chunks, orange fissures and a bright amber ground shock crack underneath. 2) Electric contact burst: bright cyan white angular star spark in middle, broken metallic gear teeth and tiny lightning arcs radiating, clear circular silhouette. 3) Orange copper alchemy splash explosion, brilliant yellow center with fiery orange splashes, bubbles and glass glints flying out. Keep bursts completely separate, centered in their own square. No other objects. Transparent alpha background.",
+        "path": "effets-combat/etincelles-v01/ember-flask.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 384379,
+        "sha256": "f601ce8b9a3d9df608671d853f3fb19dfeb93900937dd5962bcadd8d5ccccf92",
+        "cell": 3
+      }
+    },
+    "stone-split": {
+      "target": "assets/combat-effects/forge-sparks-v01/stone-split.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 76604,
+      "sha256": "1435977ef63d3c9405a77ff237b32a30a866df9639e6bf2d4ab381d48e4334d3",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "889dfc15120977702aefe42f7721d6b8ac7ba2fb",
+        "prompt": "Original painterly fantasy card game VFX sprite sheet. Strict 3 columns by 2 rows, exactly SIX entirely isolated illustrations, landscape 1536 by 1024 transparent PNG. Invisible equal square cells 512 by 512, one distinct sprite centered in each, fully transparent empty gutters, 45px padding on all four sides per sprite. No shared or diffuse background, no text, no numbers, no borders, no hands or characters. High contrast dark rims, intense highlights, visually bold chunky effects legible when tiny. Top row from left to right: 1) a fantasy blacksmith's heavy cubic silver iron and basalt forging mallet with ornate bronze bands and a small glowing golden mountain emblem, head upper RIGHT, short wooden handle diagonally down LEFT, dramatic three-quarter view. 2) a wide horizontal electric blue mechanical discharge flying to RIGHT, jagged white-hot blue lightning emerging from a compact partial copper gear ring at left and streaking towards the right in a broad thick cyan lightning core with fine blue arcs. 3) one round small corked spherical glass alchemy potion flask filled with brilliant orange glowing liquid, bronze neck tilted to upper left, a few trailing orange embers. Bottom row from left to right: 1) dramatic heavy stone impact: large broken charcoal grey angular flying rock chunks, orange fissures and a bright amber ground shock crack underneath. 2) Electric contact burst: bright cyan white angular star spark in middle, broken metallic gear teeth and tiny lightning arcs radiating, clear circular silhouette. 3) Orange copper alchemy splash explosion, brilliant yellow center with fiery orange splashes, bubbles and glass glints flying out. Keep bursts completely separate, centered in their own square. No other objects. Transparent alpha background.",
+        "path": "effets-combat/etincelles-v01/stone-split.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 430824,
+        "sha256": "62db6be00317a3791ebd80fc2fd05f862ea7de7b551b9d5d1d9eb04a9ee9db6a",
+        "cell": 4
+      }
+    },
+    "gear-burst": {
+      "target": "assets/combat-effects/forge-sparks-v01/gear-burst.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 81006,
+      "sha256": "9e942828724f581d06b359d37048ea310e2120b25e217f92d5b3fe4231caae5d",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "889dfc15120977702aefe42f7721d6b8ac7ba2fb",
+        "prompt": "Original painterly fantasy card game VFX sprite sheet. Strict 3 columns by 2 rows, exactly SIX entirely isolated illustrations, landscape 1536 by 1024 transparent PNG. Invisible equal square cells 512 by 512, one distinct sprite centered in each, fully transparent empty gutters, 45px padding on all four sides per sprite. No shared or diffuse background, no text, no numbers, no borders, no hands or characters. High contrast dark rims, intense highlights, visually bold chunky effects legible when tiny. Top row from left to right: 1) a fantasy blacksmith's heavy cubic silver iron and basalt forging mallet with ornate bronze bands and a small glowing golden mountain emblem, head upper RIGHT, short wooden handle diagonally down LEFT, dramatic three-quarter view. 2) a wide horizontal electric blue mechanical discharge flying to RIGHT, jagged white-hot blue lightning emerging from a compact partial copper gear ring at left and streaking towards the right in a broad thick cyan lightning core with fine blue arcs. 3) one round small corked spherical glass alchemy potion flask filled with brilliant orange glowing liquid, bronze neck tilted to upper left, a few trailing orange embers. Bottom row from left to right: 1) dramatic heavy stone impact: large broken charcoal grey angular flying rock chunks, orange fissures and a bright amber ground shock crack underneath. 2) Electric contact burst: bright cyan white angular star spark in middle, broken metallic gear teeth and tiny lightning arcs radiating, clear circular silhouette. 3) Orange copper alchemy splash explosion, brilliant yellow center with fiery orange splashes, bubbles and glass glints flying out. Keep bursts completely separate, centered in their own square. No other objects. Transparent alpha background.",
+        "path": "effets-combat/etincelles-v01/gear-burst.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 402355,
+        "sha256": "c761fd1c339063c6d05e5c74d8b9b443568d4e2b2a1b7b40396867edf6d61440",
+        "cell": 5
+      }
+    },
+    "copper-splash": {
+      "target": "assets/combat-effects/forge-sparks-v01/copper-splash.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 76442,
+      "sha256": "6d522dc3589e230f69e433cfbb71ad3f6054e7f7aac0e47e1c24a661c034fc1f",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "889dfc15120977702aefe42f7721d6b8ac7ba2fb",
+        "prompt": "Original painterly fantasy card game VFX sprite sheet. Strict 3 columns by 2 rows, exactly SIX entirely isolated illustrations, landscape 1536 by 1024 transparent PNG. Invisible equal square cells 512 by 512, one distinct sprite centered in each, fully transparent empty gutters, 45px padding on all four sides per sprite. No shared or diffuse background, no text, no numbers, no borders, no hands or characters. High contrast dark rims, intense highlights, visually bold chunky effects legible when tiny. Top row from left to right: 1) a fantasy blacksmith's heavy cubic silver iron and basalt forging mallet with ornate bronze bands and a small glowing golden mountain emblem, head upper RIGHT, short wooden handle diagonally down LEFT, dramatic three-quarter view. 2) a wide horizontal electric blue mechanical discharge flying to RIGHT, jagged white-hot blue lightning emerging from a compact partial copper gear ring at left and streaking towards the right in a broad thick cyan lightning core with fine blue arcs. 3) one round small corked spherical glass alchemy potion flask filled with brilliant orange glowing liquid, bronze neck tilted to upper left, a few trailing orange embers. Bottom row from left to right: 1) dramatic heavy stone impact: large broken charcoal grey angular flying rock chunks, orange fissures and a bright amber ground shock crack underneath. 2) Electric contact burst: bright cyan white angular star spark in middle, broken metallic gear teeth and tiny lightning arcs radiating, clear circular silhouette. 3) Orange copper alchemy splash explosion, brilliant yellow center with fiery orange splashes, bubbles and glass glints flying out. Keep bursts completely separate, centered in their own square. No other objects. Transparent alpha background.",
+        "path": "effets-combat/etincelles-v01/copper-splash.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 395631,
+        "sha256": "9ddc1f3b98d43a37fbcb9e112b319fc068bd48ca642c780b62af5ca983666e57",
+        "cell": 6
+      }
+    }
+  }
+}

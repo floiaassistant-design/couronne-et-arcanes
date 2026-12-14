@@ -4,6 +4,8 @@ import {createHash} from 'node:crypto';
 
 // Le web sert les WebP locaux et JOUER.html embarque exactement les mêmes octets.
 const EFFECTS=[
+ {id:'forge-sparks',idField:'effectId',folder:'forge-sparks-v01',sheet:'card-attacks',
+  receipt:'etincelles-v01',parts:['mountain-mallet','gear-arc','ember-flask','stone-split','gear-burst','copper-splash']},
  {id:'sylvan-bloom',idField:'effectId',folder:'sylvan-bloom-v01',sheet:'card-attacks',
   receipt:'floraison-v01',parts:['petal-spiral','amber-roots','briar-cut','petal-flash','bark-burst','thorn-flash']},
  {id:'shadow-veils',idField:'effectId',folder:'shadow-veils-v01',sheet:'card-attacks',
@@ -27,7 +29,7 @@ const EFFECTS=[
  {id:'dragon-sapeur',idField:'effectId',folder:'dragon-sapeur-v01',sheet:'card-attacks',
   receipt:'dragon-sapeur-impacts-v01',parts:['dragon-gust','sapper-powder']},
  {id:'forge-impacts',idField:'effectId',folder:'forge-impacts-v01',sheet:'card-attacks',
-  receipt:'frappes-de-forge-v01',parts:['ember-impact','steel-impact']},
+  receipt:'frappes-de-forge-v01',parts:['ember-impact']},
  {id:'sylve-wave',idField:'effectId',folder:'sylve-wave-v01',sheet:'card-attacks',
   receipt:'onde-feuillage-v01',parts:['foliage']},
  {id:'woodland-strikes',idField:'effectId',folder:'woodland-strikes-v01',sheet:'card-attacks',

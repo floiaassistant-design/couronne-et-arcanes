@@ -194,10 +194,13 @@ vérifiés par empreinte et embarqués à l’identique dans JOUER.html.
 
 ## Frappes de la Forge
 
-Le Colosse de braise arme sa frappe avant une gerbe de métal incandescent.
-Le geste de l’Ingénieure d’acier est plus court, avec un éclat d’acier bleuté.
-Les [deux impacts](approvals/frappes-de-forge-v01.json) partagent la cadence
-des dégâts à 420 ms en ×1, sur le web et hors ligne.
+Le Colosse de braise conserve sa [gerbe de métal incandescent](approvals/frappes-de-forge-v01.json). L’ancien éclat de l’Ingénieure reste documenté dans ce reçu.
+
+Les [six dessins du lot Étincelles](approvals/etincelles-v01.json) associent chaque geste à son impact, au moment des dégâts à 420 ms en ×1 sur le web et hors ligne.
+
+- Le Marteau des Monts commence sa frappe 280 ms avant le contact. La roche éclate même sans recul. La poussière du déplacement ne se joue que si le recul a lieu.
+- L’Ingénieure d’acier émet un arc électrique bleu 153 ms avant le contact. La décharge et les éclats de rouage restent visibles même si le renfort est au plafond.
+- L’Alchimiste des Braises lance sa fiole en cloche pendant 320 ms. Le liquide éclabousse la cible touchée.
 
 La pulsation de renfort se joue sur la carte qui gagne réellement de l’attaque.
 Le chiffre d’ATQ affiche la nouvelle valeur à la fin de l’effet. Si l’allié est
@@ -241,11 +244,11 @@ dans la distribution web et l’export hors ligne.
 
 ## Faux et volutes de poison
 
-L’Alchimiste des Braises frappe avec une onde cuivrée au point de contact et
+L’Alchimiste des Braises brise une fiole cuivrée au contact et
 le Faucheur de fièvre porte une entaille de faux dans le sens de sa frappe.
 La [volute peinte](approvals/volutes-et-faux-v01.json) se lève au contact sur
 la cible réellement empoisonnée. Elle prend une teinte ambrée pour l’Alchimiste.
-Quand sa Catalyse consomme le poison, seule l’onde accompagne les dégâts.
+Quand sa Catalyse consomme le poison, seule l’éclaboussure accompagne les dégâts.
 La Contagion du Faucheur emploie la même volute verte sur le destinataire
 du poison transmis, au moment où le moteur signale la transmission.
 
