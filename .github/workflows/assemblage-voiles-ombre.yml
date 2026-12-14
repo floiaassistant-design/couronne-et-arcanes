@@ -1,0 +1,26 @@
+name: Préparer assemblage Couronne
+on:
+  push:
+    branches: [build/voiles-ombre-20261214]
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm run build
+      - name: Conserver le seul export vérifié sur la branche de construction
+        run: |
+          test "$(git hash-object JOUER.html)" = "00186e439389ce57eb4fa80e7948b3ccbeef45ea"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add JOUER.html
+          git commit -m 'Export vérifié des Voiles de l’Ombre'
+          git push origin HEAD:refs/heads/build/voiles-ombre-20261214

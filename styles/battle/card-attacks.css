@@ -111,7 +111,7 @@
   background-image: url("../../assets/combat-effects/star-omens-v01/omen.webp");
 }
 .combat-card-attack-spectral {
-  background-image: url("../../assets/combat-effects/spectral-v01/spectral.webp");
+  background-image: url("../../assets/combat-effects/shadow-veils-v01/veil-wail.webp");
 }
 .combat-card-attack-harass {
   background-image: url("../../assets/combat-effects/spectral-v01/harass.webp");
@@ -192,7 +192,7 @@
   filter: brightness(1.55) saturate(1.2) drop-shadow(0 0 3px #be91eb88);
 }
 .combat-card-attack-mistblade {
-  background-image: url("../../assets/combat-effects/silence-v01/mistblade.webp");
+  background-image: url("../../assets/combat-effects/shadow-veils-v01/mist-arc.webp");
 }
 .terrain-trap-rune,
 .combat-card-attack-trap-rune {
@@ -333,4 +333,16 @@
 .combat-card-attack-solar-sweep,
 .combat-card-attack-impact.impact-solar-flash {
   mask-image: radial-gradient(circle closest-side, #000 74%, transparent 93%);
+}
+.combat-card-attack-night-cut {
+  background-image: url("../../assets/combat-effects/shadow-veils-v01/night-cut.webp");
+}
+.combat-card-attack-impact.impact-veil-echo {
+  background-image: url("../../assets/combat-effects/shadow-veils-v01/veil-echo.webp");
+}
+.combat-card-attack-impact.impact-night-burst {
+  background-image: url("../../assets/combat-effects/shadow-veils-v01/night-burst.webp");
+}
+.combat-card-attack-impact.impact-mist-bloom {
+  background-image: url("../../assets/combat-effects/shadow-veils-v01/mist-bloom.webp");
 }

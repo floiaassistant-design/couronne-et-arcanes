@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Voiles de l’Ombre — 14 décembre 2026
+
+- La Banshee lance un visage spectral turquoise, la Lame nocturne trace une diagonale magenta et l’Inquisiteur frappe avec un croissant de brume. Chaque attaque possède son propre impact.
+
 ## Duo de l’Aube — 13 décembre 2026
 
 - Le Paladin solaire déploie un croissant doré avec une Riposte plus rapide. Le Capitaine de l’Aube frappe d’un trait bleu argent. Le Milicien garde son entaille.

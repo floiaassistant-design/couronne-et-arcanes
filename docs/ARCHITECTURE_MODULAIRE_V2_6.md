@@ -116,7 +116,7 @@ Le [tir étoilé](ATTAQUES_DES_CARTES.md#tir-étoilé-et-présages) reprend la
 trajectoire du projectile magique. La marque s’affiche à l’étape `state`
 émise par le moteur avec `stillOmen` ou `retaliatoryOmen`.
 Le [tir spectral](ATTAQUES_DES_CARTES.md#tir-spectral-de-la-banshee) utilise la
-trajectoire du tir à distance. Pour les malus d’attaque périodiques,
+trajectoire du tir à distance avec la tête du projectile comme point de contact. Pour les malus d’attaque périodiques,
 `unit-effects.js` émet une étape `state` avec les colonnes sur lesquelles
 l’application a réussi. Le lecteur y place la brume sans consulter les rangs,
 les délais ou les paramètres du pouvoir.
@@ -140,8 +140,7 @@ concernée et distingue cette application de l’éclat de contact du Gel astral
 Le [glyphe de mutisme](ATTAQUES_DES_CARTES.md#sceau-du-mutisme-et-inquisiteur)
 se place sur chaque unité dont le Silence est appliqué. Le lecteur regroupe
 l’événement du Sceau avec la résolution du sort et lit séparément les
-événements de l’Inquisiteur. Son entaille réutilise la cadence de frappe
-et l’impact des épées courtes.
+événements de l’Inquisiteur. Son croissant et la diagonale de la Lame nocturne passent par `contactStrike` avec leurs propres délais et impacts.
 
 Les [pièges peints](ATTAQUES_DES_CARTES.md#pièges-peints) utilisent le type
 `trapKind` des événements temporaires de pose et de déclenchement.

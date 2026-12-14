@@ -26,7 +26,9 @@
         "sha256": "21813c45680ad3e44bc70b692d47cecfe164b44fcd6287f895c0af0fa4679eae"
       },
       "prompt": "One isolated original 2D game VFX layer for a hand-painted medieval fantasy tactical card game. A closing spell seal for the suppression of magic: a thin broken circle of dusty purple-black smoke with small desaturated plum highlights and three distinct curved segments curling inward like a closing iris. Dark-violet contours with a few bright fine lavender edges, compact and readable at 75 pixels, vapor dissipating into transparent alpha near the edges. Keep the whole inner area almost fully transparent so the card art under it stays clear. It should read as spell suppression, no blue star, no silver blade, no thick solid emblem, no text, letters, familiar real-life icons, characters, scenery or background. Centered with generous transparent padding on all sides. Genuine transparency."
-    },
+    }
+  },
+  "superseded": {
     "mistblade": {
       "target": "assets/combat-effects/silence-v01/mistblade.webp",
       "width": 448,
@@ -40,7 +42,8 @@
         "bytes": 570378,
         "sha256": "a107bb0ebf61212dd1d7fb549ab29217971cada74c26767e05ca281bdd2cc3e0"
       },
-      "prompt": "One isolated hand-painted 2D game VFX sprite for a medieval fantasy tactical card game. A swift short curved sword cut made of iron-grey lavender light and trailing black-violet mist. C-shaped crescent with slim bright cutting edge on the RIGHT, the sharp curved edge bows out to the RIGHT, the hazy tail and few smoke wisps taper to the LEFT. Readable shape in a 70 pixel square, light steel violet edge against a slate game board, a single swift low-key elegant melee swing. Compact centered square composition with clear fully transparent margins, true alpha. No actual weapon, background, character, card, text, frame, parallel swipes, full-canvas glow or surrounding scene."
+      "prompt": "One isolated hand-painted 2D game VFX sprite for a medieval fantasy tactical card game. A swift short curved sword cut made of iron-grey lavender light and trailing black-violet mist. C-shaped crescent with slim bright cutting edge on the RIGHT, the sharp curved edge bows out to the RIGHT, the hazy tail and few smoke wisps taper to the LEFT. Readable shape in a 70 pixel square, light steel violet edge against a slate game board, a single swift low-key elegant melee swing. Compact centered square composition with clear fully transparent margins, true alpha. No actual weapon, background, character, card, text, frame, parallel swipes, full-canvas glow or surrounding scene.",
+      "replacementReceipt": "voiles-ombre-v01.json"
     }
   }
 }

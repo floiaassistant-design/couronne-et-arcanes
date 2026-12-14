@@ -4,6 +4,8 @@ import {createHash} from 'node:crypto';
 
 // Le web sert les WebP locaux et JOUER.html embarque exactement les mêmes octets.
 const EFFECTS=[
+ {id:'shadow-veils',idField:'effectId',folder:'shadow-veils-v01',sheet:'card-attacks',
+  receipt:'voiles-ombre-v01',parts:['veil-wail','night-cut','mist-arc','veil-echo','night-burst','mist-bloom']},
  {id:'dawn-duo',idField:'effectId',folder:'dawn-duo-v01',sheet:'card-attacks',
   receipt:'duo-aube-v01',parts:['solar-sweep','solar-flash','captain-dash','captain-flash']},
  {id:'obsidian-azure',idField:'effectId',folder:'obsidian-azure-v01',sheet:'card-attacks',
@@ -49,7 +51,7 @@ const EFFECTS=[
  {id:'star-omens',idField:'effectId',folder:'star-omens-v01',sheet:'card-attacks',
   receipt:'tirs-et-presages-v01',parts:['starshot','omen']},
  {id:'spectral-harassment',idField:'effectId',folder:'spectral-v01',sheet:'card-attacks',
-  receipt:'tir-spectral-v01',parts:['spectral','harass']},
+  receipt:'tir-spectral-v01',parts:['harass']},
  {id:'spell-protection',idField:'effectId',folder:'protection-v01',sheet:'effect-library',
   receipt:'protections-peintes-v01',parts:['shell']},
  {id:'spell-healing',idField:'effectId',folder:'healing-v01',sheet:'effect-library',
@@ -57,7 +59,7 @@ const EFFECTS=[
  {id:'spell-immobilization',idField:'effectId',folder:'immobilization-v01',sheet:'card-attacks',
   receipt:'entraves-peintes-v01',parts:['tangle','frost','frosthit']},
  {id:'silence-mist',idField:'effectId',folder:'silence-v01',sheet:'card-attacks',
-  receipt:'mutisme-peint-v01',parts:['mute','mistblade']},
+  receipt:'mutisme-peint-v01',parts:['mute']},
  {id:'board-traps',idField:'effectId',folder:'traps-v01',sheet:'card-attacks',
   receipt:'pieges-peints-v01',parts:['rune','snare','burst']},
  {id:'painted-portals',idField:'effectId',folder:'portals-v01',sheet:'card-attacks',

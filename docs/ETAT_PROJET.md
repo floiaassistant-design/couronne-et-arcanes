@@ -1,4 +1,4 @@
-# État du projet — reprise du 13 décembre 2026
+# État du projet — reprise du 14 décembre 2026
 
 GitHub est la source officielle. À chaque reprise, lire [main](https://github.com/floiaassistant-design/couronne-et-arcanes/tree/main),
 [les PR ouvertes](https://github.com/floiaassistant-design/couronne-et-arcanes/pulls) et
@@ -7,6 +7,8 @@ Ce fichier conserve les jalons durables ; les PR portent le dernier commit, les
 preuves et les limites. Une CI ou une fusion ne prouve pas la publication.
 
 ## Animations peintes sur le plateau
+
+Les [Voiles de l’Ombre](ATTAQUES_DES_CARTES.md#voiles-de-lombre) sont proposés pour les attaques de la Banshee, de la Lame nocturne et de l’Inquisiteur. Les effets de Silence et de Harcèlement restent inchangés.
 
 Le lot [Obsidienne et Azur](ATTAQUES_DES_CARTES.md#obsidienne-et-azur) est proposé pour le Vampire, l’Esprit de Tempête et le Séraphin. La validation graphique et les fusions restent en attente.
 
@@ -75,8 +77,8 @@ Le [lot d’estoc](GESTES_ESTOC.md) est intégré sur GitHub avec un mouvement e
 un éclat de contact partagés entre trois cartes.
 
 L’[entaille partagée](PREMIER_LOT_GESTES.md#entaille-partagée) est intégrée sur
-GitHub pour le Milicien et la Lame nocturne. Le [duo de l’Aube](ATTAQUES_DES_CARTES.md#duo-de-laube)
-propose deux gestes distincts pour le Paladin solaire et le Capitaine de l’Aube.
+GitHub pour le Milicien et le Trappeur sylvestre. Le [duo de l’Aube](ATTAQUES_DES_CARTES.md#duo-de-laube)
+est en ligne en version 55 pour le Paladin solaire et le Capitaine de l’Aube.
 
 Le [lot des tirs physiques](ATTAQUES_DES_CARTES.md#tirs-du-hibou-et-du-canon)
 est intégré sur GitHub pour le Hibou du Crépuscule et le Canon des Terres Rouges.

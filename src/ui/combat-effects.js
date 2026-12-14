@@ -10,6 +10,8 @@ const SPELL_THEMES=Object.freeze({
 const ANIMATED_GUARDS=new Set(['golem','sentinel','shield','treant','crypt']);
 const THRUST_COLORS=Object.freeze({lancer:'aube',aetherknight:'ether',drill:'forge',thorn:'sylve'});
 const CONTACT_STRIKES=Object.freeze({
+ 'night-cut':{centered:true,lead:145,reach:30,lift:14,arc:.55,size:1.55},
+ mistblade:{crescent:0,lead:230,reach:25,lift:-16,arc:-.76,size:1.56},
  'solar-sweep':{centered:true,lead:259,reach:27,lift:-20,arc:-.86,size:1.75},
  'captain-dash':{centered:true,lead:138,reach:30,lift:2,arc:.07,size:1.28},
  'ruby-claw':{centered:true,lead:165,reach:24,lift:12,arc:.42,size:1.41},
@@ -40,7 +42,7 @@ const HEAVY_GESTURES=Object.freeze({
 const MELEE_GESTURES=Object.freeze({
  vampire:'ruby-claw',seraph:'azure-cut',dawnbastion:'feather-cut',pixie:'firefly-wave',ironwraith:'iron-punch',
  bone:'bone-cut',graveknight:'grave-cut',spectre:'wraith-cut',
- militia:'sword',scoutcaptain:'captain-dash',paladin:'solar-sweep',nightblade:'sword',mist_inquisitor:'mistblade',sylvan_trapper:'sword',
+ militia:'sword',scoutcaptain:'captain-dash',paladin:'solar-sweep',nightblade:'night-cut',mist_inquisitor:'mistblade',sylvan_trapper:'sword',
  wolf:'claw',stag:'antler-sweep',griffin:'talon-sweep',bear:'bear-paw',shade:'shadow-rake',
  smith:'dust',golem:'fist',sentinel:'edge',shield:'bash',colossus:'dust',engineer:'hammer',
  treant:'root-fist',crypt:'crypt-fist',banner:'banner-pole',mechanist:'piston',
@@ -48,6 +50,8 @@ const MELEE_GESTURES=Object.freeze({
 });
 const ANIMAL_GESTURES=new Set(['claw','antler-sweep','talon-sweep','shadow-rake']);
 const MATERIAL_IMPACTS=Object.freeze({
+ banshee:{style:'veil-echo',size:1.42},nightblade:{style:'night-burst',size:1.28},
+ mist_inquisitor:{style:'mist-bloom',size:1.54},
  paladin:{style:'solar-flash',size:1.68},scoutcaptain:{style:'captain-flash',size:1.47},
  vampire:{style:'ruby-burst',size:1.55},seraph:{style:'azure-burst',size:1.71},
  dawnbastion:{style:'feather-burst',size:1.72},pixie:{style:'thorn-burst',size:1.62},
@@ -61,7 +65,7 @@ const MATERIAL_IMPACTS=Object.freeze({
 const CONTACT_WAVES=Object.freeze({dryad:'leaf-dryad',archdruid:'leaf-druid',alchemist:'alchemy'});
 const CONTACT_OVERRIDES=Object.freeze({tempest:'tempest-wave',dragon:'claw',bomb:'dust',thorn:'thrust',plague:'scythe-cut'});
 const RANGED_PROJECTILES=Object.freeze({
- banshee:{part:'spectral',size:1.55},
+ banshee:{part:'spectral',size:1.48,atTip:true},
  owl:{part:'feather',size:1.04},
  cannon:{part:'cannonball',size:1.15},
  ranger:{part:'woodland-arrow',size:1.48,atTip:true}
@@ -394,7 +398,7 @@ export function createCombatEffects(layer,speed,animations){
    if(!paintedImpact)materialImpact(target,'dust');
    return;
   }
-  const sword=gesture==='sword'||gesture==='mistblade';
+  const sword=gesture==='sword';
   const paw=gesture==='bear-paw';
   const b=center(target),approach=target.getBoundingClientRect().width*.22;
   const slash=attackSprite(gesture,target,b.x-dx*approach/distance,b.y-dy*approach/distance,paw?1.46:sword?1.06:1.11);
@@ -403,8 +407,7 @@ export function createCombatEffects(layer,speed,animations){
    materialImpact(target,'dust');
    if(furious)slash.classList.add('is-furious');
   }
-  const mirror=gesture==='mistblade'?' scaleX(-1)':'';
-  slash.style.transform=`rotate(${Math.atan2(dy,dx)}rad)${mirror} translate(-50%, -50%)`;
+  slash.style.transform=`rotate(${Math.atan2(dy,dx)}rad) translate(-50%, -50%)`;
   const lead=sword?40:50;
   animate(slash,[
    {translate:shift(-approach*.48),scale:.67,opacity:0},
