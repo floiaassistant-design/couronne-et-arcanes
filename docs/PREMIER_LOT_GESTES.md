@@ -8,12 +8,12 @@ vitesse normale dans le jeu.
 | --- | --- | --- |
 | Milicien de l’Aube | Bref élan, entaille diagonale argentée et petit éclat au contact | Même entaille lors d’une Riposte |
 | Loup des Brumes | Griffure courte au contact | Bond plus ample à la lecture de la Charge du moteur |
-| Marteau des Monts | Armement légèrement retardé, coup de masse et poussière aux pieds de la cible | Nuage plus large et déplacement de la cible au moment du recul réellement résolu |
+| Marteau des Monts | Marteau levé puis éclats de roche | Nuage de poussière et déplacement de la cible au moment du recul réellement résolu |
 
 La carte part du côté de l’attaquant. L’entaille et la griffure suivent l’axe
 vers la cible. La poussière garde son orientation au sol. Les nombres utilisent
 l’instant d’impact commun à 420 ms. Le recul se lit dans sa propre étape et la
-poussière ne se renforce que lorsque cette étape existe. Les attaques, les
+poussière du recul ne se joue que lorsque cette étape existe. Les attaques, les
 déplacements, la Charge et le recul viennent des événements du combat.
 
 ## Entaille partagée

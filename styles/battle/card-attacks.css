@@ -130,12 +130,12 @@
   background-size: 100% 100%;
   filter: sepia(1) saturate(1.35) hue-rotate(119deg);
 }
-.combat-card-attack-impact:is(.impact-zone-azur,.impact-zone-ombre,.impact-alchemy) {
+.combat-card-attack-impact:is(.impact-zone-azur,.impact-zone-ombre) {
   aspect-ratio: 2;
   background-image: url("../../assets/combat-effects/zone-wave-v01/wave.webp");
 }
 .combat-card-attack-impact.impact-alchemy {
-  filter: hue-rotate(177deg) saturate(1.5) drop-shadow(0 0 6px #ff8746a8);
+  background-image: url("../../assets/combat-effects/forge-sparks-v01/copper-splash.webp");
 }
 .combat-card-attack-impact.impact-zone-azur {
   filter: saturate(1.25) drop-shadow(0 0 7px #46c5feb3);
@@ -158,8 +158,7 @@
   filter: drop-shadow(0 0 6px #ff703dbb);
 }
 .combat-card-attack-impact.impact-forge-steel {
-  aspect-ratio: 3 / 2;
-  background-image: url("../../assets/combat-effects/forge-impacts-v01/steel-impact.webp");
+  background-image: url("../../assets/combat-effects/forge-sparks-v01/gear-burst.webp");
   filter: drop-shadow(0 0 4px #a4d3ffb2);
 }
 .combat-fx-number.card-attack-number {
@@ -361,4 +360,16 @@
 }
 .combat-card-attack-impact.impact-thorn-flash {
   background-image: url("../../assets/combat-effects/sylvan-bloom-v01/thorn-flash.webp");
+}
+.combat-card-attack-mountain-mallet {
+  background-image: url("../../assets/combat-effects/forge-sparks-v01/mountain-mallet.webp");
+}
+.combat-card-attack-gear-arc {
+  background-image: url("../../assets/combat-effects/forge-sparks-v01/gear-arc.webp");
+}
+.combat-card-attack-ember-flask {
+  background-image: url("../../assets/combat-effects/forge-sparks-v01/ember-flask.webp");
+}
+.combat-card-attack-impact.impact-stone-split {
+  background-image: url("../../assets/combat-effects/forge-sparks-v01/stone-split.webp");
 }

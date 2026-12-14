@@ -168,6 +168,8 @@ sur l’allié concerné. Dans `combat-fx.js`, `UNIT_RALLY_ART` associe le
 Porte-étendard à la variante dorée et le Mécaniste des Hauts-Fours à la
 même pulsation de Forge que l’Ingénieure d’acier.
 
+Dans `combat-effects.js`, le Marteau et l’Ingénieure réutilisent `contactStrike`. La trajectoire parabolique de `tossFlask` relie les centres des cartes. Les effets conditionnels restent pilotés par les événements distincts du combat.
+
 Dans `combat-effects.js`, `sylvanGesture` anime les pétales entre les deux cartes et ancre les racines au pied de la cible. La ronce réutilise `contactStrike`. Les trois impacts suivent le délai commun des dégâts, indépendamment des étapes de soutien et de piège.
 
 Le soin périodique rapporte lui aussi `supportSource`. La régénération conserve
