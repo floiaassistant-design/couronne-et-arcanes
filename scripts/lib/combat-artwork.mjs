@@ -4,6 +4,8 @@ import {createHash} from 'node:crypto';
 
 // Le web sert les WebP locaux et JOUER.html embarque exactement les mêmes octets.
 const EFFECTS=[
+ {id:'sylvan-bloom',idField:'effectId',folder:'sylvan-bloom-v01',sheet:'card-attacks',
+  receipt:'floraison-v01',parts:['petal-spiral','amber-roots','briar-cut','petal-flash','bark-burst','thorn-flash']},
  {id:'shadow-veils',idField:'effectId',folder:'shadow-veils-v01',sheet:'card-attacks',
   receipt:'voiles-ombre-v01',parts:['veil-wail','night-cut','mist-arc','veil-echo','night-burst','mist-bloom']},
  {id:'dawn-duo',idField:'effectId',folder:'dawn-duo-v01',sheet:'card-attacks',

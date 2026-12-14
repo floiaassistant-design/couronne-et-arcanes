@@ -10,6 +10,7 @@ const SPELL_THEMES=Object.freeze({
 const ANIMATED_GUARDS=new Set(['golem','sentinel','shield','treant','crypt']);
 const THRUST_COLORS=Object.freeze({lancer:'aube',aetherknight:'ether',drill:'forge',thorn:'sylve'});
 const CONTACT_STRIKES=Object.freeze({
+ 'briar-cut':{centered:true,lead:176,reach:26,lift:14,arc:.51,size:1.55},
  'night-cut':{centered:true,lead:145,reach:30,lift:14,arc:.55,size:1.55},
  mistblade:{crescent:0,lead:230,reach:25,lift:-16,arc:-.76,size:1.56},
  'solar-sweep':{centered:true,lead:259,reach:27,lift:-20,arc:-.86,size:1.75},
@@ -42,7 +43,7 @@ const HEAVY_GESTURES=Object.freeze({
 const MELEE_GESTURES=Object.freeze({
  vampire:'ruby-claw',seraph:'azure-cut',dawnbastion:'feather-cut',pixie:'firefly-wave',ironwraith:'iron-punch',
  bone:'bone-cut',graveknight:'grave-cut',spectre:'wraith-cut',
- militia:'sword',scoutcaptain:'captain-dash',paladin:'solar-sweep',nightblade:'night-cut',mist_inquisitor:'mistblade',sylvan_trapper:'sword',
+ militia:'sword',scoutcaptain:'captain-dash',paladin:'solar-sweep',nightblade:'night-cut',mist_inquisitor:'mistblade',sylvan_trapper:'briar-cut',
  wolf:'claw',stag:'antler-sweep',griffin:'talon-sweep',bear:'bear-paw',shade:'shadow-rake',
  smith:'dust',golem:'fist',sentinel:'edge',shield:'bash',colossus:'dust',engineer:'hammer',
  treant:'root-fist',crypt:'crypt-fist',banner:'banner-pole',mechanist:'piston',
@@ -50,6 +51,7 @@ const MELEE_GESTURES=Object.freeze({
 });
 const ANIMAL_GESTURES=new Set(['claw','antler-sweep','talon-sweep','shadow-rake']);
 const MATERIAL_IMPACTS=Object.freeze({
+ sylvan_trapper:{style:'thorn-flash',size:1.36},
  banshee:{style:'veil-echo',size:1.42},nightblade:{style:'night-burst',size:1.28},
  mist_inquisitor:{style:'mist-bloom',size:1.54},
  paladin:{style:'solar-flash',size:1.68},scoutcaptain:{style:'captain-flash',size:1.47},
@@ -416,6 +418,26 @@ export function createCombatEffects(layer,speed,animations){
    {translate:shift(approach*.76),scale:1.1,opacity:0}
   ],{delay:COMBAT_IMPACT_MS-lead,duration:sword?146:178,fill:'both',easing:'ease-out'});
  }
+ function sylvanGesture(wave,target,a,b){
+  if(wave==='leaf-dryad'){
+   const petals=attackSprite('petal-spiral',target,a.x,a.y,1.35);
+   const shift=(t,lift=0)=>`${(b.x-a.x)*t}px ${(b.y-a.y)*t-lift}px`;
+   animate(petals,[
+    {translate:shift(0),rotate:'-150deg',scale:.24,opacity:0},
+    {translate:shift(.32,14),rotate:'-74deg',scale:.72,opacity:1,offset:.36},
+    {translate:shift(1),rotate:'68deg',scale:1,opacity:1,offset:.75},
+    {translate:shift(1),rotate:'115deg',scale:1.12,opacity:0}
+   ],{delay:COMBAT_IMPACT_MS-300,duration:400,fill:'both',easing:'linear'});
+  }else if(wave==='leaf-druid'){
+   // Ancrer les racines au pied de la cible, y compris dans le camp opposé.
+   const roots=attackSprite('amber-roots',target,b.x,b.y+target.getBoundingClientRect().height*.42,1.53);
+   roots.style.transform='translate(-50%, -94%)';
+   animate(roots,[
+    {scale:'.45 .04',opacity:0},{scale:'.78 .32',opacity:1,offset:.28},
+    {scale:'1 1',opacity:1,offset:.6},{scale:'1.06 .8',opacity:0}
+   ],{delay:COMBAT_IMPACT_MS-240,duration:400,fill:'both',easing:'linear'});
+  }
+ }
  function cardAttack(source,target,kind,{sourceId,charged,furious,riposte,guardedBy,ranged,magic}){
   const a=center(source),b=center(target);
   if(!b)return;
@@ -432,6 +454,7 @@ export function createCombatEffects(layer,speed,animations){
   if(ANIMATED_GUARDS.has(guardedBy))guardInterception(source,target);
   if(!a||sourceId==='portal_walker')return;
   if(wave){
+   sylvanGesture(wave,target,a,b);
    animate(source,[{filter:'brightness(1)'},{filter:'brightness(1.42)',offset:.75},{filter:'brightness(1)'}],{duration:540});
    return;
   }
