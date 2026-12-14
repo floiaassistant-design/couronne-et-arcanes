@@ -8,6 +8,8 @@ preuves et les limites. Une CI ou une fusion ne prouve pas la publication.
 
 ## Animations peintes sur le plateau
 
+Le lot [Étincelles](ATTAQUES_DES_CARTES.md#frappes-de-la-forge) concerne le Marteau des Monts, l’Ingénieure d’acier et l’Alchimiste des Braises. Recul, renfort et poison gardent leurs propres déclenchements. Consulter le bilan de la PR pour la diffusion.
+
 La [Floraison](ATTAQUES_DES_CARTES.md#ondes-et-soins-de-la-sylve) distingue la Dryade, l’Archidruide et le Trappeur. Le bilan de la PR précise le statut de diffusion. Les soins, la purification et les pièges conservent leurs effets.
 
 Les [Voiles de l’Ombre](ATTAQUES_DES_CARTES.md#voiles-de-lombre) sont en ligne en version 56 pour les attaques de la Banshee, de la Lame nocturne et de l’Inquisiteur. Les effets de Silence et de Harcèlement restent inchangés.

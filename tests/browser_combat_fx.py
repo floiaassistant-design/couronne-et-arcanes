@@ -585,6 +585,14 @@ async def check_cross_lane_guard(browser,label,viewport,reduced=False,off=False,
  assert not network,network
  await ctx.close();print(f'Garde {label}: attaque interligne, ancres exactes, dégâts, couronne, reprise et hors ligne PASS')
 
+async def assert_forge_contact(page,part,frame=2):
+ await assert_painted_attack(page,part)
+ contact=await page.locator('.combat-card-attack-'+part).evaluate('''(node,frame)=>{
+  const effect=node.getAnimations()[0].effect,t=effect.getTiming();
+  return Math.round(t.delay+t.duration*effect.getKeyframes()[frame].computedOffset);
+ }''',frame)
+ assert contact==420,(part,contact)
+
 async def check_first_lot(browser):
  ctx=await browser.new_context(viewport={'width':1366,'height':900},offline=True)
  page=await ctx.new_page();errors=[]
@@ -598,9 +606,12 @@ async def check_first_lot(browser):
   await page.evaluate(SETUP)
   await page.evaluate(LOT_SCENARIO,dict(id=id,charged=charged,knockback=knockback,blocked=blocked))
   await page.locator('[data-action="end-turn"]').click()
-  kind='claw' if id=='wolf' else 'dust'
+  kind='claw' if id=='wolf' else 'mountain-mallet'
   await page.locator(f'.combat-card-attack-{kind}:not(.is-knockback)').wait_for(state='attached')
-  await assert_painted_attack(page,kind)
+  if id=='smith':
+   await assert_forge_contact(page,kind)
+   assert await page.locator('.impact-stone-split').count()==1
+  else:await assert_painted_attack(page,kind)
   assert (await page.locator('.combat-card-attack-claw.is-charge').count()==1)==charged
   assert (await page.locator('.combat-action').inner_text()).startswith('Charge')==charged
   assert await page.locator('.combat-card-attack-dust.is-knockback').count()==0
@@ -1248,6 +1259,7 @@ async def check_forge_impacts(browser,viewport,reduced=False):
      &&art.startsWith('url("data:image/webp;base64,')&&image.naturalWidth===448
      &&time(impact)===420&&time(number)===420;
    }''',900 if enemy else 901)
+   if card=='engineer':await assert_forge_contact(page,'gear-arc')
    if card=='engineer' and not capped:
     pulse=page.locator('.rally-forge')
     await pulse.wait_for(state='attached')
@@ -1364,7 +1376,8 @@ async def check_venom_strikes(browser,viewport,reduced=False):
   vapor=page.locator('.combat-card-attack-poison-vapor')
   if not reduced:
    await sprite.wait_for(state='attached')
-   await assert_painted_attack(page,style)
+   if card=='alchemist':await assert_forge_contact(page,'ember-flask',8)
+   else:await assert_painted_attack(page,style)
    assert await vapor.count()==int(applies)
    if applies:
     assert await vapor.evaluate('''async (node,ember)=>{

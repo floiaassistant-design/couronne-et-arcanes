@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Étincelles — 14 décembre 2026
+
+- Le Marteau des Monts brise la roche, l’Ingénieure projette une décharge bleue et l’Alchimiste lance une fiole cuivrée. Les trois attaques ont chacune un impact distinct.
+
 ## Floraison — 14 décembre 2026
 
 - La Dryade lance des pétales, l’Archidruide fait surgir des racines et le Trappeur frappe avec une ronce. Les trois attaques ont chacune un impact distinct.
