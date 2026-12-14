@@ -8,6 +8,8 @@ preuves et les limites. Une CI ou une fusion ne prouve pas la publication.
 
 ## Animations peintes sur le plateau
 
+Le lot [Constellations](ATTAQUES_DES_CARTES.md#tir-étoilé-et-présages) distingue les attaques de l’Oracle, de la Voyante et du Marcheur. Les présages, l’Écho et la téléportation restent indépendants. Voir la PR pour la validation et la publication.
+
 Le lot [Étincelles](ATTAQUES_DES_CARTES.md#frappes-de-la-forge) concerne le Marteau des Monts, l’Ingénieure d’acier et l’Alchimiste des Braises. Recul, renfort et poison gardent leurs propres déclenchements. Consulter le bilan de la PR pour la diffusion.
 
 La [Floraison](ATTAQUES_DES_CARTES.md#ondes-et-soins-de-la-sylve) distingue la Dryade, l’Archidruide et le Trappeur. Le bilan de la PR précise le statut de diffusion. Les soins, la purification et les pièges conservent leurs effets.

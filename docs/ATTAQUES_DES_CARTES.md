@@ -31,14 +31,15 @@ calques WebP utilisés sur le web et embarqués dans le jeu hors ligne.
 
 ## Tir étoilé et présages
 
-L’Oracle des Astres et la Voyante des Étoiles partagent un projectile bleu et
-or et l’éclat commun à l’arrivée. Lorsque l’une de leurs évolutions applique
+L’Oracle des Astres lance une comète bleue qui éclate en cristaux. La Voyante
+des Étoiles projette une constellation dorée qui se disperse sur la cible.
+Le [lot Constellations](approvals/constellations-v01.json) fournit ces deux
+tirs et leurs impacts ainsi que les deux phases de la faille du Marcheur. Lorsque l’une de leurs évolutions applique
 un présage, une étoile apparaît brièvement sur l’unité marquée. L’animation
 suit l’événement du moteur, y compris si un gardien intercepte le tir.
 Le bandeau indique le nom de la capacité déclenchée.
 
-Le [reçu v01](approvals/tirs-et-presages-v01.json) identifie le projectile et
-la marque. Le navigateur vérifie le tir et la marque dans les deux camps. Il
+Le [reçu v01](approvals/tirs-et-presages-v01.json) identifie la marque conservée. Le navigateur vérifie le tir et la marque dans les deux camps. Il
 vérifie aussi le tir seul au rang natif et pendant la recharge du présage.
 
 ## Tir spectral de la Banshee
@@ -124,12 +125,12 @@ portail de départ s’ouvre sur la case quittée. La carte disparaît puis
 réapparaît à la même colonne sur sa nouvelle ligne. Le second portail se
 referme à l’arrivée. Un piège rencontré ensuite se résout sur cette case.
 
-Les attaques du Marcheur produisent une onde sur la cible touchée, avec
-le chiffre au même instant. Son Écho apparaît sur la case d’origine
-lorsqu’il se forme ou sert à frapper. Les rangs sans Écho partagent le
-portail et l’onde. En mouvement réduit, le plateau affiche directement
-l’état résultant. Le [reçu v01](approvals/portails-peints-v01.json)
-identifie les deux calques du web et de l’export hors ligne.
+À chaque attaque du Marcheur, un anneau violet entoure la cible réelle.
+La faille se referme lorsque le chiffre des dégâts apparaît. L’Écho reste
+sur la case d’origine lorsqu’il se forme ou sert à frapper. En mouvement
+réduit, le plateau affiche directement l’état résultant. Le [reçu de
+téléportation](approvals/portails-peints-v01.json) conserve le portail
+de déplacement, distinct de la [faille d’attaque](approvals/constellations-v01.json).
 
 ## Renforts peints
 
