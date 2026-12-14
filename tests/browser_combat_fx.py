@@ -630,7 +630,7 @@ async def check_dawn_blades(browser):
  await page.locator('[data-action="welcome-start"]').click()
  # Garder le contact affiché pendant le décodage des images sur machine lente.
  await page.clock.install(time='2026-12-13T00:00:00Z')
- blades={'militia':('sword',None),'nightblade':('sword',None),
+ blades={'militia':('sword',None),'nightblade':('night-cut','night-burst'),
          'scoutcaptain':('captain-dash','captain-flash'),'paladin':('solar-sweep','solar-flash')}
  for minute,(id,riposte) in enumerate([(card,False) for card in blades]+[('paladin',True)],1):
   gesture,burst=blades[id]
@@ -649,7 +649,8 @@ async def check_dawn_blades(browser):
     const effect=node.getAnimations()[0].effect,contact=effect.getKeyframes()[2],t=effect.getTiming();
     return [t.delay,Math.round(t.delay+t.duration*contact.computedOffset),contact.transform.includes('scaleX(-1)')];
    }''')
-   assert timing==[308 if riposte else 161 if id=='paladin' else 282,420,riposte],(id,timing)
+   start={'paladin':308 if riposte else 161,'scoutcaptain':282,'nightblade':275}
+   assert timing==[start[id],420,riposte],(id,timing)
   else:
    assert not await page.locator('.impact-solar-flash,.impact-captain-flash').count()
   assert (await page.locator('.combat-action').inner_text()).startswith('Riposte')==riposte
@@ -770,6 +771,8 @@ async def check_spectral_shot(browser):
   shot=page.locator('.combat-card-attack-spectral')
   await shot.wait_for(state='attached')
   await assert_painted_attack(page,'spectral')
+  assert await page.locator('.impact-veil-echo').count()==1
+  assert await shot.evaluate("node=>node.style.transform.includes('-95%')")
   assert await shot.evaluate("""(node,enemy)=>{
    const flight=node.getAnimations()[0].effect;
    return (parseFloat(flight.getKeyframes().at(-1).translate)<0)===enemy
@@ -853,6 +856,7 @@ async def check_silence_glyph(browser):
   if mode!='spell':
    await page.locator('.combat-card-attack-mistblade').wait_for(state='attached')
    await assert_painted_attack(page,'mistblade')
+   assert await page.locator('.impact-mist-bloom').count()==1
   assert await page.evaluate('window.muteTargets')==targets,mode
   await skip_if_playing(page);await idle(page)
   assert await page.locator('.combat-card-attack-mute,.combat-card-attack-mistblade').count()==0
