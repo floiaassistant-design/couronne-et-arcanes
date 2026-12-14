@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Floraison — 14 décembre 2026
+
+- La Dryade lance des pétales, l’Archidruide fait surgir des racines et le Trappeur frappe avec une ronce. Les trois attaques ont chacune un impact distinct.
+
 ## Voiles de l’Ombre — 14 décembre 2026
 
 - La Banshee lance un visage spectral turquoise, la Lame nocturne trace une diagonale magenta et l’Inquisiteur frappe avec un croissant de brume. Chaque attaque possède son propre impact.

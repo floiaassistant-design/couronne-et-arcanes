@@ -165,12 +165,10 @@
 .combat-fx-number.card-attack-number {
   margin-top: -12px;
 }
-.combat-card-attack:is(.impact-leaf-dryad,.impact-leaf-druid,.combat-card-attack-cleansing) {
+.combat-card-attack.combat-card-attack-cleansing {
   aspect-ratio: 3 / 2;
   background-image: url("../../assets/combat-effects/sylve-wave-v01/foliage.webp");
 }
-.combat-card-attack.impact-leaf-dryad {filter: saturate(1.22) drop-shadow(0 0 5px #9ef4b1b8)}
-.combat-card-attack.impact-leaf-druid {filter: hue-rotate(-32deg) drop-shadow(0 0 5px #f4d18ab8)}
 .combat-card-attack.cleansing-poison {filter: hue-rotate(130deg) saturate(.72)}
 .combat-card-attack.cleansing-roots {filter: sepia(.7) saturate(.8)}
 .combat-card-attack-tangle {
@@ -345,4 +343,22 @@
 }
 .combat-card-attack-impact.impact-mist-bloom {
   background-image: url("../../assets/combat-effects/shadow-veils-v01/mist-bloom.webp");
+}
+.combat-card-attack-petal-spiral {
+  background-image: url("../../assets/combat-effects/sylvan-bloom-v01/petal-spiral.webp");
+}
+.combat-card-attack-amber-roots {
+  background-image: url("../../assets/combat-effects/sylvan-bloom-v01/amber-roots.webp");
+}
+.combat-card-attack-briar-cut {
+  background-image: url("../../assets/combat-effects/sylvan-bloom-v01/briar-cut.webp");
+}
+.combat-card-attack-impact.impact-leaf-dryad {
+  background-image: url("../../assets/combat-effects/sylvan-bloom-v01/petal-flash.webp");
+}
+.combat-card-attack-impact.impact-leaf-druid {
+  background-image: url("../../assets/combat-effects/sylvan-bloom-v01/bark-burst.webp");
+}
+.combat-card-attack-impact.impact-thorn-flash {
+  background-image: url("../../assets/combat-effects/sylvan-bloom-v01/thorn-flash.webp");
 }

@@ -109,6 +109,8 @@ Le [Sceau du Mutisme et l’Inquisiteur des Brumes](docs/ATTAQUES_DES_CARTES.md#
 partagent un glyphe qui se referme sur l’unité réduite au silence. L’Inquisiteur
 a aussi sa propre entaille de brume au contact.
 
+La [Dryade](docs/ATTAQUES_DES_CARTES.md#ondes-et-soins-de-la-sylve) projette une spirale de pétales. Les racines dorées de l’Archidruide jaillissent sous l’ennemi et le Trappeur frappe avec une ronce.
+
 Le [Piège runique et le Trappeur sylvestre](docs/ATTAQUES_DES_CARTES.md#pièges-peints)
 marquent la case armée. L’anneau éclate ou les brindilles se referment quand
 une unité déclenche le piège.
