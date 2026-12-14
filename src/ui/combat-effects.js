@@ -74,7 +74,10 @@ const RANGED_PROJECTILES=Object.freeze({
  cannon:{part:'cannonball',size:1.15},
  ranger:{part:'woodland-arrow',size:1.48,atTip:true}
 });
-const STAR_SHOT_CARDS=new Set(['mystic','seer']);
+const STAR_SHOTS=Object.freeze({
+ mystic:{part:'azure-comet',atTip:true,impact:'comet-burst'},
+ seer:{part:'star-chain',atTip:true,impact:'star-bloom'}
+});
 export const ZONE_IMPACTS=Object.freeze({
  tempest:'tempest-burst',bone:'bone-burst',elemental:'zone-azur',lich:'zone-ombre',dragon:'zone-dragon',bomb:'zone-poudre'
 });
@@ -305,16 +308,15 @@ export function createCombatEffects(layer,speed,animations){
    {translate:arrival,opacity:1,offset:1}
   ],{duration:570,fill:'forwards'});
  }
- function portalWave(target){
-  const at=center(target);
-  if(!at)return;
-  const wave=attackSprite('portal-wave',target,at.x,at.y,1.66);
-  animate(wave,[
-   {scale:.35,opacity:0},
-   {scale:.89,opacity:1,offset:.2},
-   {scale:1.2,opacity:.8,offset:.48},
-   {scale:1.47,opacity:0}
-  ],{delay:COMBAT_IMPACT_MS,duration:350,fill:'both',easing:'ease-out'});
+ function closePortal(target,at){
+  const ring=attackSprite('void-ring',target,at.x,at.y,1.96);
+  animate(ring,[
+   {scale:'.1 .55',opacity:0},
+   {scale:'1 1',opacity:1,offset:.46},
+   {scale:'.93 1.06',opacity:1,offset:.76},
+   {scale:'.08 1',opacity:0}
+  ],{duration:COMBAT_IMPACT_MS,fill:'both'});
+  attackImpact(target,2,'void-snap');
  }
  function guardInterception(source,target){
   const a=center(source),b=center(target);
@@ -461,7 +463,9 @@ export function createCombatEffects(layer,speed,animations){
   const material=MATERIAL_IMPACTS[sourceId];
   const wave=CONTACT_WAVES[sourceId];
   const paintedImpact=material?.style??wave??(sourceId==='dragon'?undefined:ZONE_IMPACTS[sourceId]);
-  if(sourceId==='portal_walker')portalWave(target);
+  const star=kind==='magic'&&ranged?STAR_SHOTS[sourceId]:null;
+  if(sourceId==='portal_walker')closePortal(target,b);
+  else if(star)attackImpact(target,1.8,star.impact);
   else if(paintedImpact)attackImpact(target,material?.size??1.85,paintedImpact,material?.directional&&a?.x>b.x);
   else if(sourceId==='shade')attackImpact(target,1.12,'shadow-rake');
   else attackImpact(target,gesture?1.02:1.55);
@@ -497,9 +501,8 @@ export function createCombatEffects(layer,speed,animations){
    ],{delay:240,duration:290,fill:'both',easing:'ease-out'});
    return;
   }
-  const variant=kind==='ranged'?RANGED_PROJECTILES[sourceId]:null;
-  const star=kind==='magic'&&ranged&&STAR_SHOT_CARDS.has(sourceId);
-  launchShot(source,target,a,b,star?'starshot':variant?.part||kind,variant?.size??(kind==='magic'?1.68:1.3),variant?.atTip);
+  const variant=kind==='ranged'?RANGED_PROJECTILES[sourceId]:star;
+  launchShot(source,target,a,b,variant?.part||kind,variant?.size??(kind==='magic'?1.68:1.3),variant?.atTip);
  }
  function visibleLineStart(target,a,b){
   // Une source hors du cadre défilant arrive à l’écran par le bord de l’arène.

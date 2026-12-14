@@ -4,6 +4,8 @@ import {createHash} from 'node:crypto';
 
 // Le web sert les WebP locaux et JOUER.html embarque exactement les mêmes octets.
 const EFFECTS=[
+ {id:'ether-stars',idField:'effectId',folder:'ether-stars-v01',sheet:'card-attacks',
+  receipt:'constellations-v01',parts:['azure-comet','star-chain','void-ring','comet-burst','star-bloom','void-snap']},
  {id:'forge-sparks',idField:'effectId',folder:'forge-sparks-v01',sheet:'card-attacks',
   receipt:'etincelles-v01',parts:['mountain-mallet','gear-arc','ember-flask','stone-split','gear-burst','copper-splash']},
  {id:'sylvan-bloom',idField:'effectId',folder:'sylvan-bloom-v01',sheet:'card-attacks',
@@ -53,7 +55,7 @@ const EFFECTS=[
  {id:'crown-sky',idField:'effectId',folder:'crown-sky-v03',sheet:'card-attacks',version:'v03',
   receipt:'rayon-des-couronnes-v03',parts:['celestial-crown']},
  {id:'star-omens',idField:'effectId',folder:'star-omens-v01',sheet:'card-attacks',
-  receipt:'tirs-et-presages-v01',parts:['starshot','omen']},
+  receipt:'tirs-et-presages-v01',parts:['omen']},
  {id:'spectral-harassment',idField:'effectId',folder:'spectral-v01',sheet:'card-attacks',
   receipt:'tir-spectral-v01',parts:['harass']},
  {id:'spell-protection',idField:'effectId',folder:'protection-v01',sheet:'effect-library',
@@ -67,7 +69,7 @@ const EFFECTS=[
  {id:'board-traps',idField:'effectId',folder:'traps-v01',sheet:'card-attacks',
   receipt:'pieges-peints-v01',parts:['rune','snare','burst']},
  {id:'painted-portals',idField:'effectId',folder:'portals-v01',sheet:'card-attacks',
-  receipt:'portails-peints-v01',parts:['rift','wave']},
+  receipt:'portails-peints-v01',parts:['rift']},
  {id:'painted-rally',idField:'effectId',folder:'rally-v01',sheet:'effect-library',
   receipt:'ralliements-peints-v01',parts:['surge']},
  {id:'tempo-hourglass',idField:'effectId',folder:'tempo-v01',sheet:'effect-library',
