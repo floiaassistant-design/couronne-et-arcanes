@@ -1,0 +1,129 @@
+{
+  "effectId": "sylvan-bloom",
+  "version": "v01",
+  "status": "review",
+  "provenance": "Atlas original généré le 14 décembre 2026 pour Couronnes & Arcanes. Grille 1536 × 1024, six cases de 512 px en ordre de lecture.",
+  "rights": "Création originale pour le jeu, sans actif tiers.",
+  "export": "ImageMagick, Lanczos 448 × 448, WebP qualité 91, alpha 100, méthode 6.",
+  "approval": {
+    "date": "2026-12-14",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "Revue Sylve, attaques 4, 9 et 11."
+  },
+  "cardIds": [
+    "dryad",
+    "archdruid",
+    "sylvan_trapper"
+  ],
+  "assets": {
+    "petal-spiral": {
+      "target": "assets/combat-effects/sylvan-bloom-v01/petal-spiral.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 103344,
+      "sha256": "45a69ee0400b964e254f2c34aa673fb1e2425148443f5c47e2b213a50f796cd6",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "bd4cd5b2bc09131864a8cca8dcb23bda91ea814c",
+        "prompt": "Original hand-painted fantasy strategy card game sprite atlas, transparent 1536 by 1024 landscape PNG. EXACTLY SIX distinct isolated magical nature VFX in a strict invisible 3 column by 2 row grid of equal 512 square cells. Center every sprite within its own cell with 45 pixels fully transparent padding all around. Strong dark rims, luminous opaque highlights and a few bright sparks, very distinct silhouettes even at thumbnail scale, richly painted illustrated game art. No words, frames, background, people or equipment. TOP LEFT: Dryad attack, a sweeping rotating spiral of many separate luminous jade green and mint white flower petals with curling trails, coiling into a glowing white blossom at center, airy circular swirl. TOP CENTER: Archdruid attack, cluster of three chunky twisted brown tree roots with brilliantly glowing molten gold veins erupting vertically UP from a narrow base of broken earth at bottom center, claws of wood curving outward as they rise, gold leaf flecks. TOP RIGHT: Trapper attack, a single fierce razor-sharp slash of tangled dark forest green thorn vine with large projecting lime triangular thorns and white-hot leading line, diagonal streak from lower left to upper right, tapered ends. BOTTOM LEFT: matching radiant mint green flower burst, bright white star core and distinct flying jade petals exploding outward. BOTTOM CENTER: matching jagged amber golden ground burst, flying chunks of bark and gold leaf sparks erupt upward from a brilliant horizontal crack. BOTTOM RIGHT: compact radial bright acid green starburst with black green thorn splinters and tiny green leaves shooting out. Each sprite independent, no connections. All 6 effects on fully transparent background, avoid diffuse halos, no border.",
+        "path": "effets-combat/floraison-v01/petal-spiral.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 465382,
+        "sha256": "60170f02bcbe60a1bf290324f6098a8c23e61f387df79f04108f6cd30aa15d66",
+        "cell": 1
+      }
+    },
+    "amber-roots": {
+      "target": "assets/combat-effects/sylvan-bloom-v01/amber-roots.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 96274,
+      "sha256": "b90d7a0736226b54df0942c08d98f137e868004fa6f01d6858a5f66d937ff42b",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "bd4cd5b2bc09131864a8cca8dcb23bda91ea814c",
+        "prompt": "Original hand-painted fantasy strategy card game sprite atlas, transparent 1536 by 1024 landscape PNG. EXACTLY SIX distinct isolated magical nature VFX in a strict invisible 3 column by 2 row grid of equal 512 square cells. Center every sprite within its own cell with 45 pixels fully transparent padding all around. Strong dark rims, luminous opaque highlights and a few bright sparks, very distinct silhouettes even at thumbnail scale, richly painted illustrated game art. No words, frames, background, people or equipment. TOP LEFT: Dryad attack, a sweeping rotating spiral of many separate luminous jade green and mint white flower petals with curling trails, coiling into a glowing white blossom at center, airy circular swirl. TOP CENTER: Archdruid attack, cluster of three chunky twisted brown tree roots with brilliantly glowing molten gold veins erupting vertically UP from a narrow base of broken earth at bottom center, claws of wood curving outward as they rise, gold leaf flecks. TOP RIGHT: Trapper attack, a single fierce razor-sharp slash of tangled dark forest green thorn vine with large projecting lime triangular thorns and white-hot leading line, diagonal streak from lower left to upper right, tapered ends. BOTTOM LEFT: matching radiant mint green flower burst, bright white star core and distinct flying jade petals exploding outward. BOTTOM CENTER: matching jagged amber golden ground burst, flying chunks of bark and gold leaf sparks erupt upward from a brilliant horizontal crack. BOTTOM RIGHT: compact radial bright acid green starburst with black green thorn splinters and tiny green leaves shooting out. Each sprite independent, no connections. All 6 effects on fully transparent background, avoid diffuse halos, no border.",
+        "path": "effets-combat/floraison-v01/amber-roots.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 458370,
+        "sha256": "e19e1712a5f1da8dc253d17f25e7df7f59fb26be10d93216ce090dda181295f0",
+        "cell": 2
+      }
+    },
+    "briar-cut": {
+      "target": "assets/combat-effects/sylvan-bloom-v01/briar-cut.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 61286,
+      "sha256": "3003e20330fb0668f74c6f6f7a81fe6533516b43a5493fed575e6f590a6253b2",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "bd4cd5b2bc09131864a8cca8dcb23bda91ea814c",
+        "prompt": "Original hand-painted fantasy strategy card game sprite atlas, transparent 1536 by 1024 landscape PNG. EXACTLY SIX distinct isolated magical nature VFX in a strict invisible 3 column by 2 row grid of equal 512 square cells. Center every sprite within its own cell with 45 pixels fully transparent padding all around. Strong dark rims, luminous opaque highlights and a few bright sparks, very distinct silhouettes even at thumbnail scale, richly painted illustrated game art. No words, frames, background, people or equipment. TOP LEFT: Dryad attack, a sweeping rotating spiral of many separate luminous jade green and mint white flower petals with curling trails, coiling into a glowing white blossom at center, airy circular swirl. TOP CENTER: Archdruid attack, cluster of three chunky twisted brown tree roots with brilliantly glowing molten gold veins erupting vertically UP from a narrow base of broken earth at bottom center, claws of wood curving outward as they rise, gold leaf flecks. TOP RIGHT: Trapper attack, a single fierce razor-sharp slash of tangled dark forest green thorn vine with large projecting lime triangular thorns and white-hot leading line, diagonal streak from lower left to upper right, tapered ends. BOTTOM LEFT: matching radiant mint green flower burst, bright white star core and distinct flying jade petals exploding outward. BOTTOM CENTER: matching jagged amber golden ground burst, flying chunks of bark and gold leaf sparks erupt upward from a brilliant horizontal crack. BOTTOM RIGHT: compact radial bright acid green starburst with black green thorn splinters and tiny green leaves shooting out. Each sprite independent, no connections. All 6 effects on fully transparent background, avoid diffuse halos, no border.",
+        "path": "effets-combat/floraison-v01/briar-cut.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 343314,
+        "sha256": "ecead24fe7332eb47d00a2f50cf0e2ea2e8eb001079557a4680e4bf0c882bf5a",
+        "cell": 3
+      }
+    },
+    "petal-flash": {
+      "target": "assets/combat-effects/sylvan-bloom-v01/petal-flash.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 87456,
+      "sha256": "4048008e8aba9af5060b74f02eb6ce87460c38209484cb1be0c16819795f6211",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "bd4cd5b2bc09131864a8cca8dcb23bda91ea814c",
+        "prompt": "Original hand-painted fantasy strategy card game sprite atlas, transparent 1536 by 1024 landscape PNG. EXACTLY SIX distinct isolated magical nature VFX in a strict invisible 3 column by 2 row grid of equal 512 square cells. Center every sprite within its own cell with 45 pixels fully transparent padding all around. Strong dark rims, luminous opaque highlights and a few bright sparks, very distinct silhouettes even at thumbnail scale, richly painted illustrated game art. No words, frames, background, people or equipment. TOP LEFT: Dryad attack, a sweeping rotating spiral of many separate luminous jade green and mint white flower petals with curling trails, coiling into a glowing white blossom at center, airy circular swirl. TOP CENTER: Archdruid attack, cluster of three chunky twisted brown tree roots with brilliantly glowing molten gold veins erupting vertically UP from a narrow base of broken earth at bottom center, claws of wood curving outward as they rise, gold leaf flecks. TOP RIGHT: Trapper attack, a single fierce razor-sharp slash of tangled dark forest green thorn vine with large projecting lime triangular thorns and white-hot leading line, diagonal streak from lower left to upper right, tapered ends. BOTTOM LEFT: matching radiant mint green flower burst, bright white star core and distinct flying jade petals exploding outward. BOTTOM CENTER: matching jagged amber golden ground burst, flying chunks of bark and gold leaf sparks erupt upward from a brilliant horizontal crack. BOTTOM RIGHT: compact radial bright acid green starburst with black green thorn splinters and tiny green leaves shooting out. Each sprite independent, no connections. All 6 effects on fully transparent background, avoid diffuse halos, no border.",
+        "path": "effets-combat/floraison-v01/petal-flash.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 419154,
+        "sha256": "7b2eced22da1bdbdcd16ae32a907550ec1002809ac17f0af608c934670e75a09",
+        "cell": 4
+      }
+    },
+    "bark-burst": {
+      "target": "assets/combat-effects/sylvan-bloom-v01/bark-burst.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 97286,
+      "sha256": "2756cb9fa228c8e71c1b5e0951dbb1ce00e2477ee17315d2d129a0b8d0255ff1",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "bd4cd5b2bc09131864a8cca8dcb23bda91ea814c",
+        "prompt": "Original hand-painted fantasy strategy card game sprite atlas, transparent 1536 by 1024 landscape PNG. EXACTLY SIX distinct isolated magical nature VFX in a strict invisible 3 column by 2 row grid of equal 512 square cells. Center every sprite within its own cell with 45 pixels fully transparent padding all around. Strong dark rims, luminous opaque highlights and a few bright sparks, very distinct silhouettes even at thumbnail scale, richly painted illustrated game art. No words, frames, background, people or equipment. TOP LEFT: Dryad attack, a sweeping rotating spiral of many separate luminous jade green and mint white flower petals with curling trails, coiling into a glowing white blossom at center, airy circular swirl. TOP CENTER: Archdruid attack, cluster of three chunky twisted brown tree roots with brilliantly glowing molten gold veins erupting vertically UP from a narrow base of broken earth at bottom center, claws of wood curving outward as they rise, gold leaf flecks. TOP RIGHT: Trapper attack, a single fierce razor-sharp slash of tangled dark forest green thorn vine with large projecting lime triangular thorns and white-hot leading line, diagonal streak from lower left to upper right, tapered ends. BOTTOM LEFT: matching radiant mint green flower burst, bright white star core and distinct flying jade petals exploding outward. BOTTOM CENTER: matching jagged amber golden ground burst, flying chunks of bark and gold leaf sparks erupt upward from a brilliant horizontal crack. BOTTOM RIGHT: compact radial bright acid green starburst with black green thorn splinters and tiny green leaves shooting out. Each sprite independent, no connections. All 6 effects on fully transparent background, avoid diffuse halos, no border.",
+        "path": "effets-combat/floraison-v01/bark-burst.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 434559,
+        "sha256": "a37af9495bcba9ab6932f15335241e48c4cd966fed6398556b795a07eab011a2",
+        "cell": 5
+      }
+    },
+    "thorn-flash": {
+      "target": "assets/combat-effects/sylvan-bloom-v01/thorn-flash.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 88466,
+      "sha256": "48920ddcbd7c7886d22a3a236e6a37f401b704e835011e67811deb5a16021156",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "bd4cd5b2bc09131864a8cca8dcb23bda91ea814c",
+        "prompt": "Original hand-painted fantasy strategy card game sprite atlas, transparent 1536 by 1024 landscape PNG. EXACTLY SIX distinct isolated magical nature VFX in a strict invisible 3 column by 2 row grid of equal 512 square cells. Center every sprite within its own cell with 45 pixels fully transparent padding all around. Strong dark rims, luminous opaque highlights and a few bright sparks, very distinct silhouettes even at thumbnail scale, richly painted illustrated game art. No words, frames, background, people or equipment. TOP LEFT: Dryad attack, a sweeping rotating spiral of many separate luminous jade green and mint white flower petals with curling trails, coiling into a glowing white blossom at center, airy circular swirl. TOP CENTER: Archdruid attack, cluster of three chunky twisted brown tree roots with brilliantly glowing molten gold veins erupting vertically UP from a narrow base of broken earth at bottom center, claws of wood curving outward as they rise, gold leaf flecks. TOP RIGHT: Trapper attack, a single fierce razor-sharp slash of tangled dark forest green thorn vine with large projecting lime triangular thorns and white-hot leading line, diagonal streak from lower left to upper right, tapered ends. BOTTOM LEFT: matching radiant mint green flower burst, bright white star core and distinct flying jade petals exploding outward. BOTTOM CENTER: matching jagged amber golden ground burst, flying chunks of bark and gold leaf sparks erupt upward from a brilliant horizontal crack. BOTTOM RIGHT: compact radial bright acid green starburst with black green thorn splinters and tiny green leaves shooting out. Each sprite independent, no connections. All 6 effects on fully transparent background, avoid diffuse halos, no border.",
+        "path": "effets-combat/floraison-v01/thorn-flash.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 388639,
+        "sha256": "a0f562b3599122be956f8aa3c39bb6d28d4ba7ca93bcd1149ac9b46b814882a9",
+        "cell": 6
+      }
+    }
+  }
+}

@@ -106,7 +106,7 @@ la recharge et le Silence appliqué à l’Inquisiteur lui-même.
 ## Pièges peints
 
 Le Piège runique dessine un anneau sur la case choisie. Le Trappeur sylvestre
-réutilise l’entaille courte en mêlée et laisse une boucle de brindilles sur
+trace une diagonale épineuse en mêlée et laisse une boucle de brindilles sur
 la case qu’il arme. Le repère peint et le libellé de camp durent autant que
 le piège. Ils reparaissent à la reprise d’un combat et restent lisibles avec
 le mouvement réduit.
@@ -262,8 +262,9 @@ embarquées à l’identique en ligne et hors ligne.
 
 ## Ondes et soins de la Sylve
 
-La Dryade luminescente et l’Archidruide Feuillage déclenchent au contact deux
-teintes de la même [onde peinte](approvals/onde-feuillage-v01.json). Un halo
+La Dryade luminescente envoie une spirale de pétales vers sa cible. Les racines dorées de l’Archidruide Feuillage montent au pied de la carte adverse. Le Trappeur sylvestre frappe avec une ronce et des éclats verts. Les [six dessins](approvals/floraison-v01.json) représentent trois coups, chacun avec son propre impact à 420 ms à vitesse normale.
+
+L’[onde de feuillage](approvals/onde-feuillage-v01.json) reste réservée à la purification. Un halo
 entoure les unités qui récupèrent des PV. La régénération de la Dryade utilise
 une pulsation plus courte quand le soin différé s’applique.
 
@@ -368,7 +369,7 @@ et le résultat sans mouvement. Les règles de Riposte et de renfort sont inchan
 
 ## Voiles de l’Ombre
 
-Les [six dessins](approvals/voiles-ombre-v01.json) concernent uniquement les attaques de base et leurs contacts. Les deux anciens dessins remplacés restent référencés dans leurs reçus. Le Milicien et le Trappeur gardent l’entaille commune.
+Les [six dessins](approvals/voiles-ombre-v01.json) concernent uniquement les attaques de base et leurs contacts. Les deux anciens dessins remplacés restent référencés dans leurs reçus. Le Milicien garde son entaille courte.
 
 - La Banshee des Voiles lance un visage turquoise suivi d’une onde au contact. La tête du projectile suit la ligne du tir.
 - La Lame nocturne amorce sa diagonale magenta 145 ms avant le contact. Les éclats noirs correspondent à un seul coup.

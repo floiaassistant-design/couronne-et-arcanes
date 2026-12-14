@@ -66,7 +66,7 @@ GUARD_SCENARIO=r'''({guardian,mode})=>{
 }'''
 SWORD_SCENARIO=r'''({id,riposte=false})=>{
  const player=battle.board[0][4],enemy=battle.board[0][5];
- const abilities={militia:'',scoutcaptain:'inspire',paladin:'armor',nightblade:'pierce'};
+ const abilities={militia:'',scoutcaptain:'inspire',paladin:'armor',nightblade:'pierce',sylvan_trapper:'trapper'};
  Object.assign(player,{id:riposte?'bone':id,ability:riposte?'none':abilities[id],hp:20,maxhp:20});
  Object.assign(enemy,{id:riposte?id:'bone',ability:riposte?abilities[id]:'none',hp:20,maxhp:20,armor:2,stun:9});
  persistBattle();render();
@@ -630,7 +630,7 @@ async def check_dawn_blades(browser):
  await page.locator('[data-action="welcome-start"]').click()
  # Garder le contact affiché pendant le décodage des images sur machine lente.
  await page.clock.install(time='2026-12-13T00:00:00Z')
- blades={'militia':('sword',None),'nightblade':('night-cut','night-burst'),
+ blades={'sylvan_trapper':('briar-cut','thorn-flash'),'militia':('sword',None),'nightblade':('night-cut','night-burst'),
          'scoutcaptain':('captain-dash','captain-flash'),'paladin':('solar-sweep','solar-flash')}
  for minute,(id,riposte) in enumerate([(card,False) for card in blades]+[('paladin',True)],1):
   gesture,burst=blades[id]
@@ -649,7 +649,7 @@ async def check_dawn_blades(browser):
     const effect=node.getAnimations()[0].effect,contact=effect.getKeyframes()[2],t=effect.getTiming();
     return [t.delay,Math.round(t.delay+t.duration*contact.computedOffset),contact.transform.includes('scaleX(-1)')];
    }''')
-   start={'paladin':308 if riposte else 161,'scoutcaptain':282,'nightblade':275}
+   start={'paladin':308 if riposte else 161,'scoutcaptain':282,'nightblade':275,'sylvan_trapper':244}
    assert timing==[start[id],420,riposte],(id,timing)
   else:
    assert not await page.locator('.impact-solar-flash,.impact-captain-flash').count()
@@ -1280,7 +1280,13 @@ async def check_sylve_healing(browser,viewport,reduced=False):
   cleanse=page.locator('.combat-card-attack-cleansing')
   if not reduced:
    await wave.wait_for(state='attached')
-   await assert_painted_attack(page,f'impact.impact-leaf-{style}')
+   gesture='petal-spiral' if card=='dryad' else 'amber-roots'
+   await assert_painted_attack(page,gesture)
+   timing=await page.locator('.combat-card-attack-'+gesture).evaluate('''node=>{
+    const effect=node.getAnimations()[0].effect,t=effect.getTiming();
+    return t.delay+t.duration*effect.getKeyframes()[2].computedOffset;
+   }''')
+   assert timing==420,(card,timing)
    assert await page.locator('.combat-card-attack-melee,.combat-card-attack-magic').count()==0
    await halo.wait_for(state='attached')
    assert await cleanse.count()==(2 if purify else 0)
@@ -1290,6 +1296,7 @@ async def check_sylve_healing(browser,viewport,reduced=False):
    }''')
    assert await page.locator('.combat-fx-tag').count()==0
   await page.wait_for_function('battle.round===2');await idle(page)
+  assert not await page.locator('.combat-card-attack-petal-spiral,.combat-card-attack-amber-roots').count()
   assert await page.evaluate('col=>[battle.board[0][col].poisonTurns,battle.board[0][col].movementRoot??0]',6 if enemy else 3)==[0,0]
   if card=='dryad':
    assert await page.evaluate('battle.board[0][3].regeneration.readyRound')==2

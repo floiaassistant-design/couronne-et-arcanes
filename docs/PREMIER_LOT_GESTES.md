@@ -18,8 +18,8 @@ déplacements, la Charge et le recul viennent des événements du combat.
 
 ## Entaille partagée
 
-Le Milicien et le Trappeur sylvestre conservent leur entaille courte et leur éclat de contact. La [Lame nocturne](ATTAQUES_DES_CARTES.md#voiles-de-lombre) possède une diagonale magenta. Le [Paladin et le Capitaine](ATTAQUES_DES_CARTES.md#duo-de-laube)
-ont chacun leur propre geste. Le test vérifie les quatre attaques et la
+Le Milicien conserve son entaille courte et son éclat de contact. Le Trappeur sylvestre utilise une ronce. La [Lame nocturne](ATTAQUES_DES_CARTES.md#voiles-de-lombre) possède une diagonale magenta. Le [Paladin et le Capitaine](ATTAQUES_DES_CARTES.md#duo-de-laube)
+ont chacun leur propre geste. Le test vérifie les cinq attaques et la
 Riposte du Paladin hors ligne.
 
 ## Distributions et revue
