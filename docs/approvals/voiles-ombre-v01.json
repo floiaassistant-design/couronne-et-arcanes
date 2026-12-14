@@ -1,0 +1,129 @@
+{
+  "effectId": "shadow-veils",
+  "version": "v01",
+  "status": "review",
+  "provenance": "Atlas original généré le 14 décembre 2026 pour Couronnes & Arcanes. Grille 1536 × 1024, six cases de 512 px en ordre de lecture.",
+  "rights": "Création originale pour le jeu, sans actif tiers.",
+  "export": "ImageMagick, Lanczos 448 × 448, WebP qualité 91, alpha 100, méthode 6.",
+  "approval": {
+    "date": "2026-12-14",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "Revue Ombre, attaques 6, 9 et 11 uniquement."
+  },
+  "cardIds": [
+    "banshee",
+    "nightblade",
+    "mist_inquisitor"
+  ],
+  "assets": {
+    "veil-wail": {
+      "target": "assets/combat-effects/shadow-veils-v01/veil-wail.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 64430,
+      "sha256": "b21cedfb25b8f73d768be893a2dc42a51f4edc5d85c2f62d4d27feb07a96b5a5",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "e8a863ce99866aac94430aa0f937c41d3d6bbc3f",
+        "prompt": "Original fantasy tabletop game VFX atlas, 1536 by 1024 landscape transparent canvas. Exactly SIX fully isolated luminous painterly combat sprites, arranged in a precise invisible 3 columns by 2 rows regular grid, six square equal cells. Each sprite fits within its own cell with generous completely transparent outer margins. No frames, no typography, no background. High contrast dark outlines and white-hot opaque cores, rich colors. Premium hand painted dark fantasy illustration with crisp silhouette highly readable at tiny size. All effects entirely abstract, no weapons, no people. TOP LEFT: horizontal banshee wail flying to the RIGHT, bright icy cyan flame comet with a ghostly open mouth suggested within large turquoise leading head at right, luminous blue-white strands trailing to the LEFT fading into indigo flowing ribbons, wide and bold. TOP MIDDLE: swift Nightblade diagonal thick angular single slash from bottom left to upper right, sharp taper like a speed streak, jagged black ink and electric magenta edge, white hot central line, small trailing black flecks. TOP RIGHT: violet mist crescent shaped like a big left parenthesis ( with convex edge at LEFT and open towards RIGHT, high vertical lavender luminous blade of fog, white-violet leading edge left, curls of violet and blue mist trailing to right. BOTTOM LEFT: compact icy turquoise shock wave burst on contact, brilliant white cyan center sending out splash filaments and a turquoise broken ring. BOTTOM MIDDLE: compact angular magenta and obsidian impact star, brilliant white core, black shards flying out with pink highlights. BOTTOM RIGHT: compact lavender impact bloom, twisting smoky violet tendrils around bright white violet central spark. All three bursts radial standalone, no shared background or connections. Centers at 1/6, 3/6 and 5/6 width and 1/4 and 3/4 height.",
+        "path": "effets-combat/voiles-ombre-v01/veil-wail.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 363749,
+        "sha256": "0dbc6ae64491fd3afaa067125b9d2489f53d1e56604be126eb8640e2e40bdbf0",
+        "cell": 1
+      }
+    },
+    "night-cut": {
+      "target": "assets/combat-effects/shadow-veils-v01/night-cut.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 43838,
+      "sha256": "9604e3a35f5738b503b982d8a1aa254a5ce35e8a28f6a97c2f3076dbf6242e6e",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "e8a863ce99866aac94430aa0f937c41d3d6bbc3f",
+        "prompt": "Original fantasy tabletop game VFX atlas, 1536 by 1024 landscape transparent canvas. Exactly SIX fully isolated luminous painterly combat sprites, arranged in a precise invisible 3 columns by 2 rows regular grid, six square equal cells. Each sprite fits within its own cell with generous completely transparent outer margins. No frames, no typography, no background. High contrast dark outlines and white-hot opaque cores, rich colors. Premium hand painted dark fantasy illustration with crisp silhouette highly readable at tiny size. All effects entirely abstract, no weapons, no people. TOP LEFT: horizontal banshee wail flying to the RIGHT, bright icy cyan flame comet with a ghostly open mouth suggested within large turquoise leading head at right, luminous blue-white strands trailing to the LEFT fading into indigo flowing ribbons, wide and bold. TOP MIDDLE: swift Nightblade diagonal thick angular single slash from bottom left to upper right, sharp taper like a speed streak, jagged black ink and electric magenta edge, white hot central line, small trailing black flecks. TOP RIGHT: violet mist crescent shaped like a big left parenthesis ( with convex edge at LEFT and open towards RIGHT, high vertical lavender luminous blade of fog, white-violet leading edge left, curls of violet and blue mist trailing to right. BOTTOM LEFT: compact icy turquoise shock wave burst on contact, brilliant white cyan center sending out splash filaments and a turquoise broken ring. BOTTOM MIDDLE: compact angular magenta and obsidian impact star, brilliant white core, black shards flying out with pink highlights. BOTTOM RIGHT: compact lavender impact bloom, twisting smoky violet tendrils around bright white violet central spark. All three bursts radial standalone, no shared background or connections. Centers at 1/6, 3/6 and 5/6 width and 1/4 and 3/4 height.",
+        "path": "effets-combat/voiles-ombre-v01/night-cut.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 303214,
+        "sha256": "13e539e1cfb20542c04addb94e802ed353335d7de716dcbb8e95bafcbee39272",
+        "cell": 2
+      }
+    },
+    "mist-arc": {
+      "target": "assets/combat-effects/shadow-veils-v01/mist-arc.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 70502,
+      "sha256": "740a0aaf0b61f52f145e7e37bec929e3710b45c4fe520bb86f906f793c9a0b96",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "e8a863ce99866aac94430aa0f937c41d3d6bbc3f",
+        "prompt": "Original fantasy tabletop game VFX atlas, 1536 by 1024 landscape transparent canvas. Exactly SIX fully isolated luminous painterly combat sprites, arranged in a precise invisible 3 columns by 2 rows regular grid, six square equal cells. Each sprite fits within its own cell with generous completely transparent outer margins. No frames, no typography, no background. High contrast dark outlines and white-hot opaque cores, rich colors. Premium hand painted dark fantasy illustration with crisp silhouette highly readable at tiny size. All effects entirely abstract, no weapons, no people. TOP LEFT: horizontal banshee wail flying to the RIGHT, bright icy cyan flame comet with a ghostly open mouth suggested within large turquoise leading head at right, luminous blue-white strands trailing to the LEFT fading into indigo flowing ribbons, wide and bold. TOP MIDDLE: swift Nightblade diagonal thick angular single slash from bottom left to upper right, sharp taper like a speed streak, jagged black ink and electric magenta edge, white hot central line, small trailing black flecks. TOP RIGHT: violet mist crescent shaped like a big left parenthesis ( with convex edge at LEFT and open towards RIGHT, high vertical lavender luminous blade of fog, white-violet leading edge left, curls of violet and blue mist trailing to right. BOTTOM LEFT: compact icy turquoise shock wave burst on contact, brilliant white cyan center sending out splash filaments and a turquoise broken ring. BOTTOM MIDDLE: compact angular magenta and obsidian impact star, brilliant white core, black shards flying out with pink highlights. BOTTOM RIGHT: compact lavender impact bloom, twisting smoky violet tendrils around bright white violet central spark. All three bursts radial standalone, no shared background or connections. Centers at 1/6, 3/6 and 5/6 width and 1/4 and 3/4 height.",
+        "path": "effets-combat/voiles-ombre-v01/mist-arc.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 375005,
+        "sha256": "bb8f9d8879947439a201d7049220b47bd56c6f3e12c2adef2db0b269075f4ee6",
+        "cell": 3
+      }
+    },
+    "veil-echo": {
+      "target": "assets/combat-effects/shadow-veils-v01/veil-echo.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 93822,
+      "sha256": "7c81c3932d2e0bf4d02c46aa2b6184e24dbcc4bae35f553acda9c73c56891f33",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "e8a863ce99866aac94430aa0f937c41d3d6bbc3f",
+        "prompt": "Original fantasy tabletop game VFX atlas, 1536 by 1024 landscape transparent canvas. Exactly SIX fully isolated luminous painterly combat sprites, arranged in a precise invisible 3 columns by 2 rows regular grid, six square equal cells. Each sprite fits within its own cell with generous completely transparent outer margins. No frames, no typography, no background. High contrast dark outlines and white-hot opaque cores, rich colors. Premium hand painted dark fantasy illustration with crisp silhouette highly readable at tiny size. All effects entirely abstract, no weapons, no people. TOP LEFT: horizontal banshee wail flying to the RIGHT, bright icy cyan flame comet with a ghostly open mouth suggested within large turquoise leading head at right, luminous blue-white strands trailing to the LEFT fading into indigo flowing ribbons, wide and bold. TOP MIDDLE: swift Nightblade diagonal thick angular single slash from bottom left to upper right, sharp taper like a speed streak, jagged black ink and electric magenta edge, white hot central line, small trailing black flecks. TOP RIGHT: violet mist crescent shaped like a big left parenthesis ( with convex edge at LEFT and open towards RIGHT, high vertical lavender luminous blade of fog, white-violet leading edge left, curls of violet and blue mist trailing to right. BOTTOM LEFT: compact icy turquoise shock wave burst on contact, brilliant white cyan center sending out splash filaments and a turquoise broken ring. BOTTOM MIDDLE: compact angular magenta and obsidian impact star, brilliant white core, black shards flying out with pink highlights. BOTTOM RIGHT: compact lavender impact bloom, twisting smoky violet tendrils around bright white violet central spark. All three bursts radial standalone, no shared background or connections. Centers at 1/6, 3/6 and 5/6 width and 1/4 and 3/4 height.",
+        "path": "effets-combat/voiles-ombre-v01/veil-echo.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 408803,
+        "sha256": "0f21ee3771da2fa2dd7dab6947251dc57b8ccb9f9bb391cb05278e244f7716f9",
+        "cell": 4
+      }
+    },
+    "night-burst": {
+      "target": "assets/combat-effects/shadow-veils-v01/night-burst.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 76858,
+      "sha256": "fc392b4d6517585b448ebd4631d4707b1ae752e1b4e6d9bd69f0e91f58b08c6d",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "e8a863ce99866aac94430aa0f937c41d3d6bbc3f",
+        "prompt": "Original fantasy tabletop game VFX atlas, 1536 by 1024 landscape transparent canvas. Exactly SIX fully isolated luminous painterly combat sprites, arranged in a precise invisible 3 columns by 2 rows regular grid, six square equal cells. Each sprite fits within its own cell with generous completely transparent outer margins. No frames, no typography, no background. High contrast dark outlines and white-hot opaque cores, rich colors. Premium hand painted dark fantasy illustration with crisp silhouette highly readable at tiny size. All effects entirely abstract, no weapons, no people. TOP LEFT: horizontal banshee wail flying to the RIGHT, bright icy cyan flame comet with a ghostly open mouth suggested within large turquoise leading head at right, luminous blue-white strands trailing to the LEFT fading into indigo flowing ribbons, wide and bold. TOP MIDDLE: swift Nightblade diagonal thick angular single slash from bottom left to upper right, sharp taper like a speed streak, jagged black ink and electric magenta edge, white hot central line, small trailing black flecks. TOP RIGHT: violet mist crescent shaped like a big left parenthesis ( with convex edge at LEFT and open towards RIGHT, high vertical lavender luminous blade of fog, white-violet leading edge left, curls of violet and blue mist trailing to right. BOTTOM LEFT: compact icy turquoise shock wave burst on contact, brilliant white cyan center sending out splash filaments and a turquoise broken ring. BOTTOM MIDDLE: compact angular magenta and obsidian impact star, brilliant white core, black shards flying out with pink highlights. BOTTOM RIGHT: compact lavender impact bloom, twisting smoky violet tendrils around bright white violet central spark. All three bursts radial standalone, no shared background or connections. Centers at 1/6, 3/6 and 5/6 width and 1/4 and 3/4 height.",
+        "path": "effets-combat/voiles-ombre-v01/night-burst.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 387343,
+        "sha256": "6a6dbf8c5c27521fe61774a71a5e4913fc4b3f589adb7aa17c5849de68a39e5b",
+        "cell": 5
+      }
+    },
+    "mist-bloom": {
+      "target": "assets/combat-effects/shadow-veils-v01/mist-bloom.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 85606,
+      "sha256": "d1dec1513993fd4ba535f967693fcfdaa75fe254f5317250785a080ef94137de",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "e8a863ce99866aac94430aa0f937c41d3d6bbc3f",
+        "prompt": "Original fantasy tabletop game VFX atlas, 1536 by 1024 landscape transparent canvas. Exactly SIX fully isolated luminous painterly combat sprites, arranged in a precise invisible 3 columns by 2 rows regular grid, six square equal cells. Each sprite fits within its own cell with generous completely transparent outer margins. No frames, no typography, no background. High contrast dark outlines and white-hot opaque cores, rich colors. Premium hand painted dark fantasy illustration with crisp silhouette highly readable at tiny size. All effects entirely abstract, no weapons, no people. TOP LEFT: horizontal banshee wail flying to the RIGHT, bright icy cyan flame comet with a ghostly open mouth suggested within large turquoise leading head at right, luminous blue-white strands trailing to the LEFT fading into indigo flowing ribbons, wide and bold. TOP MIDDLE: swift Nightblade diagonal thick angular single slash from bottom left to upper right, sharp taper like a speed streak, jagged black ink and electric magenta edge, white hot central line, small trailing black flecks. TOP RIGHT: violet mist crescent shaped like a big left parenthesis ( with convex edge at LEFT and open towards RIGHT, high vertical lavender luminous blade of fog, white-violet leading edge left, curls of violet and blue mist trailing to right. BOTTOM LEFT: compact icy turquoise shock wave burst on contact, brilliant white cyan center sending out splash filaments and a turquoise broken ring. BOTTOM MIDDLE: compact angular magenta and obsidian impact star, brilliant white core, black shards flying out with pink highlights. BOTTOM RIGHT: compact lavender impact bloom, twisting smoky violet tendrils around bright white violet central spark. All three bursts radial standalone, no shared background or connections. Centers at 1/6, 3/6 and 5/6 width and 1/4 and 3/4 height.",
+        "path": "effets-combat/voiles-ombre-v01/mist-bloom.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 423743,
+        "sha256": "bfe719ede43edefdc666e0cb5401947905ec7a2b94f445d3f37a5178416f54e7",
+        "cell": 6
+      }
+    }
+  }
+}
