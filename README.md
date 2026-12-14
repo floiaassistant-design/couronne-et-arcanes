@@ -81,7 +81,7 @@ tirent respectivement une plume et un boulet.
 L’[Oracle et la Voyante](docs/ATTAQUES_DES_CARTES.md#tir-étoilé-et-présages)
 partagent un tir étoilé. Un sceau apparaît si leur présage marque la cible.
 La [Banshee des Voiles](docs/ATTAQUES_DES_CARTES.md#tir-spectral-de-la-banshee)
-lance un trait de brume. Un cercle spectral se dissipe sur chaque unité qui subit son Harcèlement.
+lance un visage spectral turquoise. Un cercle spectral se dissipe sur chaque unité qui subit son Harcèlement.
 Le [premier lot de gestes](docs/PREMIER_LOT_GESTES.md) donne au Milicien, au
 Loup et au Marteau une attaque de contact distincte. Le [lot des gardiens](docs/GESTES_DE_GARDE.md) anime le poing du Golem, le bras cristallin de la Sentinelle et le coup de bouclier du Porte-égide. L’impact correspond au coup qui touche. Un écu lumineux désigne le gardien lors d’une interception.
 L’ordre et les résultats sont ceux du moteur. Vitesse ×2, Passer, mouvement réduit
@@ -91,8 +91,9 @@ sauvegardé avant les effets ; une interruption ne rejoue aucune attaque.
 
 L’[estoc partagé](docs/GESTES_ESTOC.md) équipe le Lancier des Remparts, le
 Chevalier du Zénith et le Foreur de fer.
-L’[entaille courte](docs/PREMIER_LOT_GESTES.md#entaille-partagée) est commune au
-Milicien, au Capitaine de l’Aube, au Paladin solaire et à la Lame nocturne.
+L’[entaille courte](docs/PREMIER_LOT_GESTES.md#entaille-partagée) reste celle du Milicien.
+La [Lame nocturne](docs/ATTAQUES_DES_CARTES.md#voiles-de-lombre) frappe en diagonale avec un éclat magenta. Le [Paladin et le Capitaine](docs/ATTAQUES_DES_CARTES.md#duo-de-laube)
+frappent respectivement avec un croissant solaire et un trait bleu argent.
 
 Les trois [sorts de protection](docs/ATTAQUES_DES_CARTES.md#protections-peintes)
 font apparaître une coque de lumière à l’endroit où le bouclier ou la barrière augmente.

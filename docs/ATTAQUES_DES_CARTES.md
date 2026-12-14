@@ -43,15 +43,14 @@ vérifie aussi le tir seul au rang natif et pendant la recharge du présage.
 
 ## Tir spectral de la Banshee
 
-La Banshee des Voiles projette une traînée violette depuis sa carte. Le tir
+La Banshee des Voiles projette un visage spectral turquoise depuis sa carte. Le tir
 rejoint la cible calculée à 420 ms, avec l’éclat de contact synchronisé aux
 dégâts. Une brume circulaire apparaît ensuite sur chaque unité qui reçoit le
 malus du Cri d’effroi (Divine) ou du Hurlement (Éveillée). Une cible qui
 conserve un malus plus fort ne reçoit pas cette marque. Si le pouvoir est
 indisponible ou que la cible tombe au contact, seul le tir joue.
 
-Le [reçu v01](approvals/tir-spectral-v01.json) identifie les deux calques
-utilisés sur le web et intégrés dans le fichier hors ligne. Le parcours
+Le [reçu v01](approvals/tir-spectral-v01.json) conserve la marque de Harcèlement et la trace de l’ancien projectile. Le parcours
 navigateur vérifie les deux camps, les rangs, le Hurlement à deux cibles,
 un malus plus fort, le Silence, la recharge et le coup fatal.
 
@@ -100,7 +99,7 @@ le moteur, y compris les deux cibles possibles de l’Inquisiteur Éveillé.
 L’Inquisiteur utilise une entaille brumeuse au contact. Cette frappe et son
 éclat d’impact jouent aussi pendant la recharge de son Silence.
 
-Le [reçu v01](approvals/mutisme-peint-v01.json) identifie les deux calques.
+Le [reçu v01](approvals/mutisme-peint-v01.json) conserve le glyphe et la référence de l’ancienne entaille.
 Le parcours navigateur vérifie la cible du Sceau, la version Éveillée,
 la recharge et le Silence appliqué à l’Inquisiteur lui-même.
 
@@ -354,3 +353,25 @@ réduit ou sans animations, la valeur finale apparaît directement.
 - Le Séraphin d’Azur frappe avec le bord bombé de sa lame. Ses ailes accompagnent le franchissement réel d’un allié. Le halo suit les soins ordinaires et ceux du survol.
 
 Le [reçu du lot](approvals/obsidienne-azur-v01.json) identifie les six images en revue. Les effets suivent la vitesse du lecteur, disparaissent avec Passer et restent désactivés en mouvement réduit. Le plateau affiche alors directement le résultat.
+
+## Duo de l’Aube
+
+Le Paladin solaire arme une large entaille dorée pendant 259 ms. Le bord bombé
+avance vers la cible. La Riposte réduit la préparation à 112 ms. Le Capitaine
+de l’Aube porte une frappe rectiligne de 138 ms. Une étoile argentée marque
+le contact. Les deux gestes utilisent le repère commun de 420 ms à vitesse
+normale, y compris depuis le camp adverse.
+
+Le [reçu des quatre dessins](approvals/duo-aube-v01.json) identifie les gestes
+et les impacts. Le lecteur conserve les options de vitesse, le passage immédiat
+et le résultat sans mouvement. Les règles de Riposte et de renfort sont inchangées.
+
+## Voiles de l’Ombre
+
+Les [six dessins](approvals/voiles-ombre-v01.json) concernent uniquement les attaques de base et leurs contacts. Les deux anciens dessins remplacés restent référencés dans leurs reçus. Le Milicien et le Trappeur gardent l’entaille commune.
+
+- La Banshee des Voiles lance un visage turquoise suivi d’une onde au contact. La tête du projectile suit la ligne du tir.
+- La Lame nocturne amorce sa diagonale magenta 145 ms avant le contact. Les éclats noirs correspondent à un seul coup.
+- L’Inquisiteur des Brumes arme son croissant violet 230 ms avant le contact, bord bombé vers la cible. La brume d’impact est indépendante du glyphe de Silence.
+
+Les trois impacts commencent avec les dégâts à 420 ms à vitesse normale. Le moteur, les rangs et les sauvegardes restent inchangés.

@@ -18,10 +18,9 @@ déplacements, la Charge et le recul viennent des événements du combat.
 
 ## Entaille partagée
 
-Le Capitaine de l’Aube, le Paladin solaire et la Lame nocturne partagent
-l’entaille courte du Milicien. Le même calque et son éclat de contact suivent
-la cible réelle. La Riposte du Paladin réutilise ce geste quand le moteur la
-déclenche. Le navigateur vérifie les quatre situations hors ligne.
+Le Milicien et le Trappeur sylvestre conservent leur entaille courte et leur éclat de contact. La [Lame nocturne](ATTAQUES_DES_CARTES.md#voiles-de-lombre) possède une diagonale magenta. Le [Paladin et le Capitaine](ATTAQUES_DES_CARTES.md#duo-de-laube)
+ont chacun leur propre geste. Le test vérifie les quatre attaques et la
+Riposte du Paladin hors ligne.
 
 ## Distributions et revue
 

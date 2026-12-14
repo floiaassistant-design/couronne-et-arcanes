@@ -1,0 +1,92 @@
+{
+  "effectId": "dawn-duo",
+  "version": "v01",
+  "status": "review",
+  "provenance": "Atlas transparent original de Couronnes & Arcanes du 13 décembre 2026. Découpe en quatre cellules de 627 × 627 px, centrées sur fond transparent de 672 px. Le trait du Capitaine est cadré entre les lignes 750 et 1129.",
+  "rights": "Créations destinées à Couronnes & Arcanes. Aucun actif tiers incorporé.",
+  "export": "ImageMagick, Lanczos 448 × 448, WebP qualité 91, alpha 100, méthode 6.",
+  "approval": {
+    "date": "2026-12-13",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "Modifier uniquement les attaques 5 et 7 de la revue de l’Aube. Conserver le Milicien."
+  },
+  "cardIds": [
+    "paladin",
+    "scoutcaptain"
+  ],
+  "assets": {
+    "solar-sweep": {
+      "target": "assets/combat-effects/dawn-duo-v01/solar-sweep.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 94074,
+      "sha256": "d89d792dcb1c4326764b0690ae31375962c06e9cbb0525151d8854dd6dc28ef0",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "da603acb29eacd991c503eba3a265dfaf750d46c",
+        "path": "effets-combat/duo-aube-v01/solar-sweep.png",
+        "width": 672,
+        "height": 672,
+        "bytes": 648322,
+        "sha256": "a8d1541ea8cc36d906dfce938808009e698d3827fa025ff91cc32b90fff88e1f",
+        "prompt": "Square transparent 1024 x 1024 PNG atlas of FOUR isolated combat effects for an original hand painted high fantasy card game. Strict 2 x 2 grid with no visible grid lines. True transparent background. Four separate sprites centered in their quadrants with generous transparent margins of 45 pixels on each side inside each cell. No frame, typography, characters, scenery or weapons. Bold strokes and brilliant white cores with colored edges readable at miniature size. TOP LEFT x256 y256 only: paladin's broad majestic molten gold and amber sunfire slash, a single upright crescent shaped like a right parenthesis ) with tips pointing LEFT, convex luminous gold edge on the RIGHT. Inner flame wisps and small brilliant sun rays extending out to right, painted golden solar filigree. TOP RIGHT x768 y256 only: matching radiant compact golden sun impact with eight tapering rays, glowing white center and fragments of golden light scattering outwards. BOTTOM LEFT x256 y768 only: captain's precise fast horizontal thrust, one bold streamlined silver-white streak of light, a sharply pointed tip on the RIGHT, thin long cobalt and gold calligraphic brushstrokes trailing to LEFT, a few blue sparks. Dynamic horizontal orientation, no object or hilt. BOTTOM RIGHT x768 y768 only: matching small crisp silver four point impact flash with short cobalt blue shards and flecks of gold. Keep each sprite entirely within its own quadrant, clear gaps. Elegant fantasy graphic novel style.",
+        "cell": 1
+      }
+    },
+    "solar-flash": {
+      "target": "assets/combat-effects/dawn-duo-v01/solar-flash.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 90012,
+      "sha256": "cfaecedae0341a63cc3105e090e99c24a829b9280cab04d6d67709768cfe3d66",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "da603acb29eacd991c503eba3a265dfaf750d46c",
+        "path": "effets-combat/duo-aube-v01/solar-flash.png",
+        "width": 672,
+        "height": 672,
+        "bytes": 576295,
+        "sha256": "e9378453d8838a72fce2f6db564e3c0c74c766d95f71009978850081877b0fac",
+        "prompt": "Square transparent 1024 x 1024 PNG atlas of FOUR isolated combat effects for an original hand painted high fantasy card game. Strict 2 x 2 grid with no visible grid lines. True transparent background. Four separate sprites centered in their quadrants with generous transparent margins of 45 pixels on each side inside each cell. No frame, typography, characters, scenery or weapons. Bold strokes and brilliant white cores with colored edges readable at miniature size. TOP LEFT x256 y256 only: paladin's broad majestic molten gold and amber sunfire slash, a single upright crescent shaped like a right parenthesis ) with tips pointing LEFT, convex luminous gold edge on the RIGHT. Inner flame wisps and small brilliant sun rays extending out to right, painted golden solar filigree. TOP RIGHT x768 y256 only: matching radiant compact golden sun impact with eight tapering rays, glowing white center and fragments of golden light scattering outwards. BOTTOM LEFT x256 y768 only: captain's precise fast horizontal thrust, one bold streamlined silver-white streak of light, a sharply pointed tip on the RIGHT, thin long cobalt and gold calligraphic brushstrokes trailing to LEFT, a few blue sparks. Dynamic horizontal orientation, no object or hilt. BOTTOM RIGHT x768 y768 only: matching small crisp silver four point impact flash with short cobalt blue shards and flecks of gold. Keep each sprite entirely within its own quadrant, clear gaps. Elegant fantasy graphic novel style.",
+        "cell": 2
+      }
+    },
+    "captain-dash": {
+      "target": "assets/combat-effects/dawn-duo-v01/captain-dash.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 52758,
+      "sha256": "681b1ceb3f41a62ebad37076f03f586819fff2b3055aefe820d2ef1432485358",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "da603acb29eacd991c503eba3a265dfaf750d46c",
+        "path": "effets-combat/duo-aube-v01/captain-dash.png",
+        "width": 672,
+        "height": 672,
+        "bytes": 254608,
+        "sha256": "547e20205c64e5da0fec53b1332a8950b1689eeef6ed9e58775c1757194db484",
+        "prompt": "Square transparent 1024 x 1024 PNG atlas of FOUR isolated combat effects for an original hand painted high fantasy card game. Strict 2 x 2 grid with no visible grid lines. True transparent background. Four separate sprites centered in their quadrants with generous transparent margins of 45 pixels on each side inside each cell. No frame, typography, characters, scenery or weapons. Bold strokes and brilliant white cores with colored edges readable at miniature size. TOP LEFT x256 y256 only: paladin's broad majestic molten gold and amber sunfire slash, a single upright crescent shaped like a right parenthesis ) with tips pointing LEFT, convex luminous gold edge on the RIGHT. Inner flame wisps and small brilliant sun rays extending out to right, painted golden solar filigree. TOP RIGHT x768 y256 only: matching radiant compact golden sun impact with eight tapering rays, glowing white center and fragments of golden light scattering outwards. BOTTOM LEFT x256 y768 only: captain's precise fast horizontal thrust, one bold streamlined silver-white streak of light, a sharply pointed tip on the RIGHT, thin long cobalt and gold calligraphic brushstrokes trailing to LEFT, a few blue sparks. Dynamic horizontal orientation, no object or hilt. BOTTOM RIGHT x768 y768 only: matching small crisp silver four point impact flash with short cobalt blue shards and flecks of gold. Keep each sprite entirely within its own quadrant, clear gaps. Elegant fantasy graphic novel style.",
+        "cell": 3
+      }
+    },
+    "captain-flash": {
+      "target": "assets/combat-effects/dawn-duo-v01/captain-flash.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 57100,
+      "sha256": "a3c5491b1f5e8aaa9de72022c990a77a3b42b9103024a4b496bb6ec6c8cc71cd",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "da603acb29eacd991c503eba3a265dfaf750d46c",
+        "path": "effets-combat/duo-aube-v01/captain-flash.png",
+        "width": 672,
+        "height": 672,
+        "bytes": 253139,
+        "sha256": "0734c0c67ad613b44e8ea36aadce321bd3c2e2a3485094101753937cfbd25ce9",
+        "prompt": "Square transparent 1024 x 1024 PNG atlas of FOUR isolated combat effects for an original hand painted high fantasy card game. Strict 2 x 2 grid with no visible grid lines. True transparent background. Four separate sprites centered in their quadrants with generous transparent margins of 45 pixels on each side inside each cell. No frame, typography, characters, scenery or weapons. Bold strokes and brilliant white cores with colored edges readable at miniature size. TOP LEFT x256 y256 only: paladin's broad majestic molten gold and amber sunfire slash, a single upright crescent shaped like a right parenthesis ) with tips pointing LEFT, convex luminous gold edge on the RIGHT. Inner flame wisps and small brilliant sun rays extending out to right, painted golden solar filigree. TOP RIGHT x768 y256 only: matching radiant compact golden sun impact with eight tapering rays, glowing white center and fragments of golden light scattering outwards. BOTTOM LEFT x256 y768 only: captain's precise fast horizontal thrust, one bold streamlined silver-white streak of light, a sharply pointed tip on the RIGHT, thin long cobalt and gold calligraphic brushstrokes trailing to LEFT, a few blue sparks. Dynamic horizontal orientation, no object or hilt. BOTTOM RIGHT x768 y768 only: matching small crisp silver four point impact flash with short cobalt blue shards and flecks of gold. Keep each sprite entirely within its own quadrant, clear gaps. Elegant fantasy graphic novel style.",
+        "cell": 4
+      }
+    }
+  }
+}

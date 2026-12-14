@@ -1,5 +1,13 @@
 # Publication de Couronnes & Arcanes sur Sites
 
+## Diffusion du 14 décembre 2026
+
+Le [jeu public](https://couronnes-arcanes-jeu.flo-ia-assistant.chatgpt.site) a reçu le [duo de l’Aube en version 55](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/155), puis les [Voiles de l’Ombre en version 56](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/156). Le Milicien conserve son entaille.
+
+La version 56 correspond au commit `c435e723d61c384251ce8535f52ee6808d7cceaa`. Les [tests du même arbre](https://github.com/floiaassistant-design/couronne-et-arcanes/actions/runs/49289777377) et le [paquet de main](https://github.com/floiaassistant-design/couronne-et-arcanes/actions/runs/49350818523) ont réussi. Les 324 fichiers du jeu correspondent au paquet dans le commit Sites et dans l’archive. Après déploiement, les contrôles sans cache ont confirmé les six images, le module et la feuille de style. Seul le script de protection ajouté par l’hébergeur distingue la page publique de la source.
+
+L’[export hors ligne](https://github.com/floiaassistant-design/couronne-et-arcanes/blob/c435e723d61c384251ce8535f52ee6808d7cceaa/JOUER.html) reste sur GitHub en raison de sa taille. Son empreinte SHA-256 est `135dcc24261155d5516b4ac53cf40ad311cb67bf9619ab681fbdbad81b390e4e`.
+
 ## Diffusion du 13 décembre 2026
 
 Le [jeu public](https://couronnes-arcanes-jeu.flo-ia-assistant.chatgpt.site) a reçu deux mises à jour successives. Les deux déploiements ont réussi et l’audience est restée publique.
