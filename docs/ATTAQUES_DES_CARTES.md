@@ -354,3 +354,15 @@ réduit ou sans animations, la valeur finale apparaît directement.
 - Le Séraphin d’Azur frappe avec le bord bombé de sa lame. Ses ailes accompagnent le franchissement réel d’un allié. Le halo suit les soins ordinaires et ceux du survol.
 
 Le [reçu du lot](approvals/obsidienne-azur-v01.json) identifie les six images en revue. Les effets suivent la vitesse du lecteur, disparaissent avec Passer et restent désactivés en mouvement réduit. Le plateau affiche alors directement le résultat.
+
+## Duo de l’Aube
+
+Le Paladin solaire arme une large entaille dorée pendant 259 ms. Le bord bombé
+avance vers la cible. La Riposte réduit la préparation à 112 ms. Le Capitaine
+de l’Aube porte une frappe rectiligne de 138 ms. Une étoile argentée marque
+le contact. Les deux gestes utilisent le repère commun de 420 ms à vitesse
+normale, y compris depuis le camp adverse.
+
+Le [reçu des quatre dessins](approvals/duo-aube-v01.json) identifie les gestes
+et les impacts. Le lecteur conserve les options de vitesse, le passage immédiat
+et le résultat sans mouvement. Les règles de Riposte et de renfort sont inchangées.

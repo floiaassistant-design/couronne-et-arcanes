@@ -317,3 +317,20 @@
 .combat-fx-path.lifesteal::after { display: none; }
 .combat-fx-projectile.lifesteal { background: #ffabb8; box-shadow: 0 0 7px 3px #df1037; }
 .painted-storm-bolt.tempest-arc { filter: hue-rotate(-35deg); }
+.combat-card-attack-solar-sweep {
+  background-image: url("../../assets/combat-effects/dawn-duo-v01/solar-sweep.webp");
+}
+.combat-card-attack-impact.impact-solar-flash {
+  background-image: url("../../assets/combat-effects/dawn-duo-v01/solar-flash.webp");
+}
+.combat-card-attack-captain-dash {
+  background-image: url("../../assets/combat-effects/dawn-duo-v01/captain-dash.webp");
+}
+.combat-card-attack-impact.impact-captain-flash {
+  background-image: url("../../assets/combat-effects/dawn-duo-v01/captain-flash.webp");
+}
+/* Fondre la lueur avant le bord du dessin pendant la rotation. */
+.combat-card-attack-solar-sweep,
+.combat-card-attack-impact.impact-solar-flash {
+  mask-image: radial-gradient(circle closest-side, #000 74%, transparent 93%);
+}

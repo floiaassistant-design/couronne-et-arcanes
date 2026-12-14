@@ -4,6 +4,8 @@ import {createHash} from 'node:crypto';
 
 // Le web sert les WebP locaux et JOUER.html embarque exactement les mêmes octets.
 const EFFECTS=[
+ {id:'dawn-duo',idField:'effectId',folder:'dawn-duo-v01',sheet:'card-attacks',
+  receipt:'duo-aube-v01',parts:['solar-sweep','solar-flash','captain-dash','captain-flash']},
  {id:'obsidian-azure',idField:'effectId',folder:'obsidian-azure-v01',sheet:'card-attacks',
   receipt:'obsidienne-azur-v01',parts:['ruby-claw','ruby-burst','tempest-wave','tempest-burst','azure-cut','azure-burst']},
  {id:'crown-wards',idField:'effectId',folder:'crown-wards-v01',sheet:'card-attacks',

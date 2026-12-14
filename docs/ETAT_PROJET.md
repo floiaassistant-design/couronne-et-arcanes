@@ -75,7 +75,8 @@ Le [lot d’estoc](GESTES_ESTOC.md) est intégré sur GitHub avec un mouvement e
 un éclat de contact partagés entre trois cartes.
 
 L’[entaille partagée](PREMIER_LOT_GESTES.md#entaille-partagée) est intégrée sur
-GitHub pour le Capitaine de l’Aube, le Paladin solaire et la Lame nocturne.
+GitHub pour le Milicien et la Lame nocturne. Le [duo de l’Aube](ATTAQUES_DES_CARTES.md#duo-de-laube)
+propose deux gestes distincts pour le Paladin solaire et le Capitaine de l’Aube.
 
 Le [lot des tirs physiques](ATTAQUES_DES_CARTES.md#tirs-du-hibou-et-du-canon)
 est intégré sur GitHub pour le Hibou du Crépuscule et le Canon des Terres Rouges.

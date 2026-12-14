@@ -10,6 +10,8 @@ const SPELL_THEMES=Object.freeze({
 const ANIMATED_GUARDS=new Set(['golem','sentinel','shield','treant','crypt']);
 const THRUST_COLORS=Object.freeze({lancer:'aube',aetherknight:'ether',drill:'forge',thorn:'sylve'});
 const CONTACT_STRIKES=Object.freeze({
+ 'solar-sweep':{centered:true,lead:259,reach:27,lift:-20,arc:-.86,size:1.75},
+ 'captain-dash':{centered:true,lead:138,reach:30,lift:2,arc:.07,size:1.28},
  'ruby-claw':{centered:true,lead:165,reach:24,lift:12,arc:.42,size:1.41},
  'tempest-wave':{centered:true,lead:236,reach:14,lift:0,arc:0,size:1.52},
  'azure-cut':{centered:true,lead:190,reach:23,lift:-17,arc:-.62,size:1.59},
@@ -38,7 +40,7 @@ const HEAVY_GESTURES=Object.freeze({
 const MELEE_GESTURES=Object.freeze({
  vampire:'ruby-claw',seraph:'azure-cut',dawnbastion:'feather-cut',pixie:'firefly-wave',ironwraith:'iron-punch',
  bone:'bone-cut',graveknight:'grave-cut',spectre:'wraith-cut',
- militia:'sword',scoutcaptain:'sword',paladin:'sword',nightblade:'sword',mist_inquisitor:'mistblade',sylvan_trapper:'sword',
+ militia:'sword',scoutcaptain:'captain-dash',paladin:'solar-sweep',nightblade:'sword',mist_inquisitor:'mistblade',sylvan_trapper:'sword',
  wolf:'claw',stag:'antler-sweep',griffin:'talon-sweep',bear:'bear-paw',shade:'shadow-rake',
  smith:'dust',golem:'fist',sentinel:'edge',shield:'bash',colossus:'dust',engineer:'hammer',
  treant:'root-fist',crypt:'crypt-fist',banner:'banner-pole',mechanist:'piston',
@@ -46,6 +48,7 @@ const MELEE_GESTURES=Object.freeze({
 });
 const ANIMAL_GESTURES=new Set(['claw','antler-sweep','talon-sweep','shadow-rake']);
 const MATERIAL_IMPACTS=Object.freeze({
+ paladin:{style:'solar-flash',size:1.68},scoutcaptain:{style:'captain-flash',size:1.47},
  vampire:{style:'ruby-burst',size:1.55},seraph:{style:'azure-burst',size:1.71},
  dawnbastion:{style:'feather-burst',size:1.72},pixie:{style:'thorn-burst',size:1.62},
  ironwraith:{style:'slag-burst',size:1.8},
@@ -337,7 +340,7 @@ export function createCombatEffects(layer,speed,animations){
  }
  function contactStrike(source,target,gesture,{dx,dy,distance,charged,riposte,thrustColor}){
   const {impact,lead:normalLead,reach,lift,arc,size,crescent,centered}=CONTACT_STRIKES[gesture];
-  const quickRiposte=riposte&&(gesture==='root-fist'||gesture==='grave-cut');
+  const quickRiposte=riposte&&(gesture==='root-fist'||gesture==='grave-cut'||gesture==='solar-sweep');
   const lead=quickRiposte?112:gesture==='grave-cut'&&charged?158:normalLead;
   const origin=center(source),ux=dx/distance,uy=dy/distance;
   const start=source.getBoundingClientRect().width*.23;
