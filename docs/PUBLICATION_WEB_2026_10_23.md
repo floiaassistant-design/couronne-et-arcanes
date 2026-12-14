@@ -1,6 +1,29 @@
 # Publication de Couronnes & Arcanes sur Sites
 
-**Dernier état de diffusion vérifié :** **Sites version 8** après la fusion autorisée de la [PR nº 48](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/48) le 25 octobre 2026. L'automatisation Sites a confirmé la publication du commit `1810b1518bc0e8d668ed11bc55042ae5161ae94e`, la correspondance exacte de `index.html` et des trois fichiers modifiés avec le paquet GitHub, ainsi que l'audience publique inchangée. La version 7 après la PR nº 45 (déploiement `appgdep_6adcf79b58a88191a148fcf5539a926c`) et les preuves de Concorde version 5 ci-dessous sont historiques.
+## Diffusion du 14 décembre 2026
+
+Le [jeu public](https://couronnes-arcanes-jeu.flo-ia-assistant.chatgpt.site) a reçu le [duo de l’Aube en version 55](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/155), puis les [Voiles de l’Ombre en version 56](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/156). Le Milicien conserve son entaille.
+
+La version 56 correspond au commit `c435e723d61c384251ce8535f52ee6808d7cceaa`. Les [tests du même arbre](https://github.com/floiaassistant-design/couronne-et-arcanes/actions/runs/49289777377) et le [paquet de main](https://github.com/floiaassistant-design/couronne-et-arcanes/actions/runs/49350818523) ont réussi. Les 324 fichiers du jeu correspondent au paquet dans le commit Sites et dans l’archive. Après déploiement, les contrôles sans cache ont confirmé les six images, le module et la feuille de style. Seul le script de protection ajouté par l’hébergeur distingue la page publique de la source.
+
+L’[export hors ligne](https://github.com/floiaassistant-design/couronne-et-arcanes/blob/c435e723d61c384251ce8535f52ee6808d7cceaa/JOUER.html) reste sur GitHub en raison de sa taille. Son empreinte SHA-256 est `135dcc24261155d5516b4ac53cf40ad311cb67bf9619ab681fbdbad81b390e4e`.
+
+## Diffusion du 13 décembre 2026
+
+Le [jeu public](https://couronnes-arcanes-jeu.flo-ia-assistant.chatgpt.site) a reçu deux mises à jour successives. Les deux déploiements ont réussi et l’audience est restée publique.
+
+| Version | Contenu | Commit sur main | Tests du même arbre | Paquet de main |
+| --- | --- | --- | --- | --- |
+| 52 | Entailles de l’Ombre et protecteurs | [9ca4a0c](https://github.com/floiaassistant-design/couronne-et-arcanes/commit/9ca4a0cfb875b7e915d9eeee9bebeb2af2d24fa5) | [Tests](https://github.com/floiaassistant-design/couronne-et-arcanes/actions/runs/49099579952) | [Assemblage](https://github.com/floiaassistant-design/couronne-et-arcanes/actions/runs/49127485461) |
+| 53 | Croissants orientés vers la cible | [4b7004f](https://github.com/floiaassistant-design/couronne-et-arcanes/commit/4b7004f1e9e25d0e6ccb80eef32c3ddaa463a85f) | [Tests](https://github.com/floiaassistant-design/couronne-et-arcanes/actions/runs/49125055873) | [Assemblage](https://github.com/floiaassistant-design/couronne-et-arcanes/actions/runs/49127975511) |
+
+Pour chaque version, les 310 fichiers web ont été comparés au paquet GitHub dans le commit Sites et dans l’archive. Les contrôles HTTP sans cache des fichiers modifiés ont confirmé les octets du jeu. Seul le script ajouté par Cloudflare distingue la page d’entrée publique du fichier source.
+
+Le [fichier hors ligne de la version 53](https://github.com/floiaassistant-design/couronne-et-arcanes/blob/4b7004f1e9e25d0e6ccb80eef32c3ddaa463a85f/JOUER.html) reste sur GitHub en raison de la limite de taille du dépôt Sites. Son empreinte SHA-256 est `f7429306632723abaf053214e459d082f655ea2a377cd1a54882227ecbdbf0fb`.
+
+## Historique du 25 octobre 2026
+
+**Sites version 8** après la fusion autorisée de la [PR nº 48](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/48) le 25 octobre 2026. L'automatisation Sites a confirmé la publication du commit `1810b1518bc0e8d668ed11bc55042ae5161ae94e`, la correspondance exacte de `index.html` et des trois fichiers modifiés avec le paquet GitHub, ainsi que l'audience publique inchangée. La version 7 après la PR nº 45 (déploiement `appgdep_6adcf79b58a88191a148fcf5539a926c`) et les preuves de Concorde version 5 ci-dessous sont historiques.
 
 Le propriétaire a choisi Sites le 23 octobre 2026.
 Jeu publié : https://couronnes-arcanes-jeu.flo-ia-assistant.chatgpt.site
@@ -68,11 +91,9 @@ la CI existante avant toute relance ; attendre un contrôle en cours.
 
 ## Déclenchement après fusion
 
-Une automatisation ChatGPT a été créée et activée sur les événements GitHub
-de fusion du dépôt canonique, sans interrogation périodique. Elle ignore les
-fusions hors main. Elle ouvre le même Site via une autorisation fraîche et
-suit `.openai/update-from-github.md`, conservé dans son dépôt de sources.
+Au 13 décembre 2026, l’automatisation « Publication Couronnes sur Sites » est désactivée. Les publications ci-dessus ont suivi manuellement les instructions de `.openai/update-from-github.md` dans le dépôt du Site. Vérifier de nouveau son état avant chaque diffusion pour éviter deux publications concurrentes.
 
+La procédure ne concerne que les fusions dans main. Elle ouvre le même Site avec une nouvelle autorisation.
 Elle télécharge le paquet vérifié, valide les chemins d'extraction, son reçu,
 l'arbre via GitHub et les empreintes. Si le contenu web est déjà identique,
 elle évite une nouvelle publication. Sinon elle remplace uniquement dist et

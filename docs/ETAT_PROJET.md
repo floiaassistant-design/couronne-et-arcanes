@@ -8,17 +8,17 @@ preuves et les limites. Une CI ou une fusion ne prouve pas la publication.
 
 ## Animations peintes sur le plateau
 
-Les [Voiles de l’Ombre](ATTAQUES_DES_CARTES.md#voiles-de-lombre) sont proposés pour les attaques de la Banshee, de la Lame nocturne et de l’Inquisiteur. Les effets de Silence et de Harcèlement restent inchangés.
+Les [Voiles de l’Ombre](ATTAQUES_DES_CARTES.md#voiles-de-lombre) sont en ligne en version 56 pour les attaques de la Banshee, de la Lame nocturne et de l’Inquisiteur. Les effets de Silence et de Harcèlement restent inchangés.
 
-Le lot [Obsidienne et Azur](ATTAQUES_DES_CARTES.md#obsidienne-et-azur) est proposé pour le Vampire, l’Esprit de Tempête et le Séraphin. La validation graphique et les fusions restent en attente.
+Le lot [Obsidienne et Azur](ATTAQUES_DES_CARTES.md#obsidienne-et-azur) concerne le Vampire, l’Esprit de Tempête et le Séraphin. Les six images figurent dans [l’atelier](https://github.com/floiaassistant-design/couronne-et-arcanes-art/pull/52). La [version 54](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/153) a introduit ces attaques.
 
-La correction du [sens des croissants](ATTAQUES_DES_CARTES.md) est proposée pour les deux camps. Elle réutilise les images existantes.
+La correction du [sens des croissants](ATTAQUES_DES_CARTES.md) est en ligne depuis la version 53. Le bord bombé avance vers la cible dans les deux camps.
 
 Les [protecteurs de la couronne](ATTAQUES_DES_CARTES.md#protecteurs-de-la-couronne)
-sont proposés pour l’Ange du Bastion, la Luciole des Épineuses et le Marchefer.
+sont en ligne depuis la version 52 pour l’Ange du Bastion, la Luciole des Épineuses et le Marchefer.
 
 Les [entailles de l’Ombre](ATTAQUES_DES_CARTES.md#entailles-de-lombre)
-sont proposées pour le Guerrier d’ossements, le Chevalier du Tombeau et le Spectre du Caveau.
+sont en ligne depuis la version 52 pour le Guerrier d’ossements, le Chevalier du Tombeau et le Spectre du Caveau.
 
 Les [frappes de hampe et de piston](ATTAQUES_DES_CARTES.md#hampe-et-piston)
 sont intégrées sur GitHub pour le Porte-étendard et le Mécaniste des Hauts-Fours.
@@ -244,6 +244,8 @@ Sauvegardes protégées et transactions du profil/résultats sont intégrées.
 [Migration et limites par faction](REPRISE_MIGRATION_CARTES.md).
 
 ## Publication
+
+Le [suivi des publications](PUBLICATION_WEB_2026_10_23.md) précise les versions et les contrôles réalisés.
 
 Les bilans des [visuels de la Tour](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/104),
 des [Gardiens du Sceau](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/101)
