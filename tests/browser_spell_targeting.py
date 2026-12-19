@@ -195,6 +195,8 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
    await page.wait_for_selector('.combat-playing')
    impacts=page.locator('.combat-card-attack-storm-impact');bolts=page.locator('.painted-storm-bolt')
    assert await impacts.count()==2 and await bolts.count()==2
+   assert await page.locator('.rune-seal').count()==(0 if obsidian else 2)
+   assert await page.locator('.obsidian-shard').count()==(8 if obsidian else 0)
    assert await page.locator('.combat-fx-path,.combat-fx-projectile').count()==0
    assert await page.locator('.combat-fx-number').all_text_contents()==(['−1 PV','−2 ⬡'] if obsidian else ['−1 PV · −1 ⬡','−1 PV · −1 ⬡'])
    assets=await impacts.evaluate_all('''(nodes,obsidian)=>nodes.map((node,i)=>{
@@ -245,10 +247,12 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
    delay="nodes=>nodes.map(node=>node.getAnimations()[0].effect.getTiming().delay)"
    assert await marks.evaluate_all(delay)==await numbers.evaluate_all(delay)==([330,420] if chain else [420])
    assert await bolts.evaluate_all(delay)==([240,330] if chain else [330])
+   pulses=page.locator('.arc-pulse')
+   assert await pulses.evaluate_all(delay)==await bolts.evaluate_all(delay)
    assert await page.locator('.combat-fx-path,.combat-fx-projectile').count()==0
    await page.evaluate("document.querySelector('[data-action=\"fx-skip\"]:not([hidden])')?.click()")
   else:assert await page.locator('.storm-chain').count()==0
-  await idle(page);assert await page.locator('.storm-chain').count()==0
+  await idle(page);assert await page.locator('.storm-chain,.arc-pulse').count()==0
  # Soin, protection et immobilisation : états réels persistants.
  for id,uid,expected in [('healing',900,10),('skill_cleric_bless',900,5),('entangle',901,2)]:
   await setup(id);await click(f'[data-unit-id="{uid}"]');assert await page.locator('.spell-prediction').inner_text()

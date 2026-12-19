@@ -1,5 +1,12 @@
 # Architecture modulaire — lecture courante
 
+## Animations de foudre
+
+`paintedStorm` fournit à `spell-accents.js` les extrémités, le délai et la
+durée de chaque segment. Les sceaux, fragments et étincelles utilisent le
+lecteur et la feuille de style des attaques. Aucun traitement ne touche
+l’arc de l’Esprit de Tempête ni les dégâts du moteur.
+
 ## Animations des sorts directs
 
 `src/ui/spell-accents.js` calcule les trajectoires des braises, du cercle et de

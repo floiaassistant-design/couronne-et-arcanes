@@ -139,9 +139,9 @@ de la couronne du Rayon. La Flèche de rupture laisse un sillage turquoise
 qui se termine par une onde sur la cible.
 
 L’[Orage runique et les Éclairs d’Obsidienne](docs/ATTAQUES_DES_CARTES.md#orage-runique-et-éclairs-dobsidienne)
-relient par la foudre les cartes touchées dans la ligne ciblée.
+relient les cartes touchées dans la ligne ciblée. Des sceaux bleus apparaissent au pied des cibles de l’Orage. Des éclats violets jaillissent à l’impact des Éclairs d’Obsidienne.
 L’[Arc des éclairs](docs/ATTAQUES_DES_CARTES.md#arc-des-éclairs) frappe le
-premier ennemi puis rebondit sur le suivant s’il est présent.
+premier ennemi puis rebondit sur le suivant s’il est présent. Une étincelle turquoise matérialise le trajet.
 
 Les [attaques du Vampire, de l’Esprit de Tempête et du Séraphin](docs/ATTAQUES_DES_CARTES.md#obsidienne-et-azur) montrent le Vol de vie, la Foudre transversale et le survol d’un allié lorsqu’ils se produisent.
 

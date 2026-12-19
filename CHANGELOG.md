@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Foudre — 19 décembre 2026
+
+- Orage runique dessine des sceaux bleus. Les Éclairs d’Obsidienne projettent des fragments violets. Une étincelle turquoise suit les rebonds de l’Arc des éclairs.
+
 ## Destruction — 19 décembre 2026
 
 - La Lame de feu projette six braises, un anneau doré accompagne le Rayon des Couronnes et la Flèche de rupture produit une traînée puis une onde turquoise. Les cibles, dégâts et protections restent inchangés.

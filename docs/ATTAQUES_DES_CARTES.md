@@ -144,6 +144,12 @@ commun aux deux teintes dans le web et l’export hors ligne.
 
 ## Orage runique et Éclairs d’Obsidienne
 
+À vitesse normale, un cercle runique bleu apparaît à 200 ms au pied de chaque
+cible de l’Orage et atteint sa taille nominale à 420 ms. Pour les Éclairs
+d’Obsidienne, quatre fragments violets par cible jaillissent à 420 ms et
+retombent en éventail. Les formes sont dessinées en CSS. Elles complètent
+les images peintes, sans nouvelle ressource ni cible supplémentaire.
+
 Le premier éclair peint descend sur la première cible, puis se propage le
 long de la ligne dans l’ordre des impacts du moteur. Un éclat runique bleu
 se forme au pied des cibles de l’Orage. Les Éclairs d’Obsidienne projettent
@@ -156,6 +162,12 @@ Le lecteur cadre les cibles lorsque leur écart tient dans le plateau visible.
 En mouvement réduit, le plateau affiche le résultat immédiatement.
 
 ## Arc des éclairs
+
+Une étincelle suit la pointe de chaque éclair pendant 90 ms puis se dissipe
+sur place. Le départ du rebond coïncide avec l’arrivée sur la première carte.
+Sans deuxième cible, une seule étincelle apparaît. Comme les sceaux et les
+fragments, elle suit la vitesse, disparaît au saut et reste absente en
+mouvement réduit. La reprise n’a aucun effet visuel à restaurer.
 
 Un éclair turquoise part du côté du lanceur vers le premier ennemi touché.
 Il rebondit une seule fois si une deuxième cible est touchée. Avec deux cibles,
