@@ -1,5 +1,9 @@
 # Architecture modulaire — lecture courante
 
+## Entraves
+
+Le lecteur transmet à `spell-accents.js` le type d’entrave et le cadre de la cible. Les formes CSS de `card-attacks.css` suivent le temps du lecteur. La décision d’afficher une immobilisation reste dans `combat-fx.js`. Aucun état supplémentaire ne persiste.
+
 ## Animations de foudre
 
 `paintedStorm` fournit à `spell-accents.js` les extrémités, le délai et la

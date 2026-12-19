@@ -8,6 +8,8 @@ preuves et les limites. Une CI ou une fusion ne prouve pas la publication.
 
 ## Animations peintes sur le plateau
 
+Le lot [Entraves](ATTAQUES_DES_CARTES.md#entraves-peintes) propose trois animations sur la base de Foudre. La PR suit les contrôles et la diffusion.
+
 Le lot [Foudre](ATTAQUES_DES_CARTES.md#orage-runique-et-éclairs-dobsidienne) propose un signe distinctif pour chaque sort électrique. Il dépend des effets de Destruction. Voir la PR pour la validation et la diffusion.
 
 Le lot [Destruction](TIRS_DE_SORTS_PEINTS.md) propose des effets complémentaires pour Lame de feu, Rayon des Couronnes et Flèche de rupture. La revue dépend de l’intégration de Constellations. Voir le bilan de la PR pour la diffusion.

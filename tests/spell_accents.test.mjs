@@ -80,3 +80,24 @@ test('Arc : trajet synchronisé avec le ou les impacts, dans les deux sens et à
   });
  }
 });
+
+test('Entraves : séquences distinctes et fin commune, sans effet sur le tir de racines',()=>{
+ for(const [kind,count,delays] of [
+  ['ivy',6,[420,476,532,420,476,532]],['roots',2,[420,420]],
+  ['frost',5,[488,454,420,454,488]],['shot-roots',0,[]]
+ ]){
+  const {marks,accents}=record();
+  accents.binding(kind,{x:200,y:90},80,120);
+  assert.equal(marks.length,count);
+  assert.deepEqual(marks.map(m=>m.delay),delays);
+  for(const m of marks){
+   assert.equal(m.delay+m.duration,905);
+   assert.equal(m.frames.at(-1).opacity,0);
+   assert.ok(Math.abs(parseFloat(m.style.top)-(kind==='frost'?148.8:141.6))<1e-6);
+  }
+  if(kind==='roots'){
+   assert.ok(parseFloat(marks[0].frames[1].translate)>0);
+   assert.ok(parseFloat(marks[1].frames[1].translate)<0);
+  }
+ }
+});

@@ -189,7 +189,9 @@ export function createCombatEffects(layer,speed,animations){
   const hit=center(target);
   if(!hit)return;
   const ivy=kind==='ivy';
-  const base=target.getBoundingClientRect().height*(ivy?.26:.39);
+  const {width,height}=target.getBoundingClientRect();
+  const base=height*(ivy ? .26 : .39);
+  accents.binding(kind,hit,width,height);
   const mark=attackSprite(kind==='frost'?'frost':'tangle',target,hit.x,hit.y+base,ivy?1.58:1.75);
   if(ivy)mark.classList.add('is-ivy');
   if(kind==='shot-roots')mark.classList.add('is-shot-roots');

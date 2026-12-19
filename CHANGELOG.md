@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Entraves — 19 décembre 2026
+
+- Prison de lierre déploie des feuilles par paires. Racines du Monde referme deux racines ambrées. Gel astral fait surgir cinq cristaux lorsque la cible est immobilisée davantage.
+
 ## Foudre — 19 décembre 2026
 
 - Orage runique dessine des sceaux bleus. Les Éclairs d’Obsidienne projettent des fragments violets. Une étincelle turquoise suit les rebonds de l’Arc des éclairs.

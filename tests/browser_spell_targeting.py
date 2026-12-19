@@ -261,7 +261,9 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
    await page.wait_for_selector('.combat-playing')
    if id=='healing':await assert_painted_support(page,'.painted-heal',['[data-unit-id="900"]',PLAYER_CROWN])
    elif id=='skill_cleric_bless':await assert_painted_support(page,'.painted-protection',['[data-unit-id="900"]'])
-   else:await assert_immobilization(page,'.combat-card-attack-tangle.is-ivy',.26)
+   else:
+    await assert_immobilization(page,'.combat-card-attack-tangle.is-ivy',.26)
+    assert await page.locator('.ivy-leaf').count()==6
    await page.evaluate("document.querySelector('[data-action=\"fx-skip\"]:not([hidden])')?.click()")
   await idle(page)
   if id=='healing':assert await page.evaluate('battle.board[0][2].hp')==expected
@@ -315,6 +317,8 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
   await select_hand();await click('[data-unit-id="901"]')
   await click('[data-action="spell-confirm"]')
   frost=id=='skill_arc_freeze'
+  pieces=page.locator('.binding-accent')
+  assert await pieces.count()==((5 if frost else 2) if applied and not reduced else 0)
   if not reduced:
    if frost:await assert_immobilization(page,'.combat-card-attack-frosthit',.05)
    if applied:
@@ -324,6 +328,7 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
    await page.evaluate("document.querySelector('[data-action=\"fx-skip\"]:not([hidden])')?.click()")
   else:assert await page.locator('.combat-card-attack').count()==0
   await idle(page)
+  assert await pieces.count()==0
   result=await page.evaluate('battle.board[0][3]&&[battle.board[0][3].hp,battle.board[0][3].stun]')
   assert result==(None if initial_hp==1 else [initial_hp-int(frost),2]),(id,initial_stun,result)
  # Coup fatal : l’aperçu doit encore montrer les vrais dégâts après retrait de la cible.

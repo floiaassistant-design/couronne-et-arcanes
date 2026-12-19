@@ -82,6 +82,8 @@ le soin partiel, le soin ramené à zéro par un malus et le mouvement réduit.
 
 ## Entraves peintes
 
+À partir de l’impact à 420 ms, trois paires de feuilles montent le long de la carte pour Prison de lierre. Deux racines ambrées se referment à ses pieds pour Racines du Monde. Cinq cristaux de Gel astral poussent du centre vers les bords. Ces formes CSS disparaissent à 905 ms à vitesse normale. Elles suivent la vitesse, le saut et le mouvement réduit du lecteur. Le tir de l’Éclaireuse conserve son rendu propre.
+
 Prison de lierre et Racines du Monde partagent un calque végétal. Le lierre
 remonte autour de la carte, tandis que les racines se resserrent à sa base.
 Gel astral déclenche un éclat de givre au contact. Des cristaux se forment aux
