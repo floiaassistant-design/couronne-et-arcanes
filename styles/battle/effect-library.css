@@ -24,6 +24,18 @@
   transform-origin: 50% 70%;
   animation-name: combat-protection;
 }
+.combat-fx-aura.painted-protection.ward-crown {
+  background-image: url("../../assets/combat-effects/protection-v02/crown.webp");
+  border-radius: 0;
+}
+.combat-fx-aura.painted-protection.ward-wall {
+  background-image: url("../../assets/combat-effects/protection-v02/wall.webp");
+  border-radius: 0;
+}
+.combat-fx-aura.painted-protection.ward-wings {
+  background-image: url("../../assets/combat-effects/protection-v02/wings.webp");
+  border-radius: 0;
+}
 .combat-fx-aura.painted-protection.after-heal {
   animation-delay: calc(var(--impact-delay) * 1.46);
   animation-duration: calc(var(--number-duration) * .61);

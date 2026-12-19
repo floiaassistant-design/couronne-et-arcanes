@@ -1,4 +1,4 @@
-# État du projet — reprise du 14 décembre 2026
+# État du projet — reprise du 19 décembre 2026
 
 GitHub est la source officielle. À chaque reprise, lire [main](https://github.com/floiaassistant-design/couronne-et-arcanes/tree/main),
 [les PR ouvertes](https://github.com/floiaassistant-design/couronne-et-arcanes/pulls) et
@@ -7,6 +7,16 @@ Ce fichier conserve les jalons durables ; les PR portent le dernier commit, les
 preuves et les limites. Une CI ou une fusion ne prouve pas la publication.
 
 ## Animations peintes sur le plateau
+
+Le lot [Protections](ATTAQUES_DES_CARTES.md#protections-peintes) suit Entraves. Trois illustrations validées, intégration dans main et publication en attente.
+
+Le lot [Entraves](ATTAQUES_DES_CARTES.md#entraves-peintes) reprend les trois illustrations validées de l’atelier sur la base de Foudre. Intégration dans main et publication en attente.
+
+Le lot [Foudre](ATTAQUES_DES_CARTES.md#orage-runique-et-éclairs-dobsidienne) propose un signe distinctif pour chaque sort électrique. Il dépend des effets de Destruction. Voir la PR pour la validation et la diffusion.
+
+Le lot [Destruction](TIRS_DE_SORTS_PEINTS.md) propose des effets complémentaires pour Lame de feu, Rayon des Couronnes et Flèche de rupture. La revue dépend de l’intégration de Constellations. Voir le bilan de la PR pour la diffusion.
+
+Le lot [Constellations](ATTAQUES_DES_CARTES.md#tir-étoilé-et-présages) distingue les attaques de l’Oracle, de la Voyante et du Marcheur. Les présages, l’Écho et la téléportation restent indépendants. Voir la PR pour la validation et la publication.
 
 Le lot [Étincelles](ATTAQUES_DES_CARTES.md#frappes-de-la-forge) concerne le Marteau des Monts, l’Ingénieure d’acier et l’Alchimiste des Braises. Recul, renfort et poison gardent leurs propres déclenchements. Consulter le bilan de la PR pour la diffusion.
 

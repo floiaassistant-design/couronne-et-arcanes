@@ -1,6 +1,8 @@
 import {ARC_CHAIN_JUMP_MS,COMBAT_IMPACT_MS,ZONE_IMPACTS,combatEffectProfile,createCombatEffects} from './combat-effects.js';
 import {fitPaintedArena} from './painted-arena.js';
-const PAINTED_PROTECTION_SPELLS=new Set(['sanctuary','skill_guard_wall','skill_cleric_bless']);
+const PAINTED_PROTECTION_SPELLS=new Map([
+ ['sanctuary','ward-crown'],['skill_guard_wall','ward-wall'],['skill_cleric_bless','ward-wings']
+]);
 const PAINTED_HEALING_SPELLS=new Map([
  ['healing','painted-heal'],
  ['skill_cleric_light','painted-heal heal-concorde'],
@@ -113,7 +115,9 @@ export function createCombatFx(getState){
   const attack=e.type==='attack',pushed=e.type==='move'&&e.knockback;
   const omen=e.type==='state'&&(e.stillOmen||e.retaliatoryOmen);
   const arrivalWard=e.type==='spawn'&&step.changes.some(c=>c.hero&&c.side===side&&c.shield>0);
-  const protection=arrivalWard||e.type==='spell'&&PAINTED_PROTECTION_SPELLS.has(e.sourceId)||e.type==='state'&&e.supportSource==='stag';
+  const ward=e.type==='spell'?PAINTED_PROTECTION_SPELLS.get(e.sourceId):undefined;
+  const protection=ward?'painted-protection '+ward:
+   arrivalWard||e.type==='state'&&e.supportSource==='stag'?'painted-protection':undefined;
   const wingedFlight=e.type==='move'&&(e.sourceId==='griffin'||e.sourceId==='seraph')&&e.flightCrossing;
   const unitHealing=e.type==='heal'&&(e.regeneration?'painted-heal heal-regeneration':UNIT_HEAL_ART.get(e.supportSource));
   const healing=unitHealing||PAINTED_HEALING_SPELLS.get(e.type==='spell'?e.sourceId:undefined);
@@ -123,7 +127,7 @@ export function createCombatFx(getState){
   const storm=e.spellHits;
   const firstChainHit=e.sourceId==='skill_arc_chain'&&storm?.length>1?storm[0]:null;
   const binding=e.type==='spell'?IMMOBILIZATION_SPELLS.get(e.sourceId):undefined;
-  const paintedSupport=protection||!!healing;
+  const paintedSupport=!!protection||!!healing;
   const muting=e.type==='silence'||(e.type==='spell'&&e.sourceId==='seal_silence');
   const trap=e.trapKind;
   const portalAttack=attack&&e.sourceId==='portal_walker';
@@ -201,7 +205,7 @@ export function createCombatFx(getState){
      if(e.type==='spell'||profile.kind==='magic')particles(n,profile);
     }
    }else if(c.hp>0)support(supportTarget,'heal',healing);
-   if(c.shield>0)support(supportTarget,'shield',healProtection?'painted-protection after-heal':protection?'painted-protection':undefined);
+   if(c.shield>0)support(supportTarget,'shield',healProtection?'painted-protection after-heal':protection);
    if(c.shield<0&&(attack||trap||c.hp>=0))impact(n,'shield','⬡',delay);
    if(c.effects?.length){
     if(rally){

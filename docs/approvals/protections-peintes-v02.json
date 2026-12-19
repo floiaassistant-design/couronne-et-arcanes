@@ -1,0 +1,97 @@
+{
+  "effectId": "painted-wards",
+  "version": "v02",
+  "status": "approved",
+  "approval": {
+    "date": "2026-12-19",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "« oui je valide » après présentation de la planche",
+    "artScope": "Validation visuelle des trois illustrations de la planche Protections"
+  },
+  "rights": "Création originale pour le jeu, sans actif tiers.",
+  "provenance": "Planche générée par ChatGPT pour Couronnes & Arcanes, exec-73a66549-44b4-4f50-aefa-557a09c03c2f.png",
+  "prompt": "Paint a polished transparent PNG game VFX sprite sheet of THREE distinct magical protection spells for Couronnes & Arcanes, original painterly high fantasy collectible card game. Ultra-wide landscape aspect 3:1. EXACTLY THREE isolated illustrations in one horizontal row, equal square cells without visible dividers, centered at 1/6, 1/2, 5/6 of canvas width. Each effect is an open magical aura tracing the perimeter of an invisible upright portrait playing card, about 2:3 aspect, same height in all three. The large interior is completely EMPTY and transparent to leave the character readable. No cards themselves, no interface, no lettering or numbers, no background, no scenery or characters. Each sprite fits within its own third with ample clear space on all sides. Luminous gouache brushwork, gorgeous jewel tones, finely painted highlights and shadows, crisp silhouettes at thumbnail size, sparing glowing motes. Visual emphasis on top and side edges. \nLEFT Sanctuaire: a radiant amber and champagne gold protective dome cascading down from a small regal three-point floating gold crown with a warm jewel at the apex. A thin arched membrane of molten light on the two sides, trailing off into glittering sparks at the foot. \nCENTER Mur des Serments: strong squared defensive silhouette, two rows of translucent steel blue and silver spectral fortress stones materializing along left and right sides, flaring crenellations at upper corners, a small heraldic steel kite shield with sapphire at bottom middle, electric cobalt seams and small floating stone shards. Open center.\nRIGHT Bénédiction du refuge: two graceful sweeping ivory angel wings shelter the empty space from the sides, feathers curling up from a small glowing rose-cut opal at bottom center, with soft peach pink rims, rose-gold sparks and a delicate floating elliptical gold halo at top center. No birds, no people. \nMake these magical apparitions with broken, dissolving contours, NOT solid frames. Each motif unique and instantly recognizable. True transparent negative space.",
+  "source": {
+    "name": "atlas.png",
+    "width": 2172,
+    "height": 724,
+    "bytes": 2673983,
+    "sha256": "7f15b63f31f0a3bd07e9f82f6543ef34e399650bd776bb0663e031723508ba3a"
+  },
+  "export": "ImageMagick, découpe [x,y,largeur,hauteur], canevas transparent centré 800 × 800, Lanczos 448 × 448, WebP qualité 92, alpha 100, méthode 6.",
+  "assets": {
+    "crown": {
+      "name": "crown.webp",
+      "bytes": 90342,
+      "sha256": "7b3e446b2d2c008187eba559ca9956021ead9eee6c55b6e120b0e0a2a1ce8305",
+      "width": 448,
+      "height": 448,
+      "crop": [
+        0,
+        0,
+        724,
+        724
+      ],
+      "target": "assets/combat-effects/protection-v02/crown.webp",
+      "source": {
+        "name": "atlas.png",
+        "width": 2172,
+        "height": 724,
+        "bytes": 2673983,
+        "sha256": "7f15b63f31f0a3bd07e9f82f6543ef34e399650bd776bb0663e031723508ba3a",
+        "path": "effets-combat/protections-v02/atlas.png",
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "767d0117a550306456ef9d57b11f5d08b71bf9fb"
+      }
+    },
+    "wall": {
+      "name": "wall.webp",
+      "bytes": 83586,
+      "sha256": "d73c102ed217403b839c446108f37099c653e58bc26bfeff751a872e60a4ef97",
+      "width": 448,
+      "height": 448,
+      "crop": [
+        724,
+        0,
+        724,
+        724
+      ],
+      "target": "assets/combat-effects/protection-v02/wall.webp",
+      "source": {
+        "name": "atlas.png",
+        "width": 2172,
+        "height": 724,
+        "bytes": 2673983,
+        "sha256": "7f15b63f31f0a3bd07e9f82f6543ef34e399650bd776bb0663e031723508ba3a",
+        "path": "effets-combat/protections-v02/atlas.png",
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "767d0117a550306456ef9d57b11f5d08b71bf9fb"
+      }
+    },
+    "wings": {
+      "name": "wings.webp",
+      "bytes": 98308,
+      "sha256": "f42d289146ad595775169251241392d64969b7978fdef8974c66a2c5e8693ab9",
+      "width": 448,
+      "height": 448,
+      "crop": [
+        1448,
+        0,
+        724,
+        724
+      ],
+      "target": "assets/combat-effects/protection-v02/wings.webp",
+      "source": {
+        "name": "atlas.png",
+        "width": 2172,
+        "height": 724,
+        "bytes": 2673983,
+        "sha256": "7f15b63f31f0a3bd07e9f82f6543ef34e399650bd776bb0663e031723508ba3a",
+        "path": "effets-combat/protections-v02/atlas.png",
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "767d0117a550306456ef9d57b11f5d08b71bf9fb"
+      }
+    }
+  }
+}

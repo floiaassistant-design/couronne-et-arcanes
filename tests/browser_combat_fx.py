@@ -732,8 +732,10 @@ async def check_star_omens(browser):
     window.omenObserver.observe(document.body,{subtree:true,childList:true});
    }""")
    await page.locator('[data-action="end-turn"]').click()
-   await page.locator('.combat-card-attack-starshot').wait_for(state='attached')
-   await assert_painted_attack(page,'starshot')
+   shot,impact=('azure-comet','comet-burst') if id=='mystic' else ('star-chain','star-bloom')
+   await page.locator('.combat-card-attack-'+shot).wait_for(state='attached')
+   await assert_painted_attack(page,shot)
+   assert await page.locator('.combat-card-attack-impact.impact-'+impact).count()==1
    assert await page.locator('.combat-card-attack-omen').count()==0
    if active:
     mark=page.locator('.combat-card-attack-omen')
@@ -973,11 +975,21 @@ async def check_painted_portals(browser):
    await page.locator('.portal-echo').wait_for(state='attached')
    assert 'Écho de portail' in await page.locator('.combat-action').inner_text()
   if mode!='spell':
-   wave=page.locator('.combat-card-attack-portal-wave')
-   await wave.wait_for(state='attached')
+   snap=page.locator('.combat-card-attack-impact.impact-void-snap')
+   await snap.wait_for(state='attached')
+   assert await snap.evaluate("""async el=>{
+    const ring=document.querySelector('.combat-card-attack-void-ring');
+    if(!ring||ring.getAnimations()[0].effect.getTiming().duration!==420)return false;
+    for(const node of [ring,el]){
+     const image=new Image();image.src=getComputedStyle(node).backgroundImage.slice(5,-2);
+     await image.decode();
+     if(!image.src.startsWith('data:image/webp;')||image.naturalWidth!==448)return false;
+    }
+    return ring.style.left===el.style.left&&ring.style.top===el.style.top;
+   }""")
    assert await page.locator('.portal-echo').count()==(1 if mode=='echo' else 0)
    assert await page.locator('.combat-fx-number.damage').text_content()=='−4 PV'
-   assert await wave.evaluate("""(el,lane)=>{
+   assert await snap.evaluate("""(el,lane)=>{
     const target=document.querySelector(`.battle-cell[data-lane="${lane}"][data-col="5"] .board-card`).getBoundingClientRect();
     const number=document.querySelector('.combat-fx-number.damage');
     return Math.abs(target.y+target.height/2-parseFloat(el.style.top))<1
@@ -989,7 +1001,7 @@ async def check_painted_portals(browser):
   assert await page.locator('.combat-fx-layer').count()==0
  assert not errors,errors
  await ctx.close()
- print('Portails : sort et capacité sur les vraies cases, Écho conditionnel, onde à l’impact et reprise PASS')
+ print('Portails : sort et capacité sur les vraies cases, Écho conditionnel, fermeture à l’impact et reprise PASS')
 
 async def check_guardian_gestures(browser):
  ctx=await browser.new_context(viewport={'width':1366,'height':900},offline=True)
