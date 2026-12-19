@@ -58,6 +58,8 @@ const EFFECTS=[
   receipt:'tirs-et-presages-v01',parts:['omen']},
  {id:'spectral-harassment',idField:'effectId',folder:'spectral-v01',sheet:'card-attacks',
   receipt:'tir-spectral-v01',parts:['harass']},
+ {id:'painted-wards',idField:'effectId',folder:'protection-v02',sheet:'effect-library',
+  receipt:'protections-peintes-v02',version:'v02',parts:['crown','wall','wings']},
  {id:'spell-protection',idField:'effectId',folder:'protection-v01',sheet:'effect-library',
   receipt:'protections-peintes-v01',parts:['shell']},
  {id:'spell-healing',idField:'effectId',folder:'healing-v01',sheet:'effect-library',

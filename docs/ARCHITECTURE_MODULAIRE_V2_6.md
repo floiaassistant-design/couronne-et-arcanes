@@ -1,5 +1,9 @@
 # Architecture modulaire — lecture courante
 
+## Protections
+
+`combat-fx.js` choisit le calque selon le sort et le gain observé. Les trois variantes de `effect-library.css` partagent le minutage des protections d’unité, qui conservent leur coque.
+
 ## Entraves
 
 Le lecteur de combat dans `combat-effects.js` positionne et anime une illustration WebP par sort au pied de la cible. Le registre `combat-artwork.mjs` fournit les mêmes images au site et à l’export autonome. La décision d’afficher une immobilisation reste dans `combat-fx.js`. Aucun état supplémentaire ne persiste.

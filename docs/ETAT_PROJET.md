@@ -8,6 +8,8 @@ preuves et les limites. Une CI ou une fusion ne prouve pas la publication.
 
 ## Animations peintes sur le plateau
 
+Le lot [Protections](ATTAQUES_DES_CARTES.md#protections-peintes) suit Entraves. Trois illustrations validées, intégration dans main et publication en attente.
+
 Le lot [Entraves](ATTAQUES_DES_CARTES.md#entraves-peintes) reprend les trois illustrations validées de l’atelier sur la base de Foudre. Intégration dans main et publication en attente.
 
 Le lot [Foudre](ATTAQUES_DES_CARTES.md#orage-runique-et-éclairs-dobsidienne) propose un signe distinctif pour chaque sort électrique. Il dépend des effets de Destruction. Voir la PR pour la validation et la diffusion.

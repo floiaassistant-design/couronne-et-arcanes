@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Protections — 19 décembre 2026
+
+- Sanctuaire, Mur des Serments et Bénédiction du refuge ont chacun une illustration distincte.
+
 ## Entraves — 19 décembre 2026
 
 - Prison de lierre, Racines du Monde et Gel astral utilisent chacun une illustration transparente validée. Les dessins CSS du prototype ont été retirés.
