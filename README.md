@@ -79,7 +79,7 @@ l’impact et les dégâts apparaissent au même moment. Les soins, barrières e
 Le [Hibou du Crépuscule et le Canon des Terres Rouges](docs/ATTAQUES_DES_CARTES.md#tirs-du-hibou-et-du-canon)
 tirent respectivement une plume et un boulet.
 L’[Oracle et la Voyante](docs/ATTAQUES_DES_CARTES.md#tir-étoilé-et-présages)
-partagent un tir étoilé. Un sceau apparaît si leur présage marque la cible.
+lancent respectivement une comète bleue et une constellation dorée. Un sceau apparaît si leur présage marque la cible.
 La [Banshee des Voiles](docs/ATTAQUES_DES_CARTES.md#tir-spectral-de-la-banshee)
 lance un visage spectral turquoise. Un cercle spectral se dissipe sur chaque unité qui subit son Harcèlement.
 Le [premier lot de gestes](docs/PREMIER_LOT_GESTES.md) donne au Milicien, au
@@ -102,7 +102,7 @@ Les [sorts de soin](docs/ATTAQUES_DES_CARTES.md#soins-peints) entourent d’un h
 les cartes et la couronne qui récupèrent des PV.
 
 Les [sorts d’immobilisation](docs/ATTAQUES_DES_CARTES.md#entraves-peintes)
-font apparaître du lierre, des racines ou des cristaux sur la cible entravée.
+utilisent trois illustrations peintes. Le lierre grimpe autour de la carte, les racines se resserrent à sa base et la glace jaillit à ses pieds.
 Gel astral signale aussi son contact par un éclat de givre.
 
 Le [Sceau du Mutisme et l’Inquisiteur des Brumes](docs/ATTAQUES_DES_CARTES.md#sceau-du-mutisme-et-inquisiteur)
@@ -119,7 +119,7 @@ une unité déclenche le piège.
 
 La [Faille de Transposition et le Marcheur des Portails](docs/ATTAQUES_DES_CARTES.md#portails-peints)
 montrent le départ et l’arrivée d’une téléportation. Le Marcheur déclenche
-une onde sur l’unité touchée et signale l’origine d’un Écho actif.
+une faille qui se referme sur l’unité touchée et signale l’origine d’un Écho actif.
 
 Le [Cri des anciens et le Ralliement royal](docs/ATTAQUES_DES_CARTES.md#renforts-peints)
 font remonter une onde dorée ou bleue sur les alliés qui gagnent de l’attaque.
@@ -133,13 +133,15 @@ distinguent les éclats d’os, la lame rouge du Chevalier et la traînée du Sp
 Le [Porte-étendard et le Mécaniste](docs/ATTAQUES_DES_CARTES.md#hampe-et-piston)
 signalent aussi les gains d’attaque par une pulsation sur chaque bénéficiaire.
 
-Le [Rayon des Couronnes et la Flèche de rupture](docs/TIRS_DE_SORTS_PEINTS.md)
-se distinguent par un rayon qui descend d’une couronne lumineuse et une flèche d’acier.
+Les [trois sorts directs](docs/TIRS_DE_SORTS_PEINTS.md) se reconnaissent à leurs effets.
+La Lame de feu disperse des braises à l’impact. Un anneau doré entoure la base
+de la couronne du Rayon. La Flèche de rupture laisse un sillage turquoise
+qui se termine par une onde sur la cible.
 
 L’[Orage runique et les Éclairs d’Obsidienne](docs/ATTAQUES_DES_CARTES.md#orage-runique-et-éclairs-dobsidienne)
-relient par la foudre les cartes touchées dans la ligne ciblée.
+relient les cartes touchées dans la ligne ciblée. Des sceaux bleus apparaissent au pied des cibles de l’Orage. Des éclats violets jaillissent à l’impact des Éclairs d’Obsidienne.
 L’[Arc des éclairs](docs/ATTAQUES_DES_CARTES.md#arc-des-éclairs) frappe le
-premier ennemi puis rebondit sur le suivant s’il est présent.
+premier ennemi puis rebondit sur le suivant s’il est présent. Une étincelle turquoise matérialise le trajet.
 
 Les [attaques du Vampire, de l’Esprit de Tempête et du Séraphin](docs/ATTAQUES_DES_CARTES.md#obsidienne-et-azur) montrent le Vol de vie, la Foudre transversale et le survol d’un allié lorsqu’ils se produisent.
 

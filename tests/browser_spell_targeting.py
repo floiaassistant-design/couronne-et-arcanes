@@ -53,6 +53,11 @@ async def assert_immobilization(page,selector,vertical,delay=420):
  }""",{'vertical':vertical,'delay':delay})
 async def assert_painted_cast(page,part,target):
  beam=part=='crown-beam'
+ if beam:
+  assert await page.locator('.royal-orbit').count()==1
+ else:
+  assert await page.locator('.piercing-wake').count()==1
+  assert await page.locator('.piercing-wave').evaluate('n=>n.getAnimations()[0].effect.getTiming().delay')==420
  shot=page.locator('.combat-crown-beam' if beam else f'.combat-card-attack-{part}')
  assert await shot.count()==1
  assert await page.locator('.combat-fx-path,.combat-fx-projectile').count()==0
@@ -142,6 +147,7 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
   await page.wait_for_selector('.combat-playing')
   await page.wait_for_selector('.combat-fx-layer[data-faction="forge"]')
   assert await page.locator('.combat-fx-layer[data-faction="forge"]').count()==1
+  assert await page.locator('.blade-spark').count()==6
   await page.screenshot(path=f'/tmp/ca-targeting-{label}-impact.png')
   await page.evaluate("act('spell-confirm',{});act('spell-target',{lane:'0',unitId:'902'})")
   assert await page.evaluate('battle.heroes.p.cardsPlayed')==1
@@ -189,6 +195,8 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
    await page.wait_for_selector('.combat-playing')
    impacts=page.locator('.combat-card-attack-storm-impact');bolts=page.locator('.painted-storm-bolt')
    assert await impacts.count()==2 and await bolts.count()==2
+   assert await page.locator('.rune-seal').count()==(0 if obsidian else 2)
+   assert await page.locator('.obsidian-shard').count()==(8 if obsidian else 0)
    assert await page.locator('.combat-fx-path,.combat-fx-projectile').count()==0
    assert await page.locator('.combat-fx-number').all_text_contents()==(['−1 PV','−2 ⬡'] if obsidian else ['−1 PV · −1 ⬡','−1 PV · −1 ⬡'])
    assets=await impacts.evaluate_all('''(nodes,obsidian)=>nodes.map((node,i)=>{
@@ -239,10 +247,12 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
    delay="nodes=>nodes.map(node=>node.getAnimations()[0].effect.getTiming().delay)"
    assert await marks.evaluate_all(delay)==await numbers.evaluate_all(delay)==([330,420] if chain else [420])
    assert await bolts.evaluate_all(delay)==([240,330] if chain else [330])
+   pulses=page.locator('.arc-pulse')
+   assert await pulses.evaluate_all(delay)==await bolts.evaluate_all(delay)
    assert await page.locator('.combat-fx-path,.combat-fx-projectile').count()==0
    await page.evaluate("document.querySelector('[data-action=\"fx-skip\"]:not([hidden])')?.click()")
   else:assert await page.locator('.storm-chain').count()==0
-  await idle(page);assert await page.locator('.storm-chain').count()==0
+  await idle(page);assert await page.locator('.storm-chain,.arc-pulse').count()==0
  # Soin, protection et immobilisation : états réels persistants.
  for id,uid,expected in [('healing',900,10),('skill_cleric_bless',900,5),('entangle',901,2)]:
   await setup(id);await click(f'[data-unit-id="{uid}"]');assert await page.locator('.spell-prediction').inner_text()
@@ -251,7 +261,9 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
    await page.wait_for_selector('.combat-playing')
    if id=='healing':await assert_painted_support(page,'.painted-heal',['[data-unit-id="900"]',PLAYER_CROWN])
    elif id=='skill_cleric_bless':await assert_painted_support(page,'.painted-protection',['[data-unit-id="900"]'])
-   else:await assert_immobilization(page,'.combat-card-attack-tangle.is-ivy',.26)
+   else:
+    await assert_immobilization(page,'.combat-card-attack-binding-ivy',.54)
+    assert await page.locator('.binding-painted').count()==1
    await page.evaluate("document.querySelector('[data-action=\"fx-skip\"]:not([hidden])')?.click()")
   await idle(page)
   if id=='healing':assert await page.evaluate('battle.board[0][2].hp')==expected
@@ -305,15 +317,18 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
   await select_hand();await click('[data-unit-id="901"]')
   await click('[data-action="spell-confirm"]')
   frost=id=='skill_arc_freeze'
+  pieces=page.locator('.binding-painted')
+  assert await pieces.count()==int(applied and not reduced)
   if not reduced:
    if frost:await assert_immobilization(page,'.combat-card-attack-frosthit',.05)
    if applied:
-    selector='.combat-card-attack-frost' if frost else '.combat-card-attack-tangle:not(.is-ivy)'
-    await assert_immobilization(page,selector,.39)
-   else:assert await page.locator('.combat-card-attack-tangle,.combat-card-attack-frost').count()==0
+    selector='.combat-card-attack-binding-frost' if frost else '.combat-card-attack-binding-roots'
+    await assert_immobilization(page,selector,.54)
+   else:assert await page.locator('.combat-card-attack-tangle,.binding-painted').count()==0
    await page.evaluate("document.querySelector('[data-action=\"fx-skip\"]:not([hidden])')?.click()")
   else:assert await page.locator('.combat-card-attack').count()==0
   await idle(page)
+  assert await pieces.count()==0
   result=await page.evaluate('battle.board[0][3]&&[battle.board[0][3].hp,battle.board[0][3].stun]')
   assert result==(None if initial_hp==1 else [initial_hp-int(frost),2]),(id,initial_stun,result)
  # Coup fatal : l’aperçu doit encore montrer les vrais dégâts après retrait de la cible.

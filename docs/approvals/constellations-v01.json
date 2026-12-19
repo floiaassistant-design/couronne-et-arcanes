@@ -1,0 +1,129 @@
+{
+  "effectId": "ether-stars",
+  "version": "v01",
+  "status": "review",
+  "provenance": "Atlas original généré le 14 décembre 2026 pour Couronnes & Arcanes. Grille 1536 × 1024, six cases de 512 px en ordre de lecture.",
+  "rights": "Création originale pour le jeu, sans actif tiers.",
+  "export": "ImageMagick, Lanczos 448 × 448, seuil alpha remappé de 5 à 100 %, WebP qualité 91, alpha 100, méthode 6.",
+  "approval": {
+    "date": "2026-12-14",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "Accord du propriétaire pour le lot Éther 02, 08 et 11. Aperçu des nouveaux effets en revue."
+  },
+  "cardIds": [
+    "mystic",
+    "seer",
+    "portal_walker"
+  ],
+  "assets": {
+    "azure-comet": {
+      "target": "assets/combat-effects/ether-stars-v01/azure-comet.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 32272,
+      "sha256": "480201404395f6601ec3c0ddd2f01d8d3e9b9cd45618980e2bb1584bda10252c",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "0ca0c2da3e9c9d2cb8c083333a4d8318d7e8a05f",
+        "prompt": "Original premium painterly fantasy game VFX sprite sheet on fully transparent alpha. LANDSCAPE 1536 by 1024, exact invisible grid of 3 columns by 2 rows, SIX DIFFERENT ISOLATED EFFECTS. Each icon fits entirely inside its 512 square with 55 pixels of empty transparent padding on all sides. Centers x=256,768,1280 y=256,768. No borders, text, backgrounds, characters, shadows or grid. Crisp bold silhouettes visible at tiny size, luminous white core, richly saturated outline, hand painted magical wisps and sparks. TOP LEFT a brilliant icy cyan comet flying horizontally RIGHT with a bright rounded head and long tapering blue and turquoise flame tail behind it towards LEFT. TOP CENTER horizontal constellation of five luminous four-point amber gold stars linked by sharp thin golden lines in a zigzag with biggest star on RIGHT and shimmering violet stardust. TOP RIGHT a tall open swirling elliptical dimensional portal with bright jagged violet and teal edges, transparent hollow center, torn space shards. BOTTOM LEFT a compact radial cyan ice comet explosion, sharp outward blue crystalline rays and hot white center. BOTTOM CENTER a striking circular burst of seven golden four-point stars flung outward on curved violet trails, pale golden sparkle explosion. BOTTOM RIGHT a narrow vertical jagged violet magical rift collapsing inward into a blazing slit of light with angular purple fragments on either side. Each distinct, fully separated sprites, no connecting elements.",
+        "path": "effets-combat/constellations-v01/azure-comet.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 302984,
+        "sha256": "bfe3b7be9dae2e8f728e5b0be4252728088e1d87a59be3234cc3b943490e3d0b",
+        "cell": 1
+      }
+    },
+    "star-chain": {
+      "target": "assets/combat-effects/ether-stars-v01/star-chain.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 32272,
+      "sha256": "992847cbd6fdedcd6ee4e04759494f1c8027f6fe1c264146cfe5c76399a1dfeb",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "0ca0c2da3e9c9d2cb8c083333a4d8318d7e8a05f",
+        "prompt": "Original premium painterly fantasy game VFX sprite sheet on fully transparent alpha. LANDSCAPE 1536 by 1024, exact invisible grid of 3 columns by 2 rows, SIX DIFFERENT ISOLATED EFFECTS. Each icon fits entirely inside its 512 square with 55 pixels of empty transparent padding on all sides. Centers x=256,768,1280 y=256,768. No borders, text, backgrounds, characters, shadows or grid. Crisp bold silhouettes visible at tiny size, luminous white core, richly saturated outline, hand painted magical wisps and sparks. TOP LEFT a brilliant icy cyan comet flying horizontally RIGHT with a bright rounded head and long tapering blue and turquoise flame tail behind it towards LEFT. TOP CENTER horizontal constellation of five luminous four-point amber gold stars linked by sharp thin golden lines in a zigzag with biggest star on RIGHT and shimmering violet stardust. TOP RIGHT a tall open swirling elliptical dimensional portal with bright jagged violet and teal edges, transparent hollow center, torn space shards. BOTTOM LEFT a compact radial cyan ice comet explosion, sharp outward blue crystalline rays and hot white center. BOTTOM CENTER a striking circular burst of seven golden four-point stars flung outward on curved violet trails, pale golden sparkle explosion. BOTTOM RIGHT a narrow vertical jagged violet magical rift collapsing inward into a blazing slit of light with angular purple fragments on either side. Each distinct, fully separated sprites, no connecting elements.",
+        "path": "effets-combat/constellations-v01/star-chain.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 304021,
+        "sha256": "42a5befef59ad7807af9902652fd5f3b666b5501369f26723d39e6792a1f480d",
+        "cell": 2
+      }
+    },
+    "void-ring": {
+      "target": "assets/combat-effects/ether-stars-v01/void-ring.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 58698,
+      "sha256": "c0bea050109ba205da438c6e8a8608e8f5305c2a7b6540bb7a1a6bfc65bfb750",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "0ca0c2da3e9c9d2cb8c083333a4d8318d7e8a05f",
+        "prompt": "Original premium painterly fantasy game VFX sprite sheet on fully transparent alpha. LANDSCAPE 1536 by 1024, exact invisible grid of 3 columns by 2 rows, SIX DIFFERENT ISOLATED EFFECTS. Each icon fits entirely inside its 512 square with 55 pixels of empty transparent padding on all sides. Centers x=256,768,1280 y=256,768. No borders, text, backgrounds, characters, shadows or grid. Crisp bold silhouettes visible at tiny size, luminous white core, richly saturated outline, hand painted magical wisps and sparks. TOP LEFT a brilliant icy cyan comet flying horizontally RIGHT with a bright rounded head and long tapering blue and turquoise flame tail behind it towards LEFT. TOP CENTER horizontal constellation of five luminous four-point amber gold stars linked by sharp thin golden lines in a zigzag with biggest star on RIGHT and shimmering violet stardust. TOP RIGHT a tall open swirling elliptical dimensional portal with bright jagged violet and teal edges, transparent hollow center, torn space shards. BOTTOM LEFT a compact radial cyan ice comet explosion, sharp outward blue crystalline rays and hot white center. BOTTOM CENTER a striking circular burst of seven golden four-point stars flung outward on curved violet trails, pale golden sparkle explosion. BOTTOM RIGHT a narrow vertical jagged violet magical rift collapsing inward into a blazing slit of light with angular purple fragments on either side. Each distinct, fully separated sprites, no connecting elements.",
+        "path": "effets-combat/constellations-v01/void-ring.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 397177,
+        "sha256": "657afec294c53549d6fab818f96c79658117df8c551f0f7efdaf1b0a8e9a4180",
+        "cell": 3
+      }
+    },
+    "comet-burst": {
+      "target": "assets/combat-effects/ether-stars-v01/comet-burst.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 62990,
+      "sha256": "82a34b63de60be46e0616d1a853b8d60fdb8a9d9293ad51c845aebe4bbfc666a",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "0ca0c2da3e9c9d2cb8c083333a4d8318d7e8a05f",
+        "prompt": "Original premium painterly fantasy game VFX sprite sheet on fully transparent alpha. LANDSCAPE 1536 by 1024, exact invisible grid of 3 columns by 2 rows, SIX DIFFERENT ISOLATED EFFECTS. Each icon fits entirely inside its 512 square with 55 pixels of empty transparent padding on all sides. Centers x=256,768,1280 y=256,768. No borders, text, backgrounds, characters, shadows or grid. Crisp bold silhouettes visible at tiny size, luminous white core, richly saturated outline, hand painted magical wisps and sparks. TOP LEFT a brilliant icy cyan comet flying horizontally RIGHT with a bright rounded head and long tapering blue and turquoise flame tail behind it towards LEFT. TOP CENTER horizontal constellation of five luminous four-point amber gold stars linked by sharp thin golden lines in a zigzag with biggest star on RIGHT and shimmering violet stardust. TOP RIGHT a tall open swirling elliptical dimensional portal with bright jagged violet and teal edges, transparent hollow center, torn space shards. BOTTOM LEFT a compact radial cyan ice comet explosion, sharp outward blue crystalline rays and hot white center. BOTTOM CENTER a striking circular burst of seven golden four-point stars flung outward on curved violet trails, pale golden sparkle explosion. BOTTOM RIGHT a narrow vertical jagged violet magical rift collapsing inward into a blazing slit of light with angular purple fragments on either side. Each distinct, fully separated sprites, no connecting elements.",
+        "path": "effets-combat/constellations-v01/comet-burst.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 389260,
+        "sha256": "b5aee24698bc16c345a0745a4931057b4e3b46920a819c6d0e9f81bd0298ea0e",
+        "cell": 4
+      }
+    },
+    "star-bloom": {
+      "target": "assets/combat-effects/ether-stars-v01/star-bloom.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 55402,
+      "sha256": "6c7934b8c18af1bc023e7f3978c4d93ada61a70a420f0436971d8e42c63d78fa",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "0ca0c2da3e9c9d2cb8c083333a4d8318d7e8a05f",
+        "prompt": "Original premium painterly fantasy game VFX sprite sheet on fully transparent alpha. LANDSCAPE 1536 by 1024, exact invisible grid of 3 columns by 2 rows, SIX DIFFERENT ISOLATED EFFECTS. Each icon fits entirely inside its 512 square with 55 pixels of empty transparent padding on all sides. Centers x=256,768,1280 y=256,768. No borders, text, backgrounds, characters, shadows or grid. Crisp bold silhouettes visible at tiny size, luminous white core, richly saturated outline, hand painted magical wisps and sparks. TOP LEFT a brilliant icy cyan comet flying horizontally RIGHT with a bright rounded head and long tapering blue and turquoise flame tail behind it towards LEFT. TOP CENTER horizontal constellation of five luminous four-point amber gold stars linked by sharp thin golden lines in a zigzag with biggest star on RIGHT and shimmering violet stardust. TOP RIGHT a tall open swirling elliptical dimensional portal with bright jagged violet and teal edges, transparent hollow center, torn space shards. BOTTOM LEFT a compact radial cyan ice comet explosion, sharp outward blue crystalline rays and hot white center. BOTTOM CENTER a striking circular burst of seven golden four-point stars flung outward on curved violet trails, pale golden sparkle explosion. BOTTOM RIGHT a narrow vertical jagged violet magical rift collapsing inward into a blazing slit of light with angular purple fragments on either side. Each distinct, fully separated sprites, no connecting elements.",
+        "path": "effets-combat/constellations-v01/star-bloom.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 381089,
+        "sha256": "82376fabceca7348e9017be24682ac7f98bc030e51c236e7da3f69f271bb2eb1",
+        "cell": 5
+      }
+    },
+    "void-snap": {
+      "target": "assets/combat-effects/ether-stars-v01/void-snap.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 33864,
+      "sha256": "3a04a1a4149a9cf6bf2dd53caf4c7de8cf3439539fca4560cf0a135b3b53bc3c",
+      "source": {
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "0ca0c2da3e9c9d2cb8c083333a4d8318d7e8a05f",
+        "prompt": "Original premium painterly fantasy game VFX sprite sheet on fully transparent alpha. LANDSCAPE 1536 by 1024, exact invisible grid of 3 columns by 2 rows, SIX DIFFERENT ISOLATED EFFECTS. Each icon fits entirely inside its 512 square with 55 pixels of empty transparent padding on all sides. Centers x=256,768,1280 y=256,768. No borders, text, backgrounds, characters, shadows or grid. Crisp bold silhouettes visible at tiny size, luminous white core, richly saturated outline, hand painted magical wisps and sparks. TOP LEFT a brilliant icy cyan comet flying horizontally RIGHT with a bright rounded head and long tapering blue and turquoise flame tail behind it towards LEFT. TOP CENTER horizontal constellation of five luminous four-point amber gold stars linked by sharp thin golden lines in a zigzag with biggest star on RIGHT and shimmering violet stardust. TOP RIGHT a tall open swirling elliptical dimensional portal with bright jagged violet and teal edges, transparent hollow center, torn space shards. BOTTOM LEFT a compact radial cyan ice comet explosion, sharp outward blue crystalline rays and hot white center. BOTTOM CENTER a striking circular burst of seven golden four-point stars flung outward on curved violet trails, pale golden sparkle explosion. BOTTOM RIGHT a narrow vertical jagged violet magical rift collapsing inward into a blazing slit of light with angular purple fragments on either side. Each distinct, fully separated sprites, no connecting elements.",
+        "path": "effets-combat/constellations-v01/void-snap.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 320110,
+        "sha256": "803d1308df4c8a4522343bf33dbb48291fb7e62d1432ee5331fc2fefe9933b88",
+        "cell": 6
+      }
+    }
+  }
+}

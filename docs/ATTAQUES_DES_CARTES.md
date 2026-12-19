@@ -31,14 +31,15 @@ calques WebP utilisés sur le web et embarqués dans le jeu hors ligne.
 
 ## Tir étoilé et présages
 
-L’Oracle des Astres et la Voyante des Étoiles partagent un projectile bleu et
-or et l’éclat commun à l’arrivée. Lorsque l’une de leurs évolutions applique
+L’Oracle des Astres lance une comète bleue qui éclate en cristaux. La Voyante
+des Étoiles projette une constellation dorée qui se disperse sur la cible.
+Le [lot Constellations](approvals/constellations-v01.json) fournit ces deux
+tirs et leurs impacts ainsi que les deux phases de la faille du Marcheur. Lorsque l’une de leurs évolutions applique
 un présage, une étoile apparaît brièvement sur l’unité marquée. L’animation
 suit l’événement du moteur, y compris si un gardien intercepte le tir.
 Le bandeau indique le nom de la capacité déclenchée.
 
-Le [reçu v01](approvals/tirs-et-presages-v01.json) identifie le projectile et
-la marque. Le navigateur vérifie le tir et la marque dans les deux camps. Il
+Le [reçu v01](approvals/tirs-et-presages-v01.json) identifie la marque conservée. Le navigateur vérifie le tir et la marque dans les deux camps. Il
 vérifie aussi le tir seul au rang natif et pendant la recharge du présage.
 
 ## Tir spectral de la Banshee
@@ -81,15 +82,9 @@ le soin partiel, le soin ramené à zéro par un malus et le mouvement réduit.
 
 ## Entraves peintes
 
-Prison de lierre et Racines du Monde partagent un calque végétal. Le lierre
-remonte autour de la carte, tandis que les racines se resserrent à sa base.
-Gel astral déclenche un éclat de givre au contact. Des cristaux se forment aux
-pieds de la cible si le sort augmente sa durée d’immobilisation. Une cible
-déjà immobilisée pour la même durée ne reçoit pas de nouvelle entrave peinte.
+Le [reçu v02](approvals/entraves-peintes-v02.json) identifie les illustrations validées de Prison de lierre, Racines du Monde et Gel astral. Les lianes montent autour de la carte, les racines se resserrent à sa base et la glace surgit à ses pieds. Chaque dessin apparaît à l’impact à 420 ms et disparaît à 905 ms à vitesse normale. Le lecteur gère la vitesse, le saut et le mouvement réduit.
 
-Le [reçu v01](approvals/entraves-peintes-v01.json) identifie les trois calques.
-Le parcours navigateur vérifie la cible, la synchronisation, le mouvement
-réduit et le Gel astral sur une cible vaincue ou déjà immobilisée.
+L’entrave apparaît seulement si la durée d’immobilisation augmente. Le [reçu v01](approvals/entraves-peintes-v01.json) conserve la provenance de l’éclat de givre au contact et du calque végétal du tir de l’Éclaireuse. Le parcours navigateur couvre aussi le Gel astral sur une cible vaincue ou déjà immobilisée.
 
 ## Sceau du Mutisme et Inquisiteur
 
@@ -124,12 +119,12 @@ portail de départ s’ouvre sur la case quittée. La carte disparaît puis
 réapparaît à la même colonne sur sa nouvelle ligne. Le second portail se
 referme à l’arrivée. Un piège rencontré ensuite se résout sur cette case.
 
-Les attaques du Marcheur produisent une onde sur la cible touchée, avec
-le chiffre au même instant. Son Écho apparaît sur la case d’origine
-lorsqu’il se forme ou sert à frapper. Les rangs sans Écho partagent le
-portail et l’onde. En mouvement réduit, le plateau affiche directement
-l’état résultant. Le [reçu v01](approvals/portails-peints-v01.json)
-identifie les deux calques du web et de l’export hors ligne.
+À chaque attaque du Marcheur, un anneau violet entoure la cible réelle.
+La faille se referme lorsque le chiffre des dégâts apparaît. L’Écho reste
+sur la case d’origine lorsqu’il se forme ou sert à frapper. En mouvement
+réduit, le plateau affiche directement l’état résultant. Le [reçu de
+téléportation](approvals/portails-peints-v01.json) conserve le portail
+de déplacement, distinct de la [faille d’attaque](approvals/constellations-v01.json).
 
 ## Renforts peints
 
@@ -143,6 +138,12 @@ commun aux deux teintes dans le web et l’export hors ligne.
 
 ## Orage runique et Éclairs d’Obsidienne
 
+À vitesse normale, un cercle runique bleu apparaît à 200 ms au pied de chaque
+cible de l’Orage et atteint sa taille nominale à 420 ms. Pour les Éclairs
+d’Obsidienne, quatre fragments violets par cible jaillissent à 420 ms et
+retombent en éventail. Les formes sont dessinées en CSS. Elles complètent
+les images peintes, sans nouvelle ressource ni cible supplémentaire.
+
 Le premier éclair peint descend sur la première cible, puis se propage le
 long de la ligne dans l’ordre des impacts du moteur. Un éclat runique bleu
 se forme au pied des cibles de l’Orage. Les Éclairs d’Obsidienne projettent
@@ -155,6 +156,12 @@ Le lecteur cadre les cibles lorsque leur écart tient dans le plateau visible.
 En mouvement réduit, le plateau affiche le résultat immédiatement.
 
 ## Arc des éclairs
+
+Une étincelle suit la pointe de chaque éclair pendant 90 ms puis se dissipe
+sur place. Le départ du rebond coïncide avec l’arrivée sur la première carte.
+Sans deuxième cible, une seule étincelle apparaît. Comme les sceaux et les
+fragments, elle suit la vitesse, disparaît au saut et reste absente en
+mouvement réduit. La reprise n’a aucun effet visuel à restaurer.
 
 Un éclair turquoise part du côté du lanceur vers le premier ennemi touché.
 Il rebondit une seule fois si une deuxième cible est touchée. Avec deux cibles,

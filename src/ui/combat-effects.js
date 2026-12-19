@@ -1,3 +1,4 @@
+import {spellAccents} from './spell-accents.js';
 // Bibliothèque procédurale bornée : seulement des éléments temporaires, aucun moteur.
 export const COMBAT_IMPACT_MS = 420;
 export const ARC_CHAIN_JUMP_MS = 90;
@@ -74,7 +75,10 @@ const RANGED_PROJECTILES=Object.freeze({
  cannon:{part:'cannonball',size:1.15},
  ranger:{part:'woodland-arrow',size:1.48,atTip:true}
 });
-const STAR_SHOT_CARDS=new Set(['mystic','seer']);
+const STAR_SHOTS=Object.freeze({
+ mystic:{part:'azure-comet',atTip:true,impact:'comet-burst'},
+ seer:{part:'star-chain',atTip:true,impact:'star-bloom'}
+});
 export const ZONE_IMPACTS=Object.freeze({
  tempest:'tempest-burst',bone:'bone-burst',elemental:'zone-azur',lich:'zone-ombre',dragon:'zone-dragon',bomb:'zone-poudre'
 });
@@ -85,6 +89,7 @@ export function combatEffectProfile(step){
  return {faction,kind,glyph:GLYPHS[faction]};
 }
 export function createCombatEffects(layer,speed,animations){
+ const accents=spellAccents(element,animate,COMBAT_IMPACT_MS);
  const center=n=>{const r=n?.getBoundingClientRect();return r?{x:r.left+r.width/2,y:r.top+r.height/2}:null;};
  function element(cls,text){const n=document.createElement('span');n.className=cls;if(text)n.textContent=text;layer.appendChild(n);return n;}
  function point(cls,n,text){const p=center(n);if(!p)return;const mark=element(cls,text);mark.style.left=p.x+'px';mark.style.top=p.y+'px';return mark;}
@@ -183,16 +188,28 @@ export function createCombatEffects(layer,speed,animations){
  function immobilization(target,kind){
   const hit=center(target);
   if(!hit)return;
-  const ivy=kind==='ivy';
-  const base=target.getBoundingClientRect().height*(ivy?.26:.39);
-  const mark=attackSprite(kind==='frost'?'frost':'tangle',target,hit.x,hit.y+base,ivy?1.58:1.75);
-  if(ivy)mark.classList.add('is-ivy');
-  if(kind==='shot-roots')mark.classList.add('is-shot-roots');
+  const {width,height}=target.getBoundingClientRect();
+  if(kind==='shot-roots'){
+   const shot=attackSprite('tangle',target,hit.x,hit.y+height*.39,1.75);
+   shot.classList.add('is-shot-roots');
+   animate(shot,[
+    {scale:1.13,translate:'0 8px',opacity:0},
+    {scale:1,translate:'0 0',opacity:.98,offset:.3},
+    {scale:.97,translate:'0 0',opacity:.9,offset:.65},
+    {scale:1.05,translate:'0 -3px',opacity:0}
+   ],{delay:COMBAT_IMPACT_MS,duration:485,fill:'both',easing:'ease-out'});
+   return;
+  }
+  // Le bord inférieur du dessin reste au pied de la cible pendant la croissance.
+  const mark=attackSprite('binding-'+kind,target,hit.x,hit.y+height*.54,1.25);
+  mark.classList.add('binding-painted');
+  mark.style.width=Math.min(width*1.25,height*.95)+'px';
+  const roots=kind==='roots',ice=kind==='frost';
   animate(mark,[
-   {scale:kind==='frost'?.54:1.13,translate:'0 8px',opacity:0},
-   {scale:1,translate:'0 0',opacity:.98,offset:.3},
-   {scale:.97,translate:'0 0',opacity:.9,offset:.65},
-   {scale:1.05,translate:'0 -3px',opacity:0}
+   {scale:roots?'1.24 .54':'.88 .16',opacity:0},
+   {scale:ice?'1.04 1.08':roots?'.94 1.02':'1 1',opacity:1,offset:ice ? .24 : .42},
+   {scale:'1 1',opacity:.98,offset:.72},
+   {scale:roots?'.90 .94':'1.02 1.04',opacity:0}
   ],{delay:COMBAT_IMPACT_MS,duration:485,fill:'both',easing:'ease-out'});
  }
  function poisonThorn(target){
@@ -272,7 +289,9 @@ export function createCombatEffects(layer,speed,animations){
 
    const origin=chain&&!previous?center(source):null;
    const from=previous??(origin?visibleLineStart(target,origin,at):{x:at.x-height*.36,y:at.y-height*1.07});
-   drawBolt(from,at,variant,pace,start+index*pace);
+   const delay=start+index*pace;
+   drawBolt(from,at,variant,pace,delay);
+   accents.lightning(spell,from,at,height,delay,pace);
    previous=at;
   });
  }
@@ -305,16 +324,15 @@ export function createCombatEffects(layer,speed,animations){
    {translate:arrival,opacity:1,offset:1}
   ],{duration:570,fill:'forwards'});
  }
- function portalWave(target){
-  const at=center(target);
-  if(!at)return;
-  const wave=attackSprite('portal-wave',target,at.x,at.y,1.66);
-  animate(wave,[
-   {scale:.35,opacity:0},
-   {scale:.89,opacity:1,offset:.2},
-   {scale:1.2,opacity:.8,offset:.48},
-   {scale:1.47,opacity:0}
-  ],{delay:COMBAT_IMPACT_MS,duration:350,fill:'both',easing:'ease-out'});
+ function closePortal(target,at){
+  const ring=attackSprite('void-ring',target,at.x,at.y,1.96);
+  animate(ring,[
+   {scale:'.1 .55',opacity:0},
+   {scale:'1 1',opacity:1,offset:.46},
+   {scale:'.93 1.06',opacity:1,offset:.76},
+   {scale:'.08 1',opacity:0}
+  ],{duration:COMBAT_IMPACT_MS,fill:'both'});
+  attackImpact(target,2,'void-snap');
  }
  function guardInterception(source,target){
   const a=center(source),b=center(target);
@@ -461,7 +479,9 @@ export function createCombatEffects(layer,speed,animations){
   const material=MATERIAL_IMPACTS[sourceId];
   const wave=CONTACT_WAVES[sourceId];
   const paintedImpact=material?.style??wave??(sourceId==='dragon'?undefined:ZONE_IMPACTS[sourceId]);
-  if(sourceId==='portal_walker')portalWave(target);
+  const star=kind==='magic'&&ranged?STAR_SHOTS[sourceId]:null;
+  if(sourceId==='portal_walker')closePortal(target,b);
+  else if(star)attackImpact(target,1.8,star.impact);
   else if(paintedImpact)attackImpact(target,material?.size??1.85,paintedImpact,material?.directional&&a?.x>b.x);
   else if(sourceId==='shade')attackImpact(target,1.12,'shadow-rake');
   else attackImpact(target,gesture?1.02:1.55);
@@ -497,9 +517,8 @@ export function createCombatEffects(layer,speed,animations){
    ],{delay:240,duration:290,fill:'both',easing:'ease-out'});
    return;
   }
-  const variant=kind==='ranged'?RANGED_PROJECTILES[sourceId]:null;
-  const star=kind==='magic'&&ranged&&STAR_SHOT_CARDS.has(sourceId);
-  launchShot(source,target,a,b,star?'starshot':variant?.part||kind,variant?.size??(kind==='magic'?1.68:1.3),variant?.atTip);
+  const variant=kind==='ranged'?RANGED_PROJECTILES[sourceId]:star;
+  launchShot(source,target,a,b,variant?.part||kind,variant?.size??(kind==='magic'?1.68:1.3),variant?.atTip);
  }
  function visibleLineStart(target,a,b){
   // Une source hors du cadre défilant arrive à l’écran par le bord de l’arène.
@@ -513,6 +532,7 @@ export function createCombatEffects(layer,speed,animations){
   const dx=b.x-a.x,dy=b.y-a.y,distance=Math.hypot(dx,dy);
   if(distance<2)return;
   const {x,y,left,right}=visibleLineStart(target,a,b);
+  if(part==='piercing-arrow')accents.pierce(x,y,b,target.getBoundingClientRect().width);
   const projectile=attackSprite(part,target,x,y,size);
   projectile.style.transform=`rotate(${Math.atan2(dy,dx)}rad) translate(${atTip?-95:-50}%, -50%)`;
   if(part==='cannonball'&&a.x>=left&&a.x<=right){
@@ -540,6 +560,7 @@ export function createCombatEffects(layer,speed,animations){
   const size=Math.min(130,Math.max(48,layer.clientWidth*.11),room*1.2);
   const start=sky+size*.51;
   const duration=640,delay=120;
+  accents.halo(hit.x,start,size);
   const crown=element('combat-celestial-crown');
   crown.style.left=hit.x+'px';crown.style.top=sky+'px';crown.style.width=size+'px';
   animate(crown,[
@@ -587,6 +608,7 @@ export function createCombatEffects(layer,speed,animations){
    node.style.setProperty('--firebolt-size',size+'px');
    return node;
   };
+  accents.embers(hit,direction,size);
   const slash=sprite('slash',startX,origin.y);
   // Miroir dans l’axe du projectile, avec le même point d’ancrage.
   slash.style.transform=`rotate(${direction}rad) scaleX(-1) translate(-50%, -50%)`;
