@@ -1,0 +1,69 @@
+{
+  "effectId": "spell-rallies",
+  "version": "v02",
+  "status": "approved",
+  "approval": {
+    "date": "2026-12-19",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "« oui je valide » après présentation des deux images",
+    "artScope": "Validation visuelle des deux illustrations de renfort"
+  },
+  "rights": "Créations originales pour le jeu à partir de ses propres cartes approuvées.",
+  "provenance": "ChatGPT, génération séparée avec références du jeu.",
+  "export": "ImageMagick, centrage sur canevas transparent 1380 × 1380, Lanczos 448 × 448, WebP qualité 92, alpha 100, méthode 6.",
+  "assets": {
+    "horn": {
+      "name": "horn.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 53970,
+      "sha256": "4ae18f783f5441456595c3ab720733adb687a8734d34b9724b33d3a51276cc28",
+      "source": {
+        "name": "horn.png",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1161352,
+        "sha256": "2bf1a608691e43247678cefc1ec373538a774b54fdaae857638f4d6c49c9c2f5",
+        "original": "exec-a1e54315-ae13-465b-b181-00cd5ea8b70e.png",
+        "prompt": "Paint a single isolated transparent PNG combat VFX sprite for the original French tactical card game Couronnes & Arcanes. Square 1:1, true alpha. Use the attached spell illustration solely as visual reference for motif, materials and style. Generate a NEW magic power-up aura to overlay a unit. Never draw the card itself or a frame, no lettering, no background, no environment, no humans. A bold open U composition, the center and upper middle completely transparent so a character stays readable. Effect fills 85 percent of the square and fades out well before all four edges. Clear at small size. Elegant fantasy gouache rendering, dark warm material shadows, rich saturated jewel colors, high-contrast bright edge light, tapering painted trails with a few bright sparks, very controlled local glow. The impression must be a force rising from below a warrior, no ground or surrounding fog. CRI DES ANCIENS. At lower left a single small but bold ancient upward-curving dark bronze war horn with elaborate chased gold bands, a curled mouthpiece and a short torn wine red cord, flared bell aimed diagonally up. From that bell a pulse of molten amber music surges upward around the outer sides. Show three distinct parallel, fine, luminous nested swooping crescent soundwaves like ripples, travelling from the horn along the bottom to the right then rising in tapering arcs, with shorter echoes shooting up the left edge. Only the OUTER arcs of the waves are visible. Central 55 percent empty. No notes, no flags, no lettering, no crown.",
+        "reference": {
+          "repository": "floiaassistant-design/couronne-et-arcanes",
+          "commit": "3d7ff4dda98159d3402d90fbb51885f45ba7b4e8",
+          "path": "assets/cards/cri_anciens_sort_carte_v01.webp",
+          "sha256": "76a8af1741e17be63cd1f262b61f6e38ebabbab25b52bd8b65da8bd9979d4f19"
+        },
+        "path": "effets-combat/renforts-v02/horn.png",
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "c6c7b698399fa20d8eaeb35c0c29919ccde039fe"
+      },
+      "target": "assets/combat-effects/rally-v02/horn.webp"
+    },
+    "banner": {
+      "name": "banner.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 75924,
+      "sha256": "01f31435a66a21bf91eec7903c07549d1d8051e9f817d12e44ee05f88b168a10",
+      "source": {
+        "name": "banner.png",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1547142,
+        "sha256": "a3b5ddcea833885e453e4f7aa6b742e140209d011f48409635633482b84da4c1",
+        "original": "exec-d9e3cbc1-a6ed-4339-869f-ef4fcf60ab07.png",
+        "prompt": "Paint a single isolated transparent PNG combat VFX sprite for the original French tactical card game Couronnes & Arcanes. Square 1:1, true alpha. Use the attached spell illustration solely as visual reference for motif, materials and style. Generate a NEW magic power-up aura to overlay a unit. Never draw the card itself or a frame, no lettering, no background, no environment, no humans. A bold open U composition, the center and upper middle completely transparent so a character stays readable. Effect fills 85 percent of the square and fades out well before all four edges. Clear at small size. Elegant fantasy gouache rendering, dark warm material shadows, rich saturated jewel colors, high-contrast bright edge light, tapering painted trails with a few bright sparks, very controlled local glow. The impression must be a force rising from below a warrior, no ground or surrounding fog. RALLIEMENT ROYAL. A single wind-swept rich sapphire royal blue silk battle standard trimmed in gold with one bold simple golden three-point crown embroidered on the fabric, inspired by the reference. Small spear-tipped gold staff rising along the far left, pennant fluttering from upper left towards top middle in a compact silhouette leaving a large empty center. Below, the staff materializes from a brisk rising sweep of electric cobalt and azure light with slender gilded edges. Blue and gold streaks stream around the bottom and race up the right side, dissolving into small gold flecks. Asymmetric, dynamic, airy and triumphant. Center entirely open. No horn, no shield, no wall, no lettering.",
+        "reference": {
+          "repository": "floiaassistant-design/couronne-et-arcanes",
+          "commit": "3d7ff4dda98159d3402d90fbb51885f45ba7b4e8",
+          "path": "assets/cards/ralliement_royal_sort_carte_v01.webp",
+          "sha256": "84e12c31ce55f3ba6793a878e25660f1f09986579606edd66aed368c634061f8"
+        },
+        "path": "effets-combat/renforts-v02/banner.png",
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "c6c7b698399fa20d8eaeb35c0c29919ccde039fe"
+      },
+      "target": "assets/combat-effects/rally-v02/banner.webp"
+    }
+  }
+}

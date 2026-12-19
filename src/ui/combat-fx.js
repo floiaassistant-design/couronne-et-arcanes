@@ -19,7 +19,7 @@ const UNIT_RALLY_ART=new Map([
  ['banner','painted-rally rally-banner']
 ]);
 const PAINTED_RALLY_SPELLS=new Map([
- ['warcry','painted-rally'],
+ ['warcry','painted-rally rally-ancients'],
  ['skill_guard_rally','painted-rally rally-royal']
 ]);
 

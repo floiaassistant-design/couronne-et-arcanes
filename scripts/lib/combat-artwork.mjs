@@ -76,6 +76,8 @@ const EFFECTS=[
   receipt:'pieges-peints-v01',parts:['rune','snare','burst']},
  {id:'painted-portals',idField:'effectId',folder:'portals-v01',sheet:'card-attacks',
   receipt:'portails-peints-v01',parts:['rift']},
+ {id:'spell-rallies',idField:'effectId',folder:'rally-v02',sheet:'effect-library',
+  receipt:'ralliements-peints-v02',version:'v02',parts:['horn','banner']},
  {id:'painted-rally',idField:'effectId',folder:'rally-v01',sheet:'effect-library',
   receipt:'ralliements-peints-v01',parts:['surge']},
  {id:'tempo-hourglass',idField:'effectId',folder:'tempo-v01',sheet:'effect-library',

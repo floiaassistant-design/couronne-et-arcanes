@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Renforts — 19 décembre 2026
+
+- Cri des anciens et Ralliement royal utilisent chacun leur illustration. Les unités conservent leur onde.
+
 ## Soins — 19 décembre 2026
 
 - Souffle vital, Lumière de concorde et Pacte vital reçoivent chacun leur illustration. Les soins des unités gardent leur halo.
