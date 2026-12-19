@@ -53,6 +53,11 @@ async def assert_immobilization(page,selector,vertical,delay=420):
  }""",{'vertical':vertical,'delay':delay})
 async def assert_painted_cast(page,part,target):
  beam=part=='crown-beam'
+ if beam:
+  assert await page.locator('.royal-orbit').count()==1
+ else:
+  assert await page.locator('.piercing-wake').count()==1
+  assert await page.locator('.piercing-wave').evaluate('n=>n.getAnimations()[0].effect.getTiming().delay')==420
  shot=page.locator('.combat-crown-beam' if beam else f'.combat-card-attack-{part}')
  assert await shot.count()==1
  assert await page.locator('.combat-fx-path,.combat-fx-projectile').count()==0
@@ -142,6 +147,7 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
   await page.wait_for_selector('.combat-playing')
   await page.wait_for_selector('.combat-fx-layer[data-faction="forge"]')
   assert await page.locator('.combat-fx-layer[data-faction="forge"]').count()==1
+  assert await page.locator('.blade-spark').count()==6
   await page.screenshot(path=f'/tmp/ca-targeting-{label}-impact.png')
   await page.evaluate("act('spell-confirm',{});act('spell-target',{lane:'0',unitId:'902'})")
   assert await page.evaluate('battle.heroes.p.cardsPlayed')==1
