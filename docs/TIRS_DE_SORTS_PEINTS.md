@@ -1,7 +1,16 @@
-# Rayon des Couronnes et Flèche de rupture
+# Lame de feu, Rayon des Couronnes et Flèche de rupture
+
+Le premier lot de sorts renforce les images peintes déjà intégrées.
+Six étincelles partent dans le sens du croissant de feu à partir de 420 ms.
+Le cercle doré se déploie à la naissance du faisceau et disparaît avec lui.
+La traînée turquoise accompagne la flèche jusqu’à la cible, où une onde
+s’ouvre dans l’axe du tir à 420 ms. Ces effets restent purement visuels.
+Ils suivent la vitesse du lecteur, disparaissent au saut et restent absents
+en mouvement réduit. Aucun effet ne persiste à la reprise.
 
 | Sort | Animation et impact | Cible fournie par le jeu |
 | --- | --- | --- |
+| Lame de feu | Croissant, traînée et braises projetées | Ennemi le plus avancé de la ligne |
 | Rayon des Couronnes | Couronne lumineuse qui s’ouvre au-dessus de la cible, faisceau descendant et éclat chaud | Première unité ennemie sur la ligne ou couronne adverse sur une ligne libre |
 | Flèche de rupture | Flèche à pointe d’acier et éclat turquoise resserré | Première unité ennemie sur la ligne. Le moteur ignore son armure et conserve la barrière |
 

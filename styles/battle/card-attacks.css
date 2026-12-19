@@ -384,3 +384,34 @@
 .combat-card-attack-impact.impact-stone-split {
   background-image: url("../../assets/combat-effects/forge-sparks-v01/stone-split.webp");
 }
+
+/* Ponctuations des sorts directs, sous les images et les nombres. */
+.spell-accent {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transform-origin: 0 0;
+}
+.blade-spark {
+  background: #fff6aa;
+  box-shadow: 0 0 3px 1px #ffae21, 0 0 8px 2px #ff4700;
+}
+.royal-orbit {
+  aspect-ratio: 3.8;
+  border: 1px solid #fff4a8;
+  outline: 2px dotted #ffd765;
+  outline-offset: 3px;
+  box-shadow: 0 0 9px #ffb526, inset 0 0 7px #ffca46;
+}
+.piercing-wake {
+  height: 6px;
+  background: linear-gradient(90deg, transparent, #39fafa99 58%, #eeffff);
+  filter: drop-shadow(0 0 4px #0aeaff);
+}
+.piercing-wave {
+  border: 3px solid #caffff;
+  box-shadow: 0 0 10px #19e7fa, inset 0 0 8px #19e7fa;
+}

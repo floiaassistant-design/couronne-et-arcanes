@@ -1,5 +1,13 @@
 # Architecture modulaire — lecture courante
 
+## Animations des sorts directs
+
+`src/ui/spell-accents.js` calcule les trajectoires des braises, du cercle et de
+l’onde. Il reçoit de `combat-effects.js` les positions, le délai d’impact et
+les fonctions de création et d’animation du lecteur. Les styles restent dans
+`card-attacks.css`. Le module ne consulte ni le moteur ni le stockage.
+Voir les [sorts directs](TIRS_DE_SORTS_PEINTS.md).
+
 ## Interface d’Astravelle
 
 La citadelle et sa barre sont rendues par le module ui/astravelle.js. Les
