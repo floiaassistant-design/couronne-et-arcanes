@@ -262,8 +262,8 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
    if id=='healing':await assert_painted_support(page,'.painted-heal',['[data-unit-id="900"]',PLAYER_CROWN])
    elif id=='skill_cleric_bless':await assert_painted_support(page,'.painted-protection',['[data-unit-id="900"]'])
    else:
-    await assert_immobilization(page,'.combat-card-attack-tangle.is-ivy',.26)
-    assert await page.locator('.ivy-leaf').count()==6
+    await assert_immobilization(page,'.combat-card-attack-binding-ivy',.54)
+    assert await page.locator('.binding-painted').count()==1
    await page.evaluate("document.querySelector('[data-action=\"fx-skip\"]:not([hidden])')?.click()")
   await idle(page)
   if id=='healing':assert await page.evaluate('battle.board[0][2].hp')==expected
@@ -317,14 +317,14 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
   await select_hand();await click('[data-unit-id="901"]')
   await click('[data-action="spell-confirm"]')
   frost=id=='skill_arc_freeze'
-  pieces=page.locator('.binding-accent')
-  assert await pieces.count()==((5 if frost else 2) if applied and not reduced else 0)
+  pieces=page.locator('.binding-painted')
+  assert await pieces.count()==int(applied and not reduced)
   if not reduced:
    if frost:await assert_immobilization(page,'.combat-card-attack-frosthit',.05)
    if applied:
-    selector='.combat-card-attack-frost' if frost else '.combat-card-attack-tangle:not(.is-ivy)'
-    await assert_immobilization(page,selector,.39)
-   else:assert await page.locator('.combat-card-attack-tangle,.combat-card-attack-frost').count()==0
+    selector='.combat-card-attack-binding-frost' if frost else '.combat-card-attack-binding-roots'
+    await assert_immobilization(page,selector,.54)
+   else:assert await page.locator('.combat-card-attack-tangle,.binding-painted').count()==0
    await page.evaluate("document.querySelector('[data-action=\"fx-skip\"]:not([hidden])')?.click()")
   else:assert await page.locator('.combat-card-attack').count()==0
   await idle(page)

@@ -81,23 +81,27 @@ test('Arc : trajet synchronisé avec le ou les impacts, dans les deux sens et à
  }
 });
 
-test('Entraves : séquences distinctes et fin commune, sans effet sur le tir de racines',()=>{
- for(const [kind,count,delays] of [
-  ['ivy',6,[420,476,532,420,476,532]],['roots',2,[420,420]],
-  ['frost',5,[488,454,420,454,488]],['shot-roots',0,[]]
- ]){
-  const {marks,accents}=record();
-  accents.binding(kind,{x:200,y:90},80,120);
-  assert.equal(marks.length,count);
-  assert.deepEqual(marks.map(m=>m.delay),delays);
-  for(const m of marks){
-   assert.equal(m.delay+m.duration,905);
+test('Entraves peintes : ancrage, temps et séparation du tir de racines',()=>{
+ const old=globalThis.document;
+ try{
+  for(const speed of [1,2])for(const w of [48,100])for(const kind of ['ivy','roots','frost','shot-roots']){
+   const nodes=[];
+   globalThis.document={createElement:()=>({style:{},classList:{add(c){this.value=c}},animate(frames,opt){this.frames=frames;this.opt=opt}})};
+   const fx=createCombatEffects({clientWidth:400,appendChild:n=>nodes.push(n)},speed,[]);
+   fx.immobilization({getBoundingClientRect:()=>({left:80,top:30,width:w,height:w*1.5})},kind);
+   assert.equal(nodes.length,1);
+   const [m]=nodes,shot=kind==='shot-roots';
+   assert.equal(m.classList.value,shot?'is-shot-roots':'binding-painted');
+   assert.ok(m.className.endsWith(shot?'attack-tangle':'binding-'+kind));
+   assert.equal(parseFloat(m.style.left),80+w/2);
+   assert.ok(Math.abs(parseFloat(m.style.top)-30-w*1.5*(shot ? .89 : 1.04))<.01);
+   if(!shot)assert.equal(parseFloat(m.style.width),w*1.25);
+   assert.equal(m.opt.delay,420/speed);
+   assert.equal(m.opt.duration,485/speed);
    assert.equal(m.frames.at(-1).opacity,0);
-   assert.ok(Math.abs(parseFloat(m.style.top)-(kind==='frost'?148.8:141.6))<1e-6);
   }
-  if(kind==='roots'){
-   assert.ok(parseFloat(marks[0].frames[1].translate)>0);
-   assert.ok(parseFloat(marks[1].frames[1].translate)<0);
-  }
+ }finally{
+  if(old===undefined)delete globalThis.document;
+  else globalThis.document=old;
  }
 });

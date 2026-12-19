@@ -63,40 +63,5 @@ export function spellAccents(element,animate,impact){
    ],{delay,duration:pace+110,fill:'both'});
   }
  }
- // L'immobilisation est déjà confirmée par le lecteur. Les tirs du ranger
- // conservent uniquement leur image peinte.
- function binding(kind,at,width,height){
-  const size=Math.min(112,width,height*.75);
-  const foot=at.y+height*.43;
-  function grow(name,x,y,w,angle,lag,travel){
-   const node=mark('binding-accent '+name,x,y,w);
-   node.style.rotate=angle+'deg';
-   animate(node,[
-    {opacity:0,scale:.12,translate:'0px 0px'},
-    {opacity:.88,scale:1,translate:travel,offset:.46},
-    {opacity:.8,scale:1.04,translate:travel,offset:.71},
-    {opacity:0,scale:.88,translate:travel}
-   ],{delay:impact+lag,duration:485-lag,fill:'both'});
-  }
-  if(kind==='ivy'){
-   for(const side of [-1,1]){
-    for(let i=0;i<3;i++){
-     const x=at.x+side*size*(i===1 ? .52 : .46);
-     grow('ivy-leaf',x,foot,size*.145,side*(i===1 ? 36 : -24),i*56,
-      '0px '+(-size*(.32+i*.26))+'px');
-    }
-   }
-  }else if(kind==='roots'){
-   for(const side of [-1,1]){
-    grow(side===1?'root-hook right-root':'root-hook',at.x+side*size*.61,foot,size*.65,side*12,0,
-     (-side*size*.32)+'px '+(-size*.045)+'px');
-   }
-  }else if(kind==='frost'){
-   for(let i=-2;i<=2;i++){
-    grow('astral-ice',at.x+i*size*.2,foot+size*.09,size*(.14-.016*Math.abs(i)),
-     i*14,Math.abs(i)*34,'0px 0px');
-   }
-  }
- }
- return {embers,halo,pierce,lightning,binding};
+ return {embers,halo,pierce,lightning};
 }

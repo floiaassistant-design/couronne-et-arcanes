@@ -189,12 +189,20 @@
   background-image: url("../../assets/combat-effects/immobilization-v01/tangle.webp");
   filter: saturate(.82) sepia(.17);
 }
-.combat-card-attack-tangle.is-ivy {
-  filter: saturate(1.34);
-}
 .combat-card-attack-tangle.is-shot-roots {background-size: 72% auto}
-.combat-card-attack-frost {
-  background-image: url("../../assets/combat-effects/immobilization-v01/frost.webp");
+.combat-card-attack.binding-painted {
+  transform: translate(-50%, -100%);
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.combat-card-attack-binding-ivy {
+  background-image: url("../../assets/combat-effects/immobilization-v02/ivy.webp");
+}
+.combat-card-attack-binding-roots {
+  background-image: url("../../assets/combat-effects/immobilization-v02/roots.webp");
+}
+.combat-card-attack-binding-frost {
+  background-image: url("../../assets/combat-effects/immobilization-v02/frost.webp");
 }
 .combat-card-attack-frosthit {
   background-image: url("../../assets/combat-effects/immobilization-v01/frosthit.webp");
@@ -433,25 +441,4 @@
 .arc-pulse {
   background: radial-gradient(circle, #fff 24%, #85fffe 45%, #00eacb00 72%);
   box-shadow: 0 0 9px 3px #14f4dd;
-}
-
-.binding-accent.ivy-leaf {
-  aspect-ratio: .59;
-  border-radius: 90% 0 90% 0;
-  background: linear-gradient(106deg, #296b42, #95df58 46%, #efffa6 49%, #4aaa54 54%, #174e34);
-  box-shadow: 0 0 6px #9ff7509e;
-}
-.binding-accent.root-hook {
-  aspect-ratio: 2.45;
-  border-radius: 0;
-  clip-path: polygon(0 18%, 15% 50%, 32% 42%, 24% 4%, 43% 37%, 66% 55%, 83% 30%, 100% 0, 89% 55%, 67% 93%, 41% 76%, 16% 90%);
-  background: linear-gradient(#ffe69e, #dc9335 48%, #ffe195 53%, #733b1d 85%);
-}
-.binding-accent.root-hook.right-root { transform: scaleX(-1) translate(-50%, -50%); }
-.binding-accent.astral-ice {
-  aspect-ratio: .39;
-  transform: translate(-50%, -100%);
-  border-radius: 0;
-  clip-path: polygon(50% 0, 100% 35%, 75% 100%, 14% 94%, 0 40%);
-  background: linear-gradient(99deg, #fff 15%, #72dbff 33%, #f5ffff 48%, #56cfff 51%, #6578f6 84%);
 }

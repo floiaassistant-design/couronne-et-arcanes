@@ -82,17 +82,9 @@ le soin partiel, le soin ramené à zéro par un malus et le mouvement réduit.
 
 ## Entraves peintes
 
-À partir de l’impact à 420 ms, trois paires de feuilles montent le long de la carte pour Prison de lierre. Deux racines ambrées se referment à ses pieds pour Racines du Monde. Cinq cristaux de Gel astral poussent du centre vers les bords. Ces formes CSS disparaissent à 905 ms à vitesse normale. Elles suivent la vitesse, le saut et le mouvement réduit du lecteur. Le tir de l’Éclaireuse conserve son rendu propre.
+Le [reçu v02](approvals/entraves-peintes-v02.json) identifie les illustrations validées de Prison de lierre, Racines du Monde et Gel astral. Les lianes montent autour de la carte, les racines se resserrent à sa base et la glace surgit à ses pieds. Chaque dessin apparaît à l’impact à 420 ms et disparaît à 905 ms à vitesse normale. Le lecteur gère la vitesse, le saut et le mouvement réduit.
 
-Prison de lierre et Racines du Monde partagent un calque végétal. Le lierre
-remonte autour de la carte, tandis que les racines se resserrent à sa base.
-Gel astral déclenche un éclat de givre au contact. Des cristaux se forment aux
-pieds de la cible si le sort augmente sa durée d’immobilisation. Une cible
-déjà immobilisée pour la même durée ne reçoit pas de nouvelle entrave peinte.
-
-Le [reçu v01](approvals/entraves-peintes-v01.json) identifie les trois calques.
-Le parcours navigateur vérifie la cible, la synchronisation, le mouvement
-réduit et le Gel astral sur une cible vaincue ou déjà immobilisée.
+L’entrave apparaît seulement si la durée d’immobilisation augmente. Le [reçu v01](approvals/entraves-peintes-v01.json) conserve la provenance de l’éclat de givre au contact et du calque végétal du tir de l’Éclaireuse. Le parcours navigateur couvre aussi le Gel astral sur une cible vaincue ou déjà immobilisée.
 
 ## Sceau du Mutisme et Inquisiteur
 

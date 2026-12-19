@@ -2,7 +2,7 @@
 
 ## Entraves — 19 décembre 2026
 
-- Prison de lierre déploie des feuilles par paires. Racines du Monde referme deux racines ambrées. Gel astral fait surgir cinq cristaux lorsque la cible est immobilisée davantage.
+- Prison de lierre, Racines du Monde et Gel astral utilisent chacun une illustration transparente validée. Les dessins CSS du prototype ont été retirés.
 
 ## Foudre — 19 décembre 2026
 

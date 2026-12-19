@@ -1,0 +1,97 @@
+{
+  "effectId": "painted-bindings",
+  "version": "v02",
+  "status": "approved",
+  "approval": {
+    "date": "2026-12-19",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "« oui je valide » après présentation de la planche",
+    "artScope": "Validation visuelle des trois illustrations de la planche Entraves"
+  },
+  "rights": "Création originale pour le jeu, sans actif tiers.",
+  "provenance": "Planche générée par ChatGPT pour Couronnes & Arcanes, exec-0338f7d8-6ce3-44ed-ae2c-f62273c76483.png",
+  "prompt": "Paint an original production-quality transparent PNG spell effects sprite sheet for Couronnes & Arcanes, a lavishly hand-painted French high fantasy tactical card game. Wide landscape composition 3:1. EXACTLY THREE completely separate, equally sized spell-effect illustrations arranged from left to right on a single horizontal row, centers at 1/6, 1/2, 5/6 of canvas. One effect in each imaginary square, generous clear transparent gutters between sprites, no visible grid. Entire silhouettes inside the canvas, no overlap. These are isolated magical bindings to overlay the lower edge and sides of an invisible upright playing card. Each has a big clean EMPTY TRANSPARENT center and open top so you can still see the character. There is NO actual card, NO character, NO text, NO labels, NO UI, NO decorative frames, NO scenery or opaque ground, NO checkerboard. Beautiful dramatic fantasy concept painting, rich textured brushwork, tactile materials, jewel colors and fine rim lighting, strong dark contours and bright luminous accents for readability at thumbnail scale, carefully art-directed elegant shapes, not flat icons or vector graphics.\nLEFT: Prison de lierre. Two supple thorny twisting emerald green ivy vines curl up the sides from a small tightly tangled knot below, reaching different heights, lush sharply lobed veined ivy leaves in varied sizes, tiny luminous lime buds and delicate golden pollen motes, gracefully curling fine shoots, airy open U shape. An enchanting living botanical snare.\nMIDDLE: Racines du Monde. A distinctly menacing pair of massive knotted ancient tree roots surging out and curving inward like two wooden talons about to grip ankles. Low wide silhouette, jagged spurs, deep carved brown bark, luminous amber sap fissures flowing inside the wood, flying splinters and a few small levitating clods of earth, no leaves and no foliage. Leave middle clear above the low base.\nRIGHT: Gel astral. Jagged translucent glacial blue crystals bursting upward at the sides from a thin cracked frost crescent below, angled outward, intricate refracted facets with deep indigo interiors, icy white edges, turquoise light, a handful of suspended diamond splinters, fine curling frost mist, glittering four-point starlight. Keep the middle open. Cohesive scale, painterly material realism, three distinct silhouettes, bright internal light local to the painted elements, background fully transparent.",
+  "source": {
+    "name": "atlas.png",
+    "width": 2172,
+    "height": 724,
+    "bytes": 1559643,
+    "sha256": "1b17d403c8988f0a99367ce1a5522598d79d6fb0093d8b349dc2e13b7a182943"
+  },
+  "export": "ImageMagick, découpe [x,y,largeur,hauteur], canevas transparent centré 750 × 750, Lanczos 448 × 448, WebP qualité 92, alpha 100, méthode 6.",
+  "assets": {
+    "ivy": {
+      "name": "ivy.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 81042,
+      "sha256": "c45d49768dbb1835e0f13b343ac2d8a61b50cd07456b647123ea4b34e5ccc1c7",
+      "crop": [
+        0,
+        0,
+        714,
+        724
+      ],
+      "target": "assets/combat-effects/immobilization-v02/ivy.webp",
+      "source": {
+        "name": "atlas.png",
+        "width": 2172,
+        "height": 724,
+        "bytes": 1559643,
+        "sha256": "1b17d403c8988f0a99367ce1a5522598d79d6fb0093d8b349dc2e13b7a182943",
+        "path": "effets-combat/entraves-v02/atlas.png",
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "ee6491cce4541ea9c7cf41eb1be056e30a4386fb"
+      }
+    },
+    "roots": {
+      "name": "roots.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 55530,
+      "sha256": "7894d294d30680d8a285ce86214b8158cf824e0e5d5ffa261a358ea76d11cdb1",
+      "crop": [
+        714,
+        0,
+        715,
+        724
+      ],
+      "target": "assets/combat-effects/immobilization-v02/roots.webp",
+      "source": {
+        "name": "atlas.png",
+        "width": 2172,
+        "height": 724,
+        "bytes": 1559643,
+        "sha256": "1b17d403c8988f0a99367ce1a5522598d79d6fb0093d8b349dc2e13b7a182943",
+        "path": "effets-combat/entraves-v02/atlas.png",
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "ee6491cce4541ea9c7cf41eb1be056e30a4386fb"
+      }
+    },
+    "frost": {
+      "name": "frost.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 77444,
+      "sha256": "f5aee5ac5cba0a12e176a6001210d77abe2eba95b3c75108cccd2be80ac3e734",
+      "crop": [
+        1429,
+        0,
+        743,
+        724
+      ],
+      "target": "assets/combat-effects/immobilization-v02/frost.webp",
+      "source": {
+        "name": "atlas.png",
+        "width": 2172,
+        "height": 724,
+        "bytes": 1559643,
+        "sha256": "1b17d403c8988f0a99367ce1a5522598d79d6fb0093d8b349dc2e13b7a182943",
+        "path": "effets-combat/entraves-v02/atlas.png",
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "ee6491cce4541ea9c7cf41eb1be056e30a4386fb"
+      }
+    }
+  }
+}
