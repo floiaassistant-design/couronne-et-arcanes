@@ -4,7 +4,7 @@ const PAINTED_PROTECTION_SPELLS=new Map([
  ['sanctuary','ward-crown'],['skill_guard_wall','ward-wall'],['skill_cleric_bless','ward-wings']
 ]);
 const PAINTED_HEALING_SPELLS=new Map([
- ['healing','painted-heal'],
+ ['healing','painted-heal heal-souffle'],
  ['skill_cleric_light','painted-heal heal-concorde'],
  ['bloodpact','painted-heal heal-pacte']
 ]);

@@ -67,13 +67,14 @@ pour les protections des unités. Le parcours de ciblage contrôle chaque varian
 
 ## Soins peints
 
-Souffle vital, Lumière de concorde et Pacte vital partagent un halo ascendant.
-Il est vert pour Souffle vital, doré pour Lumière de concorde et rouge feutré
-pour Pacte vital. Seuls les bénéficiaires d’un gain de PV le reçoivent. Pour la
-couronne, le halo se place autour du souverain visible ou sur son indicateur.
-Le chiffre de soin apparaît au début de la montée du halo.
+Le [reçu v02](approvals/soins-peints-v02.json) identifie les trois illustrations.
+Souffle vital fait monter des feuilles autour d’un lys, Lumière de concorde
+allume des étoiles dorées et Pacte vital déroule des rubans de rubis.
+Seuls les bénéficiaires d’un gain de PV reçoivent le soin peint. Pour la
+couronne, le lecteur utilise le souverain visible ou son indicateur.
+Le chiffre de soin apparaît au début de la montée de l’image.
 
-Le [reçu v01](approvals/soins-peints-v01.json) identifie le calque commun.
+Les unités gardent le [halo v01](approvals/soins-peints-v01.json).
 Le ciblage automatisé vérifie la couronne, les alliés effectivement soignés,
 le soin partiel, le soin ramené à zéro par un malus et le mouvement réduit.
 

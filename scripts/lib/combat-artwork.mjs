@@ -62,6 +62,8 @@ const EFFECTS=[
   receipt:'protections-peintes-v02',version:'v02',parts:['crown','wall','wings']},
  {id:'spell-protection',idField:'effectId',folder:'protection-v01',sheet:'effect-library',
   receipt:'protections-peintes-v01',parts:['shell']},
+ {id:'painted-healing',idField:'effectId',folder:'healing-v02',sheet:'effect-library',
+  receipt:'soins-peints-v02',version:'v02',parts:['breath','concord','pact']},
  {id:'spell-healing',idField:'effectId',folder:'healing-v01',sheet:'effect-library',
   receipt:'soins-peints-v01',parts:['halo']},
  {id:'spell-immobilization',idField:'effectId',folder:'immobilization-v01',sheet:'card-attacks',

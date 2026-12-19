@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Soins — 19 décembre 2026
+
+- Souffle vital, Lumière de concorde et Pacte vital reçoivent chacun leur illustration. Les soins des unités gardent leur halo.
+
 ## Protections — 19 décembre 2026
 
 - Sanctuaire, Mur des Serments et Bénédiction du refuge ont chacun une illustration distincte.
