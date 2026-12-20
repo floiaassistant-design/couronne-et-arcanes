@@ -1,4 +1,4 @@
-# État du projet — reprise du 14 décembre 2026
+# État du projet — reprise du 20 décembre 2026
 
 GitHub est la source officielle. À chaque reprise, lire [main](https://github.com/floiaassistant-design/couronne-et-arcanes/tree/main),
 [les PR ouvertes](https://github.com/floiaassistant-design/couronne-et-arcanes/pulls) et
@@ -257,8 +257,12 @@ et du [pilote Difficile](https://github.com/floiaassistant-design/couronne-et-ar
 consignent le suivi de publication.
 
 [Jeu public](https://couronnes-arcanes-jeu.flo-ia-assistant.chatgpt.site) ·
-[Export hors ligne depuis main](https://raw.githubusercontent.com/floiaassistant-design/couronne-et-arcanes/main/JOUER.html) ·
+[Jeu hors ligne](../README.md#jeu-hors-ligne) ·
 [Procédure](PUBLICATION_WEB_2026_10_23.md).
+
+## Distribution hors ligne
+
+Le paquet du push main contient le jeu hors ligne généré. Conserver le SHA-256 et fournir le fichier lors de chaque livraison. Vérifier le premier paquet après intégration avant toute diffusion.
 
 ## Prochain travail utile
 
