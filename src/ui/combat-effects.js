@@ -307,13 +307,15 @@ export function createCombatEffects(layer,speed,animations){
    {scale:.19,rotate:'22deg',opacity:0}
   ];
   animate(sprite,frames,{delay:phase==='arrival'?225:0,duration:phase==='arrival'?375:400,fill:'both',easing:'ease-in-out'});
+  return sprite;
  }
- function teleport(source,target){
+ function teleport(source,target,sourceId){
   const a=center(source),b=center(target);
   if(!a||!b)return;
   // Les deux ouvertures prennent la largeur de la case d’arrivée.
-  portalRift(source,'departure',target);
-  portalRift(target,'arrival');
+  const variant=sourceId==='portal_walker'?'portal-sapphire':'portal-amethyst';
+  portalRift(source,'departure',target)?.classList.add(variant);
+  portalRift(target,'arrival')?.classList.add(variant);
   if(!source.classList.contains('board-card'))return;
   const arrival=`${b.x-a.x}px ${b.y-a.y}px`;
   animate(source,[

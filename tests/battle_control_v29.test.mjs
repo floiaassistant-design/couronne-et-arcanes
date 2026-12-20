@@ -91,6 +91,19 @@ test('V2.9 Inquisitor and Trapper have bounded cooldown and obey silence/stun',(
  assert.equal(t.traps.length,1);assert.equal(trapper.controlReadyRound,4);
  const blocked=combat('sylvan_trapper');playPlayerCard(blocked,0,0);blocked.board[0][1].silenceUntil=1;endPlayerTurn(blocked);assert.equal(blocked.traps,undefined);
 });
+test('La source du portail distingue une Transposition du déplacement autonome du Marcheur',()=>{
+ for(const spell of [true,false]){
+  const b=combat('transposition');
+  b.board[0][2]=unit('portal_walker','p',1,{hp:5,maxhp:5});
+  b.board[0][3]=unit('golem','e',2,{atk:9});
+  b.vfx=[];
+  if(spell)assert.equal(playPlayerCard(b,0,1).ok,true);
+  else{b.heroes.p.hand=[];endPlayerTurn(b);}
+  const event=b.vfx.find(e=>e.type==='teleport');
+  assert.equal(event.teleportSource,spell?'transposition':'portal_walker');
+  assert(!Object.keys(event).includes('teleportSource'));
+ }
+});
 test('V2.9 teleport is lateral, chooses frontmost eligible ally and never reaches crown',()=>{
  const b=combat('transposition');b.board[0][2]=unit('militia','p',1);b.board[1][3]=unit('wolf','p',2);b.board[0][5]=unit('ranger','p',3);
  assert.equal(teleportPlan(b,'p',2).u.uid,2);

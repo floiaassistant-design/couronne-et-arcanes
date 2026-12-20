@@ -2,7 +2,7 @@
 
 ## Téléportation — 20 décembre 2026
 
-- Le même portail bleu et or apparaît au départ et à l’arrivée, avec une taille commune. L’Écho et la frappe du Marcheur restent inchangés.
+- La Faille de Transposition ouvre un portail violet, même sur le Marcheur. Son déplacement autonome ouvre un portail bleu et or. Les deux extrémités gardent la même couleur et la même taille. L’Écho et la frappe du Marcheur restent inchangés.
 
 ## Piège runique — 20 décembre 2026
 

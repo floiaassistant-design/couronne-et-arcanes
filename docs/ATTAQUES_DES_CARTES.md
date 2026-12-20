@@ -113,7 +113,7 @@ la boucle du Trappeur et la trace des deux anciens calques.
 
 ## Portails peints
 
-La Faille de Transposition et le Marcheur utilisent le même portail bleu et or aux deux extrémités. Le
+La Faille de Transposition utilise le [portail violet](approvals/portail-amethyste-v02.json), même quand elle déplace le Marcheur. Le déplacement autonome du Marcheur utilise le portail bleu et or. Les deux extrémités ont la même couleur. Le
 portail de départ s’ouvre sur la case quittée. La carte disparaît puis
 réapparaît à la même colonne sur sa nouvelle ligne. Le second portail se
 referme à l’arrivée. Un piège rencontré ensuite se résout sur cette case.

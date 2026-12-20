@@ -174,7 +174,7 @@ y compris à la reprise. Le repère et la pose partagent le cristal v02. Le déc
 utilise les fragments v02. La boucle du Trappeur reste en v01. Le format de sauvegarde est inchangé.
 
 Les [portails peints](ATTAQUES_DES_CARTES.md#portails-peints) réutilisent
-les coordonnées de l’événement de téléportation. Les deux ouvertures partagent un WebP et se dimensionnent sur la case cible.
+les coordonnées de l’événement de téléportation. La métadonnée temporaire non énumérable `teleportSource` identifie le sort ou la créature à l’origine du déplacement. Le lecteur transmet cette origine via `sourceId`. Les deux ouvertures partagent un WebP et se dimensionnent sur la case cible.
 Le lecteur masque la carte pendant le changement de case. Les événements de création et de frappe de
 l’Écho transportent l’origine temporaire `portalEchoOrigin`, utilisée par le
 lecteur et sans effet sur la sauvegarde. Lors de la frappe, `closePortal` referme

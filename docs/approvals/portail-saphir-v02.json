@@ -6,8 +6,8 @@
     "date": "2026-12-20",
     "authorizedBy": "Propriétaire de Couronnes & Arcanes",
     "scope": "test en PR",
-    "reference": "« garde le bleu uniquement je pense faudrai que ca soit le mem portail entré et sorti »",
-    "artScope": "Portail bleu unique pour le départ et l’arrivée"
+    "reference": "« tu peux me faire ca stp » après proposition du bleu pour le Marcheur et du violet pour le sort",
+    "artScope": "Portail bleu au départ et à l’arrivée du déplacement autonome du Marcheur des Portails"
   },
   "rights": "Création originale pour le jeu à partir de sa carte approuvée.",
   "provenance": "ChatGPT, illustration bleue retenue après comparaison.",
@@ -35,7 +35,7 @@
         },
         "path": "effets-combat/portail-saphir-v02/sapphire.png",
         "repository": "floiaassistant-design/couronne-et-arcanes-art",
-        "commit": "1674142e80325dbc6b9cf0093fe3736194c32f6c"
+        "commit": "12d95245d1809667c9d21a234b707408a2da7a15"
       },
       "target": "assets/combat-effects/portals-v02/sapphire.webp"
     }

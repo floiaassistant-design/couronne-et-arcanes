@@ -964,6 +964,8 @@ async def check_painted_portals(browser):
   arrived=page.locator('.combat-card-attack-portal-rift.portal-arrival')
   await arrived.wait_for(state='attached')
   assert await page.locator('.portal-departure').count()==1
+  variant='portal-amethyst' if mode=='spell' else 'portal-sapphire'
+  assert await page.locator(f'.portal-departure.{variant},.portal-arrival.{variant}').count()==2
   assert await arrived.evaluate('''end=>{
    const start=document.querySelector('.portal-departure');
    return start.style.width===end.style.width &&

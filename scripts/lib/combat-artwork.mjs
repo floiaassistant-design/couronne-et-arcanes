@@ -76,6 +76,8 @@ const EFFECTS=[
   receipt:'pieges-peints-v01',parts:['snare']},
  {id:'runic-trap',idField:'effectId',folder:'traps-v02',sheet:'card-attacks',
   receipt:'pieges-peints-v02',version:'v02',parts:['rune','burst']},
+ {id:'amethyst-portal',idField:'effectId',folder:'portals-v02',sheet:'card-attacks',
+  receipt:'portail-amethyste-v02',version:'v02',parts:['amethyst']},
  {id:'sapphire-portal',idField:'effectId',folder:'portals-v02',sheet:'card-attacks',
   receipt:'portail-saphir-v02',version:'v02',parts:['sapphire']},
  {id:'painted-portals',idField:'effectId',folder:'portals-v01',sheet:'card-attacks',

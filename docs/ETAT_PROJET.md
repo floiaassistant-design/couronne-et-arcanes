@@ -117,7 +117,7 @@ est intégré sur GitHub avec un glyphe de Silence partagé et l’entaille brum
 Le [Piège runique](ATTAQUES_DES_CARTES.md#pièges-peints) v02 suit Renforts. Les deux images sont validées, intégration dans main et publication en attente. Le Trappeur garde sa boucle v01. Le [bilan de la PR 128](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/128)
 identifie le commit et la version du site.
 
-Le [portail saphir](ATTAQUES_DES_CARTES.md#portails-peints) suit Piège runique. Visuel bleu commun validé pour le départ et l’arrivée. Intégration dans main et publication en attente.
+Le lot [Portails](ATTAQUES_DES_CARTES.md#portails-peints) suit Piège runique. Violet pour la Faille et bleu pour le déplacement autonome du Marcheur. Intégration dans main et publication en attente.
 
 Le lot [Renforts](ATTAQUES_DES_CARTES.md#renforts-peints) suit Soins. Les deux illustrations de sorts sont validées. Intégration dans main et publication en attente.
 

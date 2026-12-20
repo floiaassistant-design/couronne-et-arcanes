@@ -1,0 +1,43 @@
+{
+  "effectId": "amethyst-portal",
+  "version": "v02",
+  "status": "approved",
+  "approval": {
+    "date": "2026-12-20",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "« tu peux me faire ca stp » après proposition du bleu pour le Marcheur et du violet pour le sort",
+    "artScope": "Portail violet au départ et à l’arrivée de la Faille de Transposition"
+  },
+  "rights": "Création originale pour le jeu à partir de sa carte approuvée.",
+  "provenance": "ChatGPT, illustration violette retenue pour le sort après comparaison.",
+  "export": "ImageMagick, centrage sur canevas transparent 1350 × 1350, Lanczos 448 × 448, WebP qualité 92, alpha 100, méthode 6.",
+  "assets": {
+    "amethyst": {
+      "name": "amethyst.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 54340,
+      "sha256": "be09d2f1b6af4a523043d93bad28f6794d0c5337e8845a7c0156b0a50ba9f4c4",
+      "source": {
+        "name": "amethyst.png",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1121669,
+        "sha256": "cb7812905118b4db9f0d5b511a46b6e4601a75a5e42338da5e2f3aa095b4c8ce",
+        "original": "exec-b7c9f1a3-f473-4197-88da-ecd66c66f096.png",
+        "prompt": "Paint a single isolated magical teleportation VFX sprite for the original tactical fantasy game Couronnes & Arcanes. Transparent PNG, square 1:1, true alpha. Use the supplied game card only as visual reference for the magic within the illustration. NO card, frame, text, letters, scenery, background, floor, people, figures or architecture. One complete, centered, upright vertical elliptical portal viewed straight on, bounding box about 63 percent of canvas width and 84 percent height. Leave a comfortable transparent margin around every spark. The center must be a large totally clear transparent hole so the face of a unit remains readable through it. The ring is alive with elegant tapered painterly strokes of spell energy, premium hand painted fantasy gouache detail, strong legible silhouette and white-hot rim accents at small size. Local glow only. No opaque field inside or outside the portal, no checkerboard. DEPARTURE — a contracting amethyst and deep indigo whirlpool, curling INWARD. Take the glowing violet magic portal in the reference illustration and isolate its energy. A small ornate faceted violet diamond in a pointed antique gold mount floats at the very top of the ellipse, echoing the gateway keystone. The rest is pure flowing violet light. Two graceful hooked lavender currents curl from opposite sides into the aperture just a little, pulling in a few angular purple shards and tiny lights, like the moment before something disappears. Strong inward rotation. Sparse magical sparks. Do not cover the middle.",
+        "reference": {
+          "repository": "floiaassistant-design/couronne-et-arcanes",
+          "commit": "3d7ff4dda98159d3402d90fbb51885f45ba7b4e8",
+          "path": "assets/cards/faille_transposition_sort_carte_v01.webp",
+          "sha256": "154ff8ae76fe9480fc6e96f13246dfeb243be7b82f343d98d5683320dd4aaf31"
+        },
+        "path": "effets-combat/portail-amethyste-v02/amethyst.png",
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "12d95245d1809667c9d21a234b707408a2da7a15"
+      },
+      "target": "assets/combat-effects/portals-v02/amethyst.webp"
+    }
+  }
+}
