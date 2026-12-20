@@ -442,3 +442,6 @@
   background: radial-gradient(circle, #fff 24%, #85fffe 45%, #00eacb00 72%);
   box-shadow: 0 0 9px 3px #14f4dd;
 }
+.combat-card-attack-portal-rift:is(.portal-departure,.portal-arrival) {
+  background-image: url("../../assets/combat-effects/portals-v02/sapphire.webp");
+}

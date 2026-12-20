@@ -964,6 +964,11 @@ async def check_painted_portals(browser):
   arrived=page.locator('.combat-card-attack-portal-rift.portal-arrival')
   await arrived.wait_for(state='attached')
   assert await page.locator('.portal-departure').count()==1
+  assert await arrived.evaluate('''end=>{
+   const start=document.querySelector('.portal-departure');
+   return start.style.width===end.style.width &&
+    getComputedStyle(start).backgroundImage===getComputedStyle(end).backgroundImage;
+  }''')
   assert await page.locator('.combat-fx-projectile,.combat-fx-path').count()==0
   assert await arrived.evaluate("""async el=>{
    const tile=document.querySelector('.battle-cell[data-lane="1"][data-col="4"]').getBoundingClientRect();

@@ -113,7 +113,7 @@ la boucle du Trappeur et la trace des deux anciens calques.
 
 ## Portails peints
 
-La Faille de Transposition et le Marcheur utilisent le même portail. Le
+La Faille de Transposition et le Marcheur utilisent le même portail bleu et or aux deux extrémités. Le
 portail de départ s’ouvre sur la case quittée. La carte disparaît puis
 réapparaît à la même colonne sur sa nouvelle ligne. Le second portail se
 referme à l’arrivée. Un piège rencontré ensuite se résout sur cette case.
@@ -121,9 +121,8 @@ referme à l’arrivée. Un piège rencontré ensuite se résout sur cette case.
 À chaque attaque du Marcheur, un anneau violet entoure la cible réelle.
 La faille se referme lorsque le chiffre des dégâts apparaît. L’Écho reste
 sur la case d’origine lorsqu’il se forme ou sert à frapper. En mouvement
-réduit, le plateau affiche directement l’état résultant. Le [reçu de
-téléportation](approvals/portails-peints-v01.json) conserve le portail
-de déplacement, distinct de la [faille d’attaque](approvals/constellations-v01.json).
+réduit, le plateau affiche directement l’état résultant. Le [portail saphir](approvals/portail-saphir-v02.json) est réservé au déplacement.
+L’[Écho](approvals/portails-peints-v01.json) et la [faille d’attaque](approvals/constellations-v01.json) conservent leurs illustrations.
 
 ## Renforts peints
 

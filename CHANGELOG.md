@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Téléportation — 20 décembre 2026
+
+- Le même portail bleu et or apparaît au départ et à l’arrivée, avec une taille commune. L’Écho et la frappe du Marcheur restent inchangés.
+
 ## Piège runique — 20 décembre 2026
 
 - Le cristal marque la pose et la case armée. Ses éclats signalent le déclenchement.

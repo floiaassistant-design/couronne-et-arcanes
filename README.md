@@ -117,7 +117,7 @@ marquent la case armée. Le cristal éclate ou les brindilles se referment quand
 une unité déclenche le piège.
 
 La [Faille de Transposition et le Marcheur des Portails](docs/ATTAQUES_DES_CARTES.md#portails-peints)
-montrent le départ et l’arrivée d’une téléportation. Le Marcheur déclenche
+ouvrent le même portail bleu et or au départ et à l’arrivée. Le Marcheur déclenche
 une faille qui se referme sur l’unité touchée et signale l’origine d’un Écho actif.
 
 Le [Cri des anciens et le Ralliement royal](docs/ATTAQUES_DES_CARTES.md#renforts-peints)

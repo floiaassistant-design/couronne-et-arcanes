@@ -295,10 +295,10 @@ export function createCombatEffects(layer,speed,animations){
    previous=at;
   });
  }
- function portalRift(anchor,phase){
+ function portalRift(anchor,phase,sizeAnchor=anchor){
   const at=center(anchor);
   if(!at)return;
-  const sprite=attackSprite('portal-rift',anchor,at.x,at.y,phase==='echo'?1.18:1.55);
+  const sprite=attackSprite('portal-rift',sizeAnchor,at.x,at.y,phase==='echo'?1.18:1.55);
   sprite.classList.add('portal-'+phase);
   const frames=[
    {scale:.34,rotate:'-11deg',opacity:0},
@@ -311,7 +311,8 @@ export function createCombatEffects(layer,speed,animations){
  function teleport(source,target){
   const a=center(source),b=center(target);
   if(!a||!b)return;
-  portalRift(source,'departure');
+  // Les deux ouvertures prennent la largeur de la case d’arrivée.
+  portalRift(source,'departure',target);
   portalRift(target,'arrival');
   if(!source.classList.contains('board-card'))return;
   const arrival=`${b.x-a.x}px ${b.y-a.y}px`;

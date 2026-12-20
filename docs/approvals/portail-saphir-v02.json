@@ -1,0 +1,43 @@
+{
+  "effectId": "sapphire-portal",
+  "version": "v02",
+  "status": "approved",
+  "approval": {
+    "date": "2026-12-20",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "« garde le bleu uniquement je pense faudrai que ca soit le mem portail entré et sorti »",
+    "artScope": "Portail bleu unique pour le départ et l’arrivée"
+  },
+  "rights": "Création originale pour le jeu à partir de sa carte approuvée.",
+  "provenance": "ChatGPT, illustration bleue retenue après comparaison.",
+  "export": "ImageMagick, centrage sur canevas transparent 1350 × 1350, Lanczos 448 × 448, WebP qualité 92, alpha 100, méthode 6.",
+  "assets": {
+    "sapphire": {
+      "name": "sapphire.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 74688,
+      "sha256": "83b30dee53e0c77f27f4b6a887d6a3446d4c0a2e7d9ceca26ccf28dbdf875c8f",
+      "source": {
+        "name": "sapphire.png",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1527739,
+        "sha256": "c51cc923f5aeb8c5dae6adf997d32b2cc924743b61bf12f4be122df2da9d4bc9",
+        "original": "exec-d53fe9ef-3e1f-489b-8d29-2773e3c831c2.png",
+        "prompt": "Paint a single isolated magical teleportation VFX sprite for the original tactical fantasy game Couronnes & Arcanes. Transparent PNG, square 1:1, true alpha. Use the supplied game card only as visual reference for the magic within the illustration. NO card, frame, text, letters, scenery, background, floor, people, figures or architecture. One complete, centered, upright vertical elliptical portal viewed straight on, bounding box about 63 percent of canvas width and 84 percent height. Leave a comfortable transparent margin around every spark. The center must be a large totally clear transparent hole so the face of a unit remains readable through it. The ring is alive with elegant tapered painterly strokes of spell energy, premium hand painted fantasy gouache detail, strong legible silhouette and white-hot rim accents at small size. Local glow only. No opaque field inside or outside the portal, no checkerboard. ARRIVAL — a radiant expanding sapphire and ice blue gateway opening OUTWARD. Inspired by the glowing blue portal behind the walker and his orbital astrolabe. Bright thin arc of electric sky blue in a vertical oval, orbiting threads of antique gold along the outside studded with a few round golden beads, a small brilliant sapphire diamond at the apex. A few concentrated four-point golden stars and short energetic rays flare out from the outer sides. Fine curving white-blue trails break away from the luminous ring, suggesting release. Clear transparent center, gentle outward motion, no inward curls. Absolutely no person or castle.",
+        "reference": {
+          "repository": "floiaassistant-design/couronne-et-arcanes",
+          "commit": "3d7ff4dda98159d3402d90fbb51885f45ba7b4e8",
+          "path": "assets/cards/marcheur_portails_ether_carte_v01.webp",
+          "sha256": "92d50dd4ce2e682e49fc191cc2998269e319b665590f566dbc10aaf9e904e576"
+        },
+        "path": "effets-combat/portail-saphir-v02/sapphire.png",
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "1674142e80325dbc6b9cf0093fe3736194c32f6c"
+      },
+      "target": "assets/combat-effects/portals-v02/sapphire.webp"
+    }
+  }
+}
