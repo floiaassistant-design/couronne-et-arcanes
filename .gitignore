@@ -12,3 +12,4 @@ __pycache__/
 tests/ESSAI_CARTES.test.html
 
 .openai/canonical-build.json
+/JOUER.html

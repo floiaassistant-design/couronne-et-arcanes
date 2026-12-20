@@ -6,16 +6,10 @@ import {execFileSync} from 'node:child_process';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const output=path.join(root,'dist');
-const offline=path.join(root,'JOUER.html');
-const committed=fs.readFileSync(offline);
-
-// Réutiliser les contrôles de provenance et la compilation du jeu existant.
-execFileSync(process.execPath,[path.join(root,'scripts/build_standalone.mjs')],{
+// Refuser un export suivi, absent après compilation ou non reproductible.
+execFileSync(process.execPath,[path.join(root,'scripts/verify_offline.mjs')],{
  cwd:root,stdio:'inherit'
 });
-if(!committed.equals(fs.readFileSync(offline))){
- throw Error('JOUER.html doit être régénéré et enregistré dans la PR avant publication.');
-}
 
 fs.rmSync(output,{recursive:true,force:true});
 fs.mkdirSync(output,{recursive:true});
