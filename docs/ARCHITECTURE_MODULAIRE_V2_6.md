@@ -170,7 +170,8 @@ Les [pièges peints](ATTAQUES_DES_CARTES.md#pièges-peints) utilisent le type
 `trapKind` des événements temporaires de pose et de déclenchement.
 `combat-steps.js` associe le déclenchement aux dégâts immédiatement précédents
 sur la même case. `battle-view.js` dessine le repère à partir de `battle.traps`,
-y compris à la reprise. Le format de sauvegarde reste celui des pièges existants.
+y compris à la reprise. Le repère et la pose partagent le cristal v02. Le déclenchement
+utilise les fragments v02. La boucle du Trappeur reste en v01. Le format de sauvegarde est inchangé.
 
 Les [portails peints](ATTAQUES_DES_CARTES.md#portails-peints) réutilisent
 les coordonnées de l’événement de téléportation. Le lecteur masque la carte

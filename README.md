@@ -113,7 +113,7 @@ La [Dryade](docs/ATTAQUES_DES_CARTES.md#ondes-et-soins-de-la-sylve) projette une
 Les [attaques de la Forge](docs/ATTAQUES_DES_CARTES.md#frappes-de-la-forge) distinguent le marteau qui brise la roche, la décharge bleue de l’Ingénieure et la fiole cuivrée de l’Alchimiste.
 
 Le [Piège runique et le Trappeur sylvestre](docs/ATTAQUES_DES_CARTES.md#pièges-peints)
-marquent la case armée. L’anneau éclate ou les brindilles se referment quand
+marquent la case armée. Le cristal éclate ou les brindilles se referment quand
 une unité déclenche le piège.
 
 La [Faille de Transposition et le Marcheur des Portails](docs/ATTAQUES_DES_CARTES.md#portails-peints)

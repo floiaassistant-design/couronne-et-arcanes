@@ -1,0 +1,69 @@
+{
+  "effectId": "runic-trap",
+  "version": "v02",
+  "status": "approved",
+  "approval": {
+    "date": "2026-12-20",
+    "authorizedBy": "Propriétaire de Couronnes & Arcanes",
+    "scope": "test en PR",
+    "reference": "« oui » après présentation des deux images",
+    "artScope": "Validation visuelle des deux illustrations du Piège runique"
+  },
+  "rights": "Créations originales pour le jeu à partir de sa carte approuvée.",
+  "provenance": "ChatGPT, génération séparée avec référence du jeu.",
+  "export": "ImageMagick, centrage sur canevas transparent 1332 × 1332, Lanczos 448 × 448, WebP qualité 92, alpha 100, méthode 6.",
+  "assets": {
+    "rune": {
+      "name": "rune.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 47798,
+      "sha256": "664343687e62776099796a7596185fc6ccb2702a913fd7331fdc3dc50b85752a",
+      "source": {
+        "name": "rune.png",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 861067,
+        "sha256": "5927a613ff0baa04704b7d2bb84582052974446ecd2f7c831d28b6da9991d627",
+        "original": "exec-da01261c-2ce4-43cf-a603-e778d337db5e.png",
+        "prompt": "Create one isolated production-ready combat spell sprite for the French fantasy tactical card game Couronnes & Arcanes. Square 1:1 transparent PNG. The attached card is reference ONLY for the central magic trap illustration's motif, palette and painterly material treatment. Generate a new VFX asset, absolutely NO card, no border, no UI, no lettering, no background, no stone floor, no shadow plane, no scenery, no characters. True transparent negative space. High-end fantasy gouache game art, luminous molten gold edges, jewel-like violet refraction, controlled small highlights. Bold simple shape readable as a tiny board marker. Seen at a 27 degree angle above horizontal, elliptical ring twice as wide as high. Keep a clean margin of at least 8% on each side, all visible elements must fit inside the canvas. ARMED STATE, untriggered. Centered with the axis of the ellipse exactly at canvas center. A gorgeous floating faceted double-pointed amethyst diamond, upright, with a bright lavender heart, suspended just above a very small ancient bronze and gold circular socket. Around it two elegant thin concentric elliptical magic rings of intense golden light with an inner fine purple tracer and four pointed hollow diamond ornaments aligned to the four compass points, like the reference. The ring is 80 percent of the canvas width. Very few small sparks, poised, immaculate, symmetrical, quietly dangerous. Clear air, mostly transparent interior between crystal and rings. NO solid disc, no haze.",
+        "reference": {
+          "repository": "floiaassistant-design/couronne-et-arcanes",
+          "commit": "3d7ff4dda98159d3402d90fbb51885f45ba7b4e8",
+          "path": "assets/cards/piege_runique_sort_carte_v01.webp",
+          "sha256": "4abc769a45f3e3bd63a4706b1bb0b72a84a4e23c49a73bc08e23c9a633c577c0"
+        },
+        "path": "effets-combat/piege-runique-v02/rune.png",
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "8cab3009dbfe2f69df3dd411d91414331d76c71b"
+      },
+      "target": "assets/combat-effects/traps-v02/rune.webp"
+    },
+    "burst": {
+      "name": "burst.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 63942,
+      "sha256": "9b81a9b61148f38a5441c7407a72ab55540e25a015cba32665e82f6803434299",
+      "source": {
+        "name": "burst.png",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1206700,
+        "sha256": "d1fb24a3a95722fe0545e9745d854d661b008253952f544ee19824152a06a8d0",
+        "original": "exec-dfd60424-ef5b-43ed-b9f6-9718bdb89462.png",
+        "prompt": "Create one isolated production-ready combat spell sprite for the French fantasy tactical card game Couronnes & Arcanes. Square 1:1 transparent PNG. The attached card is reference ONLY for the central magic trap illustration's motif, palette and painterly material treatment. Generate a new VFX asset, absolutely NO card, no border, no UI, no lettering, no background, no stone floor, no shadow plane, no scenery, no characters. True transparent negative space. High-end fantasy gouache game art, luminous molten gold edges, jewel-like violet refraction, controlled small highlights. Bold simple shape readable as a tiny board marker. Seen at a 27 degree angle above horizontal, elliptical ring twice as wide as high. Keep a clean margin of at least 8% on each side, all visible elements must fit inside the canvas. TRIGGERED STATE, the single instant the trap shatters. The shockwave originates at 50 percent horizontal, 67 percent vertical. A small dazzling white-gold impact at the base of a freshly shattered amethyst gem. Five to eight chunky deep violet amethyst prism shards flying diagonally upward and outward with warm gold reflected highlights, leaving the central upper part open for a character. A broad elliptical golden double ring with diamond ornaments broken into several separated bright gold arcs flares outward horizontally. Kinetic sharp violet light streaks and a few fine sparks tracing the motion toward each side. The silhouette is a broad V-shaped eruption, bottom weighted, cropped nowhere, takes 82% width and 64% height. Plenty of open transparent space between the shards. No intact central gemstone, no fireball or smoke clouds.",
+        "reference": {
+          "repository": "floiaassistant-design/couronne-et-arcanes",
+          "commit": "3d7ff4dda98159d3402d90fbb51885f45ba7b4e8",
+          "path": "assets/cards/piege_runique_sort_carte_v01.webp",
+          "sha256": "4abc769a45f3e3bd63a4706b1bb0b72a84a4e23c49a73bc08e23c9a633c577c0"
+        },
+        "path": "effets-combat/piege-runique-v02/burst.png",
+        "repository": "floiaassistant-design/couronne-et-arcanes-art",
+        "commit": "8cab3009dbfe2f69df3dd411d91414331d76c71b"
+      },
+      "target": "assets/combat-effects/traps-v02/burst.webp"
+    }
+  }
+}

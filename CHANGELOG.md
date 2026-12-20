@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Piège runique — 20 décembre 2026
+
+- Le cristal marque la pose et la case armée. Ses éclats signalent le déclenchement.
+
 ## Renforts — 19 décembre 2026
 
 - Cri des anciens et Ralliement royal utilisent chacun leur illustration. Les unités conservent leur onde.
