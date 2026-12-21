@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Export hors ligne — 20 décembre 2026
+
+- Génération de JOUER.html depuis les sources avant les tests et dans le paquet web. Contrôle de reproductibilité et de la copie distribuée. Le fichier généré quitte le suivi Git.
+
 ## Soins — 19 décembre 2026
 
 - Souffle vital, Lumière de concorde et Pacte vital reçoivent chacun leur illustration. Les soins des unités gardent leur halo.

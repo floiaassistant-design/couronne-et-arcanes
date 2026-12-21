@@ -6,7 +6,7 @@ parmi quatre classes, composez votre deck et affrontez la campagne de
 comprend 53 unités et 23 sorts illustrés.
 
 [Jouer en ligne](https://couronnes-arcanes-jeu.flo-ia-assistant.chatgpt.site) ·
-[Télécharger JOUER.html pour jouer hors ligne](https://github.com/floiaassistant-design/couronne-et-arcanes/blob/main/JOUER.html) ·
+[Obtenir le jeu hors ligne](#jeu-hors-ligne) ·
 [État du projet et publication](docs/ETAT_PROJET.md) · [Journal des changements](CHANGELOG.md)
 
 ## Jouer
@@ -43,7 +43,7 @@ Un filet fin autour des cartes dessinées indique leur rareté dans toutes les v
   principale, dans le sens de la frappe. [Contrat de ciblage](docs/IMPACT_ZONE_2026_11_02.md).
 
 - **Jeu web en local** avec `npm run dev` et la page `index.html`.
-- **Jeu hors ligne** avec `JOUER.html`. Sur GitHub, cliquer sur « Download raw file », puis ouvrir le fichier téléchargé dans un navigateur.
+- **Jeu hors ligne** avec le fichier [JOUER.html](#jeu-hors-ligne).
 - **Diagnostic automatisé** dans `tests/JOUER.test.html`, réservé aux tests.
 
 Le délai de base minimum est de 1. Une carte piochée avec ce délai est
@@ -278,3 +278,14 @@ GitHub est la source officielle du jeu. Après fusion sur `main`, la publication
 automatique vérifie le paquet et déploie sur Sites si les fichiers du jeu ont
 changé. Le résultat de la publication est consigné dans le bilan de la PR.
 [Procédure de publication](docs/PUBLICATION_WEB_2026_10_23.md).
+
+## Jeu hors ligne
+
+Ouvrir le fichier `JOUER.html` fourni avec la version souhaitée dans un navigateur.
+Il contient les illustrations et fonctionne sans connexion.
+
+Pour retrouver le fichier sur GitHub, ouvrir [Assemblage web](https://github.com/floiaassistant-design/couronne-et-arcanes/actions/workflows/web-package.yml),
+choisir le push de main correspondant au commit validé, télécharger le paquet
+`couronnes-web` (7 jours), décompresser le ZIP puis le fichier tar.gz et ouvrir
+`dist/JOUER.html`. La publication du site se vérifie séparément.
+Avec les sources du même commit et Node.js 22, `npm run build` recrée le fichier à la racine.
