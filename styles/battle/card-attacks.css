@@ -415,3 +415,22 @@
   border: 3px solid #caffff;
   box-shadow: 0 0 10px #19e7fa, inset 0 0 8px #19e7fa;
 }
+
+.rune-seal {
+  aspect-ratio: 3.6;
+  border: 2px solid #c1efff;
+  outline: 2px dashed #76d9ff;
+  outline-offset: 3px;
+  background: radial-gradient(ellipse, #5bc4ff42 40%, transparent 43% 59%, #a5eaff 61%, transparent 66%);
+  box-shadow: 0 0 10px #298fff, inset 0 0 9px #298fff;
+}
+.obsidian-shard {
+  aspect-ratio: .45;
+  border-radius: 0;
+  clip-path: polygon(47% 0, 100% 57%, 40% 100%, 0 42%);
+  background: linear-gradient(104deg, #f8deff 22%, #b569fa 26%, #2f105b 49%, #dc8aff 52%, #581bb4 69%);
+}
+.arc-pulse {
+  background: radial-gradient(circle, #fff 24%, #85fffe 45%, #00eacb00 72%);
+  box-shadow: 0 0 9px 3px #14f4dd;
+}

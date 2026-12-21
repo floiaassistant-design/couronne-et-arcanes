@@ -277,7 +277,9 @@ export function createCombatEffects(layer,speed,animations){
 
    const origin=chain&&!previous?center(source):null;
    const from=previous??(origin?visibleLineStart(target,origin,at):{x:at.x-height*.36,y:at.y-height*1.07});
-   drawBolt(from,at,variant,pace,start+index*pace);
+   const delay=start+index*pace;
+   drawBolt(from,at,variant,pace,delay);
+   accents.lightning(spell,from,at,height,delay,pace);
    previous=at;
   });
  }

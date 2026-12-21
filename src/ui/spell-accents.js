@@ -35,5 +35,33 @@ export function spellAccents(element,animate,impact){
   animate(shock,[{opacity:0,scale:'.1 .2'},{opacity:1,scale:'.28 .77',offset:.19},
    {opacity:0,scale:'.74 1.28'}],{delay:impact,duration:245,fill:'both',easing:'ease-out'});
  }
- return {embers,halo,pierce};
+ function lightning(spell,from,at,height,delay,pace){
+  const foot=at.y+height*.43;
+  if(spell==='storm'){
+   const seal=mark('rune-seal',at.x,foot,Math.min(126,height*.88));
+   animate(seal,[
+    {opacity:0,scale:.32},{opacity:.88,scale:.88,offset:.29},
+    {opacity:1,scale:1,offset:.5},{opacity:0,scale:1.16}
+   ],{delay:impact-220,duration:440,fill:'both'});
+  }else if(spell==='arcflare'){
+   for(const axis of [-1,-.38,.38,1]){
+    const shard=mark('obsidian-shard',at.x,foot,Math.min(16,height*.1));
+    const dx=axis*height*.39,dy=height*(Math.abs(axis)===1 ? .44 : .68);
+    animate(shard,[0,.15,.4,.7,1].map(t=>({
+     offset:t,translate:`${dx*t}px ${dy*(t*t-1.6*t)}px`,
+     rotate:`${axis*(15+80*t)}deg`,opacity:t===0?0:Math.min(1,2*(1-t))
+    })),{delay:impact,duration:285,fill:'both'});
+   }
+  }else if(spell==='skill_arc_chain'){
+   const pulse=mark('arc-pulse',from.x,from.y,Math.min(17,height*.13));
+   const travel=`${at.x-from.x}px ${at.y-from.y}px`;
+   animate(pulse,[
+    {translate:'0px 0px',opacity:0,scale:.36},
+    {opacity:1,scale:1,offset:.16},
+    {translate:travel,opacity:1,scale:1.32,offset:pace/(pace+110)},
+    {translate:travel,opacity:0,scale:2.1}
+   ],{delay,duration:pace+110,fill:'both'});
+  }
+ }
+ return {embers,halo,pierce,lightning};
 }

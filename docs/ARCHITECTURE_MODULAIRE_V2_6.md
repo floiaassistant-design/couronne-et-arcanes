@@ -4,6 +4,13 @@
 
 Le compilateur autonome alimente les tests et le paquet web. Les étapes npm pretest et prebuild:test créent le jeu de production avant les suites qui le lisent. Le diagnostic reste distinct. Pour le web, scripts/verify_offline.mjs vérifie deux compilations indépendantes et refuse un export suivi dans Git. scripts/package_web_artifact.mjs compare la copie distribuée à la production avant de créer le reçu.
 
+## Animations de foudre
+
+`paintedStorm` fournit à `spell-accents.js` les extrémités, le délai et la
+durée de chaque segment. Les sceaux, fragments et étincelles utilisent le
+lecteur et la feuille de style des attaques. Aucun traitement ne touche
+l’arc de l’Esprit de Tempête ni les dégâts du moteur.
+
 ## Animations des sorts directs
 
 `src/ui/spell-accents.js` calcule les trajectoires des braises, du cercle et de
