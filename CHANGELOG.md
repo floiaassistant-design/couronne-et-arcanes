@@ -4,6 +4,10 @@
 
 - Génération de JOUER.html depuis les sources avant les tests et dans le paquet web. Contrôle de reproductibilité et de la copie distribuée. Le fichier généré quitte le suivi Git.
 
+## Renforts — 19 décembre 2026
+
+- Cri des anciens et Ralliement royal utilisent chacun leur illustration. Les unités conservent leur onde.
+
 ## Soins — 19 décembre 2026
 
 - Souffle vital, Lumière de concorde et Pacte vital reçoivent chacun leur illustration. Les soins des unités gardent leur halo.

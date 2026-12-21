@@ -121,8 +121,7 @@ identifie le commit et la version du site.
 Les [portails peints](ATTAQUES_DES_CARTES.md#portails-peints) sont intégrés
 sur GitHub pour la Faille de Transposition et le Marcheur des Portails.
 
-Les [renforts peints](ATTAQUES_DES_CARTES.md#renforts-peints) sont intégrés
-sur GitHub pour Cri des anciens et Ralliement royal.
+Le lot [Renforts](ATTAQUES_DES_CARTES.md#renforts-peints) suit Soins. Les deux illustrations de sorts sont validées. Intégration dans main et publication en attente.
 
 Sur les cartes du plateau, l’attaque et les PV passent au vert au-dessus de
 la valeur de base du rang affiché. La barrière apparaît par un liseré bleu

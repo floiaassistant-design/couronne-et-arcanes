@@ -188,7 +188,8 @@ Les [renforts peints](ATTAQUES_DES_CARTES.md#renforts-peints) lisent les
 variations d’attaque et de Ralliement dans les instantanés publics.
 L’événement de sort indique le tour courant pour distinguer l’arrivée
 du bonus d’une prolongation. Le lecteur réutilise le rendu ancré des
-protections et des soins, avec deux teintes du même WebP.
+protections et des soins. Chaque sort a son WebP et conserve le minutage
+de l’onde des unités. Une prolongation seule reste textuelle.
 
 Le soutien périodique rapporte aussi `supportSource` quand l’attaque augmente.
 Cette métadonnée temporaire et non énumérable identifie l’unité qui accorde le

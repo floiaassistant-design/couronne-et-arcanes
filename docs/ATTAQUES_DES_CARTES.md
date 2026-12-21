@@ -126,13 +126,12 @@ de déplacement, distinct de la [faille d’attaque](approvals/constellations-v0
 
 ## Renforts peints
 
-Une onde monte le long des alliés dont l’attaque augmente. Elle est dorée
-pour Cri des anciens et bleue pour Ralliement royal. Le texte du gain suit
-le même délai que l’onde. Si Ralliement royal prolonge un bonus déjà actif
+Cri des anciens déploie les échos dorés du cor. Ralliement royal lève un étendard bleu.
+L’image et le texte du gain apparaissent ensemble sur les alliés dont l’attaque augmente. Si Ralliement royal prolonge un bonus déjà actif
 sur une carte, le déroulé annonce « Ralliement prolongé » pour cette carte.
 
-Le [reçu v01](approvals/ralliements-peints-v01.json) identifie le calque
-commun aux deux teintes dans le web et l’export hors ligne.
+Le [reçu v02](approvals/ralliements-peints-v02.json) identifie les deux images des sorts.
+Les renforts des unités gardent l’[onde v01](approvals/ralliements-peints-v01.json).
 
 ## Orage runique et Éclairs d’Obsidienne
 

@@ -395,7 +395,8 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
      const style=getComputedStyle(n);
      return {id:ids[i],background:style.backgroundImage,delay:style.animationDelay,
       dx:parseFloat(n.style.left)-card.x-card.width/2,
-      dy:parseFloat(n.style.top)-card.y-card.height/2,royal:n.classList.contains('rally-royal')};
+      dy:parseFloat(n.style.top)-card.y-card.height/2,royal:n.classList.contains('rally-royal'),
+      ancients:n.classList.contains('rally-ancients'),filter:style.filter};
     });
     return Promise.all(snapshots.map(async({background,...snapshot})=>{
      const embedded=background.startsWith('url("data:image/webp;base64,');
@@ -405,7 +406,8 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
    }""",not boost)
    assert len(measured)==expected_marks,measured
    assert all(m['embedded'] and m['width']==448 and abs(m['dx'])<1 and abs(m['dy'])<1
-              and m['delay']=='0.42s' and m['royal']==(not boost) for m in measured),measured
+              and m['delay']=='0.42s' and m['royal']==(not boost)
+              and m['ancients']==bool(boost) and m['filter']=='none' for m in measured),measured
    assert await page.locator('.combat-fx-path,.combat-fx-aura.status').count()==0
   else:assert await marks.count()==0
   await page.evaluate("document.querySelector('[data-action=\"fx-skip\"]:not([hidden])')?.click()")
