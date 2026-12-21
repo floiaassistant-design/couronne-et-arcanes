@@ -1,5 +1,9 @@
 # Architecture modulaire — lecture courante
 
+## Export généré
+
+Le compilateur autonome alimente les tests et le paquet web. Les étapes npm pretest et prebuild:test créent le jeu de production avant les suites qui le lisent. Le diagnostic reste distinct. Pour le web, scripts/verify_offline.mjs vérifie deux compilations indépendantes et refuse un export suivi dans Git. scripts/package_web_artifact.mjs compare la copie distribuée à la production avant de créer le reçu.
+
 ## Protections
 
 `combat-fx.js` choisit le calque selon le sort et le gain observé. Les trois variantes de `effect-library.css` partagent le minutage des protections d’unité, qui conservent leur coque.

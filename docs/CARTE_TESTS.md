@@ -32,7 +32,7 @@ par l’IA et vérifie la reprise des rangs et statistiques.
 | --- | --- | --- |
 | `npm test` | Tous les fichiers `tests/*.test.mjs` : règles, progression, données, rendu pur, stockage et pipeline ; syntaxe d'`app.js` comprise | Aucun parcours de navigateur implicite |
 | `npm run test:parity` | 120 scénarios déterministes, géométries historique/actuelle, empreintes de combat/profil ; archive V2.4 inchangée | Référence actuelle `cards-v2`, pas égalité de règles avec l'ancien jeu V2.4 |
-| `npm run build` puis `git diff --exit-code -- JOUER.html` | Export autonome généré et synchronisé avec le fichier officiel | Une compilation ne vérifie pas à elle seule les interactions |
+| `node scripts/build_web.mjs` puis assemblage du paquet | Deux compilations identiques, export hors Git et copie vérifiée par SHA-256 | Une compilation ne vérifie pas à elle seule les interactions |
 | `npm run build:test` | Diagnostic local requis par les suites qui l'utilisent | Diagnostic jamais distribué |
 | `npm run control-balance` | Profils/decks/graines partagés, usages de contrôle et invariants des combats | Mesure de robot, pas preuve de difficulté humaine |
 | `npm run arena-balance` | Comparaison de géométries et répétition déterministe, plateaux et pièges valides | Sélection de rencontres, pas toute la campagne jouée humainement |

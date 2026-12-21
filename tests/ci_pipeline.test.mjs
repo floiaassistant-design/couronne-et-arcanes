@@ -22,7 +22,7 @@ test('CI : les suites prévues et les quatre parties des épreuves passent exact
 
 test('CI : toutes les vérifications moteur restent actives une seule fois et la classification documentaire reste restrictive',()=>{
  const workflow=read('.github/workflows/test.yml');
- for(const command of ['npm test','npm run test:parity','npm run build\n','git diff --exit-code -- JOUER.html','npm run control-balance','npm run arena-balance'])assert.equal(workflow.split(command).length-1,1,command);
+ for(const command of ['npm test','npm run test:parity','npm run build\n','sha256sum JOUER.html > "$RUNNER_TEMP/offline.sha256"','sha256sum --check "$RUNNER_TEMP/offline.sha256"','npm run control-balance','npm run arena-balance'])assert.equal(workflow.split(command).length-1,1,command);
  assert.match(workflow,/fail-fast: false/);assert.match(workflow,/max-parallel: 4/);
  assert.match(workflow,/group: \[interface, combat, catalogue, moteur\]/);
  assert.match(workflow,/run: node scripts\/ci_change_scope.mjs/);
