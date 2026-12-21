@@ -3,11 +3,31 @@
 La CI parallèle est intégrée. La matrice et les commandes actuelles sont dans
 `scripts/ci_browser_groups.json` et `.github/workflows/test.yml` ; voir la
 [carte des tests](CARTE_TESTS.md) pour les domaines et les appels imbriqués.
-Quatre groupes puis `validation`, propagation des échecs et contrôles sélectifs
+Cinq groupes puis `validation`, propagation des échecs et contrôles sélectifs
 des seules PR Markdown sont conservés. Tout push main garde les tests complets
 et le paquet web ; une PR documentaire verte ne produit pas nécessairement de paquet.
 
-## Durée maximale des groupes — 5 novembre 2026
+## Répartition du 21 décembre 2026
+
+Sur le [push du 21 décembre](https://github.com/floiaassistant-design/couronne-et-arcanes/actions/runs/50792639512),
+le groupe combat a atteint la limite de 30 minutes pendant les épreuves paysage.
+Les sept premières commandes avaient réussi. Le ciblage et les animations
+représentaient 904,5 secondes, les cinq autres commandes terminées 312,8 secondes.
+La durée complète des épreuves reste inconnue sur ce passage.
+
+- `combat` conserve le ciblage des sorts et les animations.
+- `progression` reprend dans leur ordre les six autres commandes, dont les épreuves paysage.
+- `interface`, `catalogue` et `moteur` conservent leurs commandes.
+
+Les cinq groupes peuvent démarrer ensemble si les machines sont disponibles.
+Chacun dispose de 30 minutes, installation comprise. Une machine supplémentaire
+répète la préparation de Chromium et des fichiers de test. Le temps facturé
+peut augmenter. Comparer les durées réelles dans les résumés Actions.
+Le test de cohérence compare les groupes du workflow au plan JSON et vérifie
+la capacité parallèle. Les 32 commandes et les quatre parties des épreuves
+restent obligatoires sur les PR de code et les push vers main.
+
+## Historique de la durée maximale — 5 novembre 2026
 
 La limite d’exécution de chaque groupe est portée de 20 à 30 minutes. Le run
 42056039630 a interrompu le groupe combat à 20 minutes, pendant les parcours
@@ -20,7 +40,7 @@ future devra se fonder sur les durées observées, sans supprimer de parcours.
 
 ## Contrôle de documentation proposé le 1er novembre 2026
 
-Le job final `validation` conserve son verdict historique après les quatre
+Le job final `validation` conserve son verdict historique après tous les
 groupes, puis contrôle sur PR les champs `Documentation`, `Reprise`, `Limites`
 et éventuellement `Justification` du descriptif. Déclarer une mise à jour
 nécessite un changement Markdown réel à la racine ou dans `docs/`.
