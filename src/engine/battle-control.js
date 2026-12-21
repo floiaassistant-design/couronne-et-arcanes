@@ -75,12 +75,12 @@ function positionValue(b,side,u,lane,col){
 export function teleportGain(b,side,plan){
  return plan?positionValue(b,side,plan.u,plan.toLane,plan.col)-positionValue(b,side,plan.u,plan.fromLane,plan.col):0;
 }
-export function teleportUnit(b,side,plan,emit=()=>{},note=()=>{},enter=()=>{}){
+export function teleportUnit(b,side,plan,emit=()=>{},note=()=>{},enter=()=>{},teleportSource){
  if(!plan||teleportDestinationError(b,side,plan.fromLane,plan.col,plan.toLane))return false;
  const u=b.board[plan.fromLane][plan.col];
  b.board[plan.fromLane][plan.col]=null;b.board[plan.toLane][plan.col]=u;
  u.teleportedRound=b.round;
- emit(b,{type:'teleport',side,fromLane:plan.fromLane,lane:plan.toLane,from:plan.col,to:plan.col,icon:CARDS[u.id]?.icon||'✧'});
+ emit(b,{type:'teleport',teleportSource:teleportSource??u.id,side,fromLane:plan.fromLane,lane:plan.toLane,from:plan.col,to:plan.col,icon:CARDS[u.id]?.icon||'✧'});
  note(b,`${CARDS[u.id]?.name} change de ligne (${plan.fromLane+1} → ${plan.toLane+1}), sans avancer.`);
  enter(b,u,plan.toLane,plan.col);
  return true;
@@ -136,7 +136,7 @@ export function resolveControlSpell(b,side,card,lane,hooks){
  if(card.ability==='spell_silence'){
   const target=silenceTarget(b,side,lane);
   if(target&&applySilence(b,target.u,2))hooks.emit(b,{type:'silence',side,lane,col:target.col});
- }else if(card.ability==='spell_teleport')teleportUnit(b,side,teleportPlan(b,side,lane),hooks.emit,hooks.note,hooks.enter);
+ }else if(card.ability==='spell_teleport')teleportUnit(b,side,teleportPlan(b,side,lane),hooks.emit,hooks.note,hooks.enter,card.id);
  else if(card.ability==='spell_trap')placeTrap(b,side,trapPlan(b,side,lane),'rune',hooks.emit,hooks.note);
 }
 // Capacités des nouvelles unités, une fois au plus tous les trois tours.

@@ -442,3 +442,9 @@
   background: radial-gradient(circle, #fff 24%, #85fffe 45%, #00eacb00 72%);
   box-shadow: 0 0 9px 3px #14f4dd;
 }
+.combat-card-attack-portal-rift.portal-amethyst {
+  background-image: url("../../assets/combat-effects/portals-v02/amethyst.webp");
+}
+.combat-card-attack-portal-rift.portal-sapphire {
+  background-image: url("../../assets/combat-effects/portals-v02/sapphire.webp");
+}

@@ -295,10 +295,10 @@ export function createCombatEffects(layer,speed,animations){
    previous=at;
   });
  }
- function portalRift(anchor,phase){
+ function portalRift(anchor,phase,sizeAnchor=anchor){
   const at=center(anchor);
   if(!at)return;
-  const sprite=attackSprite('portal-rift',anchor,at.x,at.y,phase==='echo'?1.18:1.55);
+  const sprite=attackSprite('portal-rift',sizeAnchor,at.x,at.y,phase==='echo'?1.18:1.55);
   sprite.classList.add('portal-'+phase);
   const frames=[
    {scale:.34,rotate:'-11deg',opacity:0},
@@ -307,12 +307,15 @@ export function createCombatEffects(layer,speed,animations){
    {scale:.19,rotate:'22deg',opacity:0}
   ];
   animate(sprite,frames,{delay:phase==='arrival'?225:0,duration:phase==='arrival'?375:400,fill:'both',easing:'ease-in-out'});
+  return sprite;
  }
- function teleport(source,target){
+ function teleport(source,target,sourceId){
   const a=center(source),b=center(target);
   if(!a||!b)return;
-  portalRift(source,'departure');
-  portalRift(target,'arrival');
+  // Les deux ouvertures prennent la largeur de la case d’arrivée.
+  const variant=sourceId==='portal_walker'?'portal-sapphire':'portal-amethyst';
+  portalRift(source,'departure',target)?.classList.add(variant);
+  portalRift(target,'arrival')?.classList.add(variant);
   if(!source.classList.contains('board-card'))return;
   const arrival=`${b.x-a.x}px ${b.y-a.y}px`;
   animate(source,[

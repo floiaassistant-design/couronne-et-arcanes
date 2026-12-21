@@ -149,7 +149,7 @@ export function createCombatFx(getState){
   if(storm?.length)paintedStorm(storm.map(({lane,col})=>anchor(lane,col,side)).filter(Boolean),e.sourceId,source);
   if(binding==='frost')materialImpact(target,'frosthit');
   if(e.type==='teleport'){
-   teleport(source,target);
+   teleport(source,target,e.sourceId);
   }else if(wingedFlight||e.spectralCrossing){
    flightLeap(source,target,e.spectralCrossing);
   }else if(['attack','spell','power','move'].includes(e.type)){
