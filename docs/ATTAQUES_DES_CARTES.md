@@ -98,17 +98,18 @@ la recharge et le Silence appliqué à l’Inquisiteur lui-même.
 
 ## Pièges peints
 
-Le Piège runique dessine un anneau sur la case choisie. Le Trappeur sylvestre
+Le Piège runique place un cristal violet au centre de deux anneaux dorés. Le Trappeur sylvestre
 trace une diagonale épineuse en mêlée et laisse une boucle de brindilles sur
 la case qu’il arme. Le repère peint et le libellé de camp durent autant que
 le piège. Ils reparaissent à la reprise d’un combat et restent lisibles avec
 le mouvement réduit.
 
-Quand un ennemi entre sur la case piégée, les runes éclatent ou les brindilles
+Quand un ennemi entre sur la case piégée, le cristal et ses anneaux éclatent ou les brindilles
 se resserrent. Le lecteur rapproche les dégâts du déclenchement quand ils se
 suivent sur la même case. Les chiffres indiquent les dégâts et protections
-calculés par le moteur. Le [reçu v01](approvals/pieges-peints-v01.json) identifie
-les trois calques partagés par le web et l’export hors ligne.
+calculés par le moteur. Le [reçu v02](approvals/pieges-peints-v02.json) identifie
+les deux images du sort. Le [reçu v01](approvals/pieges-peints-v01.json) conserve
+la boucle du Trappeur et la trace des deux anciens calques.
 
 ## Portails peints
 

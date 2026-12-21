@@ -216,14 +216,14 @@
 }
 .terrain-trap-rune,
 .combat-card-attack-trap-rune {
-  --trap-art: url("../../assets/combat-effects/traps-v01/rune.webp");
+  --trap-art: url("../../assets/combat-effects/traps-v02/rune.webp");
 }
 .terrain-trap-snare,
 .combat-card-attack-trap-snare {
   --trap-art: url("../../assets/combat-effects/traps-v01/snare.webp");
 }
 .combat-card-attack-trap-burst {
-  --trap-art: url("../../assets/combat-effects/traps-v01/burst.webp");
+  --trap-art: url("../../assets/combat-effects/traps-v02/burst.webp");
 }
 .combat-card-attack-trap-rune,
 .combat-card-attack-trap-snare,
