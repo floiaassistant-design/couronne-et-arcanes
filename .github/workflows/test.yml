@@ -50,8 +50,9 @@ jobs:
       - name: Construire et vérifier le jeu hors ligne
         if: matrix.group == 'moteur' && steps.scope.outputs.docs_only != 'true'
         run: |
+          sha256sum JOUER.html > "$RUNNER_TEMP/offline.sha256"
           npm run build
-          git diff --exit-code -- JOUER.html
+          sha256sum --check "$RUNNER_TEMP/offline.sha256"
       - name: Simulations de contrôle reproductibles
         if: matrix.group == 'moteur' && steps.scope.outputs.docs_only != 'true'
         run: npm run control-balance
