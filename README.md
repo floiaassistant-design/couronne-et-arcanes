@@ -102,7 +102,7 @@ Les [sorts de soin](docs/ATTAQUES_DES_CARTES.md#soins-peints) entourent d’un h
 les cartes et la couronne qui récupèrent des PV.
 
 Les [sorts d’immobilisation](docs/ATTAQUES_DES_CARTES.md#entraves-peintes)
-font apparaître du lierre, des racines ou des cristaux sur la cible entravée.
+utilisent trois illustrations peintes. Le lierre grimpe autour de la carte, les racines se resserrent à sa base et la glace jaillit à ses pieds.
 Gel astral signale aussi son contact par un éclat de givre.
 
 Le [Sceau du Mutisme et l’Inquisiteur des Brumes](docs/ATTAQUES_DES_CARTES.md#sceau-du-mutisme-et-inquisiteur)

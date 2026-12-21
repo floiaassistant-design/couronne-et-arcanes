@@ -27,21 +27,6 @@
       },
       "prompt": "A single hand-painted translucent 2D VFX sprite for an original medieval fantasy tactical card game. Ground snare made of two twisted woody roots crossing in a shallow oval at the BASE, attached to green ivy vines and a few small leaves that curl UP on the sides like open hooks. Broad U shape, wide 4:3 proportion, clear air in the center and upper half so the underlying upright playing card remains readable. Warm brown textured bark, rich deep forest green and subtle pale green edge accents. Centered bottom-heavy silhouette, 76 percent of the asset width, enough transparent padding around all edges. One isolated effect layer, genuinely transparent background. No floor, no leaf pile or wreath closing at top, no character, text, frame or backdrop."
     },
-    "frost": {
-      "target": "assets/combat-effects/immobilization-v01/frost.webp",
-      "width": 448,
-      "height": 448,
-      "bytes": 23572,
-      "sha256": "a5ea335f0d68b99acbe7944796ad70a03d8132b45acede801d87b5852a2c30d1",
-      "source": {
-        "name": "exec-5c6a9a56-128d-4b78-87fa-7e5999df23e3.png",
-        "width": 1774,
-        "height": 887,
-        "bytes": 781355,
-        "sha256": "c0a4175fcc2e1c86d09d1e12858ca5dcabe6cb877ffec5c88f0df4abde593148"
-      },
-      "prompt": "A single isolated original hand-painted 2D VFX sprite for a medieval fantasy tactical card game. Small arresting patches of frost trapping the feet of a card: several angled narrow ice crystals burst up at both lower sides from a short abstract frost base. The center is sparse and transparent, the sides curl inward as if cold has pinned a target. Wide low U silhouette, bright blue-white highlights with cyan and icy steel blue shadow, fine transparent frosty tips, high readability on a slate game board. No background, character, card, ground plane, scenery, lettering or dense solid block. One genuinely transparent image layer with ample margin."
-    },
     "frosthit": {
       "target": "assets/combat-effects/immobilization-v01/frosthit.webp",
       "width": 448,
@@ -56,6 +41,23 @@
         "sha256": "77b6c81a4dd48519a74399df36f03b0a953b4d6c64ede0c66b6e068b5ab7ddc2"
       },
       "prompt": "A single hand-painted fantasy ice impact game VFX on genuine transparent alpha. A compact, almost round blue-white cracking starburst with a bright tiny core and 6 to 9 short angular ice shards scattered just around it, pale arctic cyan edges and a few snow specks. This is a short small contact spark for a medieval tactical card game. Lots of negative space between fragments, no straight beam, no full canvas glow. Centered with clear alpha margins on all sides. Isolated one effect layer, no card, frame, text, character, floor or backdrop. Transparent background."
+    }
+  },
+  "superseded": {
+    "frost": {
+      "target": "assets/combat-effects/immobilization-v01/frost.webp",
+      "width": 448,
+      "height": 448,
+      "bytes": 23572,
+      "sha256": "a5ea335f0d68b99acbe7944796ad70a03d8132b45acede801d87b5852a2c30d1",
+      "source": {
+        "name": "exec-5c6a9a56-128d-4b78-87fa-7e5999df23e3.png",
+        "width": 1774,
+        "height": 887,
+        "bytes": 781355,
+        "sha256": "c0a4175fcc2e1c86d09d1e12858ca5dcabe6cb877ffec5c88f0df4abde593148"
+      },
+      "prompt": "A single isolated original hand-painted 2D VFX sprite for a medieval fantasy tactical card game. Small arresting patches of frost trapping the feet of a card: several angled narrow ice crystals burst up at both lower sides from a short abstract frost base. The center is sparse and transparent, the sides curl inward as if cold has pinned a target. Wide low U silhouette, bright blue-white highlights with cyan and icy steel blue shadow, fine transparent frosty tips, high readability on a slate game board. No background, character, card, ground plane, scenery, lettering or dense solid block. One genuinely transparent image layer with ample margin."
     }
   }
 }

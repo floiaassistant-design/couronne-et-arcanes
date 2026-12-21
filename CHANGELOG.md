@@ -4,6 +4,10 @@
 
 - Génération de JOUER.html depuis les sources avant les tests et dans le paquet web. Contrôle de reproductibilité et de la copie distribuée. Le fichier généré quitte le suivi Git.
 
+## Entraves — 19 décembre 2026
+
+- Prison de lierre, Racines du Monde et Gel astral utilisent chacun une illustration transparente validée. Les dessins CSS du prototype ont été retirés.
+
 ## Foudre — 19 décembre 2026
 
 - Orage runique dessine des sceaux bleus. Les Éclairs d’Obsidienne projettent des fragments violets. Une étincelle turquoise suit les rebonds de l’Arc des éclairs.

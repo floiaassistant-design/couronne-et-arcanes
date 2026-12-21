@@ -4,6 +4,10 @@
 
 Le compilateur autonome alimente les tests et le paquet web. Les étapes npm pretest et prebuild:test créent le jeu de production avant les suites qui le lisent. Le diagnostic reste distinct. Pour le web, scripts/verify_offline.mjs vérifie deux compilations indépendantes et refuse un export suivi dans Git. scripts/package_web_artifact.mjs compare la copie distribuée à la production avant de créer le reçu.
 
+## Entraves
+
+Le lecteur de combat dans `combat-effects.js` positionne et anime une illustration WebP par sort au pied de la cible. Le registre `combat-artwork.mjs` fournit les mêmes images au site et à l’export autonome. La décision d’afficher une immobilisation reste dans `combat-fx.js`. Aucun état supplémentaire ne persiste.
+
 ## Animations de foudre
 
 `paintedStorm` fournit à `spell-accents.js` les extrémités, le délai et la

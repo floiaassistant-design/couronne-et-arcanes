@@ -188,16 +188,28 @@ export function createCombatEffects(layer,speed,animations){
  function immobilization(target,kind){
   const hit=center(target);
   if(!hit)return;
-  const ivy=kind==='ivy';
-  const base=target.getBoundingClientRect().height*(ivy?.26:.39);
-  const mark=attackSprite(kind==='frost'?'frost':'tangle',target,hit.x,hit.y+base,ivy?1.58:1.75);
-  if(ivy)mark.classList.add('is-ivy');
-  if(kind==='shot-roots')mark.classList.add('is-shot-roots');
+  const {width,height}=target.getBoundingClientRect();
+  if(kind==='shot-roots'){
+   const shot=attackSprite('tangle',target,hit.x,hit.y+height*.39,1.75);
+   shot.classList.add('is-shot-roots');
+   animate(shot,[
+    {scale:1.13,translate:'0 8px',opacity:0},
+    {scale:1,translate:'0 0',opacity:.98,offset:.3},
+    {scale:.97,translate:'0 0',opacity:.9,offset:.65},
+    {scale:1.05,translate:'0 -3px',opacity:0}
+   ],{delay:COMBAT_IMPACT_MS,duration:485,fill:'both',easing:'ease-out'});
+   return;
+  }
+  // Le bord inférieur du dessin reste au pied de la cible pendant la croissance.
+  const mark=attackSprite('binding-'+kind,target,hit.x,hit.y+height*.54,1.25);
+  mark.classList.add('binding-painted');
+  mark.style.width=Math.min(width*1.25,height*.95)+'px';
+  const roots=kind==='roots',ice=kind==='frost';
   animate(mark,[
-   {scale:kind==='frost'?.54:1.13,translate:'0 8px',opacity:0},
-   {scale:1,translate:'0 0',opacity:.98,offset:.3},
-   {scale:.97,translate:'0 0',opacity:.9,offset:.65},
-   {scale:1.05,translate:'0 -3px',opacity:0}
+   {scale:roots?'1.24 .54':'.88 .16',opacity:0},
+   {scale:ice?'1.04 1.08':roots?'.94 1.02':'1 1',opacity:1,offset:ice ? .24 : .42},
+   {scale:'1 1',opacity:.98,offset:.72},
+   {scale:roots?'.90 .94':'1.02 1.04',opacity:0}
   ],{delay:COMBAT_IMPACT_MS,duration:485,fill:'both',easing:'ease-out'});
  }
  function poisonThorn(target){

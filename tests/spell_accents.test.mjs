@@ -80,3 +80,28 @@ test('Arc : trajet synchronisé avec le ou les impacts, dans les deux sens et à
   });
  }
 });
+
+test('Entraves peintes : ancrage, temps et séparation du tir de racines',()=>{
+ const old=globalThis.document;
+ try{
+  for(const speed of [1,2])for(const w of [48,100])for(const kind of ['ivy','roots','frost','shot-roots']){
+   const nodes=[];
+   globalThis.document={createElement:()=>({style:{},classList:{add(c){this.value=c}},animate(frames,opt){this.frames=frames;this.opt=opt}})};
+   const fx=createCombatEffects({clientWidth:400,appendChild:n=>nodes.push(n)},speed,[]);
+   fx.immobilization({getBoundingClientRect:()=>({left:80,top:30,width:w,height:w*1.5})},kind);
+   assert.equal(nodes.length,1);
+   const [m]=nodes,shot=kind==='shot-roots';
+   assert.equal(m.classList.value,shot?'is-shot-roots':'binding-painted');
+   assert.ok(m.className.endsWith(shot?'attack-tangle':'binding-'+kind));
+   assert.equal(parseFloat(m.style.left),80+w/2);
+   assert.ok(Math.abs(parseFloat(m.style.top)-30-w*1.5*(shot ? .89 : 1.04))<.01);
+   if(!shot)assert.equal(parseFloat(m.style.width),w*1.25);
+   assert.equal(m.opt.delay,420/speed);
+   assert.equal(m.opt.duration,485/speed);
+   assert.equal(m.frames.at(-1).opacity,0);
+  }
+ }finally{
+  if(old===undefined)delete globalThis.document;
+  else globalThis.document=old;
+ }
+});
