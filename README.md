@@ -98,8 +98,7 @@ frappent respectivement avec un croissant solaire et un trait bleu argent.
 Les trois [sorts de protection](docs/ATTAQUES_DES_CARTES.md#protections-peintes)
 affichent une couronne dorée, des remparts bleus ou des ailes ivoire sur les bénéficiaires d’un gain de protection.
 
-Les [sorts de soin](docs/ATTAQUES_DES_CARTES.md#soins-peints) entourent d’un halo
-les cartes et la couronne qui récupèrent des PV.
+Les [sorts de soin](docs/ATTAQUES_DES_CARTES.md#soins-peints) font monter des feuilles, des étoiles dorées ou des rubans de rubis autour des cartes et de la couronne qui récupèrent des PV.
 
 Les [sorts d’immobilisation](docs/ATTAQUES_DES_CARTES.md#entraves-peintes)
 utilisent trois illustrations peintes. Le lierre grimpe autour de la carte, les racines se resserrent à sa base et la glace jaillit à ses pieds.

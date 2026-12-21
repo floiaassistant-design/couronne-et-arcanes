@@ -51,8 +51,18 @@
   background-image: url("../../assets/combat-effects/healing-v01/halo.webp");
   animation-name: combat-healing;
 }
-.combat-fx-aura.heal-concorde {filter:hue-rotate(-82deg) saturate(.92)}
-.combat-fx-aura.heal-pacte {filter:hue-rotate(-148deg) saturate(.75)}
+.combat-fx-aura.heal-souffle {
+  background-image: url("../../assets/combat-effects/healing-v02/breath.webp");
+  border-radius: 0;
+}
+.combat-fx-aura.heal-concorde {
+  background-image: url("../../assets/combat-effects/healing-v02/concord.webp");
+  border-radius: 0;
+}
+.combat-fx-aura.heal-pacte {
+  background-image: url("../../assets/combat-effects/healing-v02/pact.webp");
+  border-radius: 0;
+}
 .combat-fx-aura.heal-dawn {filter:sepia(.62) saturate(.72) brightness(1.12)}
 .combat-fx-aura.heal-solar {filter:sepia(.92) saturate(1.55)}
 .combat-fx-aura.heal-regeneration {

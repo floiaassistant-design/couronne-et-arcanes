@@ -259,7 +259,7 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
   await click('[data-action="spell-confirm"]')
   if not reduced:
    await page.wait_for_selector('.combat-playing')
-   if id=='healing':await assert_painted_support(page,'.painted-heal',['[data-unit-id="900"]',PLAYER_CROWN])
+   if id=='healing':await assert_painted_support(page,'.painted-heal.heal-souffle',['[data-unit-id="900"]',PLAYER_CROWN])
    elif id=='skill_cleric_bless':await assert_painted_support(page,'.painted-protection.ward-wings',['[data-unit-id="900"]'])
    else:
     await assert_immobilization(page,'.combat-card-attack-binding-ivy',.54)

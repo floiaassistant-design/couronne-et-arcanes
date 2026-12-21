@@ -107,7 +107,7 @@ affectées par le Cri d’effroi ou le Hurlement.
 
 Les [protections peintes](ATTAQUES_DES_CARTES.md#protections-peintes) sont intégrées sur GitHub pour Sanctuaire, le Mur des Serments et la Bénédiction du refuge.
 
-Les [soins peints](ATTAQUES_DES_CARTES.md#soins-peints) sont intégrés sur GitHub avec un halo commun pour Souffle vital, Lumière de concorde et Pacte vital.
+Le lot [Soins](ATTAQUES_DES_CARTES.md#soins-peints) suit Protections. Trois illustrations validées, intégration dans main et publication en attente.
 
 Les [entraves peintes](ATTAQUES_DES_CARTES.md#entraves-peintes) sont intégrées sur GitHub pour les trois sorts d’immobilisation.
 

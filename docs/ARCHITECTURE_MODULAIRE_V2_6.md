@@ -156,9 +156,9 @@ chiffre partagent le délai d’impact. Le moteur, les plafonds et le ciblage
 des sorts suivent leurs contrats existants.
 
 Les [soins peints](ATTAQUES_DES_CARTES.md#soins-peints) réutilisent l’ancrage
-des protections sur les unités et le souverain. Le lecteur sélectionne le
-halo par sort et l’applique sur les gains de PV publics. Les trois teintures
-utilisent le même WebP. Les soins issus des unités conservent leur rendu commun.
+des protections sur les unités et le souverain. Le lecteur choisit une illustration par sort dans `combat-fx.js` et l’applique
+aux gains de PV publics. Les trois images partagent le minutage de
+`combat-healing` dans `effect-library.css`. Le halo des unités reste indépendant.
 
 Les [entraves peintes](ATTAQUES_DES_CARTES.md#entraves-peintes) sont
 sélectionnées par sort. `combat-steps.js` expose la hausse d’immobilisation
