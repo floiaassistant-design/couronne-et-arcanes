@@ -4,6 +4,10 @@
 
 - Génération de JOUER.html depuis les sources avant les tests et dans le paquet web. Contrôle de reproductibilité et de la copie distribuée. Le fichier généré quitte le suivi Git.
 
+## Destruction — 19 décembre 2026
+
+- La Lame de feu projette six braises, un anneau doré accompagne le Rayon des Couronnes et la Flèche de rupture produit une traînée puis une onde turquoise. Les cibles, dégâts et protections restent inchangés.
+
 ## Constellations — 14 décembre 2026
 
 - L’Oracle des Astres lance une comète bleue, la Voyante des Étoiles une constellation dorée et le Marcheur des Portails referme une faille violette sur sa cible.

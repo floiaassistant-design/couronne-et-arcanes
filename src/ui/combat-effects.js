@@ -1,3 +1,4 @@
+import {spellAccents} from './spell-accents.js';
 // Bibliothèque procédurale bornée : seulement des éléments temporaires, aucun moteur.
 export const COMBAT_IMPACT_MS = 420;
 export const ARC_CHAIN_JUMP_MS = 90;
@@ -88,6 +89,7 @@ export function combatEffectProfile(step){
  return {faction,kind,glyph:GLYPHS[faction]};
 }
 export function createCombatEffects(layer,speed,animations){
+ const accents=spellAccents(element,animate,COMBAT_IMPACT_MS);
  const center=n=>{const r=n?.getBoundingClientRect();return r?{x:r.left+r.width/2,y:r.top+r.height/2}:null;};
  function element(cls,text){const n=document.createElement('span');n.className=cls;if(text)n.textContent=text;layer.appendChild(n);return n;}
  function point(cls,n,text){const p=center(n);if(!p)return;const mark=element(cls,text);mark.style.left=p.x+'px';mark.style.top=p.y+'px';return mark;}
@@ -516,6 +518,7 @@ export function createCombatEffects(layer,speed,animations){
   const dx=b.x-a.x,dy=b.y-a.y,distance=Math.hypot(dx,dy);
   if(distance<2)return;
   const {x,y,left,right}=visibleLineStart(target,a,b);
+  if(part==='piercing-arrow')accents.pierce(x,y,b,target.getBoundingClientRect().width);
   const projectile=attackSprite(part,target,x,y,size);
   projectile.style.transform=`rotate(${Math.atan2(dy,dx)}rad) translate(${atTip?-95:-50}%, -50%)`;
   if(part==='cannonball'&&a.x>=left&&a.x<=right){
@@ -543,6 +546,7 @@ export function createCombatEffects(layer,speed,animations){
   const size=Math.min(130,Math.max(48,layer.clientWidth*.11),room*1.2);
   const start=sky+size*.51;
   const duration=640,delay=120;
+  accents.halo(hit.x,start,size);
   const crown=element('combat-celestial-crown');
   crown.style.left=hit.x+'px';crown.style.top=sky+'px';crown.style.width=size+'px';
   animate(crown,[
@@ -590,6 +594,7 @@ export function createCombatEffects(layer,speed,animations){
    node.style.setProperty('--firebolt-size',size+'px');
    return node;
   };
+  accents.embers(hit,direction,size);
   const slash=sprite('slash',startX,origin.y);
   // Miroir dans l’axe du projectile, avec le même point d’ancrage.
   slash.style.transform=`rotate(${direction}rad) scaleX(-1) translate(-50%, -50%)`;

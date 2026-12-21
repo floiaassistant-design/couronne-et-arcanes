@@ -133,8 +133,10 @@ distinguent les éclats d’os, la lame rouge du Chevalier et la traînée du Sp
 Le [Porte-étendard et le Mécaniste](docs/ATTAQUES_DES_CARTES.md#hampe-et-piston)
 signalent aussi les gains d’attaque par une pulsation sur chaque bénéficiaire.
 
-Le [Rayon des Couronnes et la Flèche de rupture](docs/TIRS_DE_SORTS_PEINTS.md)
-se distinguent par un rayon qui descend d’une couronne lumineuse et une flèche d’acier.
+Les [trois sorts directs](docs/TIRS_DE_SORTS_PEINTS.md) se reconnaissent à leurs effets.
+La Lame de feu disperse des braises à l’impact. Un anneau doré entoure la base
+de la couronne du Rayon. La Flèche de rupture laisse un sillage turquoise
+qui se termine par une onde sur la cible.
 
 L’[Orage runique et les Éclairs d’Obsidienne](docs/ATTAQUES_DES_CARTES.md#orage-runique-et-éclairs-dobsidienne)
 relient par la foudre les cartes touchées dans la ligne ciblée.
