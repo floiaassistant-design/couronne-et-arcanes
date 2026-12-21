@@ -273,6 +273,9 @@
 - Web et `JOUER.html` utilisent les mêmes sources, moteur et ressources.
   `JOUER.html` est l'unique export jouable hors ligne, généré, jamais retouché
   à la main. `tests/JOUER.test.html` reste un diagnostic non distribué.
+  Ne pas versionner JOUER.html. À la livraison, fournir le fichier extrait du paquet
+  validé et vérifier son SHA-256 dans le reçu. Après expiration, reconstruire
+  au commit exact et comparer à l’empreinte consignée dans le bilan.
   Tout ajout de module/CSS/ressource doit entrer dans les deux distributions.
 - Toute PR remplit les champs normalisés de reprise : `Documentation`,
   `Justification` si aucun document n'est nécessaire, `Reprise` et `Limites`.

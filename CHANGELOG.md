@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Export hors ligne — 20 décembre 2026
+
+- Génération de JOUER.html depuis les sources avant les tests et dans le paquet web. Contrôle de reproductibilité et de la copie distribuée. Le fichier généré quitte le suivi Git.
+
 ## Téléportation — 20 décembre 2026
 
 - La Faille de Transposition ouvre un portail violet, même sur le Marcheur. Son déplacement autonome ouvre un portail bleu et or. Les deux extrémités gardent la même couleur et la même taille. L’Écho et la frappe du Marcheur restent inchangés.
