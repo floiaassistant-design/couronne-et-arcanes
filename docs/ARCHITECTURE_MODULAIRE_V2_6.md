@@ -116,8 +116,9 @@ teinte et le lecteur accentue l’élan sur l’indicateur de Charge du moteur.
 Le [tir physique](ATTAQUES_DES_CARTES.md#tirs-du-hibou-et-du-canon) conserve
 la trajectoire et l’impact communs. Le lecteur choisit le calque de projectile
 par carte et place la poudre du Canon sur la source visible.
-Le [tir étoilé](ATTAQUES_DES_CARTES.md#tir-étoilé-et-présages) reprend la
-trajectoire du projectile magique. La marque s’affiche à l’étape `state`
+Pour les [tirs étoilés](ATTAQUES_DES_CARTES.md#tir-étoilé-et-présages),
+`STAR_SHOTS` associe chaque source à son projectile et à son impact.
+`launchShot` dirige la tête du tir vers la cible résolue. La marque s’affiche à l’étape `state`
 émise par le moteur avec `stillOmen` ou `retaliatoryOmen`.
 Le [tir spectral](ATTAQUES_DES_CARTES.md#tir-spectral-de-la-banshee) utilise la
 trajectoire du tir à distance avec la tête du projectile comme point de contact. Pour les malus d’attaque périodiques,
@@ -156,8 +157,9 @@ Les [portails peints](ATTAQUES_DES_CARTES.md#portails-peints) réutilisent
 les coordonnées de l’événement de téléportation. Le lecteur masque la carte
 pendant le changement de case. Les événements de création et de frappe de
 l’Écho transportent l’origine temporaire `portalEchoOrigin`, utilisée par le
-lecteur et sans effet sur la sauvegarde. L’onde porte la cadence d’impact
-des attaques des deux camps.
+lecteur et sans effet sur la sauvegarde. Lors de la frappe, `closePortal` referme
+l’anneau sur la cible en `COMBAT_IMPACT_MS`, puis `attackImpact` affiche
+l’éclat au même moment que les dégâts.
 
 Les [renforts peints](ATTAQUES_DES_CARTES.md#renforts-peints) lisent les
 variations d’attaque et de Ralliement dans les instantanés publics.

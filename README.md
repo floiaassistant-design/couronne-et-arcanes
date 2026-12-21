@@ -79,7 +79,7 @@ l’impact et les dégâts apparaissent au même moment. Les soins, barrières e
 Le [Hibou du Crépuscule et le Canon des Terres Rouges](docs/ATTAQUES_DES_CARTES.md#tirs-du-hibou-et-du-canon)
 tirent respectivement une plume et un boulet.
 L’[Oracle et la Voyante](docs/ATTAQUES_DES_CARTES.md#tir-étoilé-et-présages)
-partagent un tir étoilé. Un sceau apparaît si leur présage marque la cible.
+lancent respectivement une comète bleue et une constellation dorée. Un sceau apparaît si leur présage marque la cible.
 La [Banshee des Voiles](docs/ATTAQUES_DES_CARTES.md#tir-spectral-de-la-banshee)
 lance un visage spectral turquoise. Un cercle spectral se dissipe sur chaque unité qui subit son Harcèlement.
 Le [premier lot de gestes](docs/PREMIER_LOT_GESTES.md) donne au Milicien, au
@@ -119,7 +119,7 @@ une unité déclenche le piège.
 
 La [Faille de Transposition et le Marcheur des Portails](docs/ATTAQUES_DES_CARTES.md#portails-peints)
 montrent le départ et l’arrivée d’une téléportation. Le Marcheur déclenche
-une onde sur l’unité touchée et signale l’origine d’un Écho actif.
+une faille qui se referme sur l’unité touchée et signale l’origine d’un Écho actif.
 
 Le [Cri des anciens et le Ralliement royal](docs/ATTAQUES_DES_CARTES.md#renforts-peints)
 font remonter une onde dorée ou bleue sur les alliés qui gagnent de l’attaque.

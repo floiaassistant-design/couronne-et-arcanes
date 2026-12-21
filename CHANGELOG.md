@@ -4,6 +4,10 @@
 
 - Génération de JOUER.html depuis les sources avant les tests et dans le paquet web. Contrôle de reproductibilité et de la copie distribuée. Le fichier généré quitte le suivi Git.
 
+## Constellations — 14 décembre 2026
+
+- L’Oracle des Astres lance une comète bleue, la Voyante des Étoiles une constellation dorée et le Marcheur des Portails referme une faille violette sur sa cible.
+
 ## Étincelles — 14 décembre 2026
 
 - Le Marteau des Monts brise la roche, l’Ingénieure projette une décharge bleue et l’Alchimiste lance une fiole cuivrée. Les trois attaques ont chacune un impact distinct.
