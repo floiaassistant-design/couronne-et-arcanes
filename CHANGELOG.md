@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Export hors ligne — 20 décembre 2026
+
+- Génération de JOUER.html depuis les sources avant les tests et dans le paquet web. Contrôle de reproductibilité et de la copie distribuée. Le fichier généré quitte le suivi Git.
+
 ## Foudre — 19 décembre 2026
 
 - Orage runique dessine des sceaux bleus. Les Éclairs d’Obsidienne projettent des fragments violets. Une étincelle turquoise suit les rebonds de l’Arc des éclairs.
