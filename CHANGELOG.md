@@ -4,6 +4,10 @@
 
 - Génération de JOUER.html depuis les sources avant les tests et dans le paquet web. Contrôle de reproductibilité et de la copie distribuée. Le fichier généré quitte le suivi Git.
 
+## Protections — 19 décembre 2026
+
+- Sanctuaire, Mur des Serments et Bénédiction du refuge ont chacun une illustration distincte.
+
 ## Entraves — 19 décembre 2026
 
 - Prison de lierre, Racines du Monde et Gel astral utilisent chacun une illustration transparente validée. Les dessins CSS du prototype ont été retirés.

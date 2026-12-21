@@ -96,7 +96,7 @@ La [Lame nocturne](docs/ATTAQUES_DES_CARTES.md#voiles-de-lombre) frappe en diago
 frappent respectivement avec un croissant solaire et un trait bleu argent.
 
 Les trois [sorts de protection](docs/ATTAQUES_DES_CARTES.md#protections-peintes)
-font apparaître une coque de lumière à l’endroit où le bouclier ou la barrière augmente.
+affichent une couronne dorée, des remparts bleus ou des ailes ivoire sur les bénéficiaires d’un gain de protection.
 
 Les [sorts de soin](docs/ATTAQUES_DES_CARTES.md#soins-peints) entourent d’un halo
 les cartes et la couronne qui récupèrent des PV.

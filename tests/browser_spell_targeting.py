@@ -260,7 +260,7 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
   if not reduced:
    await page.wait_for_selector('.combat-playing')
    if id=='healing':await assert_painted_support(page,'.painted-heal',['[data-unit-id="900"]',PLAYER_CROWN])
-   elif id=='skill_cleric_bless':await assert_painted_support(page,'.painted-protection',['[data-unit-id="900"]'])
+   elif id=='skill_cleric_bless':await assert_painted_support(page,'.painted-protection.ward-wings',['[data-unit-id="900"]'])
    else:
     await assert_immobilization(page,'.combat-card-attack-binding-ivy',.54)
     assert await page.locator('.binding-painted').count()==1
@@ -346,7 +346,7 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
  assert await page.locator('[data-action="spell-lane"]').count()==0
  assert await page.locator('[data-action="spell-confirm"]').count()==1
  await click('[data-action="spell-confirm"]')
- if not reduced:await assert_painted_support(page,'.painted-protection',[PLAYER_CROWN])
+ if not reduced:await assert_painted_support(page,'.painted-protection.ward-crown',[PLAYER_CROWN])
  else:assert await page.locator('.painted-protection').count()==0
  await idle(page)
  assert await page.evaluate('battle.heroes.p.shield')==5
@@ -359,7 +359,7 @@ async def run(browser,label,vp,touch=False,reduced=False,legacy=False):
  }""")
  await select_hand();await click('[data-unit-id="900"]')
  await click('[data-action="spell-confirm"]')
- if not reduced:await assert_painted_support(page,'.painted-protection',['[data-unit-id="906"]','[data-unit-id="900"]'])
+ if not reduced:await assert_painted_support(page,'.painted-protection.ward-wall',['[data-unit-id="906"]','[data-unit-id="900"]'])
  await idle(page)
  assert await page.evaluate('[1,2,4].map(col=>battle.board[0][col].barrier)')==[4,3,4]
  await page.evaluate(SETUP,{'id':'sanctuary','legacy':legacy})

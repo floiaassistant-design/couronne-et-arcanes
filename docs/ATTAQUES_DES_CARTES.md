@@ -57,16 +57,13 @@ un malus plus fort, le Silence, la recharge et le coup fatal.
 
 ## Protections peintes
 
-Sanctuaire, le Mur des Serments et la Bénédiction du refuge partagent une
-coque de lumière. Elle se dessine autour du souverain pour Sanctuaire, ou
-autour de chaque carte qui gagne de la barrière. Si le souverain est hors champ,
-l’effet rejoint son indicateur de vie. Le montant affiché et la coque
-commencent au même instant. Une protection déjà au plafond ne déclenche
-aucune coque.
-
-Le [reçu v01](approvals/protections-peintes-v01.json) identifie le calque
-commun. Le parcours de ciblage vérifie l’effet sur le souverain, sur les
-alliés protégés et son absence lorsque le gain est nul.
+Le [reçu v02](approvals/protections-peintes-v02.json) identifie les trois illustrations.
+Sanctuaire couronne le souverain ou son indicateur de vie si celui-ci est hors champ.
+Le Mur des Serments dresse des remparts autour de chaque allié dont la barrière
+augmente. La Bénédiction du refuge déploie des ailes autour de son bénéficiaire.
+Le montant et l’image apparaissent ensemble. Une protection au plafond ne déclenche
+aucune image. La [coque v01](approvals/protections-peintes-v01.json) reste utilisée
+pour les protections des unités. Le parcours de ciblage contrôle chaque variante.
 
 ## Soins peints
 
