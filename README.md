@@ -249,6 +249,11 @@ python3 tests/browser_combat_fx.py
 python3 tests/browser_evolution_trials.py
 ```
 
+Pour reproduire séparément les contrôles des effets et des épreuves paysage,
+lancer `python3 scripts/run_browser_group.py combat` et
+`python3 scripts/run_browser_group.py progression` après les deux builds.
+Ajouter `--list` pour voir les commandes sans lancer Chromium.
+
 La CI couvre également images, interfaces bureau/mobile simulé, anciennes
 sauvegardes, laboratoire, reprise et hors réseau. Pour une PR ne modifiant
 que des fichiers Markdown à la racine ou dans `docs/`, seuls le contrôle

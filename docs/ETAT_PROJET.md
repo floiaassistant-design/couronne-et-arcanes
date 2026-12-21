@@ -1,10 +1,16 @@
-# État du projet — reprise du 20 décembre 2026
+# État du projet — reprise du 21 décembre 2026
 
 GitHub est la source officielle. À chaque reprise, lire [main](https://github.com/floiaassistant-design/couronne-et-arcanes/tree/main),
 [les PR ouvertes](https://github.com/floiaassistant-design/couronne-et-arcanes/pulls) et
 [leurs contrôles exacts](https://github.com/floiaassistant-design/couronne-et-arcanes/actions).
 Ce fichier conserve les jalons durables ; les PR portent le dernier commit, les
 preuves et les limites. Une CI ou une fusion ne prouve pas la publication.
+
+## Vérification des combats
+
+La [répartition proposée](CI_PARALLELE.md) isole le ciblage et les animations
+des épreuves paysage. Comparer les durées des deux groupes dans la PR avant
+intégration. La limite reste de 30 minutes par groupe.
 
 ## Animations peintes sur le plateau
 

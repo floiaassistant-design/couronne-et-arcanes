@@ -55,9 +55,13 @@ class Pipeline(unittest.TestCase):
 
     def test_group_configuration_and_unknown_group_fail_closed(self):
         groups = runner.load_groups()
-        self.assertEqual(set(groups), {'interface', 'combat', 'catalogue', 'moteur'})
+        self.assertEqual(set(groups), {'interface', 'combat', 'progression', 'catalogue', 'moteur'})
         commands = [c for group in groups.values() for c in group]
         self.assertEqual(len(commands), 32)
+        self.assertTrue(all(groups.values()))
+        self.assertIn(['tests/browser_combat_fx.py'], groups['combat'])
+        self.assertIn(['tests/browser_spell_targeting.py'], groups['combat'])
+        self.assertIn(['tests/browser_evolution_trials.py', '--part', 'landscape'], groups['progression'])
         parts = [c[-1] for c in commands if c[0].endswith('browser_evolution_trials.py')]
         self.assertCountEqual(parts, PARTS)
         result = subprocess.run([sys.executable, str(ROOT / 'scripts/run_browser_group.py'), 'inconnu'], capture_output=True)

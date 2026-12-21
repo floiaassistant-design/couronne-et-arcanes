@@ -63,17 +63,18 @@ assertions ni une affirmation qu'elles ont toutes été relancées pendant ce
 travail documentaire. Le détail des régressions sauvegarde et du pipeline a
 été relu ; les autres domaines servent de plan à la suite de l'audit.
 
-## Répartition navigateur actuelle
+## Répartition navigateur — 21 décembre 2026
 
-La matrice conserve **27 scripts d'entrée distincts, 30 commandes** : seul
+La matrice conserve **29 scripts d'entrée distincts, 32 commandes** : seul
 `browser_evolution_trials.py` est décliné en quatre parties. Les contrôles
 d'inventaire et de partition vérifient cette union ; ne pas ajouter une seconde
 exécution de la suite entière dans la CI.
 
 | Groupe | Scripts d'entrée `tests/browser_*.py` |
 | --- | --- |
-| interface | `concorde`, `card_preview`, `collection`, `milicien`, `ether`, `evolution_trials --part portrait` |
-| combat | `spell_targeting`, `combat_fx`, `battle_control_v29`, `painted_arena`, `save_integrity_v211`, `forge`, `evolution_trials --part landscape` |
+| interface | `astravelle`, `concorde`, `card_preview`, `collection`, `milicien`, `ether`, `evolution_trials --part portrait` |
+| combat | `spell_targeting`, `combat_fx` |
+| progression | `battle_control_v29`, `painted_arena`, `save_integrity_v211`, `campaign_difficulty`, `forge`, `evolution_trials --part landscape` |
 | catalogue | `aube`, `sylve`, `ombre`, `spells`, `card_study`, `maintenance`, `new_game_legibility_v211`, `evolution_trials --part desktop` |
 | moteur | `arena_v211`, `combat_fullscreen_v211`, `card_capabilities`, `developer_lab`, `deployment`, `illustrated_pilot_v3`, `class_skills_v28`, `art_reset`, `evolution_trials --part web-recovery` |
 
@@ -231,8 +232,7 @@ pour les cinq nouveaux rangs : Feu follet 4, Voyante 5, Sentinelle 11 à ses deu
 rangs et Dragon 12. Les rangs absents gardent le tiret. Les valeurs attendues
 restent indépendantes du registre et sont vérifiées sur bureau, portrait et paysage.
 Le groupe combat ayant atteint sa limite de 20 minutes dans le run 42056039630,
-la marge des groupes passe à 30 minutes, avec les mêmes quatre groupes et tous
-les contrôles. Aucune durée de réussite anticipée ; lire la nouvelle CI exacte.
+la limite était passée à 30 minutes en novembre. Elle reste en vigueur après la séparation des parcours.
 
 ## Éther — soutiens de Vol
 

@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Contrôles de combat — 21 décembre 2026
+
+- Les animations et le ciblage tournent séparément des épreuves paysage. Les 32 commandes sont conservées et chaque groupe reste limité à 30 minutes.
+
 ## Export hors ligne — 20 décembre 2026
 
 - Génération de JOUER.html depuis les sources avant les tests et dans le paquet web. Contrôle de reproductibilité et de la copie distribuée. Le fichier généré quitte le suivi Git.

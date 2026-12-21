@@ -252,7 +252,9 @@
 - Réutiliser `scripts/lib/battle_runner.mjs` et les scénarios partagés, mêmes
   graines et rencontres. Ne pas affaiblir les assertions ou modifier une référence
   pour faire disparaître un échec. Ne pas annoncer PvP/coop comme réalisés.
-- Quatre groupes via `scripts/ci_browser_groups.json` puis verdict `validation`.
+- Garder la matrice du workflow alignée sur `scripts/ci_browser_groups.json`.
+  Séparer les effets de combat des épreuves paysage pour respecter la limite
+  par groupe. Le verdict `validation` attend la réussite de toute la matrice.
   Chaque commande une fois ; les parties d'épreuves remplacent leur suite entière
   en CI. Garder inventaire, assertions, propagation des échecs et `fail-fast: false`.
 - PR uniquement Markdown racine/`docs/` : classification restrictive et tests

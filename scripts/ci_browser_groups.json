@@ -10,7 +10,9 @@
   ],
   "combat": [
     ["tests/browser_spell_targeting.py"],
-    ["tests/browser_combat_fx.py"],
+    ["tests/browser_combat_fx.py"]
+  ],
+  "progression": [
     ["tests/browser_battle_control_v29.py"],
     ["tests/browser_painted_arena.py"],
     ["tests/browser_save_integrity_v211.py"],
