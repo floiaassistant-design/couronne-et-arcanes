@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Réactions aux frappes — 21 décembre 2026
+
+- Le Milicien de l’Aube, l’Arbalétrière et le Marteau des Monts ont chacun leur mouvement de frappe et leur réaction de cible. Les illustrations et les règles restent identiques.
+
 ## Contrôles de combat — 21 décembre 2026
 
 - Les animations et le ciblage tournent séparément des épreuves paysage. Les 32 commandes sont conservées et chaque groupe reste limité à 30 minutes.

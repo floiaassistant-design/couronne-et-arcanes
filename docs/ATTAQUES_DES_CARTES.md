@@ -20,6 +20,20 @@ et les interceptions en diagonale. Le défilement, les nombres, le journal
 et les effets de bouclier restent disponibles. ×2, Passer et mouvement réduit
 réutilisent les commandes du lecteur.
 
+## Réactions aux frappes
+
+À vitesse normale, les dégâts et le début de la réaction restent à 420 ms.
+Le Milicien de l’Aube termine sa fente par une inclinaison diagonale de la cible
+qui se redresse en 298 ms. Le recul visuel du tir de l’Arbalétrière suit l’axe
+du carreau et se termine en 184 ms. Le Marteau des Monts reste au contact
+65 ms et la cible se tasse puis se redresse en 420 ms. Le déplacement réel
+éventuel du Marteau reste une étape séparée du moteur.
+
+Le lecteur adapte les amplitudes aux petites cartes et inverse les gestes selon
+le camp. Les vitesses, le saut et le mouvement réduit suivent le lecteur commun.
+Les tests de ces trois mouvements sont dans `tests/attack_motion.test.mjs` ainsi
+que les parcours de combat dans `tests/browser_combat_fx.py`.
+
 ## Tirs du Hibou et du Canon
 
 Le Hibou du Crépuscule projette une plume. Le Canon des Terres Rouges tire un

@@ -76,6 +76,11 @@ Les cartes de mêlée se fendent vers leur cible avec un arc de frappe. Les tirs
 et les attaques magiques ont leurs propres projectiles peints. Un éclat marque
 l’impact et les dégâts apparaissent au même moment. Les soins, barrières et
 états actifs conservent leurs effets. [Animations des attaques](docs/ATTAQUES_DES_CARTES.md).
+
+La cible du Milicien bascule en diagonale. Celle de l’Arbalétrière réagit dans
+l’axe du carreau. Le Marteau des Monts marque une courte pause à l’impact.
+Ces réactions visuelles ne changent ni les dégâts ni la position des unités.
+
 Le [Hibou du Crépuscule et le Canon des Terres Rouges](docs/ATTAQUES_DES_CARTES.md#tirs-du-hibou-et-du-canon)
 tirent respectivement une plume et un boulet.
 L’[Oracle et la Voyante](docs/ATTAQUES_DES_CARTES.md#tir-étoilé-et-présages)
