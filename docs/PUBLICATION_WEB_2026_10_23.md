@@ -1,5 +1,16 @@
 # Publication de Couronnes & Arcanes sur Sites
 
+## Livraison de l’export hors ligne
+
+Le paquet couronnes-web du push main validé contient dist/JOUER.html.
+Vérifier le commit, l’arbre et les deux empreintes du reçu comme indiqué ci-dessous.
+Extraire et fournir JOUER.html séparément au propriétaire à chaque livraison.
+Consigner son empreinte et le lien du run dans le bilan. Le miroir modulaire
+Sites conserve sa règle d’omission du gros fichier. Ne pas annoncer une URL
+HTTP pour l’export absent du miroir. Après expiration du paquet, recréer
+l’export au commit exact et vérifier son empreinte avant de le remettre.
+Les liens vers des exports Git datés plus bas concernent les anciennes versions.
+
 ## Diffusion du 14 décembre 2026
 
 Le [jeu public](https://couronnes-arcanes-jeu.flo-ia-assistant.chatgpt.site) a reçu le [duo de l’Aube en version 55](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/155), puis les [Voiles de l’Ombre en version 56](https://github.com/floiaassistant-design/couronne-et-arcanes/pull/156). Le Milicien conserve son entaille.
@@ -53,7 +64,7 @@ l'unique source du jeu. Le dépôt de sources natif Sites contient seulement une
 copie de diffusion compilée. Ne jamais y développer le moteur ou les images.
 
 `scripts/build_web.mjs` réutilise le compilateur autonome et ses contrôles
-d'images ; il refuse un JOUER enregistré différent du build. Il assemble dist
+d'images. Il refuse un export suivi dans Git ou deux générations différentes. Il assemble dist
 depuis les fichiers existants, sans modifier règles, IA ou sauvegardes.
 L'entrée modulaire et l'export hors ligne utilisent donc les mêmes sources.
 `dist/JOUER.html` est la copie exacte de l'unique export téléchargeable dans
