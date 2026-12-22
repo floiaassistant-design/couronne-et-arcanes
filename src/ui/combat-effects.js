@@ -9,6 +9,7 @@ const SPELL_THEMES=Object.freeze({
  healing:'sylve',warcry:'sylve',sanctuary:'aube',skill_guard_wall:'aube',skill_guard_rally:'aube',
  skill_cleric_light:'aube',skill_cleric_bless:'aube',seal_silence:'ombre',rune_trap:'forge'
 });
+const MATERIAL_TIMING=Object.freeze({steel:[1.18,198],stone:[1.5,324],crystal:[1.43,261]});
 const ANIMATED_GUARDS=new Set(['golem','sentinel','shield','treant','crypt']);
 const THRUST_COLORS=Object.freeze({lancer:'aube',aetherknight:'ether',drill:'forge',thorn:'sylve'});
 const CONTACT_STRIKES=Object.freeze({
@@ -21,7 +22,6 @@ const CONTACT_STRIKES=Object.freeze({
  'ruby-claw':{centered:true,lead:165,reach:24,lift:12,arc:.42,size:1.41},
  'tempest-wave':{centered:true,lead:236,reach:14,lift:0,arc:0,size:1.52},
  'azure-cut':{centered:true,lead:190,reach:23,lift:-17,arc:-.62,size:1.59},
- fist:{impact:'stone',lead:168,reach:26,lift:-10,arc:-.21,size:1.32},
  'root-fist':{lead:195,reach:27,lift:-19,arc:-.52,size:1.46},
  'crypt-fist':{lead:162,reach:24,lift:-8,arc:-.23,size:1.36},
  'feather-cut':{crescent:-32,lead:216,reach:24,lift:-18,arc:-.79,size:1.55},
@@ -34,8 +34,6 @@ const CONTACT_STRIKES=Object.freeze({
  'piston':{lead:172,reach:29,lift:0,arc:0,size:1.41},
  'dawn-staff':{lead:138,reach:16,lift:-14,arc:-.49,size:1.34},
  'sun-staff':{lead:171,reach:23,lift:-17,arc:-.44,size:1.46},
- edge:{impact:'crystal',lead:212,reach:22,lift:14,arc:.57,size:1.41},
- bash:{impact:'steel',lead:118,reach:29,lift:0,arc:-.12,size:1.06},
  thrust:{lead:144,reach:26,lift:0,arc:0,size:1.34},
  'scythe-cut':{crescent:43,lead:178,reach:28,lift:12,arc:.55,size:1.46}
 });
@@ -171,12 +169,13 @@ export function createCombatEffects(layer,speed,animations){
   if(!hit)return;
   const ground=part==='dust'||part==='stone';
   const height=target.getBoundingClientRect().height;
-  const mark=attackSprite(part,target,hit.x,hit.y+height*(ground ? .38 : .05),pushed?1.8:heavyPaw?1.59:1.28);
+  const [size,duration]=pushed?[1.8,310]:heavyPaw?[1.59,320]:MATERIAL_TIMING[part]??[1.28,230];
+  const mark=attackSprite(part,target,hit.x,hit.y+height*(ground ? .38 : .05),size);
   if(pushed)mark.classList.add('is-knockback');
   animate(mark,[
    {scale:.41,opacity:0},{scale:.74,opacity:.94,offset:.12},
    {scale:.95,opacity:.74,offset:.42},{scale:pushed?1.45:1.11,opacity:0}
-  ],{delay:pushed?0:COMBAT_IMPACT_MS,duration:pushed?310:heavyPaw?320:230,fill:'both',easing:'ease-out'});
+  ],{delay:pushed?0:COMBAT_IMPACT_MS,duration,fill:'both',easing:'ease-out'});
  }
  function disperseStatus(target,status){
   const hit=center(target);
@@ -373,7 +372,7 @@ export function createCombatEffects(layer,speed,animations){
   ],{duration:420,fill:'both',easing:'ease-out'});
  }
  function contactStrike(source,target,gesture,{dx,dy,distance,charged,riposte,thrustColor}){
-  const {impact,lead:normalLead,reach,lift,arc,size,crescent,centered}=CONTACT_STRIKES[gesture];
+  const {lead:normalLead,reach,lift,arc,size,crescent,centered}=CONTACT_STRIKES[gesture];
   const quickRiposte=riposte&&(gesture==='root-fist'||gesture==='grave-cut'||gesture==='solar-sweep');
   const lead=quickRiposte?112:gesture==='grave-cut'&&charged?158:normalLead;
   const origin=center(source),ux=dx/distance,uy=dy/distance;
@@ -405,7 +404,6 @@ export function createCombatEffects(layer,speed,animations){
    {translate:shift(travel),transform:pose(0),scale:1,opacity:1,offset:lead/sweep},
    {translate:shift(travel-8),transform:pose(-arc*.23),scale:.91,opacity:0}
   ],{delay:onset,duration:sweep,fill:'both',easing:'linear'});
-  if(impact)materialImpact(target,impact);
  }
  function meleeGesture(source,target,gesture,{dx,dy,distance,charged,riposte,thrustColor,paintedImpact}){
   if(CONTACT_STRIKES[gesture]){
