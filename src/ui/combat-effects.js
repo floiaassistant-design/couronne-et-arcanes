@@ -1,3 +1,4 @@
+import {attackMotion} from './attack-motion.js';
 import {spellAccents} from './spell-accents.js';
 // Bibliothèque procédurale bornée : seulement des éléments temporaires, aucun moteur.
 export const COMBAT_IMPACT_MS = 420;
@@ -11,7 +12,6 @@ const SPELL_THEMES=Object.freeze({
 const ANIMATED_GUARDS=new Set(['golem','sentinel','shield','treant','crypt']);
 const THRUST_COLORS=Object.freeze({lancer:'aube',aetherknight:'ether',drill:'forge',thorn:'sylve'});
 const CONTACT_STRIKES=Object.freeze({
- 'mountain-mallet':{centered:true,lead:280,reach:26,lift:-26,arc:-1.38,size:1.42},
  'gear-arc':{centered:true,lead:153,reach:16,lift:-2,arc:-.1,size:1.46},
  'briar-cut':{centered:true,lead:176,reach:26,lift:14,arc:.51,size:1.55},
  'night-cut':{centered:true,lead:145,reach:30,lift:14,arc:.55,size:1.55},
@@ -145,7 +145,7 @@ export function createCombatEffects(layer,speed,animations){
    {translate:landing,scale:'1.03 .3',opacity:0}
   ],{duration:500,fill:'both',easing:'ease-in-out'});
  }
- function attackImpact(target,sizeFactor=1.55,appearance,mirrored=false){
+ function attackImpact(target,sizeFactor=1.55,appearance,mirrored=false,motion){
   const hit=center(target);
   if(!hit)return;
   const mark=attackSprite('impact',target,hit.x,hit.y,sizeFactor);
@@ -155,6 +155,11 @@ export function createCombatEffects(layer,speed,animations){
    {scale:.44,opacity:0},{scale:.74,opacity:1,offset:.12},
    {scale:.94,opacity:.8,offset:.37},{scale:1.18,opacity:0}
   ],{delay:COMBAT_IMPACT_MS,duration:280,fill:'both',easing:'ease-out'});
+  if(motion){
+   animate(target,[{filter:'brightness(1)'},{filter:'brightness(1.45)',offset:.15},{filter:'brightness(1)'}],
+    {delay:COMBAT_IMPACT_MS,duration:190,easing:'ease-out'});
+   return;
+  }
   animate(target,[
    {translate:'0 0',filter:'brightness(1)'},
    {translate:'2px 0',filter:'brightness(1.45)',offset:.15},
@@ -423,23 +428,22 @@ export function createCombatEffects(layer,speed,animations){
    if(!paintedImpact)materialImpact(target,'dust');
    return;
   }
-  const sword=gesture==='sword';
   const paw=gesture==='bear-paw';
   const b=center(target),approach=target.getBoundingClientRect().width*.22;
-  const slash=attackSprite(gesture,target,b.x-dx*approach/distance,b.y-dy*approach/distance,paw?1.46:sword?1.06:1.11);
+  const slash=attackSprite(gesture,target,b.x-dx*approach/distance,b.y-dy*approach/distance,paw?1.46:1.11);
   if(leap)slash.classList.add('is-charge');
   if(paw){
    materialImpact(target,'dust');
    if(furious)slash.classList.add('is-furious');
   }
   slash.style.transform=`rotate(${Math.atan2(dy,dx)}rad) translate(-50%, -50%)`;
-  const lead=sword?40:50;
+  const lead=50;
   animate(slash,[
    {translate:shift(-approach*.48),scale:.67,opacity:0},
    {translate:'0 0',scale:leap?1.14:.94,opacity:1,offset:.26},
    {translate:shift(approach*.56),scale:leap?1.22:1.04,opacity:.86,offset:.49},
    {translate:shift(approach*.76),scale:1.1,opacity:0}
-  ],{delay:COMBAT_IMPACT_MS-lead,duration:sword?146:178,fill:'both',easing:'ease-out'});
+  ],{delay:COMBAT_IMPACT_MS-lead,duration:178,fill:'both',easing:'ease-out'});
  }
  function tossFlask(target,a,b){
   const flask=attackSprite('ember-flask',target,a.x,a.y,1.04);
@@ -479,15 +483,16 @@ export function createCombatEffects(layer,speed,animations){
   const thrustColor=THRUST_COLORS[sourceId];
   const normalGesture=thrustColor?'thrust':MELEE_GESTURES[sourceId];
   const gesture=ranged?null:CONTACT_OVERRIDES[sourceId]||(magic?null:normalGesture);
+  const motion=a&&(gesture==='sword'||gesture==='mountain-mallet'?gesture:sourceId==='archer'&&kind==='ranged'?'bolt':null);
   const material=MATERIAL_IMPACTS[sourceId];
   const wave=CONTACT_WAVES[sourceId];
   const paintedImpact=material?.style??wave??(sourceId==='dragon'?undefined:ZONE_IMPACTS[sourceId]);
   const star=kind==='magic'&&ranged?STAR_SHOTS[sourceId]:null;
   if(sourceId==='portal_walker')closePortal(target,b);
   else if(star)attackImpact(target,1.8,star.impact);
-  else if(paintedImpact)attackImpact(target,material?.size??1.85,paintedImpact,material?.directional&&a?.x>b.x);
+  else if(paintedImpact)attackImpact(target,material?.size??1.85,paintedImpact,material?.directional&&a?.x>b.x,motion);
   else if(sourceId==='shade')attackImpact(target,1.12,'shadow-rake');
-  else attackImpact(target,gesture?1.02:1.55);
+  else attackImpact(target,gesture?1.02:1.55,null,false,motion);
   if(ANIMATED_GUARDS.has(guardedBy))guardInterception(source,target);
   if(!a||sourceId==='portal_walker')return;
   if(wave){
@@ -498,6 +503,13 @@ export function createCombatEffects(layer,speed,animations){
   }
   const dx=b.x-a.x,dy=b.y-a.y,distance=Math.hypot(dx,dy);
   if(distance<2)return;
+  if(motion){
+   const origin=gesture?a:visibleLineStart(target,a,b);
+   if(Math.hypot(b.x-origin.x,b.y-origin.y)>=2){
+    attackMotion(motion,source,target,origin,b,animate,attackSprite,COMBAT_IMPACT_MS);
+   }
+   return;
+  }
   if(gesture){
    meleeGesture(source,target,gesture,{dx,dy,distance,charged,furious,riposte,thrustColor,paintedImpact});
    return;

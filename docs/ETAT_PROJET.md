@@ -6,6 +6,10 @@ GitHub est la source officielle. À chaque reprise, lire [main](https://github.c
 Ce fichier conserve les jalons durables ; les PR portent le dernier commit, les
 preuves et les limites. Une CI ou une fusion ne prouve pas la publication.
 
+## Réactions aux frappes
+
+Premier lot proposé après validation de la maquette. Vérifier la [fente, le tir et le marteau](ATTAQUES_DES_CARTES.md#réactions-aux-frappes) dans les deux sens avant de poursuivre les lots. La version publique reste la V58 tant que le déploiement suivant n’est pas confirmé.
+
 ## Vérification des combats
 
 La [répartition proposée](CI_PARALLELE.md) isole le ciblage et les animations
