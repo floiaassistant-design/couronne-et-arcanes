@@ -1,10 +1,16 @@
-# État du projet — reprise du 21 décembre 2026
+# État du projet — reprise du 22 décembre 2026
 
 GitHub est la source officielle. À chaque reprise, lire [main](https://github.com/floiaassistant-design/couronne-et-arcanes/tree/main),
 [les PR ouvertes](https://github.com/floiaassistant-design/couronne-et-arcanes/pulls) et
 [leurs contrôles exacts](https://github.com/floiaassistant-design/couronne-et-arcanes/actions).
 Ce fichier conserve les jalons durables ; les PR portent le dernier commit, les
 preuves et les limites. Une CI ou une fusion ne prouve pas la publication.
+
+## Vitesse des combats
+
+Essai proposé sur le premier lot de frappes. Tester le cycle ×1, ×2 et ×3 en combat
+ainsi que la reprise de la vitesse après rechargement. Attendre le retour du
+propriétaire sur le rythme avant publication.
 
 ## Réactions aux frappes
 

@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Vitesse des combats — 22 décembre 2026
+
+- Les attaques prennent davantage de temps à ×1. Le bouton de vitesse permet de passer à ×2 ou ×3 pendant la lecture. Le navigateur conserve ce choix séparément des sauvegardes.
+
 ## Réactions aux frappes — 21 décembre 2026
 
 - Le Milicien de l’Aube, l’Arbalétrière et le Marteau des Monts ont chacun leur mouvement de frappe et leur réaction de cible. Les illustrations et les règles restent identiques.

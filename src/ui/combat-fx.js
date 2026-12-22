@@ -1,3 +1,5 @@
+import {startCombatClock} from './combat-pace.js';
+import {readCombatSpeed,saveCombatSpeed} from './storage.js';
 import {ARC_CHAIN_JUMP_MS,COMBAT_IMPACT_MS,ZONE_IMPACTS,combatEffectProfile,createCombatEffects} from './combat-effects.js';
 import {fitPaintedArena} from './painted-arena.js';
 const PAINTED_PROTECTION_SPELLS=new Map([
@@ -31,7 +33,7 @@ const IMMOBILIZATION_SPELLS=new Map([
 
 // Lecteur DOM des événements publics. Le résultat est déjà calculé et sauvegardé.
 export function createCombatFx(getState){
- let timer=null,token=0,playing=false,speed=1,finish=null,layer=null;
+ let clock=null,token=0,playing=false,speed=readCombatSpeed(),finish=null,layer=null;
  const animations=[];
  const root=()=>document.querySelector('.combat-screen');
  function clean(){
@@ -50,15 +52,25 @@ export function createCombatFx(getState){
  function syncFxControls(){
   if(typeof document==='undefined')return;
   const pace=document.querySelector('[data-action="fx-speed"]'),skip=document.querySelector('[data-action="fx-skip"]');
-  if(pace){pace.textContent='×'+speed;pace.setAttribute('aria-label','Vitesse de lecture ×'+speed+' ; changer la vitesse');}
+  if(pace){
+   pace.textContent='×'+speed;
+   pace.title='Passer à ×'+nextSpeed();
+   pace.setAttribute('aria-label','Vitesse de lecture ×'+speed+'. '+pace.title);
+  }
   if(skip)skip.hidden=!playing;
  }
  function stopBattleFx(){
-  token++;if(timer!==null)clearTimeout(timer);timer=null;finish=null;playing=false;
+  token++;clock?.stop();clock=null;finish=null;playing=false;
   if(typeof document!=='undefined'){clean();lock(false);}
  }
  function skipBattleFx(){finish?.();}
- function changeFxSpeed(){speed=speed===1?2:1;syncFxControls();}
+ function nextSpeed(){return speed===3?1:speed+1;}
+ function changeFxSpeed(){
+  speed=nextSpeed();
+  clock?.change(speed);
+  saveCombatSpeed(speed);
+  syncFxControls();
+ }
  function cell(lane,col){return document.querySelector(`.battle-cell[data-lane="${lane}"][data-col="${col}"]`);}
  function anchor(lane,col,side){
   const tile=cell(lane,col);
@@ -258,12 +270,13 @@ export function createCombatFx(getState){
     fitPaintedArena();
     revealAction(step);
     animateStep(step);
+    const effects=new Set([...animations,...(layer.getAnimations?.({subtree:true})??[])]);
+    clock=startCombatClock(step,speed,effects,()=>{
+     if(key!==token)return;
+     clock=null;clean();onFrame?.(step.frame);lock(true);next();
+    });
    }
    catch{finish?.();return;} // Un effet indisponible ne doit jamais bloquer le résultat réel.
-   const duration=step.changes.length?1000:step.type==='attack'||step.type==='spell'?850:step.type==='death'?550:step.type==='state'?450:620;
-   timer=setTimeout(()=>{
-    if(key!==token)return;clean();onFrame?.(step.frame);lock(true);next();
-   },duration/speed);
   }
   next();
  }

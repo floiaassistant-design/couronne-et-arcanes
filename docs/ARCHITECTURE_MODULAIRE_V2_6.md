@@ -4,6 +4,14 @@
 
 Le compilateur autonome alimente les tests et le paquet web. Les étapes npm pretest et prebuild:test créent le jeu de production avant les suites qui le lisent. Le diagnostic reste distinct. Pour le web, scripts/verify_offline.mjs vérifie deux compilations indépendantes et refuse un export suivi dans Git. scripts/package_web_artifact.mjs compare la copie distribuée à la production avant de créer le reçu.
 
+## Vitesse de lecture
+
+`src/ui/combat-pace.js` pilote les phases de chaque attaque, la fin de l’étape
+et le changement de vitesse en cours de lecture. `combat-fx.js` lui confie
+les animations des cartes et du calque temporaire, y compris les chiffres CSS.
+Le saut et la sortie annulent les minuteries. `storage.js` isole la préférence
+locale du profil, de la bataille et des exports de sauvegarde.
+
 ## Mouvements de frappe
 
 `src/ui/combat-effects.js` sélectionne le geste et la cible de l’événement.
