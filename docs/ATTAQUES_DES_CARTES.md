@@ -1,11 +1,31 @@
 # Animations des attaques de cartes
 
+## Vitesse de lecture
+
+Le bouton suit le cycle ×1 → ×2 → ×3 → ×1. Le réglage change immédiatement
+la vitesse des effets et le temps restant sans rejouer l’action.
+Pour une attaque de carte, le temps de référence des illustrations et le temps
+à l’écran diffèrent. Les valeurs techniques des gestes ci-dessous restent
+exprimées sur la chronologie de référence, avant modulation.
+
+| Repère | Référence | ×1 | ×2 | ×3 |
+| --- | ---: | ---: | ---: | ---: |
+| Fin de préparation | 285 ms | 415 ms | 208 ms | 138 ms |
+| Contact et dégâts | 420 ms | 550 ms | 275 ms | 183 ms |
+| Fin de lecture | 1 000 ms | 1 400 ms | 700 ms | 467 ms |
+
+Les autres étapes, dont les sorts, gardent leur durée à ×1 et suivent le
+multiplicateur choisi. Les contrôles sont dans `tests/combat_pace.test.mjs`
+et `tests/browser_combat_fx.py`.
+
+## Gestes de référence
+
 Les événements d’attaque des deux camps pilotent quatre images indépendantes.
 Les attaquants et les cibles viennent de l’étape de combat. Une interception
 affiche l’impact sur le garde, et une frappe de zone affiche un impact sur
 chaque carte blessée. La charge et la riposte restent nommées dans le bandeau.
 
-| Événement | Visuel | Déroulé à ×1 |
+| Événement | Visuel | Déroulé de référence |
 | --- | --- | --- |
 | Mêlée | Arc d’acier, léger mouvement de la carte | Armement, coup au contact, retour de la carte |
 | Tir | Projectile physique orienté vers la cible | Départ et arrivée en 420 ms |
@@ -17,12 +37,12 @@ Les croissants de mêlée présentent leur bord bombé à la cible et leur creux
 Au bord du plateau mobile, un projectile peut entrer par le côté visible.
 L’orientation utilise les positions réelles, y compris pour le camp adverse
 et les interceptions en diagonale. Le défilement, les nombres, le journal
-et les effets de bouclier restent disponibles. ×2, Passer et mouvement réduit
+et les effets de bouclier restent disponibles. ×2, ×3, Passer et mouvement réduit
 réutilisent les commandes du lecteur.
 
 ## Réactions aux frappes
 
-À vitesse normale, les dégâts et le début de la réaction restent à 420 ms.
+Sur la chronologie de référence, les dégâts et le début de la réaction restent à 420 ms.
 Le Milicien de l’Aube termine sa fente par une inclinaison diagonale de la cible
 qui se redresse en 298 ms. Le recul visuel du tir de l’Arbalétrière suit l’axe
 du carreau et se termine en 184 ms. Le Marteau des Monts reste au contact

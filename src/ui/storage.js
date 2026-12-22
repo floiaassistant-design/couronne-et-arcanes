@@ -136,3 +136,15 @@ export function restorePreviousAdventure(){
  if(!hasPreviousAdventure())return false;
  try{return switchGame(JSON.parse(localStorage.getItem(PREVIOUS_GAME_KEY)));}catch{return false;}
 }
+
+// Préférence du navigateur, indépendante du profil et de la partie en cours.
+const COMBAT_SPEED_KEY='couronnes_arcanes_vitesse_combat_v1';
+export function readCombatSpeed(){
+ try{
+  const value=localStorage.getItem(COMBAT_SPEED_KEY);
+  return value==='2'||value==='3'?Number(value):1;
+ }catch{return 1;}
+}
+export function saveCombatSpeed(speed){
+ try{localStorage.setItem(COMBAT_SPEED_KEY,String(speed));}catch{/* Lecture en mémoire. */}
+}

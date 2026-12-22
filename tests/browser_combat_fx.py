@@ -376,6 +376,12 @@ async def run(browser,label,viewport,reduced=False,off=False):
  # Mouvement : la vraie carte reste à l'origine, puis rejoint sa case réelle.
  if not reduced and not off:
   await page.evaluate(SETUP)
+  pace=page.locator('[data-action="fx-speed"]')
+  assert await pace.inner_text()=='×2'
+  await pace.click()
+  assert await pace.inner_text()=='×3'
+  await pace.click()
+  assert await pace.inner_text()=='×1'
   await page.evaluate("()=>{battle.board[0][5]=null;persistBattle();render()}")
   await page.locator('[data-action="end-turn"]').click();await page.wait_for_selector('.combat-playing')
   assert await page.locator('[data-unit-id="900"]').evaluate('(e)=>e.closest(".battle-cell").dataset.col')=='4'
@@ -433,6 +439,9 @@ async def check_effect_types(browser):
  assert await shot.evaluate("""n=>parseFloat(n.getAnimations()[0].effect.getKeyframes().at(-1).translate)<0""")
  await skip_if_playing(page);await page.wait_for_function('battle.round===2');await idle(page)
  await page.locator('[data-action="fx-speed"]').click()
+ assert await page.locator('[data-action="fx-speed"]').inner_text()=='×3'
+ await page.locator('[data-action="fx-speed"]').click()
+ assert await page.locator('[data-action="fx-speed"]').inner_text()=='×1'
  for card in ['firebolt','healing']:
   await page.evaluate(SETUP)
   await page.evaluate("id=>{battle.heroes.p.hand=[{id,wait:0}];if(id==='healing'){battle.board[0][5]=null;battle.board[0][4].hp=7;battle.heroes.p.hp=99}else battle.board[0][4]=null;persistBattle();render()}",card)
@@ -649,7 +658,7 @@ async def check_dawn_blades(browser):
   await page.evaluate(SETUP)
   await page.evaluate(SWORD_SCENARIO,dict(id=id,riposte=riposte))
   await page.locator('[data-action="end-turn"]').click()
-  if riposte:await page.clock.fast_forward(1000)
+  if riposte:await page.clock.fast_forward(1400)
   strike=page.locator('.combat-card-attack-'+gesture)
   await strike.wait_for(state='attached')
   await assert_painted_attack(page,gesture)
