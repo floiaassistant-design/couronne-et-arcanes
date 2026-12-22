@@ -10,9 +10,9 @@ exprimées sur la chronologie de référence, avant modulation.
 
 | Repère | Référence | ×1 | ×2 | ×3 |
 | --- | ---: | ---: | ---: | ---: |
-| Fin de préparation | 285 ms | 415 ms | 208 ms | 138 ms |
-| Contact et dégâts | 420 ms | 550 ms | 275 ms | 183 ms |
-| Fin de lecture | 1 000 ms | 1 400 ms | 700 ms | 467 ms |
+| Fin de préparation | 285 ms | 465 ms | 233 ms | 155 ms |
+| Contact et dégâts | 420 ms | 600 ms | 300 ms | 200 ms |
+| Fin de lecture | 1 000 ms | 1 600 ms | 800 ms | 533 ms |
 
 Les autres étapes, dont les sorts, gardent leur durée à ×1 et suivent le
 multiplicateur choisi. Les contrôles sont dans `tests/combat_pace.test.mjs`

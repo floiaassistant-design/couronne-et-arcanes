@@ -26,7 +26,7 @@ for(const speed of [1,2,3]){
   let done=0;
   startCombatClock(attack,speed,[weapon,number],()=>done++);
   let position=0,last=0;
-  for(const [ms,expected] of [[415,285],[550,420],[710,520],[1400,1000]]){
+  for(const [ms,expected] of [[465,285],[600,420],[830,520],[1600,1000]]){
    assert.equal(weapon.playbackRate,number.playbackRate);
    position+=(ms-last)*weapon.playbackRate;
    assert.equal(Math.round(position),expected);
@@ -42,15 +42,15 @@ test('Le changement en cours de frappe ajuste seulement le temps restant',t=>{
  const clock=startCombatClock(attack,1,[card],()=>done++);
  advance(500);clock.change(3);
  assert.equal(card.playbackRate,3);
- advance(799);assert.equal(done,0);
- advance(800);assert.equal(done,1);
+ advance(866);assert.equal(done,0);
+ advance(867);assert.equal(done,1);
  clock.change(1);advance(2000);assert.equal(done,1);
 });
 test('Passer annule chaque phase et la fin différée',t=>{
  const advance=virtualTime(t),card={};
  const clock=startCombatClock(attack,2,[card],()=>assert.fail());
  clock.stop();advance(2000);
- assert.equal(card.playbackRate,285/415);
+ assert.equal(card.playbackRate,285/465);
  assert.equal(combatStepDuration({type:'spell',changes:[]}),850);
  assert.equal(combatStepDuration({type:'move',changes:[]}),620);
 });

@@ -91,7 +91,7 @@ Le [premier lot de gestes](docs/PREMIER_LOT_GESTES.md) donne au Milicien, au
 Loup et au Marteau une attaque de contact distincte. Le [lot des gardiens](docs/GESTES_DE_GARDE.md) anime le poing du Golem, le bras cristallin de la Sentinelle et le coup de bouclier du Porte-égide. L’impact correspond au coup qui touche. Un écu lumineux désigne le gardien lors d’une interception.
 Dans le bandeau du combat, cliquez sur **×1** pour passer à **×2**, puis
 **×3** et revenir à **×1**, même pendant une action. Une attaque dure environ
-1,40 s, 0,70 s ou 0,47 s. Le navigateur mémorise le choix si le stockage local
+1,60 s, 0,80 s ou 0,53 s. Le navigateur mémorise le choix si le stockage local
 est disponible. La vitesse ne modifie ni l’ordre ni les résultats du combat.
 Passer, mouvement réduit et désactivation des animations restent disponibles. Le résultat réel est
 sauvegardé avant les effets ; une interruption ne rejoue aucune attaque.

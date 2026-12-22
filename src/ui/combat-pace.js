@@ -1,15 +1,15 @@
 // Temps de lecture à ×1 et position dans la chorégraphie d'origine (ms).
 // La préparation et le retour s'allongent, la frappe garde sa vitesse.
 const ATTACK_PHASES=[
- [0,285/415],
- [415,1],
- [550,100/160],
- [710,480/690]
+ [0,285/465],
+ [465,1],
+ [600,100/230],
+ [830,480/770]
 ];
 const NORMAL_PHASES=[[0,1]];
 
 export function combatStepDuration(step){
- if(step.type==='attack')return 1400;
+ if(step.type==='attack')return 1600;
  if(step.changes.length)return 1000;
  return step.type==='spell'?850:step.type==='death'?550:step.type==='state'?450:620;
 }

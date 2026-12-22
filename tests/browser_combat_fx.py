@@ -658,7 +658,7 @@ async def check_dawn_blades(browser):
   await page.evaluate(SETUP)
   await page.evaluate(SWORD_SCENARIO,dict(id=id,riposte=riposte))
   await page.locator('[data-action="end-turn"]').click()
-  if riposte:await page.clock.fast_forward(1400)
+  if riposte:await page.clock.fast_forward(1600)
   strike=page.locator('.combat-card-attack-'+gesture)
   await strike.wait_for(state='attached')
   await assert_painted_attack(page,gesture)
