@@ -1,4 +1,4 @@
-import {attackMotion} from './attack-motion.js';
+import {attackMotion,motionFor} from './attack-motion.js';
 import {spellAccents} from './spell-accents.js';
 // Bibliothèque procédurale bornée : seulement des éléments temporaires, aucun moteur.
 export const COMBAT_IMPACT_MS = 420;
@@ -51,7 +51,7 @@ const MELEE_GESTURES=Object.freeze({
  treant:'root-fist',crypt:'crypt-fist',banner:'banner-pole',mechanist:'piston',
  cleric:'dawn-staff',sunpriest:'sun-staff'
 });
-const ANIMAL_GESTURES=new Set(['claw','antler-sweep','talon-sweep','shadow-rake']);
+const ANIMAL_GESTURES=new Set(['claw','antler-sweep','shadow-rake']);
 const MATERIAL_IMPACTS=Object.freeze({
  sylvan_trapper:{style:'thorn-flash',size:1.36},
  banshee:{style:'veil-echo',size:1.42},nightblade:{style:'night-burst',size:1.28},
@@ -166,17 +166,17 @@ export function createCombatEffects(layer,speed,animations){
    {translate:'0 0',filter:'brightness(1)'}
   ],{delay:COMBAT_IMPACT_MS,duration:190,easing:'ease-out'});
  }
- function materialImpact(target,part,pushed=false){
+ function materialImpact(target,part,pushed=false,heavyPaw=false){
   const hit=center(target);
   if(!hit)return;
   const ground=part==='dust'||part==='stone';
   const height=target.getBoundingClientRect().height;
-  const mark=attackSprite(part,target,hit.x,hit.y+height*(ground ? .38 : .05),pushed?1.8:1.28);
+  const mark=attackSprite(part,target,hit.x,hit.y+height*(ground ? .38 : .05),pushed?1.8:heavyPaw?1.59:1.28);
   if(pushed)mark.classList.add('is-knockback');
   animate(mark,[
    {scale:.41,opacity:0},{scale:.74,opacity:.94,offset:.12},
    {scale:.95,opacity:.74,offset:.42},{scale:pushed?1.45:1.11,opacity:0}
-  ],{delay:pushed?0:COMBAT_IMPACT_MS,duration:pushed?310:230,fill:'both',easing:'ease-out'});
+  ],{delay:pushed?0:COMBAT_IMPACT_MS,duration:pushed?310:heavyPaw?320:230,fill:'both',easing:'ease-out'});
  }
  function disperseStatus(target,status){
   const hit=center(target);
@@ -407,7 +407,7 @@ export function createCombatEffects(layer,speed,animations){
   ],{delay:onset,duration:sweep,fill:'both',easing:'linear'});
   if(impact)materialImpact(target,impact);
  }
- function meleeGesture(source,target,gesture,{dx,dy,distance,charged,furious,riposte,thrustColor,paintedImpact}){
+ function meleeGesture(source,target,gesture,{dx,dy,distance,charged,riposte,thrustColor,paintedImpact}){
   if(CONTACT_STRIKES[gesture]){
    contactStrike(source,target,gesture,{dx,dy,distance,charged,riposte,thrustColor});
    return;
@@ -428,14 +428,9 @@ export function createCombatEffects(layer,speed,animations){
    if(!paintedImpact)materialImpact(target,'dust');
    return;
   }
-  const paw=gesture==='bear-paw';
   const b=center(target),approach=target.getBoundingClientRect().width*.22;
-  const slash=attackSprite(gesture,target,b.x-dx*approach/distance,b.y-dy*approach/distance,paw?1.46:1.11);
+  const slash=attackSprite(gesture,target,b.x-dx*approach/distance,b.y-dy*approach/distance,1.11);
   if(leap)slash.classList.add('is-charge');
-  if(paw){
-   materialImpact(target,'dust');
-   if(furious)slash.classList.add('is-furious');
-  }
   slash.style.transform=`rotate(${Math.atan2(dy,dx)}rad) translate(-50%, -50%)`;
   const lead=50;
   animate(slash,[
@@ -483,7 +478,7 @@ export function createCombatEffects(layer,speed,animations){
   const thrustColor=THRUST_COLORS[sourceId];
   const normalGesture=thrustColor?'thrust':MELEE_GESTURES[sourceId];
   const gesture=ranged?null:CONTACT_OVERRIDES[sourceId]||(magic?null:normalGesture);
-  const motion=a&&(gesture==='sword'||gesture==='mountain-mallet'?gesture:sourceId==='archer'&&kind==='ranged'?'bolt':null);
+  const motion=a&&motionFor(sourceId,gesture,kind);
   const material=MATERIAL_IMPACTS[sourceId];
   const wave=CONTACT_WAVES[sourceId];
   const paintedImpact=material?.style??wave??(sourceId==='dragon'?undefined:ZONE_IMPACTS[sourceId]);
@@ -506,12 +501,12 @@ export function createCombatEffects(layer,speed,animations){
   if(motion){
    const origin=gesture?a:visibleLineStart(target,a,b);
    if(Math.hypot(b.x-origin.x,b.y-origin.y)>=2){
-    attackMotion(motion,source,target,origin,b,animate,attackSprite,COMBAT_IMPACT_MS);
+    attackMotion(motion,source,target,origin,b,animate,attackSprite,COMBAT_IMPACT_MS,{charged,furious,materialImpact});
    }
    return;
   }
   if(gesture){
-   meleeGesture(source,target,gesture,{dx,dy,distance,charged,furious,riposte,thrustColor,paintedImpact});
+   meleeGesture(source,target,gesture,{dx,dy,distance,charged,riposte,thrustColor,paintedImpact});
    return;
   }
   const direction=Math.atan2(dy,dx);

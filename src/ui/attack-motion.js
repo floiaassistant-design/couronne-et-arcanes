@@ -1,17 +1,69 @@
+// Cartes : temps, avancée, hauteur, rotation, échelle verticale.
+// Griffes : temps relatif au contact, avancée, hauteur, rotation, échelle, opacité.
+const BEASTS={
+ claw:{
+  strike:[[235,-9,6,-.045,.944],[294,-10,7,-.05,.94],[370,12,-10,.055],[420,27,-4,.11],
+   [449,26,-3,.10],[543,9,-7,-.04],[648,-2,1,-.01,.99],[716,0,0,0]],
+  hit:[[39,9,-2,.075],[122,2,1,-.033],[202,0,0,0]],
+  rake:[[-55,-50,-15,-.21,.61,0],[-10,-25,-6,-.07,1.15,1],[24,-9,2,0,1.18,.98],[105,9,14,.12,1.25,0]]
+ },
+ 'bear-paw':{
+  strike:[[239,-10,-3,-.13],[322,-12,-6,-.15],[420,19,3,.12,.98],
+   [482,19,3,.12,.98],[620,6,4,.02,.99],[831,0,0,0]],
+  hit:[[74,13,-6,.168,.987],[130,13,-5,.155,.993],[270,4,1,-.039],[430,0,0,0]],
+  rake:[[-122,-66,31,-.42,.64,0],[-55,-44,17,-.27,.91,.85],[0,-19,-1,.05,1.05,1],
+   [62,-7,-10,.21,1.06,1],[210,9,-24,.38,1.1,0]]
+ },
+ 'talon-sweep':{
+  strike:[[190,-5,-16,-.055],[284,-1,-27,-.075],[321,3,-27,.02],[420,22,4,.14],
+   [452,21,5,.11],[594,7,-12,-.04],[775,0,0,0]],
+  hit:[[52,5,11,.055,.91],[84,6,11,.053,.91],[200,1,-3,-.02,1.022],[338,0,0,0]],
+  rake:[[-95,-43,-46,1.18,.74,0],[-40,-29,-24,1.29,1.06,.97],[0,-17,-4,1.41,1.26,1],
+   [58,-9,10,1.47,1.25,.84],[173,0,24,1.55,1.1,0]]
+ }
+};
+
+// Le Dragon partage l'image du Loup, mais conserve sa frappe de zone.
+export function motionFor(sourceId,gesture,kind){
+ if(sourceId==='archer'&&kind==='ranged')return 'bolt';
+ if(gesture==='sword'||gesture==='mountain-mallet')return gesture;
+ return sourceId!=='dragon'&&BEASTS[gesture]?gesture:null;
+}
+
 // Offsets locaux à la ligne de frappe. Le lecteur applique la vitesse et le nettoyage.
-export function attackMotion(gesture,source,target,a,b,animate,attackSprite,contact){
+export function attackMotion(gesture,source,target,a,b,animate,attackSprite,contact,{charged,furious,materialImpact}){
  const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),sign=dx<0?-1:1;
  const width=source.getBoundingClientRect().width,unit=Math.min(1,width/90);
  const along=(x,y=0)=>`${dx/d*x}px ${dy/d*x+y}px`;
+ const beast=BEASTS[gesture];
  const home=[0,0,0,0];
  function move(node,poses,delay=0){
   const duration=poses.at(-1)[0];
   animate(node,poses.map(([time,x,y,angle,z=1])=>({
-   offset:time/duration,translate:along(x*unit,y*unit),rotate:angle*sign+'rad',scale:`${1/z} ${z}`
+   offset:time/duration,easing:beast?'ease-in-out':'linear',translate:along(x*unit,y*unit),rotate:angle*sign+'rad',scale:`${1/z} ${z}`
   })),{duration,delay,easing:'linear'});
  }
  function react(...poses){move(target,[home,...poses],contact);}
- if(gesture==='sword'){
+ if(beast){
+  const paw=gesture==='bear-paw',leap=charged&&!paw;
+  const {strike,hit,rake}=beast;
+  const poses=leap?strike.map(([t,x,y,...rest])=>[t,x>0?x*1.18:x,y,...rest]):strike;
+  move(source,[home,...poses]);
+  react(...hit);
+  const slash=attackSprite(gesture,target,b.x,b.y,paw?1.46:1.11);
+  if(leap)slash.classList.add('is-charge');
+  if(paw){
+   materialImpact(target,'dust',false,true);
+   if(furious)slash.classList.add('is-furious');
+  }
+  const axis=Math.atan2(dy*sign,dx*sign);
+  const start=rake[0][0],duration=rake.at(-1)[0]-start;
+  animate(slash,rake.map(([time,x,y,angle,scale,opacity])=>({
+   offset:(time-start)/duration,translate:along(x*unit,y*unit),
+   transform:`rotate(${axis+angle*sign}rad) scaleX(${sign}) translate(-50%, -50%)`,
+   scale:scale*(leap?1.1:1),opacity
+  })),{duration,delay:contact+start,fill:'both'});
+ }else if(gesture==='sword'){
   move(source,[home,[285,-8,2,-.06],[320,-8,2,-.06],[contact,21,-4,.09],[contact+31,21,-4,.09],[640,0,0,0]]);
   react([66,9,4,.088],[204,-1,0,-.014],[298,0,0,0]);
   const inset=target.getBoundingClientRect().width*.22;

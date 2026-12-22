@@ -6,15 +6,14 @@ GitHub est la source officielle. À chaque reprise, lire [main](https://github.c
 Ce fichier conserve les jalons durables ; les PR portent le dernier commit, les
 preuves et les limites. Une CI ou une fusion ne prouve pas la publication.
 
-## Vitesse des combats
+## Animations de combat
 
-Essai proposé sur le premier lot de frappes. Tester le cycle ×1, ×2 et ×3 en combat
-ainsi que la reprise de la vitesse après rechargement. Attendre le retour du
-propriétaire sur le rythme avant publication.
+Le [premier lot](ATTAQUES_DES_CARTES.md#réactions-aux-frappes) et le choix ×1,
+×2 ou ×3 ont été publiés en V59. À ×1, une attaque dure 1,6 seconde.
 
-## Réactions aux frappes
-
-Premier lot proposé après validation de la maquette. Vérifier la [fente, le tir et le marteau](ATTAQUES_DES_CARTES.md#réactions-aux-frappes) dans les deux sens avant de poursuivre les lots. La version publique reste la V58 tant que le déploiement suivant n’est pas confirmé.
+Le lot [Griffes et serres](ATTAQUES_DES_CARTES.md#griffes-et-serres) est proposé
+après validation de la maquette. Vérifier les frappes du Loup, de l’Ours et du
+Griffon dans les deux camps, notamment la Charge, la Fureur et le vol.
 
 ## Vérification des combats
 

@@ -14,6 +14,11 @@ locale du profil, de la bataille et des exports de sauvegarde.
 
 ## Mouvements de frappe
 
+Dans `attack-motion.js`, `motionFor` distingue le Loup et le Dragon malgré
+leur image commune. Les poses du Loup, de l’Ours et du Griffon pilotent
+l’attaquant, la cible et les griffes sur la même chronologie. La poussière
+utilise le calque existant. Le vol reste un événement de déplacement séparé.
+
 `src/ui/combat-effects.js` sélectionne le geste et la cible de l’événement.
 `src/ui/attack-motion.js` anime les deux cartes et l’arme avec les fonctions
 du lecteur commun. Le lecteur conserve la gestion du temps, des effets peints
