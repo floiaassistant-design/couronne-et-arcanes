@@ -35,8 +35,9 @@ constructeur embarque les mêmes WebP, vérifiés par empreinte, dans `JOUER.htm
 
 Le test navigateur vérifie les départs et les contacts pour les deux camps,
 la Garde interligne du Porte-égide contre deux attaques différentes et les
-tirs reçus par le Golem et la Sentinelle. Ce lot est proposé à la
-revue visuelle. [Tableau d’animations](https://app.notion.com/p/42c6633072a8814fbe1bedd2f2fb949d)
+tirs reçus par le Golem et la Sentinelle. Le propriétaire a validé le comparatif
+vidéo des trois frappes le 23 décembre 2026. Ce comparatif reconstitue les
+mouvements calculés par le jeu. [Tableau d’animations](https://app.notion.com/p/42c6633072a8814fbe1bedd2f2fb949d)
 
 ## Gardiens de bois et de pierre
 
