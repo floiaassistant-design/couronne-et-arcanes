@@ -14,6 +14,11 @@ locale du profil, de la bataille et des exports de sauvegarde.
 
 ## Mouvements de frappe
 
+Les trois gardiens utilisent des trajectoires ancrées sur la carte qui frappe.
+Le lecteur adapte la portée à la distance entre les cartes pour atteindre
+le bord de la cible. La réaction et les éclats de matière commencent au
+contact. Une interception conserve le geste de l’attaquant.
+
 Dans `attack-motion.js`, `motionFor` distingue le Loup et le Dragon malgré
 leur image commune. Les poses du Loup, de l’Ours et du Griffon pilotent
 l’attaquant, la cible et les griffes sur la même chronologie. La poussière

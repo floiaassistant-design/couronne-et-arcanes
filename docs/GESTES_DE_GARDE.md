@@ -13,7 +13,12 @@ pour afficher l’écu au bon endroit, y compris entre deux lignes.
 | Porte-égide | Pas court et coup de bouclier solaire | Étincelles d’acier |
 
 Chaque geste s’oriente de la carte attaquante vers sa cible. Il atteint son
-point de contact à 420 ms, en même temps que l’impact et le nombre de dégâts.
+point de contact à 420 ms sur la chronologie de référence, soit 600 ms à ×1,
+en même temps que l’impact et le nombre de dégâts. Le bouclier provoque un
+recul bref. Le poing marque un arrêt et la cible se tasse avant de se redresser.
+Le cristal poursuit sa montée et soulève la cible. Chaque carte retrouve sa
+pose initiale sans changer de case.
+
 Pendant une interception, l’écu s’ouvre sur le gardien avant le coup. Le
 gardien reçoit l’impact du geste qui le touche. Ainsi, un Porte-égide qui
 intercepte le poing du Golem reçoit des éclats de roche. Une flèche interceptée
@@ -30,8 +35,9 @@ constructeur embarque les mêmes WebP, vérifiés par empreinte, dans `JOUER.htm
 
 Le test navigateur vérifie les départs et les contacts pour les deux camps,
 la Garde interligne du Porte-égide contre deux attaques différentes et les
-tirs reçus par le Golem et la Sentinelle. Ce lot est proposé à la
-revue visuelle. [Tableau d’animations](https://app.notion.com/p/42c6633072a8814fbe1bedd2f2fb949d)
+tirs reçus par le Golem et la Sentinelle. Le propriétaire a validé le comparatif
+vidéo des trois frappes le 23 décembre 2026. Ce comparatif reconstitue les
+mouvements calculés par le jeu. [Tableau d’animations](https://app.notion.com/p/42c6633072a8814fbe1bedd2f2fb949d)
 
 ## Gardiens de bois et de pierre
 

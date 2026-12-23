@@ -93,3 +93,41 @@ test('Le Dragon conserve ses griffes et son impact de zone habituels',()=>{
  assert.equal(animations.find(a=>a.node===target).frames[1].translate,'2px 0');
  assert.equal(animations.find(a=>a.node.className?.endsWith('-claw')).duration,178);
 });
+for(const [id,part,material,returnTime] of [
+ ['shield','bash','steel',205],['golem','fist','stone',460],['sentinel','edge','crystal',389]
+]){
+ test(id+' : geste depuis la source, matière et réaction synchronisées sur la cible',()=>{
+  for(const sign of [-1,1])for(const speed of [1,2,3])for(const width of [52,90]){
+   const {animations,source,target}=record(id,sign,speed,width,false,{guardedBy:'shield'});
+   const sprites=part=>animations.filter(a=>a.node.className?.endsWith('-'+part));
+   for(const name of [part,material,'impact','ward'])assert.equal(sprites(name).length,1);
+   const [swing]=sprites(part),[burst]=sprites(material);
+   const contact=swing.frames[3];
+   assert.equal(contact.transform.includes('scaleX(-1)'),sign<0);
+   assert.equal(parseFloat(swing.node.style.left),300-120*sign);
+   assert.equal(parseFloat(burst.node.style.left),300);
+   assert.equal(Math.round((swing.delay+swing.duration*contact.offset)*speed),420);
+   assert.ok(sprites('ward')[0].delay<burst.delay);
+   assert.equal(sprites('impact')[0].delay,burst.delay);
+   assert.equal(swing.frames.at(-1).opacity,0);
+   assert.equal(Math.sign(parseFloat(contact.translate)),sign);
+   const strike=animations.find(a=>a.node===source);
+   assert.ok(strike.frames.some(f=>Math.round(f.offset*strike.duration*speed)===420));
+   const hits=animations.filter(a=>a.node===target&&a.frames[0].translate);
+   assert.equal(hits.length,1);
+   const [hit]=hits;
+   assert.equal(hit.delay,burst.delay);
+   assert.equal(Math.round(hit.duration*speed),returnTime);
+   assert.equal(Math.sign(parseFloat(hit.frames[1].translate)),sign);
+   assert.equal(parseFloat(hit.frames.at(-1).translate),0);
+   if(id==='sentinel')assert.ok(parseFloat(hit.frames[1].translate.split(' ')[1])<0);
+   if(id==='golem')assert.equal(swing.frames[4].translate,contact.translate);
+  }
+ });
+}
+test('Une interception de carreau ne déclenche pas la frappe du gardien',()=>{
+ const {animations}=record('archer',1,1,90,true,{guardedBy:'golem'});
+ const parts=animations.map(a=>a.node.className);
+ assert.ok(parts.includes('combat-card-attack combat-card-attack-ward'));
+ assert.ok(!parts.some(p=>/-(stone|fist)$/.test(p)));
+});

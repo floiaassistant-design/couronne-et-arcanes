@@ -1,5 +1,10 @@
 # Journal des changements
 
+## Frappes des gardiens — 22 décembre 2026
+
+- Le bouclier, le poing runique et le bras de cristal ont chacun leur rythme
+  et leur propre réaction sur la cible. Les dégâts et la Garde restent inchangés.
+
 ## Griffes et serres — 22 décembre 2026
 
 - Le Loup, l’Ours et le Griffon ont chacun un geste et une réaction de cible distincts. La Charge, la Fureur et le vol gardent leurs effets de jeu.

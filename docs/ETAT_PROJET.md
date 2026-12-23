@@ -6,6 +6,12 @@ GitHub est la source officielle. À chaque reprise, lire [main](https://github.c
 Ce fichier conserve les jalons durables ; les PR portent le dernier commit, les
 preuves et les limites. Une CI ou une fusion ne prouve pas la publication.
 
+## Frappes des gardiens
+
+Lot 3 proposé sur le lot 2. Vérifier le coup de bouclier du Porte-égide,
+le poing du Golem et le balayage de la Sentinelle dans les deux camps.
+Contrôler aussi les interceptions avant de cibler main après le lot 2.
+
 ## Animations de combat
 
 Le [premier lot](ATTAQUES_DES_CARTES.md#réactions-aux-frappes) et le choix ×1,

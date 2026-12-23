@@ -1042,10 +1042,10 @@ async def check_guardian_gestures(browser):
      const effect=sprite.getAnimations()[0].effect,frames=effect.getKeyframes();
      const timing=effect.getTiming(),x=parseFloat(sprite.style.left);
      return {
-      mirrored:frames[2].transform.includes('scaleX(-1)'),
+      mirrored:frames[3].transform.includes('scaleX(-1)'),
       nearSource:Math.abs(x-a.x-a.width/2)<Math.abs(x-b.x-b.width/2),
-      contact:Math.round(timing.delay+timing.duration*frames[2].computedOffset),
-      windsUp:timing.delay<310,advances:frames[1].translate!==frames[2].translate
+      contact:Math.round(timing.delay+timing.duration*frames[3].computedOffset),
+      windsUp:timing.delay<310,advances:frames[2].translate!==frames[3].translate
      };
     }""")
     assert outgoing==dict(mirrored=mode=='enemy',nearSource=True,contact=420,windsUp=True,advances=True),(guardian,mode,outgoing)
