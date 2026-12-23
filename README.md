@@ -89,6 +89,10 @@ La [Banshee des Voiles](docs/ATTAQUES_DES_CARTES.md#tir-spectral-de-la-banshee)
 lance un visage spectral turquoise. Un cercle spectral se dissipe sur chaque unité qui subit son Harcèlement.
 Le [premier lot de gestes](docs/PREMIER_LOT_GESTES.md) donne au Milicien, au
 Loup et au Marteau une attaque de contact distincte. Le [lot des gardiens](docs/GESTES_DE_GARDE.md) anime le poing du Golem, le bras cristallin de la Sentinelle et le coup de bouclier du Porte-égide. L’impact correspond au coup qui touche. Un écu lumineux désigne le gardien lors d’une interception.
+Le Loup des Brumes bondit et fait reculer brièvement sa cible. L’Ours des Roches
+la fait basculer d’un revers de patte. Le Griffon du Zénith la fait ployer sous
+ses serres. Ces mouvements restent sur la case de chaque carte.
+
 Dans le bandeau du combat, cliquez sur **×1** pour passer à **×2**, puis
 **×3** et revenir à **×1**, même pendant une action. Une attaque dure environ
 1,60 s, 0,80 s ou 0,53 s. Le navigateur mémorise le choix si le stockage local

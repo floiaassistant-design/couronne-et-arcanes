@@ -40,6 +40,20 @@ et les interceptions en diagonale. Le défilement, les nombres, le journal
 et les effets de bouclier restent disponibles. ×2, ×3, Passer et mouvement réduit
 réutilisent les commandes du lecteur.
 
+## Griffes et serres
+
+Le Loup des Brumes prend appui puis bondit. Sa cible recule brièvement.
+L’Ours des Roches balaie de bas en haut, soulève la poussière et fait basculer
+la carte adverse. Le Griffon du Zénith monte puis pique. Sa cible se tasse et
+se redresse. Ces gestes suivent la ligne d’attaque dans les deux camps.
+La Charge accentue le bond ou le piqué uniquement quand le moteur la signale.
+Le Dragon garde son mouvement de zone même s’il utilise les griffes du Loup.
+
+Les tests de `tests/attack_motion.test.mjs` couvrent les trois vitesses,
+la direction, les petites cartes, la Charge, la Fureur et le retour au repos.
+Les parcours de `tests/browser_combat_fx.py` contrôlent aussi les images,
+le vol et le nettoyage du plateau.
+
 ## Réactions aux frappes
 
 Sur la chronologie de référence, les dégâts et le début de la réaction restent à 420 ms.
@@ -264,7 +278,7 @@ précise le rendu et la Riposte du Gardien.
 L’Ours des Roches frappe d’un large coup de patte qui soulève de la poussière.
 La patte s’illumine lorsque la Fureur est consommée sur une frappe positive.
 L’Ombre vorace laisse des griffures violettes et allonge son bond en Charge.
-Les dégâts, la poussière et l’éclat de contact se rencontrent à 420 ms en ×1.
+Les dégâts, la poussière et l’éclat coïncident à 420 ms de référence, soit 600 ms à ×1.
 Les [deux visuels peints](approvals/patte-et-griffes-v01.json) sont embarqués
 dans la distribution web et l’export hors ligne.
 

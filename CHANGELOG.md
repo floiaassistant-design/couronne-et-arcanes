@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Griffes et serres — 22 décembre 2026
+
+- Le Loup, l’Ours et le Griffon ont chacun un geste et une réaction de cible distincts. La Charge, la Fureur et le vol gardent leurs effets de jeu.
+
 ## Vitesse des combats — 22 décembre 2026
 
 - Les attaques prennent davantage de temps à ×1. Le bouton de vitesse permet de passer à ×2 ou ×3 pendant la lecture. Le navigateur conserve ce choix séparément des sauvegardes.
